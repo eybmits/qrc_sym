@@ -58,26 +58,46 @@ exact & 400 & 16.0\% & [12.2, 19.9] & 95\% \\
 \end{table}
 
 \subsection{\texorpdfstring{Scaling beyond $K=6$}{Scaling beyond K=6}}
-We repeat the Lorenz-96 comparison at larger cyclic state spaces. The $K=8$ runs preserve a mean gain of 13.6\% over \Shared{} across the tested exact/64-shot settings. The $K=10$ scaling run in \Cref{tab:k10} shows the same direction: \HamRich{} improves over \Shared{} at both 100 and 400 training steps, under exact and 64-shot features. The global statevector simulation cost grows exponentially with $K$, so these larger-$K$ results use fewer paired seeds than the $K=6$ main sweep, while retaining the same data splits and model definitions.
+We repeat the Lorenz-96 comparison at larger cyclic state spaces. The reviewer-strengthening scaling sweep uses $K=8$, $K=10$, and $K=12$, each with 20 paired reservoir seeds, training sizes $100,200,400$, and three feature-noise conditions: exact expectations, Gaussian 64-shot noise, and the gate-level effective model described above. \Cref{tab:scaling20} reports gains over the readout-shared baseline aggregated over the three training sizes. All aggregated gains are positive. The $K=8$ effect is smaller but stable, while $K=10$ and $K=12$ show larger gains and positive confidence intervals in all three training-size settings for every noise condition.
 
 \begin{table}[t]
 \centering
-\caption{Lorenz-96 $K=10$ scaling results: paired mean NRMSE of \HamRich{} versus \Shared{}.}
-\label{tab:k10}
+\caption{Reviewer-strengthening Lorenz-96 scaling results. Entries are mean relative gains of \HamRich{} over \Shared{} aggregated over training sizes $100,200,400$ with 20 paired seeds per $K$. The final column reports how many training-size settings have a positive 95\% bootstrap lower bound for exact/Gaussian/gate noise.}
+\label{tab:scaling20}
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{ccccc}
 \toprule
-Shots & Train & \Shared{} & \HamRich{} & Gain \\
+K & Exact & Gaussian 64 & Gate-level & CI-positive settings \\
 \midrule
-64 & 100 & 0.215 & 0.184 & 13.4\% \\
-64 & 400 & 0.197 & 0.164 & 15.6\% \\
-exact & 100 & 0.210 & 0.179 & 14.0\% \\
-exact & 400 & 0.191 & 0.155 & 17.4\% \\
+8 & 3.85\% & 3.14\% & 2.93\% & 2/3, 2/3, 2/3 \\
+10 & 10.94\% & 9.74\% & 8.73\% & 3/3, 3/3, 3/3 \\
+12 & 9.26\% & 8.05\% & 7.24\% & 3/3, 3/3, 3/3 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
+\end{table}
+
+\subsection{Measurement resources and gate-level noise}
+The reviewer-strengthening package also makes the measurement cost explicit. For the rich-context observable set, the feature dimension remains 61 while the number of Pauli-basis measurement groups stays between 11 and 13 across $K=6,8,10,12$; the readout count scales with the number of measured orbit representatives. \Cref{tab:resource-rich} gives the corresponding resource estimates. These numbers are simulator-level resource accounting rather than a claim about a specific calibrated backend.
+
+\begin{table}[t]
+\centering
+\caption{Resource estimates for the rich-context observable set. Depths are reported for the native ring-$R_{ZZ}$ circuit and for a CNOT-decomposed implementation.}
+\label{tab:resource-rich}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{ccccccc}
+\toprule
+K & Feat. & Groups & $R_{ZZ}$ depth & CNOT depth & 1q gates & Readouts \\
+\midrule
+6 & 61 & 13 & 22 & 42 & 72 & 78 \\
+8 & 61 & 11 & 20 & 36 & 96 & 88 \\
+10 & 61 & 13 & 22 & 42 & 120 & 130 \\
+12 & 61 & 11 & 20 & 36 & 144 & 132 \\
+\bottomrule
+\end{tabular}}
 \end{table}
 
 \subsection{Cross-dataset validation}
-\Cref{tab:cross-dataset} summarizes the broad validation. The strongest gains occur on cyclic nonlinear lattice systems: Lorenz-96 and CML both show mean gains around 13--14\% over the readout-shared baseline. Periodic advection also shows a large gain. Burgers and Kuramoto--Sivashinsky yield smaller but consistently positive gains; both are persistence-heavy one-step residual tasks, leaving less absolute room for improvement. The Mackey--Glass wrong-cyclic control does not show a systematic gain, supporting the interpretation that the imposed cyclic group structure must match the data-generating dynamics.
+\Cref{tab:cross-dataset} summarizes the broad validation. We treat the cross-dataset results as scope evidence rather than as a single pooled benchmark: Lorenz-96 $K=6$, coupled map lattices, and Burgers have enough seeds and settings to be statistically strong in this release, whereas Lorenz-96 $K=8$, advection, and Kuramoto--Sivashinsky are directional-positive transfer checks. The strongest gains occur on cyclic nonlinear lattice systems: Lorenz-96 and CML both show mean gains around 13--14\% over the readout-shared baseline. Burgers and Kuramoto--Sivashinsky yield smaller but consistently positive gains; both are persistence-heavy one-step residual tasks, leaving less absolute room for improvement. The Mackey--Glass wrong-cyclic control does not show a systematic gain, supporting the interpretation that the imposed cyclic group structure must match the data-generating dynamics.
 
 \begin{table*}[t]
 \centering

@@ -1,0 +1,85 @@
+# Reviewer-strengthening SymQRC experiments
+
+This directory contains the reviewer-focused experiment bundle for realistic
+noise, measurement grouping, resource estimates, scaling, Hamiltonian x
+Observable diagnostics, and cross-dataset evidence classification.
+
+The final saved reviewer-strengthening result set is
+`results_journal_scaling_20seeds/`. It contains the 20 paired-seed Lorenz-96
+scaling sweep for `K=8`, `K=10`, and `K=12`, all with train sizes
+`100,200,400` and noise conditions `exact`, `gaussian64`, and `gate_nominal`.
+See `FINAL_RESULTS.md` for the compact claim, artifact map, and manuscript
+insertion notes.
+
+## Quick commands
+
+Smoke test:
+
+```bash
+python3 experiments/11_reviewer_strengthening/reviewer_strengthening_experiments.py \
+  --profile smoke \
+  --out_dir /tmp/symqrc_reviewer_smoke
+```
+
+Pilot run:
+
+```bash
+python3 experiments/11_reviewer_strengthening/reviewer_strengthening_experiments.py \
+  --profile pilot
+```
+
+Journal scaling run:
+
+```bash
+python3 experiments/11_reviewer_strengthening/reviewer_strengthening_experiments.py \
+  --profile journal_scaling \
+  --skip_hxo \
+  --out_dir experiments/11_reviewer_strengthening/results_journal_scaling
+```
+
+Journal scaling with 20 seeds for every K:
+
+```bash
+python3 experiments/11_reviewer_strengthening/reviewer_strengthening_experiments.py \
+  --profile journal_scaling_20seeds \
+  --skip_hxo \
+  --out_dir experiments/11_reviewer_strengthening/results_journal_scaling_20seeds
+```
+
+Full paper-grade run:
+
+```bash
+python3 experiments/11_reviewer_strengthening/reviewer_strengthening_experiments.py \
+  --profile full
+```
+
+The full profile targets K=8 and K=10 with 20 paired seeds each, plus a K=12
+pilot with 8 paired seeds and the HxO diagnostics. The
+`journal_scaling_20seeds` profile is the frozen stronger scaling profile with
+20 paired seeds for every reported K. These profiles can be slow because the
+Hamiltonian feature map is still statevector-based.
+
+## Outputs
+
+- `noise_trials.csv`
+- `noise_paired_vs_shared.csv`
+- `noise_sensitivity.png`
+- `measurement_groups.json`
+- `resource_estimates.csv`
+- `resource_report.md`
+- `scaling_trials.csv`
+- `scaling_paired_vs_shared.csv`
+- `scaling_paired_vs_local_untied.csv`
+- `hxo_trials.csv`
+- `hxo_diagnostics.csv`
+- `README_reviewer_strengthening.md`
+- `journal_scaling_hamrich_summary.csv`
+- `journal_scaling_hamrich_aggregate.csv`
+- `cross_dataset_evidence_classification.csv`
+
+## Saved result directories
+
+- `results_journal_scaling_20seeds/`: final stronger scaling run, 20 paired
+  seeds for K=8/K=10/K=12. Use this for the current manuscript claim.
+- `results_journal_scaling/`: earlier 10/10/4-seed scaling snapshot retained
+  for reproducibility.
