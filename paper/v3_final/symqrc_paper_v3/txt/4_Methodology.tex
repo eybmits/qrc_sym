@@ -1,0 +1,78 @@
+\subsection{Model family}
+All models use the same train/validation/test splits, ridge-selection protocol, and residual target. They differ only in how symmetry is implemented. The local untied baseline computes local QRC features $\phi_i(x_t)$ around every site and fits one readout per site,
+\begin{equation}
+    \hat r_{t,i}=W_i\phi_i(x_t).
+\end{equation}
+The readout-shared baseline uses the same local features but a single readout shared across all cyclic positions,
+\begin{equation}
+    \hat r_{t,i}=W\phi_i(x_t).
+    \label{eq:shared-readout}
+\end{equation}
+For the local-patch construction this is equivalent to cyclic data pooling: all sites provide examples of the same local residual rule. It is therefore the strongest readout-level symmetry baseline.
+
+\subsection{Cyclic Hamiltonian feature generator}
+The Hamiltonian-level model uses one qubit per site. For each site $i$, define a cyclic input patch
+\begin{equation}
+    p_i(x_t)=(x_{t,i-2},x_{t,i-1},x_{t,i},x_{t,i+1},x_{t,i+2}).
+\end{equation}
+At layer $\ell$, the same encoding map is reused at every site:
+\begin{align}
+    U^{(\ell)}_{\mathrm{enc}}(x_t)&=\prod_{i=1}^{K}U_i^{(\ell)}(p_i),\\
+    U_i^{(\ell)}(p_i)&=R_y(\theta^y_i)R_z(\theta^z_i)R_x(\theta^x_i),\\
+    \theta^q_i&=a_q^{(\ell)\top}p_i+b_q^{(\ell)}, \qquad q\in\{x,y,z\}.
+\end{align}
+The random coefficients $a_q^{(\ell)},b_q^{(\ell)}$ are shared across sites. The Hamiltonian block is a translationally invariant ring with shared single-qubit fields and shared range-one and range-two $ZZ$ couplings:
+\begin{align}
+    U_H^{(\ell)}&=U_{\mathrm{field}}^{(\ell)}U_{ZZ,1}^{(\ell)}U_{ZZ,2}^{(\ell)},\\
+    U_{\mathrm{field}}^{(\ell)}&=\prod_{i=1}^K R_x(h_x^{(\ell)})R_y(h_y^{(\ell)})R_z(h_z^{(\ell)}),\\
+    U_{ZZ,r}^{(\ell)}&=\prod_{i=1}^K \exp\left[-\frac{i}{2}J_r^{(\ell)}Z_iZ_{i+r}\right],\quad r\in\{1,2\}.
+\end{align}
+The complete feature generator applies two encoding-Hamiltonian layers to $|+\rangle^{\otimes K}$. Because all parameters are tied around the ring, the circuit obeys the cyclic equivariance relation
+\begin{equation}
+    U(gx)=R(g)U(x)R(g)^\dagger,
+\end{equation}
+where $R(g)$ shifts the qubit sites.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{architecture_diagram.png}
+    \caption{Hamiltonian-level cyclic QRC. The cyclic group acts by shifting dynamical sites and qubit sites. Shared local encoding and translationally invariant ring interactions make the quantum feature generator equivariant. Cyclic Pauli-orbit measurements expose covariant site features and invariant context features to a shared residual readout.}
+    \label{fig:architecture}
+\end{figure}
+
+\subsection{Observable-orbit measurement design}
+The measurement layer is organized by site-relative Pauli strings. For every site $i$, a local feature vector $\phi_i(x_t)$ is built from Pauli strings defined relative to $i$. We use the following nested observable families:
+\begin{itemize}
+    \item \textbf{one-body}: $X_i,Y_i,Z_i$ and a bias feature;
+    \item \textbf{equal pairs}: $P_iP_{i+r}$ for $P\in\{X,Y,Z\}$ and offsets $r\in\{\pm1,\pm2\}$;
+    \item \textbf{mixed pairs}: oriented mixed terms such as $Z_iX_{i+r}$ and $X_iZ_{i+r}$;
+    \item \textbf{three-body stencils}: local triples designed to capture short-range nonlinear interactions;
+    \item \textbf{invariant context}: orbit averages that are invariant under cyclic shifts and repeated at every site.
+\end{itemize}
+The best-performing model, \HamRich{}, combines covariant local Pauli orbits with invariant context. The local covariant features move with the site index, while the context features expose global regime information without breaking equivariance. The residual readout is shared,
+\begin{equation}
+    \hat r_{t,i}=w^\top\phi_i(x_t), \qquad \hat x_{t+1,i}=x_{t,i}+\hat r_{t,i}.
+\end{equation}
+Since the circuit and observable definitions are cyclically shared,
+\begin{equation}
+    \phi_i(gx_t)=\phi_{i-g}(x_t),
+\end{equation}
+and the predictor satisfies \cref{eq:equivariance}.
+
+\subsection{Baselines and ablations}
+We evaluate \Local{}, \Shared{}, \HamOne{}, \HamPair{}, \HamRich{}, and a \Dense{} random global QRC. \Dense{} uses a site-dependent random global circuit and a flat readout, yielding many more readout parameters than \HamRich{}. We include it to define the boundary between structured parameter-efficient equivariance and overparameterized random features. We also evaluate a \HamRich{} model with untied site readouts to test whether breaking the output symmetry improves performance. It generally does not, confirming that the feature generator and readout must respect the same quotient structure.
+
+\begin{algorithm}[t]
+\caption{Hamiltonian-level cyclic QRC feature generation}
+\KwIn{state $x_t$, cyclic patch offsets $\Delta$, shared random parameters, Pauli orbit set $\mathcal O$}
+\KwOut{site features $\phi_i(x_t)$ and residual forecast $\hat r_t$}
+prepare $|+\rangle^{\otimes K}$\;
+\For{$\ell=1,\ldots,L$}{
+    \For{$i=1,\ldots,K$}{encode patch $p_i=(x_{i+\delta})_{\delta\in\Delta}$ using shared rotations\;}
+    apply shared single-qubit fields to all sites\;
+    apply shared $ZZ$ ring couplings at ranges 1 and 2\;
+}
+\For{$i=1,\ldots,K$}{measure site-relative Pauli orbit features $\phi_i$\;}
+append invariant orbit-averaged context features to each $\phi_i$\;
+return $\hat r_{t,i}=w^\top\phi_i$\;
+\end{algorithm}

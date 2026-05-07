@@ -1,0 +1,47 @@
+\subsection{Data generation}
+We integrate Lorenz-96 with $K=6$, forcing $F=8$, RK4 step size $dt=0.01$, sample stride $5$, and burn-in $1500$. The forecasting horizon is one sampled step. All states are standardized using the training prefix. The model predicts residuals $x_{t+1}-x_t$, which is stricter than direct state prediction because persistence is already a strong baseline for small sampling intervals.
+
+\subsection{Training protocol}
+For each reservoir seed, the same time series, train/validation/test split, and ridge grid are used across all models. Training sizes are $25$, $50$, $100$, $200$, and $400$ time steps. The validation and test lengths are $220$ and $420$, respectively. Ridge regularization is selected on the validation set from $12$ logarithmically spaced values in $[10^{-8},10^4]$. We report test NRMSE,
+\begin{equation}
+    \nrmse(\hat y,y)=\frac{\sqrt{\frac{1}{N}\sum_n (\hat y_n-y_n)^2}}{\mathrm{std}(y)}.
+\end{equation}
+
+\subsection{Seeds and finite-shot settings}
+We evaluate $20$ independent reservoir seeds. Shot settings are exact expectations, $S=64$, and $S=256$ shots. For finite-shot experiments, independent Gaussian feature noise is added after expectation computation with variance $(1-z^2)/S$. This isolates finite-shot readout robustness from hardware-specific decoherence.
+
+\subsection{Statistical analysis}
+For each configuration, we compute paired relative gains against a baseline $b$:
+\begin{equation}
+    \mathrm{gain}(m,b)=\frac{\nrmse_b-\nrmse_m}{\nrmse_b}.
+\end{equation}
+Confidence intervals use nonparametric bootstrap over paired seeds. We also apply a paired Wilcoxon signed-rank test and Holm correction across comparisons within each shot/train setting. Win rate is the fraction of seeds for which the evaluated model has lower NRMSE than the baseline.
+
+\subsection{Equivariance diagnostic}
+To verify that models are genuinely equivariant, we compute a feature equivariance error,
+\begin{equation}
+    E_\Phi=\frac{\|\Phi(gx)-g\Phi(x)\|_2}{\|\Phi(x)\|_2},
+\end{equation}
+averaged over a held-out set of states and shifts. Cyclic Hamiltonian models should have $E_\Phi\approx0$ up to numerical precision. A site-dependent random global circuit should not.
+
+\begin{table}[t]
+\centering
+\caption{Main experimental configuration.}
+\label{tab:setup}
+\begin{tabular}{ll}
+\toprule
+Quantity & Value \\
+\midrule
+System & Lorenz-96, $K=6$, $F=8$ \\
+Integrator & RK4, $dt=0.01$, stride $5$ \\
+Task & one-step residual forecasting \\
+Train sizes & $25,50,100,200,400$ \\
+Validation / test & $220$ / $420$ steps \\
+Reservoir seeds & $20$ \\
+Shot settings & exact, $64$, $256$ \\
+Hamiltonian depth & $2$ encoding-Hamiltonian layers \\
+Local patch & offsets $(-2,-1,0,1,2)$ \\
+Metric & test NRMSE, paired relative gain \\
+\bottomrule
+\end{tabular}
+\end{table}

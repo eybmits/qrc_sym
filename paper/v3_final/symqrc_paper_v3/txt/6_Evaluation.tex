@@ -1,0 +1,166 @@
+\subsection{Equivariance diagnostic}
+\Cref{fig:equivariance} verifies the group implementation. The cyclic Hamiltonian models and the local shared feature map commute with cyclic shifts up to numerical precision, while the site-dependent random global QRC has large equivariance error. This check separates true equivariance from an empirical performance effect caused by approximate or accidental symmetry.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{equivariance_K6.png}
+    \caption{Feature equivariance diagnostic for $K=6$. Cyclic Hamiltonian models and local shared features are equivariant up to numerical precision; a site-dependent random global QRC is not.}
+    \label{fig:equivariance}
+\end{figure}
+
+\subsection{Main Lorenz-96 results}
+\Cref{tab:main-exact} reports representative exact-expectation results on Lorenz-96 $K=6$. The readout-shared baseline improves over \Local{}, confirming that cyclic parameter sharing is useful. The rich Hamiltonian-level model improves further. At 100 training steps, \HamRich{} reduces NRMSE from 0.2646 to 0.2222 relative to \Shared{}, a gain of 15.9\%. At 400 training steps, the gain remains 16.0\%. Thus the improvement is not only a smallest-data effect.
+
+\begin{table}[t]
+\centering
+\caption{Exact-expectation test NRMSE on Lorenz-96 $K=6$ residual forecasting. Values are means over 20 reservoir seeds; lower is better.}
+\label{tab:main-exact}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{cccccc}
+\toprule
+Train & \Local{} & \Shared{} & \HamPair{} & \HamRich{} & \Dense{} \\
+\midrule
+25 & 0.2922 & 0.2782 & 0.2618 & \textbf{0.2498} & 0.2855 \\
+100 & 0.2820 & 0.2646 & 0.2500 & \textbf{0.2222} & 0.2441 \\
+400 & 0.2724 & 0.2652 & 0.2514 & 0.2224 & \textbf{0.2182} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{nrmse_K6_shots-exact.png}
+    \caption{Exact-expectation learning curves on Lorenz-96 $K=6$. \HamRich{} is the best compact equivariant model. The dense non-equivariant baseline catches up at high data with many more readout parameters.}
+    \label{fig:l96-nrmse}
+\end{figure}
+
+The key baseline is \Shared{}, since it already uses cyclic symmetry through parameter sharing/data pooling. \Cref{tab:paired-gains} shows paired gains over \Shared{} for exact, 64-shot, and 256-shot features. All reported confidence intervals are positive. Under 64-shot feature noise, gains remain 8.5\% at 25 training steps and 11.9\% at 400 training steps. Under 256 shots, gains lie between 9.6\% and 14.0\%. The ordering therefore does not rely on noiseless expectation values.
+
+\begin{table}[t]
+\centering
+\caption{Paired relative gains of \HamRich{} over \Shared{} on Lorenz-96 $K=6$. CIs are 95\% bootstrap intervals over 20 paired seeds.}
+\label{tab:paired-gains}
+\begin{tabular}{ccccc}
+\toprule
+Shots & Train & Gain & 95\% CI & Win \\
+\midrule
+exact & 25 & 10.1\% & [6.6, 13.5] & 90\% \\
+exact & 100 & 15.9\% & [12.0, 19.8] & 90\% \\
+exact & 400 & 16.0\% & [12.2, 19.9] & 95\% \\
+64 & 25 & 8.5\% & [5.5, 11.5] & 90\% \\
+64 & 100 & 11.5\% & [8.3, 14.6] & 90\% \\
+64 & 400 & 11.9\% & [8.8, 15.0] & 95\% \\
+256 & 25 & 9.6\% & [6.2, 13.0] & 85\% \\
+256 & 100 & 14.0\% & [10.3, 17.5] & 90\% \\
+256 & 400 & 14.0\% & [10.6, 17.3] & 95\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{\texorpdfstring{Scaling beyond $K=6$}{Scaling beyond K=6}}
+We repeat the Lorenz-96 comparison at larger cyclic state spaces. The $K=8$ runs preserve a mean gain of 13.6\% over \Shared{} across the tested exact/64-shot settings. The $K=10$ scaling run in \Cref{tab:k10} shows the same direction: \HamRich{} improves over \Shared{} at both 100 and 400 training steps, under exact and 64-shot features. The global statevector simulation cost grows exponentially with $K$, so these larger-$K$ results use fewer paired seeds than the $K=6$ main sweep, while retaining the same data splits and model definitions.
+
+\begin{table}[t]
+\centering
+\caption{Lorenz-96 $K=10$ scaling results: paired mean NRMSE of \HamRich{} versus \Shared{}.}
+\label{tab:k10}
+\begin{tabular}{ccccc}
+\toprule
+Shots & Train & \Shared{} & \HamRich{} & Gain \\
+\midrule
+64 & 100 & 0.215 & 0.184 & 13.4\% \\
+64 & 400 & 0.197 & 0.164 & 15.6\% \\
+exact & 100 & 0.210 & 0.179 & 14.0\% \\
+exact & 400 & 0.191 & 0.155 & 17.4\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cross-dataset validation}
+\Cref{tab:cross-dataset} summarizes the broad validation. The strongest gains occur on cyclic nonlinear lattice systems: Lorenz-96 and CML both show mean gains around 13--14\% over the readout-shared baseline. Periodic advection also shows a large gain. Burgers and Kuramoto--Sivashinsky yield smaller but consistently positive gains; both are persistence-heavy one-step residual tasks, leaving less absolute room for improvement. The Mackey--Glass wrong-cyclic control does not show a systematic gain, supporting the interpretation that the imposed cyclic group structure must match the data-generating dynamics.
+
+\begin{table*}[t]
+\centering
+\caption{Cross-dataset validation of \HamRich{} against \Shared{}. Gains are averaged over the tested shot/train settings for each dataset.}
+\label{tab:cross-dataset}
+\begin{tabular}{lccccc}
+\toprule
+Dataset & Symmetry & Seeds & Mean gain & Positive settings & Mean win \\
+\midrule
+Lorenz-96 $K=6$ & cyclic $\ZK$ & 10 & 12.7\% & 6/6 & 90\% \\
+Lorenz-96 $K=8$ & cyclic $\ZK$ & 4 & 13.6\% & 6/6 & 75\% \\
+Coupled map lattice $K=6$ & periodic lattice & 10 & 13.9\% & 6/6 & 90\% \\
+Advection $K=6$ & periodic translation & 5 & 14.9\% & 6/6 & 87\% \\
+Burgers $K=6$ & periodic translation & 17 & 1.8\% & 12/12 & 82\% \\
+Kuramoto--Sivashinsky $K=8$ & periodic translation & 4 & 3.5\% & 6/6 & 75\% \\
+Mackey--Glass delay $K=8$ & wrong cyclic & 4 & 0.4\% & 2/6 & 46\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{cross_dataset_gain_shots-exact.png}
+    \caption{Cross-dataset gains over \Shared{} under exact expectations. Gains are largest on nonlinear cyclic lattice systems and are not systematic for the wrong-cyclic Mackey--Glass control.}
+    \label{fig:cross-dataset}
+\end{figure}
+
+\subsection{Finite-shot and budget-fair measurement analysis}
+The main finite-shot results use 64 and 256 shots per observable. We additionally sweep 16, 32, 64, 128, 256, 512, and exact expectations at 400 training steps. \Cref{fig:shot-budget} shows that the gain remains positive even at 16 shots per observable and increases as the feature estimates become more accurate. A stricter comparison fixes the total number of shots per site and divides them across the observables of each model. Since \HamRich{} measures more features, it receives fewer shots per feature. The benefit is reduced at the lowest budgets but remains positive from 512 to 8192 total shots per site.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{shot_budget_combined.png}
+    \caption{Finite-shot and measurement-budget analysis on Lorenz-96 $K=6$ at 400 training steps. (a) Per-observable shot sweep. (b) Budget-fair comparison with a fixed total number of shots per site.}
+    \label{fig:shot-budget}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Budget-fair comparison at 400 training steps. The second column gives effective shots per non-bias feature for \Shared{}/\HamRich{}.}
+\label{tab:budget}
+\begin{tabular}{ccccc}
+\toprule
+Budget & Shots/feat & \Shared{} & \HamRich{} & Gain \\
+\midrule
+512 & 21/8 & 0.277 & 0.262 & 5.4\% \\
+1024 & 42/17 & 0.274 & 0.252 & 7.7\% \\
+2048 & 85/34 & 0.274 & 0.244 & 10.9\% \\
+8192 & 341/136 & 0.272 & 0.233 & 14.1\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Observable-orbit ablation}
+\Cref{tab:ablation} decomposes the measurement layer. One-body observables are not sufficient. Equal-Pauli pairs help, mixed pairs help further, and the best result uses rich covariant observables plus invariant context. Context-only features fail, confirming that invariant summaries cannot replace covariant site features for an equivariant forecasting task. The result supports the central mechanism: Hamiltonian-level symmetry becomes useful when the measured Pauli orbits expose the nonlinear local coordinates needed by the readout.
+
+\begin{table}[t]
+\centering
+\caption{Fine-grained observable ablation on Lorenz-96 $K=6$, exact expectations, 400 training steps.}
+\label{tab:ablation}
+\begin{tabular}{lcc}
+\toprule
+Observable family & NRMSE & Std. \\
+\midrule
+one-body & 0.261 & 0.020 \\
+equal pairs & 0.251 & 0.023 \\
+mixed pairs & 0.236 & 0.027 \\
+three-body no context & 0.232 & 0.027 \\
+rich no context & 0.232 & 0.027 \\
+rich+context & \textbf{0.225} & 0.030 \\
+context only & 0.292 & 0.001 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{fine_observable_ablation.png}
+    \caption{Fine-grained observable-orbit ablation. The best model combines covariant local Pauli orbits with invariant global context.}
+    \label{fig:ablation}
+\end{figure}
+
+\subsection{Rollout diagnostics and dense baseline}
+Short autonomous rollouts distinguish local residual accuracy from closed-loop stability. On Lorenz-96, \HamRich{} improves mean VPT from 2.0 to 2.92 steps in the rollout diagnostic and reduces rollout NRMSE at horizons 5, 10, and 25 by 12.8\%, 6.1\%, and 4.3\%, respectively. On CML, the one-step advantage does not transfer cleanly to autonomous rollout, indicating stronger closed-loop error amplification. The present evidence is therefore strongest for one-step residual forecasting and finite-shot feature design, with rollout stability depending additionally on the dynamics of the closed-loop predictor.
+
+\Dense{} defines the parameter-efficiency boundary. At 400 training steps under exact expectations, it slightly improves over \HamRich{} on Lorenz-96 but uses 2166 readout parameters compared with 61 for \HamRich{}. At low and medium data, \HamRich{} is more accurate despite using far fewer parameters. The comparison supports a structured compact-model interpretation rather than a universal dominance claim over all overparameterized random feature maps.

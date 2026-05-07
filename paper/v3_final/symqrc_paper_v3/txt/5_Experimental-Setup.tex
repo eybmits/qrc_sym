@@ -1,0 +1,43 @@
+\subsection{Datasets}
+The main benchmark is Lorenz-96 at $K=6$ with forcing $F=8$. We integrate with RK4 step size $dt=0.01$, sampling stride 5, and burn-in 1500. The main robust sweep uses 20 reservoir seeds, training sizes $25,50,100,200,400$, validation length 220, and test length 420. To test scaling, we also evaluate Lorenz-96 at $K=8$ and $K=10$.
+
+For cross-dataset validation we use additional cyclic systems. The coupled map lattice (CML) is a periodic diffusively coupled logistic lattice, a standard model of spatiotemporal chaos \cite{kaneko1989spatiotemporal,kaneko1992overview}. Periodic advection and periodic Burgers are one-dimensional periodic PDE-style sensor tasks related to common scientific-ML benchmarks such as PDEBench \cite{takamoto2022pdebench}. Kuramoto--Sivashinsky sensors provide a spatiotemporal-chaos transfer task with translation symmetry \cite{pathak2018model}. Finally, we use a Mackey--Glass delay embedding as a wrong-cyclic negative control: the delay coordinates have temporal order and are not interchangeable cyclic sites \cite{mackey1977oscillation}.
+
+\subsection{Training, validation, and statistics}
+All states are standardized using the training prefix. Ridge regularization is selected on validation data from a logarithmic grid in $[10^{-8},10^4]$. We report test NRMSE,
+\begin{equation}
+    \nrmse(\hat y,y)=\frac{\sqrt{\frac{1}{N}\sum_n \|\hat y_n-y_n\|_2^2}}{\mathrm{std}(y)},
+\end{equation}
+where the denominator is computed on the corresponding target coordinates. For paired comparisons against baseline $b$, we report relative gain
+\begin{equation}
+    \mathrm{gain}(m,b)=\frac{\nrmse_b-\nrmse_m}{\nrmse_b}.
+\end{equation}
+Confidence intervals are nonparametric bootstrap intervals over paired reservoir seeds. We also compute paired Wilcoxon signed-rank tests and Holm-corrected $p$-values for the main Lorenz-96 sweep. Win rate is the fraction of paired seeds for which the evaluated model has lower NRMSE than the baseline.
+
+\subsection{Finite-shot and budget-fair measurements}
+The main sweep evaluates exact expectations, 64 shots, and 256 shots per observable. A stronger shot sweep evaluates 16, 32, 64, 128, 256, 512, and exact expectations. We also perform a budget-fair measurement comparison. Instead of giving every observable the same number of shots, we fix the total shot budget per site and divide it across non-bias features. This is stricter for \HamRich{} because it measures more observables than \Shared{}.
+
+\subsection{Equivariance and rollout diagnostics}
+To verify that a feature map implements the intended cyclic action, we compute
+\begin{equation}
+    E_\Phi=\frac{\|\Phi(gx)-g\Phi(x)\|_2}{\|\Phi(x)\|_2},
+\end{equation}
+averaged over held-out states and shifts. Cyclic Hamiltonian models should have $E_\Phi$ near machine precision. We additionally evaluate short autonomous rollouts by feeding model predictions back into the one-step residual predictor. We report valid prediction time (VPT) and rollout NRMSE at fixed horizons. These diagnostics test whether one-step residual improvements transfer to closed-loop stability.
+
+\begin{table}[t]
+\centering
+\caption{Main model complexity for $K=6$. Quantum evaluations are counted per time step in the simulator.}
+\label{tab:complexity}
+\begin{tabular}{lccc}
+\toprule
+Model & Feat./site & Readout params & Q evals \\
+\midrule
+\Local{} & 25 & 150 & 6 \\
+\Shared{} & 25 & 25 & 6 \\
+\HamOne{} & 4 & 4 & 1 \\
+\HamPair{} & 16 & 16 & 1 \\
+\HamRich{} & 61 & 61 & 1 \\
+\Dense{} & 361 global & 2166 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}

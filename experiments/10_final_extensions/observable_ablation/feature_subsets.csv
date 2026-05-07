@@ -1,0 +1,8 @@
+model,feature_dim
+all_onebody,16
+equal_pairs,28
+mixed_pairs,44
+three_no_context,52
+context_only,10
+rich_no_context,52
+rich_context,61

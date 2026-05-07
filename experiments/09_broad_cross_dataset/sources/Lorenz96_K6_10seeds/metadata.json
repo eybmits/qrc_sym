@@ -1,0 +1,41 @@
+{
+  "dataset": "Lorenz96_K6",
+  "meta": {
+    "generator": "Lorenz-96 F=8, RK4, cyclic Zn symmetry",
+    "mean": 2.3183141348658642,
+    "std": 3.658249950476234
+  },
+  "n_seeds": 10,
+  "args": {
+    "K": 8,
+    "train_sizes": [
+      50,
+      100,
+      200
+    ],
+    "n_val": 100,
+    "n_test": 180,
+    "horizon": 1,
+    "patch_offsets": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "local_qubits": 4,
+    "local_depth": 2,
+    "ham_depth": 2,
+    "batch_size": 500,
+    "alpha_min_exp": -8,
+    "alpha_max_exp": 4,
+    "n_alphas": 10,
+    "noise_seed_base": 2026,
+    "equiv_n": 30,
+    "shots": [
+      -1,
+      64
+    ]
+  },
+  "runtime": 16.37131094932556
+}

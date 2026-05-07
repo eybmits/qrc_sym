@@ -1,0 +1,87 @@
+\documentclass[10pt,conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{algorithm2e}
+\usepackage{url}
+\usepackage{cite}
+\usepackage{microtype}
+\usepackage[caption=false,font=footnotesize]{subfig}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+\usepackage{xcolor}
+\usepackage{balance}
+
+\graphicspath{{gfx/}{gfx/results/}}
+
+\newcommand{\ZK}{\mathbb{Z}_K}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\HamRich}{\textsc{Ham-Rich}}
+\newcommand{\HamPair}{\textsc{Ham-Pair}}
+\newcommand{\HamOne}{\textsc{Ham-One}}
+\newcommand{\Shared}{\textsc{Shared}}
+\newcommand{\Local}{\textsc{Local-Untied}}
+\newcommand{\Dense}{\textsc{Dense-Global}}
+\newcommand{\nrmse}{\mathrm{NRMSE}}
+
+\begin{document}
+
+\title{Where Should Symmetry Live in Quantum Reservoir Computing?\\
+Hamiltonian-Level Equivariance and Observable-Orbit Measurements Across Cyclic Dynamical Systems}
+
+\author{\IEEEauthorblockN{Markus Baumann}
+\IEEEauthorblockA{LMU Munich\\
+\texttt{markus.baumann@ifi.lmu.de}}}
+
+\maketitle
+
+\begin{abstract}
+\input{txt/0_Abstract}
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+\input{txt/1_Introduction}
+
+\section{Background: Symmetry Placement in QRC}
+\label{sec:background}
+\input{txt/2_Background}
+
+\section{Related Work and Research Gap}
+\label{sec:relatedwork}
+\input{txt/3_Related-Work}
+
+\section{Hamiltonian-Level Cyclic QRC}
+\label{sec:methodology}
+\input{txt/4_Methodology}
+
+\section{Experimental Protocol}
+\label{sec:setup}
+\input{txt/5_Experimental-Setup}
+
+\section{Results}
+\label{sec:evaluation}
+\input{txt/6_Evaluation}
+
+\section{Discussion}
+\label{sec:discussion}
+\input{txt/7_Discussion}
+
+\section{Conclusion}
+\label{sec:conclusion}
+\input{txt/8_Conclusion}
+
+\section*{Author Contributions}
+M.B. developed the research question, implemented the simulation framework, conducted the experiments, analyzed the results, and wrote the manuscript.
+
+\balance
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

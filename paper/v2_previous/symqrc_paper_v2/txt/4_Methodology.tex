@@ -1,0 +1,116 @@
+\subsection{Model family}
+We compare several QRC-style feature maps that differ only in where symmetry is imposed. All models use ridge regression for the readout and the same train/validation/test splits. The baseline \Local{} computes local quantum features for each site using the same four-qubit local patch feature map, but fits an independent readout $W_i$ for every site:
+\begin{equation}
+    \hat r_{t,i}=W_i \phi_i(x_t), \qquad \hat x_{t+1,i}=x_{t,i}+\hat r_{t,i}.
+\end{equation}
+The \Shared{} model uses the same local features but one readout shared across all sites,
+\begin{equation}
+    \hat r_{t,i}=W\phi_i(x_t).
+\end{equation}
+This is equivalent, for our local-patch construction, to cyclic data pooling: every site contributes a training example for the same local residual rule. It is therefore a strong baseline rather than the main novelty.
+
+\subsection{Cyclic Hamiltonian QRC}
+Our Hamiltonian-level model uses one qubit per Lorenz-96 site. For site $i$, define a local input patch
+\begin{equation}
+    p_i(x_t) = (x_{t,i-2},x_{t,i-1},x_{t,i},x_{t,i+1},x_{t,i+2}).
+\end{equation}
+At every layer $\ell$, the same encoding parameters are reused at all cyclic sites:
+\begin{align}
+    U_{\mathrm{enc}}^{(\ell)}(x_t)&=\prod_{i=1}^{K} U_i^{(\ell)}(p_i), \\
+    U_i^{(\ell)}(p_i)&=R_y(\theta^y_i)R_z(\theta^z_i)R_x(\theta^x_i), \\
+    \theta^q_i&=a_q^{(\ell)\top}p_i+b_q^{(\ell)},\quad q\in\{x,y,z\}.
+    \label{eq:encoding}
+\end{align}
+The Hamiltonian block is a translationally invariant transverse-field Ising-like ring:
+\begin{align}
+    U_H^{(\ell)}&=U_{\mathrm{field}}^{(\ell)}U_{ZZ,1}^{(\ell)}U_{ZZ,2}^{(\ell)}, \\
+    U_{\mathrm{field}}^{(\ell)}&=\prod_{i=1}^{K}R_x(h_x^{(\ell)})R_y(h_y^{(\ell)})R_z(h_z^{(\ell)}), \\
+    U_{ZZ,r}^{(\ell)}&=\prod_{i=1}^{K}\exp\left[-\frac{i}{2}J_r^{(\ell)}Z_iZ_{i+r}\right],\quad r\in\{1,2\}.
+    \label{eq:hamiltonian-block}
+\end{align}
+All parameters in \cref{eq:encoding,eq:hamiltonian-block} are random but shared across sites. The full circuit applies two such encoding-Hamiltonian layers to $|+\rangle^{\otimes K}$.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{architecture_diagram.png}
+    \caption{Hamiltonian-level cyclic QRC. The cyclic group acts by shifting Lorenz-96 sites and qubits. Shared local encoding and translationally invariant Hamiltonian blocks make the quantum feature map equivariant. Cyclic observable orbits expose covariant site features and invariant global context features to a shared residual readout.}
+    \label{fig:architecture}
+\end{figure}
+
+\subsection{Observable-orbit design}
+The measurement layer is the decisive part of the architecture. For each site $i$, we build a local feature vector from Pauli strings defined relative to $i$. The model variants differ by the observable set:
+\begin{itemize}
+    \item \texttt{onebody}: local one-body observables $X_i,Y_i,Z_i$.
+    \item \texttt{pairs}: one-body observables plus oriented equal-Pauli pairs $P_iP_{i+r}$ for $P\in\{X,Y,Z\}$ and offsets $r\in\{\pm1,\pm2\}$.
+    \item \texttt{rich+context}: pair observables plus mixed pairs such as $Z_iX_{i+r}$ and $X_iZ_{i+r}$, local three-body stencils, and invariant global context features obtained by averaging Pauli-string orbits around the ring.
+\end{itemize}
+The context features are invariant under cyclic shifts and are repeated at every site. They allow the local readout to condition on global regime information without breaking equivariance.
+
+Let $\phi_i(x_t)$ be the resulting site-indexed feature vector. The rich Hamiltonian model predicts residuals by a shared readout,
+\begin{equation}
+    \hat r_{t,i}=w^\top \phi_i(x_t), \qquad \hat x_{t+1,i}=x_{t,i}+\hat r_{t,i}.
+    \label{eq:shared-readout}
+\end{equation}
+Because the circuit parameters and observable definitions are cyclically shared, the feature map satisfies
+\begin{equation}
+    \phi_i(gx_t)=\phi_{i-g}(x_t).
+\end{equation}
+Together with \cref{eq:shared-readout}, this proves equivariance of the predictor.
+
+\subsection{Baselines and ablations}
+We evaluate the following models:
+\begin{itemize}
+    \item \Local{}: independent local readouts on identical local QRC features.
+    \item \Shared{} / cyclic data pooling: shared readout on local QRC features.
+    \item \texttt{Ham-One}: Hamiltonian-level cyclic QRC with one-body observables.
+    \item \HamPair{}: Hamiltonian-level cyclic QRC with local pair observables.
+    \item \HamRich{}: Hamiltonian-level cyclic QRC with rich local observables and invariant context.
+    \item \texttt{Ham-Rich-Untied}: same Hamiltonian features as \HamRich{}, but independent readouts; this tests whether breaking the output symmetry helps.
+    \item \Dense{}: a site-dependent random global circuit with dense flat readout. This is a large, overparameterized non-equivariant competitor.
+    \item Persistence: $\hat x_{t+1}=x_t$.
+\end{itemize}
+The distinction between \Shared{} and \HamRich{} is crucial. \Shared{} exploits symmetry only statistically through parameter sharing over independently generated local features. \HamRich{} makes the quantum dynamics itself equivariant and then uses Pauli-orbit measurements to recover site-local covariant features.
+
+\begin{algorithm}[t]
+\DontPrintSemicolon
+\KwIn{Lorenz-96 state $x_t$, cyclic patch offsets $\Delta$, random shared parameters, Pauli orbit set $\mathcal{O}$}
+\KwOut{Residual forecast $\hat r_t$}
+Prepare $|+\rangle^{\otimes K}$
+\For{$\ell=1,\ldots,L$}{
+  \For{$i=1,\ldots,K$}{encode patch $p_i=(x_{i+\delta})_{\delta\in\Delta}$ using shared rotations}
+  apply shared transverse-field rotations at all sites\;
+  apply shared $ZZ$ ring couplings at ranges $1$ and $2$\;
+}
+\For{$i=1,\ldots,K$}{measure site-relative Pauli orbit features $\phi_i$}
+compute invariant context features by orbit averaging and append to all $\phi_i$
+return $\hat r_{t,i}=w^\top\phi_i$
+\caption{Hamiltonian-level cyclic QRC feature generation and readout.}
+\label{alg:hamqrc}
+\end{algorithm}
+
+\subsection{Design principle}
+The preceding construction suggests a simple design principle. Let $G$ be a group acting on the input coordinates and on qubit sites through a unitary representation $R(g)$. If the encoding and Hamiltonian satisfy
+\begin{equation}
+    U(gx)=R(g)U(x)R(g)^\dagger,
+\end{equation}
+and if the measured observable family is closed under conjugation by $R(g)$, then the feature map is equivariant. Closure of the observable family is essential: measuring a non-closed subset can silently break equivariance at the feature level, while measuring an overly small closed subset can preserve equivariance but lose predictive information.
+
+For QRC, this means that symmetry has two independent roles. First, it restricts the quantum dynamics to respect the physical structure of the task. Second, it organizes which observables should be measured. The second role is often overlooked because in classical RC the readout directly sees the reservoir state vector, whereas in QRC the readout sees only selected measurement statistics. Our ablation is designed to test this point: \texttt{Ham-One} is equivariant but weak, \HamPair{} adds local nonlinear correlations, and \HamRich{} adds mixed correlations and invariant context.
+
+\begin{table}[t]
+\centering
+\caption{Feature and readout complexity of the main models for $K=6$. Quantum evaluations are counted per time step in the simulator.}
+\label{tab:complexity}
+\begin{tabular}{lccc}
+\toprule
+Model & Features/site & Readout params & Q evals \\
+\midrule
+\Local{} & 25 & 150 & 6 \\
+\Shared{} & 25 & 25 & 6 \\
+\texttt{Ham-One} & 4 & 4 & 1 \\
+\HamPair{} & 16 & 16 & 1 \\
+\HamRich{} & 61 & 61 & 1 \\
+\Dense{} & 361 global & 2166 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}

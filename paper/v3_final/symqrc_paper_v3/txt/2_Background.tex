@@ -1,0 +1,46 @@
+\subsection{Cyclic dynamical systems}
+The main benchmark is Lorenz-96, a canonical chaotic model for spatially extended dynamics. For $K$ variables and forcing $F$, it is given by
+\begin{equation}
+    \frac{d x_i}{dt} = (x_{i+1}-x_{i-2})x_{i-1} - x_i + F,
+    \label{eq:l96}
+\end{equation}
+with periodic boundary conditions $x_{i+K}=x_i$. We use $F=8$, a standard chaotic regime. The system is equivariant under cyclic shifts. Let $g\in \ZK$ act as
+\begin{equation}
+    [g x]_i = x_{i-g \bmod K}.
+\end{equation}
+Then the vector field satisfies
+\begin{equation}
+    f(gx)=g f(x).
+\end{equation}
+A one-step forecasting model should ideally satisfy the same relation,
+\begin{equation}
+    \hat f(gx)=g\hat f(x),
+    \label{eq:equivariance}
+\end{equation}
+so that shifting the input state shifts the forecast in the same way. The same symmetry principle applies to other periodic lattice systems: coupled map lattices, periodic advection or Burgers equations sampled at equidistant sensors, and periodic Kuramoto--Sivashinsky dynamics. In contrast, a delay vector formed from a univariate Mackey--Glass signal does not have a natural cyclic site symmetry because its coordinates represent different temporal lags rather than interchangeable spatial sites.
+
+\subsection{Quantum reservoir feature maps}
+A QRC maps an input state $x_t$ to quantum measurement features. In a stateful QRC, the quantum state carries memory. In recurrence-free QRC or quantum feature-reservoir settings, the current input or a finite window drives a fixed circuit and expectation values are used as nonlinear features \cite{ahmed2024prediction}. We use this recurrence-free setting to isolate the architectural role of symmetry in the quantum feature generator. The task is one-step residual forecasting:
+\begin{equation}
+    r_t=x_{t+1}-x_t, \qquad \hat x_{t+1}=x_t+\hat r_t.
+\end{equation}
+Let $\Phi(x_t)\in\mathbb{R}^D$ denote the vector of expectation values after applying a fixed quantum map $U(x_t)$ to an initial state $\rho_0$:
+\begin{equation}
+    \Phi_j(x_t)=\mathrm{Tr}\left[O_j U(x_t)\rho_0 U(x_t)^\dagger\right].
+\end{equation}
+A ridge readout predicts $\hat r_t=W\Phi(x_t)$. For finite-shot experiments, an expectation value $z\in[-1,1]$ measured with $S$ shots is perturbed by Gaussian noise with variance $(1-z^2)/S$, retaining the leading shot-noise dependence of Pauli measurements.
+
+\subsection{Four symmetry-placement levels}
+A cyclic group action can be imposed at four different stages of a QRC pipeline:
+\begin{enumerate}
+    \item \emph{Readout-level symmetry}: arbitrary features are followed by a shared readout across sites. This is the QRC analogue of convolutional weight sharing or cyclic data pooling.
+    \item \emph{Observable-level symmetry}: measured Pauli strings are organized into group orbits, so each site receives the same relative measurement stencil.
+    \item \emph{Encoding-level symmetry}: every site uses the same local input-encoding rule, shifted around the ring.
+    \item \emph{Hamiltonian-level symmetry}: the quantum dynamics itself commutes with the cyclic action, for example through translationally invariant ring couplings.
+\end{enumerate}
+If the encoding, Hamiltonian, and observable family are all compatible with the group representation, the measured feature map becomes equivariant:
+\begin{equation}
+    \Phi(gx) = g \Phi(x).
+    \label{eq:feature-equivariance}
+\end{equation}
+A shared readout then preserves equivariance by construction. If only the readout is shared, the predictor may be equivariant for independently generated local features, but the quantum reservoir is not a global equivariant many-body feature generator. If only the measured observables are grouped into orbits while the encoding or Hamiltonian breaks the group action, \cref{eq:feature-equivariance} need not hold. The experiments below separate these possibilities.

@@ -1,0 +1,35 @@
+\subsection{Reservoir computing for dynamical systems}
+Reservoir computing was introduced to train recurrent models efficiently by fixing the recurrent dynamics and learning only a linear readout. Echo-state networks and related reservoirs have since become standard tools for chaotic forecasting and nonlinear system identification \cite{lukosevicius2009reservoir,gauthier2021next}. Lorenz-96 is commonly used to evaluate data-driven predictors for spatiotemporal chaos, including reservoir models and neural baselines \cite{chattopadhyay2019data}. These works motivate our choice of a residual one-step forecasting task and the use of NRMSE as a first diagnostic, while more complete chaotic-forecasting studies often also report valid prediction time and long-term statistics.
+
+\subsection{Quantum reservoir computing}
+QRC was proposed as a way to exploit fixed quantum dynamics as a computational resource for temporal machine learning \cite{fujii2017harnessing}. Subsequent work developed quantum reservoir processing, spatial multiplexing, measurement protocols, higher-order QRC, and recurrence-free variants \cite{ghosh2019quantum,nakajima2019boosting,mujal2023timeseries,tran2020higher,ahmed2024prediction,hu2024coherence}. For chaotic systems, recurrence-free QRC has been benchmarked on Lorenz-63, Lorenz-96, and fluid-inspired low-order models, with the important observation that feature-map and architecture choices strongly affect performance \cite{ahmed2024prediction}. Our work follows this line but shifts the focus from generic architecture choice to task-symmetry-aligned architecture choice.
+
+\subsection{Symmetry-aware reservoir computing}
+Symmetry is not new in classical reservoir computing. Barbosa et al. demonstrated that matching reservoir input/output structure to data symmetries can dramatically improve performance, including exponential reductions in data requirements for parity tasks and large improvements in chaotic inference \cite{barbosa2021symmetry}. More recent work on equivariant autoregressive reservoir computers studies structured output matrices for systems with known symmetries \cite{vides2023equivariant}. These results are important because they rule out a weak novelty claim: simply sharing the output layer in QRC is not enough. Any QRC contribution must identify what is quantum-specific about the symmetry mechanism.
+
+\subsection{Geometric quantum machine learning and Hamiltonian symmetries}
+Geometric QML imports ideas from geometric deep learning into quantum architectures. The guiding principle is that QNN layers, encodings, and measurements should respect the group symmetries of the task \cite{ragone2022representation,nguyen2022theory,schatzki2024theoretical}. This has led to theoretical guarantees for permutation-equivariant QNNs and practical circuit-design rules. In QRC, Sannia et al. recently showed that Hamiltonian symmetries can suppress exponential concentration in time-series QRC, making symmetry not merely a data-efficiency tool but also a measurement-robustness mechanism \cite{sannia2025concentration}. Our work complements that perspective. We do not primarily study concentration scaling; instead, we ask how Hamiltonian equivariance should be paired with measurement design for a concrete structured forecasting problem.
+
+\subsection{Research gap}
+The literature leaves a precise gap. Classical symmetry-aware RC mostly modifies input/output layers. Geometric QML provides general circuit-design principles, but usually for trainable QNNs or static supervised tasks. Recent QRC symmetry work highlights Hamiltonian symmetries, but does not fully resolve the task-level design question of which observables should be measured from an equivariant reservoir. This paper therefore investigates the placement of symmetry across the entire QRC pipeline and provides an empirical answer for Lorenz-96: Hamiltonian-level equivariance becomes useful only when the measurement layer exposes rich covariant observable orbits.
+
+\subsection{Positioning against state of the art}
+\Cref{tab:sota} summarizes the distinction between related approaches and the contribution of this work. Existing QRC studies primarily vary reservoir recurrence, measurement protocol, multiplexing, or feature-map family. Symmetry-aware classical RC primarily constrains input and output maps. Geometric QML constrains trainable circuit layers, but not the fixed-reservoir plus measurement-orbit setting. Our contribution is the combination of task-aligned Hamiltonian equivariance and covariant Pauli-orbit measurement design inside a QRC pipeline.
+
+\begin{table*}[t]
+\centering
+\caption{State-of-the-art positioning. The proposed work targets the intersection of QRC, Hamiltonian-level equivariance, and measurement-orbit design.}
+\label{tab:sota}
+\begin{tabular}{p{0.22\linewidth}p{0.28\linewidth}p{0.38\linewidth}}
+\toprule
+Line of work & Main mechanism & Relation to this paper \\
+\midrule
+Classical RC / ESN & Fixed recurrent dynamics, trained readout & Establishes reservoir paradigm and chaotic forecasting baselines, but has no quantum measurement layer. \\
+Symmetry-aware RC & Input/output constraints, parameter sharing & Shows symmetry helps reservoirs; motivates but also makes readout-only QRC insufficient as novelty. \\
+QRC measurement protocols & Weak/projective measurement, multiplexing, recurrence-free QRC & Studies how quantum features are generated and measured for temporal data; usually not task-symmetry aligned. \\
+Geometric QML & Group-equivariant encodings, ansatz generators, measurements & Provides general symmetry principles; typically focuses on trainable QNNs or static tasks. \\
+Hamiltonian-symmetry QRC & Symmetric reservoirs to mitigate concentration & Closest direct QRC motivation; our focus is task-level forecasting and observable-orbit expressivity. \\
+This work & Equivariant Hamiltonian + Pauli-orbit observables + shared residual readout & Tests where symmetry should live in QRC and shows measurement-orbit richness is necessary for gains over readout-level symmetry. \\
+\bottomrule
+\end{tabular}
+\end{table*}
