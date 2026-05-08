@@ -13,9 +13,17 @@ The supported claim is an architecture/mechanism claim:
 > the quantum feature map is paired with expressive covariant Pauli-observable
 > orbits and invariant context measurements.
 
+The new low-data ESN comparison sharpens this claim:
+
+> Normal local QRC does not access the low-data regime; the symmetry-aligned
+> HamRich reservoir creates it. On Lorenz-96 K=6, HamRich beats a
+> feature-count-matched classical ESN for 10-70 training samples, while the ESN
+> overtakes once more data are available.
+
 This is not a hardware-independent quantum-advantage claim. The result is framed
-as a structured equivariant quantum random-feature mechanism with explicit
-measurement and resource accounting.
+as a structured equivariant quantum random-feature mechanism with a
+symmetry-enabled low-data sample-efficiency window, explicit measurement
+accounting, and explicit classical ESN controls.
 
 ## Final 20-seed Lorenz-96 scaling result
 
@@ -175,6 +183,54 @@ Files:
 - `results_cross_task_ho_ablation_20seeds/cross_task_ho_ladder_detail.csv`
 - `results_cross_task_ho_ablation_20seeds/cross_task_ho_trials.csv`
 
+## Low-data ESN comparison
+
+The low-data sweep is saved in `results_lowdata_train10_100/`. It uses
+Lorenz-96 K=6, exact features, 20 seeds, and train sizes
+`10,20,30,40,50,60,70,80,90,100`. The feature-matched ESN has 61 readout
+features, matching `ham_cyclic_rich_context_qrc`. The strongest stress test
+adds non-matched ESNs with 200, 500, 1000, 2000, and 5000 recurrent states.
+
+| Train | HamRich | ESN matched | Best ESN <=5000 | Best ESN | HamRich vs best ESN |
+|---:|---:|---:|---:|---|---:|
+| 10 | 0.268 | 0.327 | 0.289 | ESN-500 | +7.2% |
+| 20 | 0.262 | 0.281 | 0.275 | ESN-1000 | +4.5% |
+| 30 | 0.255 | 0.270 | 0.263 | ESN-2000 | +2.9% |
+| 40 | 0.242 | 0.261 | 0.258 | ESN-1000 | +6.2% |
+| 50 | 0.235 | 0.268 | 0.264 | ESN-1000 | +10.9% |
+| 60 | 0.231 | 0.255 | 0.244 | ESN-5000 | +5.4% |
+| 70 | 0.227 | 0.234 | 0.176 | ESN-5000 | -29.2% |
+| 80 | 0.226 | 0.212 | 0.164 | ESN-5000 | -37.7% |
+| 90 | 0.225 | 0.196 | 0.153 | ESN-5000 | -46.4% |
+| 100 | 0.224 | 0.183 | 0.129 | ESN-2000 | -73.6% |
+
+Interpretation:
+
+- `local_untied_qrc` is worse than the feature-matched ESN throughout the
+  low-data sweep.
+- `ham_cyclic_rich_context_qrc` beats the feature-matched ESN for train sizes
+  10 through 70.
+- Against overparameterized non-symmetric ESNs up to 5000 states, HamRich
+  remains best for train sizes 10 through 60.
+- Classical ESNs overtake decisively once more data are available; this bounds
+  the claim to an ultra-low-data sample-efficiency window.
+
+Files:
+
+- `results_lowdata_train10_100/README_lowdata_train10_100.md`
+- `results_lowdata_train10_100/README_esn5000_stress_test.md`
+- `results_lowdata_train10_100/lowdata_train10_100_key_table.csv`
+- `results_lowdata_train10_100/lowdata_train10_100_ablation_summary.csv`
+- `results_lowdata_train10_100/lowdata_train10_100_ablation_nrmse.png`
+- `results_lowdata_train10_100/lowdata_train10_100_gains.png`
+- `results_lowdata_train10_100/lowdata_train10_100_esn5000_key_table.csv`
+- `results_lowdata_train10_100/lowdata_train10_100_esn5000_ablation_summary.csv`
+- `results_lowdata_train10_100/lowdata_train10_100_esn5000_combined_trials.csv`
+- `results_lowdata_train10_100/lowdata_train10_100_esn5000_nrmse.png`
+- `results_lowdata_train10_100/lowdata_train10_100_esn5000_gains.png`
+- `results_lowdata_train10_100/lorenz96_esn_vs_qrc_summary.csv`
+- `results_lowdata_train10_100/lorenz96_esn_vs_qrc_paired.csv`
+
 ## Reproducibility commands
 
 Smoke test:
@@ -223,6 +279,36 @@ python3 experiments/11_reviewer_strengthening/cross_task_ho_ablation_experiments
   --n_test 420 \
   --noise_conditions exact gaussian64 gate_nominal \
   --reuse_base_trials
+```
+
+Low-data ESN comparison:
+
+```bash
+python3 experiments/11_reviewer_strengthening/cross_task_ho_ablation_experiments.py \
+  --out_dir experiments/11_reviewer_strengthening/results_lowdata_train10_100 \
+  --datasets Lorenz96_K6 \
+  --n_seeds 20 \
+  --train_sizes 10 20 30 40 50 60 70 80 90 100 \
+  --noise_conditions exact \
+  --no_reuse_base_trials
+
+python3 experiments/11_reviewer_strengthening/esn_lorenz96_baseline.py \
+  --out_dir experiments/11_reviewer_strengthening/results_lowdata_train10_100 \
+  --n_seeds 20 \
+  --train_sizes 10 20 30 40 50 60 70 80 90 100 \
+  --profiles feature_matched strong_200 \
+  --grid quick \
+  --plot_train_size 100
+
+python3 experiments/11_reviewer_strengthening/esn_lorenz96_baseline.py \
+  --out_dir experiments/11_reviewer_strengthening/results_lowdata_esn5000_stress \
+  --n_seeds 20 \
+  --train_sizes 10 20 30 40 50 60 70 80 90 100 \
+  --profiles strong_2000 strong_5000 \
+  --grid quick \
+  --plot_train_size 100
+
+python3 experiments/11_reviewer_strengthening/summarize_esn5000_stress.py
 ```
 
 Checks:

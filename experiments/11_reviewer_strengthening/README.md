@@ -80,6 +80,36 @@ python3 experiments/11_reviewer_strengthening/cross_task_ho_ablation_experiments
   --reuse_base_trials
 ```
 
+Low-data Lorenz-96 QRC/ESN comparison:
+
+```bash
+python3 experiments/11_reviewer_strengthening/cross_task_ho_ablation_experiments.py \
+  --out_dir experiments/11_reviewer_strengthening/results_lowdata_train10_100 \
+  --datasets Lorenz96_K6 \
+  --n_seeds 20 \
+  --train_sizes 10 20 30 40 50 60 70 80 90 100 \
+  --noise_conditions exact \
+  --no_reuse_base_trials
+
+python3 experiments/11_reviewer_strengthening/esn_lorenz96_baseline.py \
+  --out_dir experiments/11_reviewer_strengthening/results_lowdata_train10_100 \
+  --n_seeds 20 \
+  --train_sizes 10 20 30 40 50 60 70 80 90 100 \
+  --profiles feature_matched strong_200 \
+  --grid quick \
+  --plot_train_size 100
+
+python3 experiments/11_reviewer_strengthening/esn_lorenz96_baseline.py \
+  --out_dir experiments/11_reviewer_strengthening/results_lowdata_esn5000_stress \
+  --n_seeds 20 \
+  --train_sizes 10 20 30 40 50 60 70 80 90 100 \
+  --profiles strong_2000 strong_5000 \
+  --grid quick \
+  --plot_train_size 100
+
+python3 experiments/11_reviewer_strengthening/summarize_esn5000_stress.py
+```
+
 Full paper-grade run:
 
 ```bash
@@ -125,6 +155,17 @@ Hamiltonian feature map is still statevector-based.
 - `cross_task_ho_ladder_wide.csv`
 - `cross_task_ho_ladder_detail.csv`
 - `README_cross_task_ho_ablation.md`
+- `lowdata_train10_100_key_table.csv`
+- `lowdata_train10_100_ablation_summary.csv`
+- `lowdata_train10_100_ablation_nrmse.png`
+- `lowdata_train10_100_gains.png`
+- `lowdata_train10_100_esn5000_key_table.csv`
+- `lowdata_train10_100_esn5000_ablation_summary.csv`
+- `lowdata_train10_100_esn5000_combined_trials.csv`
+- `lowdata_train10_100_esn5000_nrmse.png`
+- `lowdata_train10_100_esn5000_gains.png`
+- `lorenz96_esn_vs_qrc_summary.csv`
+- `lorenz96_esn_vs_qrc_paired.csv`
 
 ## Saved result directories
 
@@ -135,5 +176,10 @@ Hamiltonian feature map is still statevector-based.
 - `results_cross_task_ho_ablation_20seeds/`: final cross-task
   Hamiltonian/Observable ladder, adding one-body, pairs, HamRich, and
   random-rich shared controls to every task under the matched 20-seed protocol.
+- `results_lowdata_train10_100/`: Lorenz-96 K=6 low-data sweep with 20 seeds,
+  train sizes 10-100, full QRC ladder, feature-matched ESN, and the combined
+  ESN stress test up to 5000 recurrent states.
+- `results_lowdata_esn5000_stress/`: raw ESN-2000/ESN-5000 stress-test sweep
+  used by `summarize_esn5000_stress.py`.
 - `results_journal_scaling/`: earlier 10/10/4-seed scaling snapshot retained
   for reproducibility.

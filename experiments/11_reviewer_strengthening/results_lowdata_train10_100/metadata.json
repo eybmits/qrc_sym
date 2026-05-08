@@ -1,0 +1,26 @@
+{
+  "n_seeds": 20,
+  "train_sizes": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+  ],
+  "noise_conditions": [
+    "exact"
+  ],
+  "n_val": 220,
+  "n_test": 420,
+  "datasets": [
+    "Lorenz96_K6"
+  ],
+  "reuse_base_trials": false,
+  "base_trials": "/Users/superposition/Coding/qrc_sym/experiments/11_reviewer_strengthening/results_cross_dataset_20seeds/cross_dataset_20seed_trials.csv",
+  "elapsed_sec": 7.037035942077637
+}

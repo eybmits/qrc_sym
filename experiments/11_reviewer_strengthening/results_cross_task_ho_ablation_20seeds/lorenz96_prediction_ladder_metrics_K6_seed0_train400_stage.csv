@@ -1,0 +1,5 @@
+stage,model,label,K,seed,train_size,n_val,n_test,alpha,nrmse,feature_dim,readout_params
+1,local_untied_qrc,Local untied readouts,6,0,400,220,420,5.3366992312063015,0.2696205031982183,25,150
+2,readout_shared_sym_qrc,Shared cyclic readout,6,0,400,220,420,65.79332246575656,0.26266735200024666,25,25
+3,ham_cyclic_pairs_qrc,Cyclic H + pair orbit,6,0,400,220,420,5.3366992312063015,0.2273060021285449,16,16
+4,ham_cyclic_rich_context_qrc,Cyclic H + rich/context orbit,6,0,400,220,420,0.4328761281083053,0.2090331682465078,61,61
