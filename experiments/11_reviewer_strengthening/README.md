@@ -8,6 +8,8 @@ The final saved reviewer-strengthening result set is
 `results_journal_scaling_20seeds/`. It contains the 20 paired-seed Lorenz-96
 scaling sweep for `K=8`, `K=10`, and `K=12`, all with train sizes
 `100,200,400` and noise conditions `exact`, `gaussian64`, and `gate_nominal`.
+The final cross-dataset rerun with the same 20-seed/noise protocol is in
+`results_cross_dataset_20seeds/`.
 See `FINAL_RESULTS.md` for the compact claim, artifact map, and manuscript
 insertion notes.
 
@@ -46,6 +48,17 @@ python3 experiments/11_reviewer_strengthening/reviewer_strengthening_experiments
   --out_dir experiments/11_reviewer_strengthening/results_journal_scaling_20seeds
 ```
 
+Cross-dataset rerun with 20 seeds for every dataset:
+
+```bash
+python3 experiments/11_reviewer_strengthening/cross_dataset_20seed_experiments.py \
+  --out_dir experiments/11_reviewer_strengthening/results_cross_dataset_20seeds \
+  --n_seeds 20 \
+  --train_sizes 100 200 400 \
+  --n_val 220 \
+  --n_test 420
+```
+
 Full paper-grade run:
 
 ```bash
@@ -76,10 +89,15 @@ Hamiltonian feature map is still statevector-based.
 - `journal_scaling_hamrich_summary.csv`
 - `journal_scaling_hamrich_aggregate.csv`
 - `cross_dataset_evidence_classification.csv`
+- `cross_dataset_20seed_verdict.csv`
+- `cross_dataset_20seed_by_noise.csv`
+- `cross_dataset_20seed_hamrich_detail.csv`
 
 ## Saved result directories
 
 - `results_journal_scaling_20seeds/`: final stronger scaling run, 20 paired
   seeds for K=8/K=10/K=12. Use this for the current manuscript claim.
+- `results_cross_dataset_20seeds/`: final cross-dataset rerun with 20 paired
+  seeds per dataset and the same exact/Gaussian/gate noise conditions.
 - `results_journal_scaling/`: earlier 10/10/4-seed scaling snapshot retained
   for reproducibility.

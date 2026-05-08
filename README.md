@@ -14,7 +14,7 @@ This archive contains the code, result CSVs, plots, and LaTeX sources generated 
    Final extensions used for the v3 paper: K=10 scaling, shot sweep, budget-fair measurement analysis, observable ablation, rollout/VPT diagnostics.
 
 4. `experiments/11_reviewer_strengthening/reviewer_strengthening_experiments.py`
-   Reviewer-strengthening experiments for gate-level effective noise, measurement grouping, resource estimates, stronger scaling, Hamiltonian x Observable diagnostics, and cross-dataset evidence classification. The final 20-seed scaling outputs are in `experiments/11_reviewer_strengthening/results_journal_scaling_20seeds/`.
+   Reviewer-strengthening experiments for gate-level effective noise, measurement grouping, resource estimates, stronger scaling, Hamiltonian x Observable diagnostics, and cross-dataset evidence classification. The final 20-seed scaling outputs are in `experiments/11_reviewer_strengthening/results_journal_scaling_20seeds/`; the matched 20-seed cross-dataset rerun is in `experiments/11_reviewer_strengthening/results_cross_dataset_20seeds/`.
 
 5. `paper/v3_final/symqrc_paper_v3/`
    Final LaTeX source for the rewritten paper.
@@ -60,5 +60,6 @@ Key reviewer-strengthening artifacts:
 - `experiments/11_reviewer_strengthening/FINAL_RESULTS.md`
 - `experiments/11_reviewer_strengthening/results_journal_scaling_20seeds/journal_scaling_hamrich_aggregate.csv`
 - `experiments/11_reviewer_strengthening/results_journal_scaling_20seeds/journal_scaling_hamrich_summary.csv`
-- `experiments/11_reviewer_strengthening/results_journal_scaling_20seeds/cross_dataset_evidence_classification.csv`
+- `experiments/11_reviewer_strengthening/results_cross_dataset_20seeds/cross_dataset_20seed_verdict.csv`
+- `experiments/11_reviewer_strengthening/results_cross_dataset_20seeds/cross_dataset_20seed_by_noise.csv`
 - `experiments/11_reviewer_strengthening/results_journal_scaling_20seeds/resource_estimates.csv`

@@ -97,23 +97,23 @@ K & Feat. & Groups & $R_{ZZ}$ depth & CNOT depth & 1q gates & Readouts \\
 \end{table}
 
 \subsection{Cross-dataset validation}
-\Cref{tab:cross-dataset} summarizes the broad validation. We treat the cross-dataset results as scope evidence rather than as a single pooled benchmark: Lorenz-96 $K=6$, coupled map lattices, and Burgers have enough seeds and settings to be statistically strong in this release, whereas Lorenz-96 $K=8$, advection, and Kuramoto--Sivashinsky are directional-positive transfer checks. The strongest gains occur on cyclic nonlinear lattice systems: Lorenz-96 and CML both show mean gains around 13--14\% over the readout-shared baseline. Burgers and Kuramoto--Sivashinsky yield smaller but consistently positive gains; both are persistence-heavy one-step residual tasks, leaving less absolute room for improvement. The Mackey--Glass wrong-cyclic control does not show a systematic gain, supporting the interpretation that the imposed cyclic group structure must match the data-generating dynamics.
+\Cref{tab:cross-dataset} summarizes the matched 20-seed cross-dataset rerun. Every row now uses train sizes $100,200,400$ and the same exact, Gaussian 64-shot, and gate-level effective noise conditions as the larger Lorenz-96 scaling sweep. The strongest gains occur on Lorenz-96, coupled map lattices, and periodic advection. Kuramoto--Sivashinsky remains positive but smaller. Burgers does not survive this stricter protocol, and the wrong-cyclic Mackey--Glass delay control is unstable rather than supportive: exact-expectation gains are positive, but the gate-level condition is negative. We therefore treat the cross-dataset evidence as scope-defining rather than as a universal transfer benchmark.
 
 \begin{table*}[t]
 \centering
-\caption{Cross-dataset validation of \HamRich{} against \Shared{}. Gains are averaged over the tested shot/train settings for each dataset.}
+\caption{Cross-dataset validation of \HamRich{} against \Shared{} under the matched 20-seed reviewer-strengthening protocol. Gains are averaged over train sizes $100,200,400$ and exact/Gaussian/gate-level noise conditions.}
 \label{tab:cross-dataset}
 \begin{tabular}{lccccc}
 \toprule
 Dataset & Symmetry & Seeds & Mean gain & Positive settings & Mean win \\
 \midrule
-Lorenz-96 $K=6$ & cyclic $\ZK$ & 10 & 12.7\% & 6/6 & 90\% \\
-Lorenz-96 $K=8$ & cyclic $\ZK$ & 4 & 13.6\% & 6/6 & 75\% \\
-Coupled map lattice $K=6$ & periodic lattice & 10 & 13.9\% & 6/6 & 90\% \\
-Advection $K=6$ & periodic translation & 5 & 14.9\% & 6/6 & 87\% \\
-Burgers $K=6$ & periodic translation & 17 & 1.8\% & 12/12 & 82\% \\
-Kuramoto--Sivashinsky $K=8$ & periodic translation & 4 & 3.5\% & 6/6 & 75\% \\
-Mackey--Glass delay $K=8$ & wrong cyclic & 4 & 0.4\% & 2/6 & 46\% \\
+Lorenz-96 $K=6$ & cyclic $\ZK$ & 20 & 12.9\% & 9/9 & 93\% \\
+Lorenz-96 $K=8$ & cyclic $\ZK$ & 20 & 3.3\% & 9/9 & 75\% \\
+Coupled map lattice $K=6$ & periodic lattice & 20 & 17.0\% & 9/9 & 87\% \\
+Advection $K=6$ & periodic translation & 20 & 41.1\% & 9/9 & 100\% \\
+Burgers $K=6$ & periodic translation & 20 & -10.9\% & 1/9 & 48\% \\
+Kuramoto--Sivashinsky $K=8$ & periodic translation & 20 & 2.8\% & 9/9 & 67\% \\
+Mackey--Glass delay $K=8$ & wrong cyclic & 20 & 4.5\% & 5/9 & 58\% \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -121,7 +121,7 @@ Mackey--Glass delay $K=8$ & wrong cyclic & 4 & 0.4\% & 2/6 & 46\% \\
 \begin{figure}[t]
     \centering
     \includegraphics[width=\columnwidth]{cross_dataset_gain_shots-exact.png}
-    \caption{Cross-dataset gains over \Shared{} under exact expectations. Gains are largest on nonlinear cyclic lattice systems and are not systematic for the wrong-cyclic Mackey--Glass control.}
+    \caption{Earlier cross-dataset gains over \Shared{} under exact expectations. The matched 20-seed rerun in \Cref{tab:cross-dataset} is used for the current evidence classification.}
     \label{fig:cross-dataset}
 \end{figure}
 

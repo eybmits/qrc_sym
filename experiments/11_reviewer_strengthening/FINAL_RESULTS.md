@@ -74,19 +74,38 @@ Files:
 - `results_journal_scaling_20seeds/resource_estimates.csv`
 - `results_journal_scaling_20seeds/resource_report.md`
 
-## Cross-dataset evidence classification
+## Cross-dataset 20-seed evidence
 
-The cross-dataset story is deliberately separated into evidence classes:
+The upgraded cross-dataset table uses the same 20 paired seeds, train sizes
+`100,200,400`, and noise conditions `exact`, `gaussian64`, and `gate_nominal`
+for every listed dataset. It replaces the older mixed-seed cross-dataset table
+for reviewer-facing claims.
 
-- Statistically strong: `Lorenz96_K6_10seeds`,
-  `CoupledMapLattice_K6_10seeds`, `Burgers_K6_17seeds`.
-- Directional positive: `Lorenz96_K8_4seeds`, `Advection_K6_5seeds`,
-  `KuramotoSivashinsky_K8_4seeds`.
-- Negative/no systematic gain: `MackeyGlass_wrongCyclic_negative_K8_4seeds`.
+| Evidence | Dataset | K | Seeds | Mean gain |
+|---|---|---:|---:|---:|
+| stark | Lorenz-96 | 6 | 20 | +12.87% |
+| stark | Lorenz-96 | 8 | 20 | +3.30% |
+| stark | Coupled Map Lattice | 6 | 20 | +17.03% |
+| stark | Advection | 6 | 20 | +41.10% |
+| negativ/control | Burgers | 6 | 20 | -10.86% |
+| stark | Kuramoto-Sivashinsky | 8 | 20 | +2.78% |
+| control_warning | Mackey-Glass wrong cyclic | 8 | 20 | +4.48% |
+
+Interpretation notes:
+
+- Burgers is no longer a positive cross-dataset support point under the longer
+  20-seed/noise protocol.
+- Mackey-Glass is not a clean negative control in exact expectations, although
+  the gain disappears under the gate-level noise condition. Treat it as a
+  control warning, not as support for the mechanism.
 
 CSV:
 
+- `results_cross_dataset_20seeds/cross_dataset_20seed_verdict.csv`
+- `results_cross_dataset_20seeds/cross_dataset_20seed_by_noise.csv`
+- `results_cross_dataset_20seeds/cross_dataset_20seed_hamrich_detail.csv`
 - `results_journal_scaling_20seeds/cross_dataset_evidence_classification.csv`
+  keeps the older mixed-seed table only for provenance.
 
 ## Reproducibility commands
 
@@ -105,6 +124,17 @@ python3 experiments/11_reviewer_strengthening/reviewer_strengthening_experiments
   --profile journal_scaling_20seeds \
   --skip_hxo \
   --out_dir experiments/11_reviewer_strengthening/results_journal_scaling_20seeds
+```
+
+Final 20-seed cross-dataset profile:
+
+```bash
+python3 experiments/11_reviewer_strengthening/cross_dataset_20seed_experiments.py \
+  --out_dir experiments/11_reviewer_strengthening/results_cross_dataset_20seeds \
+  --n_seeds 20 \
+  --train_sizes 100 200 400 \
+  --n_val 220 \
+  --n_test 420
 ```
 
 Checks:
