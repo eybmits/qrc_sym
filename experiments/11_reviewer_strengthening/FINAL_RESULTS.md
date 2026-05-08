@@ -94,10 +94,11 @@ for reviewer-facing claims.
 Interpretation notes:
 
 - Burgers is no longer a positive cross-dataset support point under the longer
-  20-seed/noise protocol.
-- Mackey-Glass is not a clean negative control in exact expectations, although
-  the gain disappears under the gate-level noise condition. Treat it as a
-  control warning, not as support for the mechanism.
+  20-seed/noise protocol for the `HamRich` over `readout_shared` comparison.
+- Mackey-Glass is a valid wrong-symmetry control only when judged against the
+  non-shared local baseline. The apparent `HamRich` gain over
+  `readout_shared` is a gain over a bad shared baseline, not a symmetry-support
+  result.
 
 CSV:
 
@@ -106,6 +107,34 @@ CSV:
 - `results_cross_dataset_20seeds/cross_dataset_20seed_hamrich_detail.csv`
 - `results_journal_scaling_20seeds/cross_dataset_evidence_classification.csv`
   keeps the older mixed-seed table only for provenance.
+
+## Symmetry isolation table
+
+The final control table separates three effects:
+
+- `readout_shared_sym_qrc` vs `local_untied_qrc`: readout-level symmetry/data
+  pooling against a non-shared local baseline.
+- `ham_cyclic_rich_context_qrc` vs `readout_shared_sym_qrc`: Hamiltonian-level
+  and rich-observable contribution beyond readout-only sharing.
+- `ham_cyclic_rich_context_qrc` vs `local_untied_qrc`: full symmetry stack
+  against the non-shared local baseline.
+
+| Dataset | K | Seeds | readout vs local | HamRich vs readout | HamRich vs local | Interpretation |
+|---|---:|---:|---:|---:|---:|---|
+| Lorenz-96 | 6 | 20 | +4.14% (9/9) | +12.87% (9/9) | +16.52% (9/9) | clean symmetry-stack support |
+| Lorenz-96 | 8 | 20 | -0.03% (4/9) | +3.30% (9/9) | +3.28% (9/9) | clean symmetry-stack support |
+| Coupled Map Lattice | 6 | 20 | +7.74% (9/9) | +17.03% (9/9) | +23.45% (9/9) | clean symmetry-stack support |
+| Advection | 6 | 20 | +6.65% (4/9) | +41.10% (9/9) | +45.37% (9/9) | clean symmetry-stack support |
+| Burgers | 6 | 20 | +87.25% (9/9) | -10.86% (1/9) | +86.95% (9/9) | readout symmetry helps, HamRich does not add over shared |
+| Kuramoto-Sivashinsky | 8 | 20 | +10.62% (9/9) | +2.78% (9/9) | +13.23% (9/9) | clean symmetry-stack support |
+| Mackey-Glass wrong cyclic | 8 | 20 | -74.98% (0/9) | +4.48% (5/9) | -65.90% (0/9) | wrong-symmetry control: local_untied wins; apparent HamRich gain is only vs bad shared baseline |
+
+Files:
+
+- `results_cross_dataset_20seeds/README_symmetry_isolation.md`
+- `results_cross_dataset_20seeds/cross_dataset_20seed_symmetry_isolation_summary.csv`
+- `results_cross_dataset_20seeds/cross_dataset_20seed_symmetry_isolation_table.csv`
+- `results_cross_dataset_20seeds/cross_dataset_20seed_symmetry_isolation_long.csv`
 
 ## Reproducibility commands
 
@@ -135,6 +164,13 @@ python3 experiments/11_reviewer_strengthening/cross_dataset_20seed_experiments.p
   --train_sizes 100 200 400 \
   --n_val 220 \
   --n_test 420
+```
+
+Regenerate symmetry isolation tables from the saved cross-dataset trials:
+
+```bash
+python3 experiments/11_reviewer_strengthening/symmetry_isolation_tables.py \
+  --out_dir experiments/11_reviewer_strengthening/results_cross_dataset_20seeds
 ```
 
 Checks:

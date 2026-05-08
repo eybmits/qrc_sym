@@ -59,6 +59,14 @@ python3 experiments/11_reviewer_strengthening/cross_dataset_20seed_experiments.p
   --n_test 420
 ```
 
+Regenerate the symmetry-isolation control table from the saved 20-seed
+cross-dataset trials:
+
+```bash
+python3 experiments/11_reviewer_strengthening/symmetry_isolation_tables.py \
+  --out_dir experiments/11_reviewer_strengthening/results_cross_dataset_20seeds
+```
+
 Full paper-grade run:
 
 ```bash
@@ -92,6 +100,10 @@ Hamiltonian feature map is still statevector-based.
 - `cross_dataset_20seed_verdict.csv`
 - `cross_dataset_20seed_by_noise.csv`
 - `cross_dataset_20seed_hamrich_detail.csv`
+- `cross_dataset_20seed_symmetry_isolation_summary.csv`
+- `cross_dataset_20seed_symmetry_isolation_table.csv`
+- `cross_dataset_20seed_symmetry_isolation_long.csv`
+- `README_symmetry_isolation.md`
 
 ## Saved result directories
 
