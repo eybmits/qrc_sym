@@ -1,0 +1,379 @@
+dataset_key,dataset,K,noise_condition,train_size,model,mean_nrmse,std_nrmse,n,mean_feature_dim,mean_readout_params,mean_fixed_random_params
+Advection_K6,Advection,6,exact,100,global_random_rich_shared_qrc,0.06927060419256746,0.0028681152682991824,20,61.0,61.0,276.0
+Advection_K6,Advection,6,exact,100,ham_cyclic_onebody_qrc,0.07231954127945263,0.003864301446543634,20,4.0,4.0,46.0
+Advection_K6,Advection,6,exact,100,ham_cyclic_pairs_qrc,0.047158045068157364,0.01052546775847404,20,16.0,16.0,46.0
+Advection_K6,Advection,6,exact,100,ham_cyclic_rich_context_qrc,0.012454195131774525,0.002208401519858805,20,61.0,61.0,46.0
+Advection_K6,Advection,6,exact,100,local_untied_qrc,0.06640429303307185,0.008478506115713838,20,25.0,150.0,152.0
+Advection_K6,Advection,6,exact,100,readout_shared_sym_qrc,0.040424429249244276,0.007542505758137909,20,25.0,25.0,152.0
+Advection_K6,Advection,6,exact,200,global_random_rich_shared_qrc,0.05927612287731591,0.0032127360074197067,20,61.0,61.0,276.0
+Advection_K6,Advection,6,exact,200,ham_cyclic_onebody_qrc,0.07231896785282858,0.0038644701590800153,20,4.0,4.0,46.0
+Advection_K6,Advection,6,exact,200,ham_cyclic_pairs_qrc,0.04711822958584872,0.010514619711745481,20,16.0,16.0,46.0
+Advection_K6,Advection,6,exact,200,ham_cyclic_rich_context_qrc,0.012399376095285209,0.002197566850142928,20,61.0,61.0,46.0
+Advection_K6,Advection,6,exact,200,local_untied_qrc,0.036484099631538314,0.00815913869822916,20,25.0,150.0,152.0
+Advection_K6,Advection,6,exact,200,readout_shared_sym_qrc,0.04032203324462452,0.007560303711502481,20,25.0,25.0,152.0
+Advection_K6,Advection,6,exact,400,global_random_rich_shared_qrc,0.058601525062123364,0.0031409761773467096,20,61.0,61.0,276.0
+Advection_K6,Advection,6,exact,400,ham_cyclic_onebody_qrc,0.07230593919648633,0.0038650549096367923,20,4.0,4.0,46.0
+Advection_K6,Advection,6,exact,400,ham_cyclic_pairs_qrc,0.047062707332835754,0.01051981670084199,20,16.0,16.0,46.0
+Advection_K6,Advection,6,exact,400,ham_cyclic_rich_context_qrc,0.012297048941280817,0.0021892334585891407,20,61.0,61.0,46.0
+Advection_K6,Advection,6,exact,400,local_untied_qrc,0.035862354715018745,0.008009562578131317,20,25.0,150.0,152.0
+Advection_K6,Advection,6,exact,400,readout_shared_sym_qrc,0.04025555113032696,0.007556251886695866,20,25.0,25.0,152.0
+Advection_K6,Advection,6,gate_nominal,100,global_random_rich_shared_qrc,0.07172375491986024,0.002050252605092271,20,61.0,61.0,276.0
+Advection_K6,Advection,6,gate_nominal,100,ham_cyclic_onebody_qrc,0.07294540462107821,0.003610658937198047,20,4.0,4.0,46.0
+Advection_K6,Advection,6,gate_nominal,100,ham_cyclic_pairs_qrc,0.0568181135181709,0.007086119908034814,20,16.0,16.0,46.0
+Advection_K6,Advection,6,gate_nominal,100,ham_cyclic_rich_context_qrc,0.03867467492435665,0.004408343994196426,20,61.0,61.0,46.0
+Advection_K6,Advection,6,gate_nominal,100,local_untied_qrc,0.06780472182525972,0.007302041916388018,20,25.0,150.0,152.0
+Advection_K6,Advection,6,gate_nominal,100,readout_shared_sym_qrc,0.05124226773996714,0.006221760878614476,20,25.0,25.0,152.0
+Advection_K6,Advection,6,gate_nominal,200,global_random_rich_shared_qrc,0.06772292188880362,0.002526075767943121,20,61.0,61.0,276.0
+Advection_K6,Advection,6,gate_nominal,200,ham_cyclic_onebody_qrc,0.07294748609613948,0.003608874058612403,20,4.0,4.0,46.0
+Advection_K6,Advection,6,gate_nominal,200,ham_cyclic_pairs_qrc,0.05666623455504268,0.0071123898014423285,20,16.0,16.0,46.0
+Advection_K6,Advection,6,gate_nominal,200,ham_cyclic_rich_context_qrc,0.03801372601406763,0.004386361485962389,20,61.0,61.0,46.0
+Advection_K6,Advection,6,gate_nominal,200,local_untied_qrc,0.051114325064925956,0.00654367354110736,20,25.0,150.0,152.0
+Advection_K6,Advection,6,gate_nominal,200,readout_shared_sym_qrc,0.05104984988498773,0.006201724268039823,20,25.0,25.0,152.0
+Advection_K6,Advection,6,gate_nominal,400,global_random_rich_shared_qrc,0.06689206596279469,0.0023748248436258417,20,61.0,61.0,276.0
+Advection_K6,Advection,6,gate_nominal,400,ham_cyclic_onebody_qrc,0.07292680818403678,0.0036116936059611693,20,4.0,4.0,46.0
+Advection_K6,Advection,6,gate_nominal,400,ham_cyclic_pairs_qrc,0.05658373024100297,0.00709912120775675,20,16.0,16.0,46.0
+Advection_K6,Advection,6,gate_nominal,400,ham_cyclic_rich_context_qrc,0.03762739953375675,0.0043074507841636715,20,61.0,61.0,46.0
+Advection_K6,Advection,6,gate_nominal,400,local_untied_qrc,0.04984493331328568,0.006290079784924024,20,25.0,150.0,152.0
+Advection_K6,Advection,6,gate_nominal,400,readout_shared_sym_qrc,0.05090039194844494,0.006186381052632391,20,25.0,25.0,152.0
+Advection_K6,Advection,6,gaussian64,100,global_random_rich_shared_qrc,0.07091740940561553,0.0025423247301742907,20,61.0,61.0,276.0
+Advection_K6,Advection,6,gaussian64,100,ham_cyclic_onebody_qrc,0.07280153501338564,0.0037263851045075754,20,4.0,4.0,46.0
+Advection_K6,Advection,6,gaussian64,100,ham_cyclic_pairs_qrc,0.055115997412631054,0.007736861922412298,20,16.0,16.0,46.0
+Advection_K6,Advection,6,gaussian64,100,ham_cyclic_rich_context_qrc,0.03466240990022275,0.004035180265607263,20,61.0,61.0,46.0
+Advection_K6,Advection,6,gaussian64,100,local_untied_qrc,0.06810333130892984,0.006858625779692922,20,25.0,150.0,152.0
+Advection_K6,Advection,6,gaussian64,100,readout_shared_sym_qrc,0.049680104853334,0.006418564530173587,20,25.0,25.0,152.0
+Advection_K6,Advection,6,gaussian64,200,global_random_rich_shared_qrc,0.06606416161011798,0.0026214883786037833,20,61.0,61.0,276.0
+Advection_K6,Advection,6,gaussian64,200,ham_cyclic_onebody_qrc,0.07279325194858924,0.0037250209745151707,20,4.0,4.0,46.0
+Advection_K6,Advection,6,gaussian64,200,ham_cyclic_pairs_qrc,0.05498705525261195,0.0077144447501118355,20,16.0,16.0,46.0
+Advection_K6,Advection,6,gaussian64,200,ham_cyclic_rich_context_qrc,0.03406875826170584,0.00398876888583523,20,61.0,61.0,46.0
+Advection_K6,Advection,6,gaussian64,200,local_untied_qrc,0.049243390596612105,0.006723637541467482,20,25.0,150.0,152.0
+Advection_K6,Advection,6,gaussian64,200,readout_shared_sym_qrc,0.04947255359983995,0.006378824297698487,20,25.0,25.0,152.0
+Advection_K6,Advection,6,gaussian64,400,global_random_rich_shared_qrc,0.06537832563770121,0.002624894259386597,20,61.0,61.0,276.0
+Advection_K6,Advection,6,gaussian64,400,ham_cyclic_onebody_qrc,0.07277534385394575,0.003721930560122132,20,4.0,4.0,46.0
+Advection_K6,Advection,6,gaussian64,400,ham_cyclic_pairs_qrc,0.054919196840879834,0.007694051414661268,20,16.0,16.0,46.0
+Advection_K6,Advection,6,gaussian64,400,ham_cyclic_rich_context_qrc,0.03379617968973718,0.003995526508642214,20,61.0,61.0,46.0
+Advection_K6,Advection,6,gaussian64,400,local_untied_qrc,0.04795274260674585,0.006551421185623971,20,25.0,150.0,152.0
+Advection_K6,Advection,6,gaussian64,400,readout_shared_sym_qrc,0.049347813064714884,0.006388967634811258,20,25.0,25.0,152.0
+Burgers_K6,Burgers,6,exact,100,global_random_rich_shared_qrc,0.004710159745336375,0.00035970570743574647,20,61.0,61.0,276.0
+Burgers_K6,Burgers,6,exact,100,ham_cyclic_onebody_qrc,0.00429154691494142,0.0010200898346079562,20,4.0,4.0,46.0
+Burgers_K6,Burgers,6,exact,100,ham_cyclic_pairs_qrc,0.004481047834146895,0.0006488382396100323,20,16.0,16.0,46.0
+Burgers_K6,Burgers,6,exact,100,ham_cyclic_rich_context_qrc,0.00454738077679547,0.0008934776174053601,20,61.0,61.0,46.0
+Burgers_K6,Burgers,6,exact,100,local_untied_qrc,0.042844994633722586,0.006498087059521241,20,25.0,150.0,152.0
+Burgers_K6,Burgers,6,exact,100,readout_shared_sym_qrc,0.004783543506418225,0.001163788304190415,20,25.0,25.0,152.0
+Burgers_K6,Burgers,6,exact,200,global_random_rich_shared_qrc,0.00205799461278625,0.0006853389359316321,20,61.0,61.0,276.0
+Burgers_K6,Burgers,6,exact,200,ham_cyclic_onebody_qrc,0.001991215687789535,0.0006884007104708948,20,4.0,4.0,46.0
+Burgers_K6,Burgers,6,exact,200,ham_cyclic_pairs_qrc,0.0019204604153030401,0.0005282361580355967,20,16.0,16.0,46.0
+Burgers_K6,Burgers,6,exact,200,ham_cyclic_rich_context_qrc,0.00203076219037624,0.0005230997988757551,20,61.0,61.0,46.0
+Burgers_K6,Burgers,6,exact,200,local_untied_qrc,0.025044629254203348,0.0025913850505344884,20,25.0,150.0,152.0
+Burgers_K6,Burgers,6,exact,200,readout_shared_sym_qrc,0.0021004922132274446,0.0007932131598916473,20,25.0,25.0,152.0
+Burgers_K6,Burgers,6,exact,400,global_random_rich_shared_qrc,0.00304100396917122,0.002262136817317971,20,61.0,61.0,276.0
+Burgers_K6,Burgers,6,exact,400,ham_cyclic_onebody_qrc,0.0019469929053023555,0.0005510486818565218,20,4.0,4.0,46.0
+Burgers_K6,Burgers,6,exact,400,ham_cyclic_pairs_qrc,0.002046457559061255,0.0010973361604882663,20,16.0,16.0,46.0
+Burgers_K6,Burgers,6,exact,400,ham_cyclic_rich_context_qrc,0.002405142731312595,0.0010775648142655977,20,61.0,61.0,46.0
+Burgers_K6,Burgers,6,exact,400,local_untied_qrc,0.013641684831316312,0.005624416637669055,20,25.0,150.0,152.0
+Burgers_K6,Burgers,6,exact,400,readout_shared_sym_qrc,0.00210781796606488,0.0010094414589668632,20,25.0,25.0,152.0
+Burgers_K6,Burgers,6,gate_nominal,100,global_random_rich_shared_qrc,0.00465436442885476,0.00023332294759757056,20,61.0,61.0,276.0
+Burgers_K6,Burgers,6,gate_nominal,100,ham_cyclic_onebody_qrc,0.00439514688070459,0.00100114886638418,20,4.0,4.0,46.0
+Burgers_K6,Burgers,6,gate_nominal,100,ham_cyclic_pairs_qrc,0.004478356682591025,0.0005264354212062332,20,16.0,16.0,46.0
+Burgers_K6,Burgers,6,gate_nominal,100,ham_cyclic_rich_context_qrc,0.00462390527093077,0.0005984698183338989,20,61.0,61.0,46.0
+Burgers_K6,Burgers,6,gate_nominal,100,local_untied_qrc,0.043932516319296754,0.004572078265889482,20,25.0,150.0,152.0
+Burgers_K6,Burgers,6,gate_nominal,100,readout_shared_sym_qrc,0.004631932631681926,0.0008433177134410272,20,25.0,25.0,152.0
+Burgers_K6,Burgers,6,gate_nominal,200,global_random_rich_shared_qrc,0.00219344288957988,0.0011868183472400163,20,61.0,61.0,276.0
+Burgers_K6,Burgers,6,gate_nominal,200,ham_cyclic_onebody_qrc,0.00206502935044315,0.0007401324382558897,20,4.0,4.0,46.0
+Burgers_K6,Burgers,6,gate_nominal,200,ham_cyclic_pairs_qrc,0.00182746872135888,0.0004124725760451859,20,16.0,16.0,46.0
+Burgers_K6,Burgers,6,gate_nominal,200,ham_cyclic_rich_context_qrc,0.0021179200431554095,0.000823472526185646,20,61.0,61.0,46.0
+Burgers_K6,Burgers,6,gate_nominal,200,local_untied_qrc,0.024547566089122494,0.002094699195140778,20,25.0,150.0,152.0
+Burgers_K6,Burgers,6,gate_nominal,200,readout_shared_sym_qrc,0.002209786763042665,0.0012490795023785489,20,25.0,25.0,152.0
+Burgers_K6,Burgers,6,gate_nominal,400,global_random_rich_shared_qrc,0.0029461830326376055,0.001999947940489084,20,61.0,61.0,276.0
+Burgers_K6,Burgers,6,gate_nominal,400,ham_cyclic_onebody_qrc,0.002069527397734675,0.0009422527418155666,20,4.0,4.0,46.0
+Burgers_K6,Burgers,6,gate_nominal,400,ham_cyclic_pairs_qrc,0.0019279003720962349,0.0006930653334780885,20,16.0,16.0,46.0
+Burgers_K6,Burgers,6,gate_nominal,400,ham_cyclic_rich_context_qrc,0.0023079303612352853,0.0009064098941629926,20,61.0,61.0,46.0
+Burgers_K6,Burgers,6,gate_nominal,400,local_untied_qrc,0.01187000795226532,0.001998951947499852,20,25.0,150.0,152.0
+Burgers_K6,Burgers,6,gate_nominal,400,readout_shared_sym_qrc,0.00244076330209291,0.0018698767095109052,20,25.0,25.0,152.0
+Burgers_K6,Burgers,6,gaussian64,100,global_random_rich_shared_qrc,0.00476832676080862,0.0004537432826739067,20,61.0,61.0,276.0
+Burgers_K6,Burgers,6,gaussian64,100,ham_cyclic_onebody_qrc,0.004455647346207644,0.0010931007808645068,20,4.0,4.0,46.0
+Burgers_K6,Burgers,6,gaussian64,100,ham_cyclic_pairs_qrc,0.00452349188865135,0.0005957011529331954,20,16.0,16.0,46.0
+Burgers_K6,Burgers,6,gaussian64,100,ham_cyclic_rich_context_qrc,0.0046785869935160405,0.0006720538875910968,20,61.0,61.0,46.0
+Burgers_K6,Burgers,6,gaussian64,100,local_untied_qrc,0.04206160873105517,0.006320066758212684,20,25.0,150.0,152.0
+Burgers_K6,Burgers,6,gaussian64,100,readout_shared_sym_qrc,0.004838660690460224,0.0011027559813029434,20,25.0,25.0,152.0
+Burgers_K6,Burgers,6,gaussian64,200,global_random_rich_shared_qrc,0.0021046146904543693,0.0007565093149074847,20,61.0,61.0,276.0
+Burgers_K6,Burgers,6,gaussian64,200,ham_cyclic_onebody_qrc,0.00195902594760612,0.0007023917449487041,20,4.0,4.0,46.0
+Burgers_K6,Burgers,6,gaussian64,200,ham_cyclic_pairs_qrc,0.0019297230687472804,0.0005407198725404335,20,16.0,16.0,46.0
+Burgers_K6,Burgers,6,gaussian64,200,ham_cyclic_rich_context_qrc,0.002008170222687995,0.0005936274683674431,20,61.0,61.0,46.0
+Burgers_K6,Burgers,6,gaussian64,200,local_untied_qrc,0.025070163661722305,0.002648283668403654,20,25.0,150.0,152.0
+Burgers_K6,Burgers,6,gaussian64,200,readout_shared_sym_qrc,0.001906744497265775,0.00037840244361184985,20,25.0,25.0,152.0
+Burgers_K6,Burgers,6,gaussian64,400,global_random_rich_shared_qrc,0.00257166113403121,0.0016233496531047132,20,61.0,61.0,276.0
+Burgers_K6,Burgers,6,gaussian64,400,ham_cyclic_onebody_qrc,0.001976191794123445,0.0005837435491205239,20,4.0,4.0,46.0
+Burgers_K6,Burgers,6,gaussian64,400,ham_cyclic_pairs_qrc,0.0018161564849479902,0.00044594701316619793,20,16.0,16.0,46.0
+Burgers_K6,Burgers,6,gaussian64,400,ham_cyclic_rich_context_qrc,0.00232115030451742,0.001084711520845157,20,61.0,61.0,46.0
+Burgers_K6,Burgers,6,gaussian64,400,local_untied_qrc,0.012104283715509735,0.002080191408532379,20,25.0,150.0,152.0
+Burgers_K6,Burgers,6,gaussian64,400,readout_shared_sym_qrc,0.0022069977370994098,0.0011141568548357166,20,25.0,25.0,152.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,exact,100,global_random_rich_shared_qrc,1.8143236381815977,0.057704852014472605,20,61.0,61.0,276.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,exact,100,ham_cyclic_onebody_qrc,1.753366476869346,0.14418134685282233,20,4.0,4.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,exact,100,ham_cyclic_pairs_qrc,1.4781975378558172,0.1790409724701129,20,16.0,16.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,exact,100,ham_cyclic_rich_context_qrc,1.232536532365922,0.22013935679400207,20,61.0,61.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,exact,100,local_untied_qrc,1.7401619616855843,0.15153100576027853,20,25.0,150.0,152.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,exact,100,readout_shared_sym_qrc,1.5646815409369297,0.14599279822257016,20,25.0,25.0,152.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,exact,200,global_random_rich_shared_qrc,1.806354581081641,0.03929566289074815,20,61.0,61.0,276.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,exact,200,ham_cyclic_onebody_qrc,1.7529873980003838,0.14531700477488974,20,4.0,4.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,exact,200,ham_cyclic_pairs_qrc,1.4756039794647005,0.1787351497866984,20,16.0,16.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,exact,200,ham_cyclic_rich_context_qrc,1.2090986481793737,0.2190355283162716,20,61.0,61.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,exact,200,local_untied_qrc,1.702762771278076,0.15731766739931569,20,25.0,150.0,152.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,exact,200,readout_shared_sym_qrc,1.5580862586126638,0.143907843478219,20,25.0,25.0,152.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,exact,400,global_random_rich_shared_qrc,1.7715192942411764,0.04376624655401066,20,61.0,61.0,276.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,exact,400,ham_cyclic_onebody_qrc,1.7525102256311886,0.14408721524844095,20,4.0,4.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,exact,400,ham_cyclic_pairs_qrc,1.4791132703955598,0.17369180838727824,20,16.0,16.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,exact,400,ham_cyclic_rich_context_qrc,1.2194752845208936,0.2156533371375907,20,61.0,61.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,exact,400,local_untied_qrc,1.6571111692992104,0.15461870161557603,20,25.0,150.0,152.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,exact,400,readout_shared_sym_qrc,1.5582353531722504,0.14592910883085564,20,25.0,25.0,152.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gate_nominal,100,global_random_rich_shared_qrc,1.8293934777040968,0.034474542317760384,20,61.0,61.0,276.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gate_nominal,100,ham_cyclic_onebody_qrc,1.764890469667955,0.1314611076880903,20,4.0,4.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gate_nominal,100,ham_cyclic_pairs_qrc,1.5276864741897185,0.16151161656569463,20,16.0,16.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gate_nominal,100,ham_cyclic_rich_context_qrc,1.3611659095379667,0.2019094158023265,20,61.0,61.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gate_nominal,100,local_untied_qrc,1.7554532964928373,0.13805514435013636,20,25.0,150.0,152.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gate_nominal,100,readout_shared_sym_qrc,1.6011876612179083,0.13669758036249896,20,25.0,25.0,152.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gate_nominal,200,global_random_rich_shared_qrc,1.8235020657688827,0.0326301489541965,20,61.0,61.0,276.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gate_nominal,200,ham_cyclic_onebody_qrc,1.7645229513193375,0.13218784780187243,20,4.0,4.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gate_nominal,200,ham_cyclic_pairs_qrc,1.525201895378747,0.16301472492388128,20,16.0,16.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gate_nominal,200,ham_cyclic_rich_context_qrc,1.3444511375068102,0.19761069941311765,20,61.0,61.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gate_nominal,200,local_untied_qrc,1.7264032557199642,0.14621480155832256,20,25.0,150.0,152.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gate_nominal,200,readout_shared_sym_qrc,1.5949277236371073,0.1344986290754923,20,25.0,25.0,152.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gate_nominal,400,global_random_rich_shared_qrc,1.7985757492655725,0.03813042712769146,20,61.0,61.0,276.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gate_nominal,400,ham_cyclic_onebody_qrc,1.7640268046075167,0.13122028443833472,20,4.0,4.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gate_nominal,400,ham_cyclic_pairs_qrc,1.5274648515095541,0.15926974882593717,20,16.0,16.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gate_nominal,400,ham_cyclic_rich_context_qrc,1.352430679435308,0.1963252183946627,20,61.0,61.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gate_nominal,400,local_untied_qrc,1.683655646474269,0.14352477088471594,20,25.0,150.0,152.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gate_nominal,400,readout_shared_sym_qrc,1.5940085224114688,0.13521685640627815,20,25.0,25.0,152.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gaussian64,100,global_random_rich_shared_qrc,1.8233619162330168,0.03999774403449542,20,61.0,61.0,276.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gaussian64,100,ham_cyclic_onebody_qrc,1.7629581328783832,0.13689680273852955,20,4.0,4.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gaussian64,100,ham_cyclic_pairs_qrc,1.5148148228300289,0.16799423511304573,20,16.0,16.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gaussian64,100,ham_cyclic_rich_context_qrc,1.3335826660240246,0.20778635372798096,20,61.0,61.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gaussian64,100,local_untied_qrc,1.7623509728759026,0.14572693356505204,20,25.0,150.0,152.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gaussian64,100,readout_shared_sym_qrc,1.5935270827316035,0.13589021464246084,20,25.0,25.0,152.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gaussian64,200,global_random_rich_shared_qrc,1.8169229143091201,0.03645415882033404,20,61.0,61.0,276.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gaussian64,200,ham_cyclic_onebody_qrc,1.7622717395323928,0.1377699723159399,20,4.0,4.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gaussian64,200,ham_cyclic_pairs_qrc,1.5106386476537597,0.16737462599643693,20,16.0,16.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gaussian64,200,ham_cyclic_rich_context_qrc,1.3159085008753324,0.20665953320633992,20,61.0,61.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gaussian64,200,local_untied_qrc,1.7262401682743564,0.14917364566257652,20,25.0,150.0,152.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gaussian64,200,readout_shared_sym_qrc,1.5849279685276298,0.13560832471708206,20,25.0,25.0,152.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gaussian64,400,global_random_rich_shared_qrc,1.7910281125265601,0.042241461161513505,20,61.0,61.0,276.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gaussian64,400,ham_cyclic_onebody_qrc,1.7616906099335394,0.1362425877838841,20,4.0,4.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gaussian64,400,ham_cyclic_pairs_qrc,1.5124590052632216,0.16320930262169717,20,16.0,16.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gaussian64,400,ham_cyclic_rich_context_qrc,1.323544040970536,0.20453889979088277,20,61.0,61.0,46.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gaussian64,400,local_untied_qrc,1.6790122198425876,0.14558601348045377,20,25.0,150.0,152.0
+CoupledMapLattice_K6,Coupled Map Lattice,6,gaussian64,400,readout_shared_sym_qrc,1.583821044844142,0.13761856616387463,20,25.0,25.0,152.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,exact,100,global_random_rich_shared_qrc,0.02173826910677825,0.00012893338375147726,20,61.0,61.0,368.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,exact,100,ham_cyclic_onebody_qrc,0.02158726273428464,0.00025021348770367996,20,4.0,4.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,exact,100,ham_cyclic_pairs_qrc,0.02155264461058929,0.0004290124512159668,20,16.0,16.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,exact,100,ham_cyclic_rich_context_qrc,0.02133601406460003,0.0007467535918890352,20,61.0,61.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,exact,100,local_untied_qrc,0.02819137567973922,0.0011218180468321143,20,25.0,200.0,152.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,exact,100,readout_shared_sym_qrc,0.021632619634582285,0.00034380209598180116,20,25.0,25.0,152.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,exact,200,global_random_rich_shared_qrc,0.02178604731196071,0.0002561101371066123,20,61.0,61.0,368.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,exact,200,ham_cyclic_onebody_qrc,0.021526115838125786,0.00031178757868084256,20,4.0,4.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,exact,200,ham_cyclic_pairs_qrc,0.02124958354419889,0.0004608128748839592,20,16.0,16.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,exact,200,ham_cyclic_rich_context_qrc,0.020696758670355926,0.0008929343041523458,20,61.0,61.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,exact,200,local_untied_qrc,0.0225846622488672,0.00013125819375095268,20,25.0,200.0,152.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,exact,200,readout_shared_sym_qrc,0.021398938254410613,0.000344663823596246,20,25.0,25.0,152.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,exact,400,global_random_rich_shared_qrc,0.021921169349600273,0.0007933831305546831,20,61.0,61.0,368.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,exact,400,ham_cyclic_onebody_qrc,0.021508819309615537,0.00035073779886757783,20,4.0,4.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,exact,400,ham_cyclic_pairs_qrc,0.021043733216650783,0.0005943564568280761,20,16.0,16.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,exact,400,ham_cyclic_rich_context_qrc,0.019937026385835426,0.00159563414959067,20,61.0,61.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,exact,400,local_untied_qrc,0.021887021062512314,0.00028611108313289155,20,25.0,200.0,152.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,exact,400,readout_shared_sym_qrc,0.021027520394560923,0.0005694303400980965,20,25.0,25.0,152.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gate_nominal,100,global_random_rich_shared_qrc,0.021824575362437214,0.0004763991278731784,20,61.0,61.0,368.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gate_nominal,100,ham_cyclic_onebody_qrc,0.021599986179800048,0.00020832704439245142,20,4.0,4.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gate_nominal,100,ham_cyclic_pairs_qrc,0.021588902756842398,0.00039599374462836957,20,16.0,16.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gate_nominal,100,ham_cyclic_rich_context_qrc,0.02130971074691588,0.0006518183587735251,20,61.0,61.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gate_nominal,100,local_untied_qrc,0.028141862954257184,0.0007858851064137583,20,25.0,200.0,152.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gate_nominal,100,readout_shared_sym_qrc,0.02168543275761297,0.00031546248709372085,20,25.0,25.0,152.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gate_nominal,200,global_random_rich_shared_qrc,0.021728234052663966,0.00017557924194240844,20,61.0,61.0,368.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gate_nominal,200,ham_cyclic_onebody_qrc,0.021577243984815326,0.00024444756232340123,20,4.0,4.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gate_nominal,200,ham_cyclic_pairs_qrc,0.021324169770437374,0.0003804426458189796,20,16.0,16.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gate_nominal,200,ham_cyclic_rich_context_qrc,0.020864672941883485,0.0007428899475645039,20,61.0,61.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gate_nominal,200,local_untied_qrc,0.02257447894807073,0.00010328186326677934,20,25.0,200.0,152.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gate_nominal,200,readout_shared_sym_qrc,0.02141346697662789,0.00028201259372282795,20,25.0,25.0,152.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gate_nominal,400,global_random_rich_shared_qrc,0.021832329101169185,0.0005099396730902658,20,61.0,61.0,368.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gate_nominal,400,ham_cyclic_onebody_qrc,0.021543825298129676,0.0002947168560708222,20,4.0,4.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gate_nominal,400,ham_cyclic_pairs_qrc,0.02112272958328391,0.0006184145388370635,20,16.0,16.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gate_nominal,400,ham_cyclic_rich_context_qrc,0.020427154760286993,0.0010712315942648348,20,61.0,61.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gate_nominal,400,local_untied_qrc,0.02186033604691128,0.000183176724937084,20,25.0,200.0,152.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gate_nominal,400,readout_shared_sym_qrc,0.021128803758247543,0.00047545639986756654,20,25.0,25.0,152.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gaussian64,100,global_random_rich_shared_qrc,0.021726154884894162,0.0001235363692191231,20,61.0,61.0,368.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gaussian64,100,ham_cyclic_onebody_qrc,0.02159134326929774,0.00023628398150387703,20,4.0,4.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gaussian64,100,ham_cyclic_pairs_qrc,0.021576955013494444,0.00040350900133498554,20,16.0,16.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gaussian64,100,ham_cyclic_rich_context_qrc,0.021357274947105254,0.000621023857219601,20,61.0,61.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gaussian64,100,local_untied_qrc,0.028035007677224315,0.0006544457445793474,20,25.0,200.0,152.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gaussian64,100,readout_shared_sym_qrc,0.021564650219755146,0.00016370744229234855,20,25.0,25.0,152.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gaussian64,200,global_random_rich_shared_qrc,0.02179473498776322,0.00027323961624658587,20,61.0,61.0,368.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gaussian64,200,ham_cyclic_onebody_qrc,0.021544953545706434,0.000267090125172314,20,4.0,4.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gaussian64,200,ham_cyclic_pairs_qrc,0.021265066464882264,0.00044597517022628016,20,16.0,16.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gaussian64,200,ham_cyclic_rich_context_qrc,0.020798051573277604,0.0007426533987472474,20,61.0,61.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gaussian64,200,local_untied_qrc,0.022593055303213604,0.0001365647984469721,20,25.0,200.0,152.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gaussian64,200,readout_shared_sym_qrc,0.021406097376799986,0.0003187544105897371,20,25.0,25.0,152.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gaussian64,400,global_random_rich_shared_qrc,0.0218911794202961,0.0006463368903101274,20,61.0,61.0,368.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gaussian64,400,ham_cyclic_onebody_qrc,0.021532668920828328,0.0003106630038028551,20,4.0,4.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gaussian64,400,ham_cyclic_pairs_qrc,0.02107346039828682,0.0006277732569498111,20,16.0,16.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gaussian64,400,ham_cyclic_rich_context_qrc,0.020220709157200298,0.0012234964986454163,20,61.0,61.0,46.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gaussian64,400,local_untied_qrc,0.021891152337720314,0.0002950453199966353,20,25.0,200.0,152.0
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,gaussian64,400,readout_shared_sym_qrc,0.0210963309550805,0.0004954118382172441,20,25.0,25.0,152.0
+Lorenz96_K6,Lorenz-96,6,exact,100,global_random_rich_shared_qrc,0.2800104585286659,0.003947512698403693,20,61.0,61.0,276.0
+Lorenz96_K6,Lorenz-96,6,exact,100,ham_cyclic_onebody_qrc,0.283165290927047,0.007334378895826136,20,4.0,4.0,46.0
+Lorenz96_K6,Lorenz-96,6,exact,100,ham_cyclic_pairs_qrc,0.2499884042043367,0.016909898900360175,20,16.0,16.0,46.0
+Lorenz96_K6,Lorenz-96,6,exact,100,ham_cyclic_rich_context_qrc,0.2221972248799109,0.022117603188227794,20,61.0,61.0,46.0
+Lorenz96_K6,Lorenz-96,6,exact,100,local_untied_qrc,0.28202114672771383,0.0045354689940432106,20,25.0,150.0,152.0
+Lorenz96_K6,Lorenz-96,6,exact,100,readout_shared_sym_qrc,0.26464945893192665,0.010252831831977057,20,25.0,25.0,152.0
+Lorenz96_K6,Lorenz-96,6,exact,200,global_random_rich_shared_qrc,0.2769292734962334,0.005215829780735691,20,61.0,61.0,276.0
+Lorenz96_K6,Lorenz-96,6,exact,200,ham_cyclic_onebody_qrc,0.2831595804528864,0.007343094784064598,20,4.0,4.0,46.0
+Lorenz96_K6,Lorenz-96,6,exact,200,ham_cyclic_pairs_qrc,0.2504350007829032,0.0167432767406282,20,16.0,16.0,46.0
+Lorenz96_K6,Lorenz-96,6,exact,200,ham_cyclic_rich_context_qrc,0.2210882596433513,0.02245925810393675,20,61.0,61.0,46.0
+Lorenz96_K6,Lorenz-96,6,exact,200,local_untied_qrc,0.2769642616474454,0.006671458933074203,20,25.0,150.0,152.0
+Lorenz96_K6,Lorenz-96,6,exact,200,readout_shared_sym_qrc,0.2645074604290406,0.00971378718237836,20,25.0,25.0,152.0
+Lorenz96_K6,Lorenz-96,6,exact,400,global_random_rich_shared_qrc,0.2749299904412468,0.005681064209073732,20,61.0,61.0,276.0
+Lorenz96_K6,Lorenz-96,6,exact,400,ham_cyclic_onebody_qrc,0.28346244875673204,0.007345244813309938,20,4.0,4.0,46.0
+Lorenz96_K6,Lorenz-96,6,exact,400,ham_cyclic_pairs_qrc,0.2513720360150183,0.016986629223888192,20,16.0,16.0,46.0
+Lorenz96_K6,Lorenz-96,6,exact,400,ham_cyclic_rich_context_qrc,0.22239096827972604,0.021929201484975975,20,61.0,61.0,46.0
+Lorenz96_K6,Lorenz-96,6,exact,400,local_untied_qrc,0.27236729363390755,0.007455067329596884,20,25.0,150.0,152.0
+Lorenz96_K6,Lorenz-96,6,exact,400,readout_shared_sym_qrc,0.265218126321032,0.009628829673913649,20,25.0,25.0,152.0
+Lorenz96_K6,Lorenz-96,6,gate_nominal,100,global_random_rich_shared_qrc,0.2818816500593055,0.0032108931355922772,20,61.0,61.0,276.0
+Lorenz96_K6,Lorenz-96,6,gate_nominal,100,ham_cyclic_onebody_qrc,0.283802346206726,0.006947037884662327,20,4.0,4.0,46.0
+Lorenz96_K6,Lorenz-96,6,gate_nominal,100,ham_cyclic_pairs_qrc,0.25575081771219327,0.01393340817101802,20,16.0,16.0,46.0
+Lorenz96_K6,Lorenz-96,6,gate_nominal,100,ham_cyclic_rich_context_qrc,0.23942238025321566,0.017442558974859863,20,61.0,61.0,46.0
+Lorenz96_K6,Lorenz-96,6,gate_nominal,100,local_untied_qrc,0.2828637738244267,0.004394296060837043,20,25.0,150.0,152.0
+Lorenz96_K6,Lorenz-96,6,gate_nominal,100,readout_shared_sym_qrc,0.2674367710545577,0.009228900375185598,20,25.0,25.0,152.0
+Lorenz96_K6,Lorenz-96,6,gate_nominal,200,global_random_rich_shared_qrc,0.2797581466240224,0.004237751131271849,20,61.0,61.0,276.0
+Lorenz96_K6,Lorenz-96,6,gate_nominal,200,ham_cyclic_onebody_qrc,0.28380251081282265,0.0069362768004726195,20,4.0,4.0,46.0
+Lorenz96_K6,Lorenz-96,6,gate_nominal,200,ham_cyclic_pairs_qrc,0.2558520065058921,0.013926495115770684,20,16.0,16.0,46.0
+Lorenz96_K6,Lorenz-96,6,gate_nominal,200,ham_cyclic_rich_context_qrc,0.2375150794640469,0.017079134228962588,20,61.0,61.0,46.0
+Lorenz96_K6,Lorenz-96,6,gate_nominal,200,local_untied_qrc,0.2782941532326914,0.006248816764573571,20,25.0,150.0,152.0
+Lorenz96_K6,Lorenz-96,6,gate_nominal,200,readout_shared_sym_qrc,0.2673048294593787,0.0090886559582411,20,25.0,25.0,152.0
+Lorenz96_K6,Lorenz-96,6,gate_nominal,400,global_random_rich_shared_qrc,0.27817814271092595,0.004100635842786121,20,61.0,61.0,276.0
+Lorenz96_K6,Lorenz-96,6,gate_nominal,400,ham_cyclic_onebody_qrc,0.2838601269919968,0.0069258123649714246,20,4.0,4.0,46.0
+Lorenz96_K6,Lorenz-96,6,gate_nominal,400,ham_cyclic_pairs_qrc,0.2561114743319518,0.01406497563826549,20,16.0,16.0,46.0
+Lorenz96_K6,Lorenz-96,6,gate_nominal,400,ham_cyclic_rich_context_qrc,0.2377883328221419,0.016758647953058262,20,61.0,61.0,46.0
+Lorenz96_K6,Lorenz-96,6,gate_nominal,400,local_untied_qrc,0.2746150210861865,0.006760730739252904,20,25.0,150.0,152.0
+Lorenz96_K6,Lorenz-96,6,gate_nominal,400,readout_shared_sym_qrc,0.2677851883986605,0.008950324848314355,20,25.0,25.0,152.0
+Lorenz96_K6,Lorenz-96,6,gaussian64,100,global_random_rich_shared_qrc,0.28150230335148435,0.003926672561463805,20,61.0,61.0,276.0
+Lorenz96_K6,Lorenz-96,6,gaussian64,100,ham_cyclic_onebody_qrc,0.28367796104871235,0.00688242996927319,20,4.0,4.0,46.0
+Lorenz96_K6,Lorenz-96,6,gaussian64,100,ham_cyclic_pairs_qrc,0.2536137744991537,0.015138975543060896,20,16.0,16.0,46.0
+Lorenz96_K6,Lorenz-96,6,gaussian64,100,ham_cyclic_rich_context_qrc,0.23620380266258537,0.017561711608743084,20,61.0,61.0,46.0
+Lorenz96_K6,Lorenz-96,6,gaussian64,100,local_untied_qrc,0.2826434609990351,0.003960295260159164,20,25.0,150.0,152.0
+Lorenz96_K6,Lorenz-96,6,gaussian64,100,readout_shared_sym_qrc,0.26725078514388934,0.0092334986498644,20,25.0,25.0,152.0
+Lorenz96_K6,Lorenz-96,6,gaussian64,200,global_random_rich_shared_qrc,0.27851255456061474,0.004604061895561518,20,61.0,61.0,276.0
+Lorenz96_K6,Lorenz-96,6,gaussian64,200,ham_cyclic_onebody_qrc,0.28366383491711566,0.0068893375891767895,20,4.0,4.0,46.0
+Lorenz96_K6,Lorenz-96,6,gaussian64,200,ham_cyclic_pairs_qrc,0.2537766949532602,0.014932123231683145,20,16.0,16.0,46.0
+Lorenz96_K6,Lorenz-96,6,gaussian64,200,ham_cyclic_rich_context_qrc,0.23495892176879782,0.017356898182568418,20,61.0,61.0,46.0
+Lorenz96_K6,Lorenz-96,6,gaussian64,200,local_untied_qrc,0.27770250747748004,0.005936511997728796,20,25.0,150.0,152.0
+Lorenz96_K6,Lorenz-96,6,gaussian64,200,readout_shared_sym_qrc,0.26663813505991957,0.009043837557494286,20,25.0,25.0,152.0
+Lorenz96_K6,Lorenz-96,6,gaussian64,400,global_random_rich_shared_qrc,0.27709279739136194,0.004635651257362383,20,61.0,61.0,276.0
+Lorenz96_K6,Lorenz-96,6,gaussian64,400,ham_cyclic_onebody_qrc,0.2839105791546877,0.00691033454388157,20,4.0,4.0,46.0
+Lorenz96_K6,Lorenz-96,6,gaussian64,400,ham_cyclic_pairs_qrc,0.2545220072360409,0.01516065168719338,20,16.0,16.0,46.0
+Lorenz96_K6,Lorenz-96,6,gaussian64,400,ham_cyclic_rich_context_qrc,0.23530745066267214,0.017355260331439738,20,61.0,61.0,46.0
+Lorenz96_K6,Lorenz-96,6,gaussian64,400,local_untied_qrc,0.2738327456575967,0.006804535131141889,20,25.0,150.0,152.0
+Lorenz96_K6,Lorenz-96,6,gaussian64,400,readout_shared_sym_qrc,0.2671803116862076,0.00916195098763239,20,25.0,25.0,152.0
+Lorenz96_K8,Lorenz-96,8,exact,100,global_random_rich_shared_qrc,0.26140198149848004,0.0008839542543531736,20,61.0,61.0,368.0
+Lorenz96_K8,Lorenz-96,8,exact,100,ham_cyclic_onebody_qrc,0.26089612225158026,0.002122774986831934,20,4.0,4.0,46.0
+Lorenz96_K8,Lorenz-96,8,exact,100,ham_cyclic_pairs_qrc,0.2540421407971393,0.009658153110634516,20,16.0,16.0,46.0
+Lorenz96_K8,Lorenz-96,8,exact,100,ham_cyclic_rich_context_qrc,0.2532669854089689,0.011542003815924731,20,61.0,61.0,46.0
+Lorenz96_K8,Lorenz-96,8,exact,100,local_untied_qrc,0.2601010202944448,0.004486272938403132,20,25.0,200.0,152.0
+Lorenz96_K8,Lorenz-96,8,exact,100,readout_shared_sym_qrc,0.26126766515671573,0.0037123266795318567,20,25.0,25.0,152.0
+Lorenz96_K8,Lorenz-96,8,exact,200,global_random_rich_shared_qrc,0.2608947363067517,0.0019586596597154365,20,61.0,61.0,368.0
+Lorenz96_K8,Lorenz-96,8,exact,200,ham_cyclic_onebody_qrc,0.2602736601268891,0.0028983086077026218,20,4.0,4.0,46.0
+Lorenz96_K8,Lorenz-96,8,exact,200,ham_cyclic_pairs_qrc,0.25280831597534886,0.010199965743920262,20,16.0,16.0,46.0
+Lorenz96_K8,Lorenz-96,8,exact,200,ham_cyclic_rich_context_qrc,0.25317240960202797,0.011152417253153551,20,61.0,61.0,46.0
+Lorenz96_K8,Lorenz-96,8,exact,200,local_untied_qrc,0.2591960082850563,0.004550314823056546,20,25.0,200.0,152.0
+Lorenz96_K8,Lorenz-96,8,exact,200,readout_shared_sym_qrc,0.2581809494192407,0.004905693904917058,20,25.0,25.0,152.0
+Lorenz96_K8,Lorenz-96,8,exact,400,global_random_rich_shared_qrc,0.25988180062009325,0.001881357231784791,20,61.0,61.0,368.0
+Lorenz96_K8,Lorenz-96,8,exact,400,ham_cyclic_onebody_qrc,0.2596856924949932,0.0029572383868392213,20,4.0,4.0,46.0
+Lorenz96_K8,Lorenz-96,8,exact,400,ham_cyclic_pairs_qrc,0.24630118187179578,0.01250650756881027,20,16.0,16.0,46.0
+Lorenz96_K8,Lorenz-96,8,exact,400,ham_cyclic_rich_context_qrc,0.23869954919822498,0.018615879003082005,20,61.0,61.0,46.0
+Lorenz96_K8,Lorenz-96,8,exact,400,local_untied_qrc,0.25582849165504756,0.005449794849102524,20,25.0,200.0,152.0
+Lorenz96_K8,Lorenz-96,8,exact,400,readout_shared_sym_qrc,0.2557410940467323,0.006443187655225229,20,25.0,25.0,152.0
+Lorenz96_K8,Lorenz-96,8,gate_nominal,100,global_random_rich_shared_qrc,0.26157261520539976,0.0005973355567006479,20,61.0,61.0,368.0
+Lorenz96_K8,Lorenz-96,8,gate_nominal,100,ham_cyclic_onebody_qrc,0.261202537013437,0.0020617969248707467,20,4.0,4.0,46.0
+Lorenz96_K8,Lorenz-96,8,gate_nominal,100,ham_cyclic_pairs_qrc,0.25432733385404743,0.009429939430594047,20,16.0,16.0,46.0
+Lorenz96_K8,Lorenz-96,8,gate_nominal,100,ham_cyclic_rich_context_qrc,0.2553531807054485,0.009698760144979453,20,61.0,61.0,46.0
+Lorenz96_K8,Lorenz-96,8,gate_nominal,100,local_untied_qrc,0.2602706072359165,0.003988957365717166,20,25.0,200.0,152.0
+Lorenz96_K8,Lorenz-96,8,gate_nominal,100,readout_shared_sym_qrc,0.2609704981586977,0.0032717230439628805,20,25.0,25.0,152.0
+Lorenz96_K8,Lorenz-96,8,gate_nominal,200,global_random_rich_shared_qrc,0.2609775501788685,0.0010680256732856232,20,61.0,61.0,368.0
+Lorenz96_K8,Lorenz-96,8,gate_nominal,200,ham_cyclic_onebody_qrc,0.2608766797673239,0.0019742684576628837,20,4.0,4.0,46.0
+Lorenz96_K8,Lorenz-96,8,gate_nominal,200,ham_cyclic_pairs_qrc,0.2544429037455111,0.009171913491555488,20,16.0,16.0,46.0
+Lorenz96_K8,Lorenz-96,8,gate_nominal,200,ham_cyclic_rich_context_qrc,0.2546408026629715,0.010716476848788068,20,61.0,61.0,46.0
+Lorenz96_K8,Lorenz-96,8,gate_nominal,200,local_untied_qrc,0.259116750005841,0.004283688518490669,20,25.0,200.0,152.0
+Lorenz96_K8,Lorenz-96,8,gate_nominal,200,readout_shared_sym_qrc,0.2594990734581174,0.004838459020905097,20,25.0,25.0,152.0
+Lorenz96_K8,Lorenz-96,8,gate_nominal,400,global_random_rich_shared_qrc,0.26049322741441816,0.0016740138519393331,20,61.0,61.0,368.0
+Lorenz96_K8,Lorenz-96,8,gate_nominal,400,ham_cyclic_onebody_qrc,0.26000804677418815,0.0027943738875145243,20,4.0,4.0,46.0
+Lorenz96_K8,Lorenz-96,8,gate_nominal,400,ham_cyclic_pairs_qrc,0.24832035197677355,0.011426083125592524,20,16.0,16.0,46.0
+Lorenz96_K8,Lorenz-96,8,gate_nominal,400,ham_cyclic_rich_context_qrc,0.2439727014140017,0.013533747792362338,20,61.0,61.0,46.0
+Lorenz96_K8,Lorenz-96,8,gate_nominal,400,local_untied_qrc,0.2562756451415339,0.004963397618956752,20,25.0,200.0,152.0
+Lorenz96_K8,Lorenz-96,8,gate_nominal,400,readout_shared_sym_qrc,0.2564837854720584,0.006111536276773182,20,25.0,25.0,152.0
+Lorenz96_K8,Lorenz-96,8,gaussian64,100,global_random_rich_shared_qrc,0.2611640371538118,0.000957058989713673,20,61.0,61.0,368.0
+Lorenz96_K8,Lorenz-96,8,gaussian64,100,ham_cyclic_onebody_qrc,0.26113973458167894,0.0019421502658988482,20,4.0,4.0,46.0
+Lorenz96_K8,Lorenz-96,8,gaussian64,100,ham_cyclic_pairs_qrc,0.2543497018888482,0.00920577782759683,20,16.0,16.0,46.0
+Lorenz96_K8,Lorenz-96,8,gaussian64,100,ham_cyclic_rich_context_qrc,0.25492999924741333,0.010089192332317719,20,61.0,61.0,46.0
+Lorenz96_K8,Lorenz-96,8,gaussian64,100,local_untied_qrc,0.26029701129822735,0.00413177468790551,20,25.0,200.0,152.0
+Lorenz96_K8,Lorenz-96,8,gaussian64,100,readout_shared_sym_qrc,0.2607238243478037,0.004078224821752033,20,25.0,25.0,152.0
+Lorenz96_K8,Lorenz-96,8,gaussian64,200,global_random_rich_shared_qrc,0.2607798993017865,0.0014056960391423548,20,61.0,61.0,368.0
+Lorenz96_K8,Lorenz-96,8,gaussian64,200,ham_cyclic_onebody_qrc,0.2605017091089513,0.0026910310640377295,20,4.0,4.0,46.0
+Lorenz96_K8,Lorenz-96,8,gaussian64,200,ham_cyclic_pairs_qrc,0.2531150312422432,0.010054271462931993,20,16.0,16.0,46.0
+Lorenz96_K8,Lorenz-96,8,gaussian64,200,ham_cyclic_rich_context_qrc,0.2534829390313966,0.010983104942506825,20,61.0,61.0,46.0
+Lorenz96_K8,Lorenz-96,8,gaussian64,200,local_untied_qrc,0.2596956054317775,0.004458646376580653,20,25.0,200.0,152.0
+Lorenz96_K8,Lorenz-96,8,gaussian64,200,readout_shared_sym_qrc,0.259217187447988,0.005803069699960593,20,25.0,25.0,152.0
+Lorenz96_K8,Lorenz-96,8,gaussian64,400,global_random_rich_shared_qrc,0.26018227702982266,0.0016794146352327231,20,61.0,61.0,368.0
+Lorenz96_K8,Lorenz-96,8,gaussian64,400,ham_cyclic_onebody_qrc,0.2598952648345514,0.0027292802259525676,20,4.0,4.0,46.0
+Lorenz96_K8,Lorenz-96,8,gaussian64,400,ham_cyclic_pairs_qrc,0.24779937109251074,0.011912781416557154,20,16.0,16.0,46.0
+Lorenz96_K8,Lorenz-96,8,gaussian64,400,ham_cyclic_rich_context_qrc,0.2426597048292251,0.014542550351164519,20,61.0,61.0,46.0
+Lorenz96_K8,Lorenz-96,8,gaussian64,400,local_untied_qrc,0.25649730828009587,0.005413660974617507,20,25.0,200.0,152.0
+Lorenz96_K8,Lorenz-96,8,gaussian64,400,readout_shared_sym_qrc,0.25582810788796123,0.0058076874618331635,20,25.0,25.0,152.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,exact,100,global_random_rich_shared_qrc,0.10105691381721879,0.011536439129535522,20,61.0,61.0,368.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,exact,100,ham_cyclic_onebody_qrc,0.15221251700381744,0.001441916646841123,20,4.0,4.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,exact,100,ham_cyclic_pairs_qrc,0.149093360730577,0.003738784314630031,20,16.0,16.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,exact,100,ham_cyclic_rich_context_qrc,0.1189676138345894,0.013809290974843014,20,61.0,61.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,exact,100,local_untied_qrc,0.07274935427778405,0.007946610091958,20,25.0,200.0,152.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,exact,100,readout_shared_sym_qrc,0.1347740707448216,0.0062093037814934535,20,25.0,25.0,152.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,exact,200,global_random_rich_shared_qrc,0.0994770035404248,0.011508646145316907,20,61.0,61.0,368.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,exact,200,ham_cyclic_onebody_qrc,0.15214679555312888,0.0014009993992241177,20,4.0,4.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,exact,200,ham_cyclic_pairs_qrc,0.14861043757003553,0.0037730570515386672,20,16.0,16.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,exact,200,ham_cyclic_rich_context_qrc,0.11445571158748713,0.015405501413622088,20,61.0,61.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,exact,200,local_untied_qrc,0.06469608911020082,0.008310507115319495,20,25.0,200.0,152.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,exact,200,readout_shared_sym_qrc,0.13388918403280334,0.006194473234360434,20,25.0,25.0,152.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,exact,400,global_random_rich_shared_qrc,0.09723756287561719,0.01129621870213842,20,61.0,61.0,368.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,exact,400,ham_cyclic_onebody_qrc,0.15205451335704692,0.0014179743089473666,20,4.0,4.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,exact,400,ham_cyclic_pairs_qrc,0.14831303653247788,0.0038339016023595323,20,16.0,16.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,exact,400,ham_cyclic_rich_context_qrc,0.11192301546969288,0.015233187822748184,20,61.0,61.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,exact,400,local_untied_qrc,0.060055383723127596,0.008085259253274076,20,25.0,200.0,152.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,exact,400,readout_shared_sym_qrc,0.1328444605995455,0.006269615292037859,20,25.0,25.0,152.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gate_nominal,100,global_random_rich_shared_qrc,0.1281184582481717,0.007418992014011125,20,61.0,61.0,368.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gate_nominal,100,ham_cyclic_onebody_qrc,0.15240074998493117,0.0013031543925148225,20,4.0,4.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gate_nominal,100,ham_cyclic_pairs_qrc,0.15083016742940455,0.002327858462690315,20,16.0,16.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gate_nominal,100,ham_cyclic_rich_context_qrc,0.14136290793432238,0.008030662829747964,20,61.0,61.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gate_nominal,100,local_untied_qrc,0.09431138331850374,0.007245161064871462,20,25.0,200.0,152.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gate_nominal,100,readout_shared_sym_qrc,0.13991976406658518,0.005141423387240872,20,25.0,25.0,152.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gate_nominal,200,global_random_rich_shared_qrc,0.12736467107357102,0.0077192524953813785,20,61.0,61.0,368.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gate_nominal,200,ham_cyclic_onebody_qrc,0.1523431468458823,0.001279900051184178,20,4.0,4.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gate_nominal,200,ham_cyclic_pairs_qrc,0.1504304806207394,0.0024072709993218184,20,16.0,16.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gate_nominal,200,ham_cyclic_rich_context_qrc,0.14024561021998455,0.008227383899906088,20,61.0,61.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gate_nominal,200,local_untied_qrc,0.08911187862299733,0.006935631635748966,20,25.0,200.0,152.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gate_nominal,200,readout_shared_sym_qrc,0.13903805889368653,0.004856472470192883,20,25.0,25.0,152.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gate_nominal,400,global_random_rich_shared_qrc,0.12607407978651292,0.007817973311267042,20,61.0,61.0,368.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gate_nominal,400,ham_cyclic_onebody_qrc,0.15225729402857568,0.0012957258567002966,20,4.0,4.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gate_nominal,400,ham_cyclic_pairs_qrc,0.1502850782538984,0.0024215870279109043,20,16.0,16.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gate_nominal,400,ham_cyclic_rich_context_qrc,0.13875203368342498,0.008247331654757158,20,61.0,61.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gate_nominal,400,local_untied_qrc,0.08540413727035616,0.006727004471623809,20,25.0,200.0,152.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gate_nominal,400,readout_shared_sym_qrc,0.13825239189984248,0.004855498783446006,20,25.0,25.0,152.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gaussian64,100,global_random_rich_shared_qrc,0.12406605385738241,0.007781988800641022,20,61.0,61.0,368.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gaussian64,100,ham_cyclic_onebody_qrc,0.15234022382843068,0.0013239564991191883,20,4.0,4.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gaussian64,100,ham_cyclic_pairs_qrc,0.15041660662181516,0.002589390528714217,20,16.0,16.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gaussian64,100,ham_cyclic_rich_context_qrc,0.1392384981645567,0.008671013024268556,20,61.0,61.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gaussian64,100,local_untied_qrc,0.09094031638590659,0.007527238273375884,20,25.0,200.0,152.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gaussian64,100,readout_shared_sym_qrc,0.13885073728124325,0.005219430717832344,20,25.0,25.0,152.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gaussian64,200,global_random_rich_shared_qrc,0.12352571915638703,0.007846578040726734,20,61.0,61.0,368.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gaussian64,200,ham_cyclic_onebody_qrc,0.15228509009261126,0.001310372746190738,20,4.0,4.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gaussian64,200,ham_cyclic_pairs_qrc,0.15008295456982085,0.0027172752934173624,20,16.0,16.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gaussian64,200,ham_cyclic_rich_context_qrc,0.13744103773843555,0.00896584522637911,20,61.0,61.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gaussian64,200,local_untied_qrc,0.08513824918153604,0.0071107262512341875,20,25.0,200.0,152.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gaussian64,200,readout_shared_sym_qrc,0.13823492653257863,0.005201081225639799,20,25.0,25.0,152.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gaussian64,400,global_random_rich_shared_qrc,0.12219151949198317,0.007964748173957216,20,61.0,61.0,368.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gaussian64,400,ham_cyclic_onebody_qrc,0.1522133806087345,0.001340441754062786,20,4.0,4.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gaussian64,400,ham_cyclic_pairs_qrc,0.14983054599788265,0.0027011183742295256,20,16.0,16.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gaussian64,400,ham_cyclic_rich_context_qrc,0.13597088681484684,0.009178164086755865,20,61.0,61.0,46.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gaussian64,400,local_untied_qrc,0.08149954644807358,0.0065667171539065235,20,25.0,200.0,152.0
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,gaussian64,400,readout_shared_sym_qrc,0.13746515036761245,0.005255596740109269,20,25.0,25.0,152.0

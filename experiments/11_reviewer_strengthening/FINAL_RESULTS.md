@@ -136,6 +136,45 @@ Files:
 - `results_cross_dataset_20seeds/cross_dataset_20seed_symmetry_isolation_table.csv`
 - `results_cross_dataset_20seeds/cross_dataset_20seed_symmetry_isolation_long.csv`
 
+## Cross-task Hamiltonian/Observable ladder
+
+The final H/O ladder rerun uses the same 20 paired seeds, train sizes
+`100,200,400`, and exact/Gaussian/gate-level noise conditions for every
+cross-dataset task. It adds `ham_cyclic_onebody_qrc`,
+`ham_cyclic_pairs_qrc`, and `global_random_rich_shared_qrc` to the final
+cross-dataset trials. This tests whether the HamRich gain over readout sharing
+is supported by the expected observable ladder and by a random-global control
+with matched rich feature/readout count.
+
+| Dataset | K | Seeds | Shared vs Local | Ham one-body vs Shared | Ham pairs vs Shared | HamRich vs Shared | Random-rich vs Shared | HamRich vs Local |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Lorenz-96 | 6 | 20 | +4.14% (9/9) | -6.59% (0/9) | +4.70% (9/9) | +12.87% (9/9) | -4.75% (0/9) | +16.52% (9/9) |
+| Lorenz-96 | 8 | 20 | -0.03% (4/9) | -0.76% (1/9) | +2.63% (9/9) | +3.30% (9/9) | -0.88% (0/9) | +3.28% (9/9) |
+| Coupled Map Lattice | 6 | 20 | +7.74% (9/9) | -11.94% (0/9) | +4.42% (9/9) | +17.03% (9/9) | -15.33% (0/9) | +23.45% (9/9) |
+| Advection | 6 | 20 | +6.65% (4/9) | -59.19% (0/9) | -15.31% (0/9) | +41.10% (9/9) | -44.76% (0/9) | +45.37% (9/9) |
+| Burgers | 6 | 20 | +87.25% (9/9) | -2.25% (3/9) | +0.51% (7/9) | -10.86% (1/9) | -21.40% (0/9) | +86.95% (9/9) |
+| Kuramoto-Sivashinsky | 8 | 20 | +10.62% (9/9) | -0.90% (2/9) | +0.26% (6/9) | +2.78% (9/9) | -2.07% (0/9) | +13.23% (9/9) |
+| Mackey-Glass wrong cyclic | 8 | 20 | -74.98% (0/9) | -11.31% (0/9) | -9.50% (0/9) | +4.48% (5/9) | +14.89% (9/9) | -65.90% (0/9) |
+
+Interpretation:
+
+- The H/O ladder supports the mechanism on Lorenz-96, coupled map lattice,
+  advection, and Kuramoto-Sivashinsky: one-body Hamiltonian features are weak,
+  richer orbit measurements improve the model, and random-rich shared controls
+  do not explain the HamRich gains.
+- Burgers is a readout/data-pooling result, not a HamRich support point.
+- Mackey-Glass remains the wrong-symmetry control: random-rich can beat the bad
+  shared cyclic baseline, but the symmetry stack loses strongly against
+  `local_untied_qrc`.
+
+Files:
+
+- `results_cross_task_ho_ablation_20seeds/README_cross_task_ho_ablation.md`
+- `results_cross_task_ho_ablation_20seeds/cross_task_ho_ladder_summary.csv`
+- `results_cross_task_ho_ablation_20seeds/cross_task_ho_ladder_wide.csv`
+- `results_cross_task_ho_ablation_20seeds/cross_task_ho_ladder_detail.csv`
+- `results_cross_task_ho_ablation_20seeds/cross_task_ho_trials.csv`
+
 ## Reproducibility commands
 
 Smoke test:
@@ -171,6 +210,19 @@ Regenerate symmetry isolation tables from the saved cross-dataset trials:
 ```bash
 python3 experiments/11_reviewer_strengthening/symmetry_isolation_tables.py \
   --out_dir experiments/11_reviewer_strengthening/results_cross_dataset_20seeds
+```
+
+Final cross-task H/O ladder:
+
+```bash
+python3 experiments/11_reviewer_strengthening/cross_task_ho_ablation_experiments.py \
+  --out_dir experiments/11_reviewer_strengthening/results_cross_task_ho_ablation_20seeds \
+  --n_seeds 20 \
+  --train_sizes 100 200 400 \
+  --n_val 220 \
+  --n_test 420 \
+  --noise_conditions exact gaussian64 gate_nominal \
+  --reuse_base_trials
 ```
 
 Checks:

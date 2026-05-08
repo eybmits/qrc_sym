@@ -67,6 +67,19 @@ python3 experiments/11_reviewer_strengthening/symmetry_isolation_tables.py \
   --out_dir experiments/11_reviewer_strengthening/results_cross_dataset_20seeds
 ```
 
+Cross-task Hamiltonian/Observable ladder with 20 seeds for every dataset:
+
+```bash
+python3 experiments/11_reviewer_strengthening/cross_task_ho_ablation_experiments.py \
+  --out_dir experiments/11_reviewer_strengthening/results_cross_task_ho_ablation_20seeds \
+  --n_seeds 20 \
+  --train_sizes 100 200 400 \
+  --n_val 220 \
+  --n_test 420 \
+  --noise_conditions exact gaussian64 gate_nominal \
+  --reuse_base_trials
+```
+
 Full paper-grade run:
 
 ```bash
@@ -104,6 +117,14 @@ Hamiltonian feature map is still statevector-based.
 - `cross_dataset_20seed_symmetry_isolation_table.csv`
 - `cross_dataset_20seed_symmetry_isolation_long.csv`
 - `README_symmetry_isolation.md`
+- `cross_task_ho_trials.csv`
+- `cross_task_ho_summary.csv`
+- `cross_task_ho_paired_vs_shared.csv`
+- `cross_task_ho_paired_vs_local.csv`
+- `cross_task_ho_ladder_summary.csv`
+- `cross_task_ho_ladder_wide.csv`
+- `cross_task_ho_ladder_detail.csv`
+- `README_cross_task_ho_ablation.md`
 
 ## Saved result directories
 
@@ -111,5 +132,8 @@ Hamiltonian feature map is still statevector-based.
   seeds for K=8/K=10/K=12. Use this for the current manuscript claim.
 - `results_cross_dataset_20seeds/`: final cross-dataset rerun with 20 paired
   seeds per dataset and the same exact/Gaussian/gate noise conditions.
+- `results_cross_task_ho_ablation_20seeds/`: final cross-task
+  Hamiltonian/Observable ladder, adding one-body, pairs, HamRich, and
+  random-rich shared controls to every task under the matched 20-seed protocol.
 - `results_journal_scaling/`: earlier 10/10/4-seed scaling snapshot retained
   for reproducibility.
