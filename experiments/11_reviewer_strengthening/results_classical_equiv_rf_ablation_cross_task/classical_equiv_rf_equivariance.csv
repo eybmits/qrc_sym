@@ -1,0 +1,85 @@
+dataset_key,dataset,K,family,scale,rep,feature_dim,equivariance_error
+Lorenz96_K6,Lorenz-96,6,tanh,0.5,0,61,3.935881349787636e-17
+Lorenz96_K6,Lorenz-96,6,tanh,1.0,0,61,3.012064796623382e-17
+Lorenz96_K6,Lorenz-96,6,tanh,2.0,0,61,3.047961081321219e-17
+Lorenz96_K6,Lorenz-96,6,tanh,4.0,0,61,2.157821316821951e-17
+Lorenz96_K6,Lorenz-96,6,rff,0.5,0,61,3.3729827801411724e-17
+Lorenz96_K6,Lorenz-96,6,rff,1.0,0,61,2.9813777132830647e-17
+Lorenz96_K6,Lorenz-96,6,rff,2.0,0,61,2.2463976331369e-17
+Lorenz96_K6,Lorenz-96,6,rff,4.0,0,61,2.455891985823706e-17
+Lorenz96_K6,Lorenz-96,6,poly,0.5,0,61,3.787400983141098e-17
+Lorenz96_K6,Lorenz-96,6,poly,1.0,0,61,2.905077041573935e-17
+Lorenz96_K6,Lorenz-96,6,poly,2.0,0,61,2.781389918600186e-17
+Lorenz96_K6,Lorenz-96,6,poly,4.0,0,61,2.3277753125941164e-17
+Lorenz96_K8,Lorenz-96,8,tanh,0.5,0,61,3.6189128908259893e-17
+Lorenz96_K8,Lorenz-96,8,tanh,1.0,0,61,2.936044013278832e-17
+Lorenz96_K8,Lorenz-96,8,tanh,2.0,0,61,2.4862452448380903e-17
+Lorenz96_K8,Lorenz-96,8,tanh,4.0,0,61,1.8847443226625082e-17
+Lorenz96_K8,Lorenz-96,8,rff,0.5,0,61,3.655826121131747e-17
+Lorenz96_K8,Lorenz-96,8,rff,1.0,0,61,2.4913522820357524e-17
+Lorenz96_K8,Lorenz-96,8,rff,2.0,0,61,2.4504924908641e-17
+Lorenz96_K8,Lorenz-96,8,rff,4.0,0,61,2.3028268586042304e-17
+Lorenz96_K8,Lorenz-96,8,poly,0.5,0,61,3.103963002626727e-17
+Lorenz96_K8,Lorenz-96,8,poly,1.0,0,61,2.912417910086296e-17
+Lorenz96_K8,Lorenz-96,8,poly,2.0,0,61,2.697804926115828e-17
+Lorenz96_K8,Lorenz-96,8,poly,4.0,0,61,2.3178909638167675e-17
+CoupledMapLattice_K6,Coupled Map Lattice,6,tanh,0.5,0,61,4.098638194308331e-17
+CoupledMapLattice_K6,Coupled Map Lattice,6,tanh,1.0,0,61,3.8044827093463285e-17
+CoupledMapLattice_K6,Coupled Map Lattice,6,tanh,2.0,0,61,3.767098204670802e-17
+CoupledMapLattice_K6,Coupled Map Lattice,6,tanh,4.0,0,61,2.752359679955029e-17
+CoupledMapLattice_K6,Coupled Map Lattice,6,rff,0.5,0,61,4.067475999656732e-17
+CoupledMapLattice_K6,Coupled Map Lattice,6,rff,1.0,0,61,3.2291927003352206e-17
+CoupledMapLattice_K6,Coupled Map Lattice,6,rff,2.0,0,61,2.4433687462608775e-17
+CoupledMapLattice_K6,Coupled Map Lattice,6,rff,4.0,0,61,2.555499029006154e-17
+CoupledMapLattice_K6,Coupled Map Lattice,6,poly,0.5,0,61,3.86755056755738e-17
+CoupledMapLattice_K6,Coupled Map Lattice,6,poly,1.0,0,61,3.58439823648896e-17
+CoupledMapLattice_K6,Coupled Map Lattice,6,poly,2.0,0,61,2.981944143541905e-17
+CoupledMapLattice_K6,Coupled Map Lattice,6,poly,4.0,0,61,2.799286249771091e-17
+Advection_K6,Advection,6,tanh,0.5,0,61,4.232934575257293e-17
+Advection_K6,Advection,6,tanh,1.0,0,61,3.166594010957083e-17
+Advection_K6,Advection,6,tanh,2.0,0,61,2.5634091482769027e-17
+Advection_K6,Advection,6,tanh,4.0,0,61,1.9911050388389998e-17
+Advection_K6,Advection,6,rff,0.5,0,61,3.69189591126005e-17
+Advection_K6,Advection,6,rff,1.0,0,61,2.6320387985277233e-17
+Advection_K6,Advection,6,rff,2.0,0,61,2.58745001193685e-17
+Advection_K6,Advection,6,rff,4.0,0,61,2.4587357994687753e-17
+Advection_K6,Advection,6,poly,0.5,0,61,3.7652041469896415e-17
+Advection_K6,Advection,6,poly,1.0,0,61,2.853181899602721e-17
+Advection_K6,Advection,6,poly,2.0,0,61,2.7613488156652102e-17
+Advection_K6,Advection,6,poly,4.0,0,61,2.3103849940890716e-17
+Burgers_K6,Burgers,6,tanh,0.5,0,61,3.409908882786691e-17
+Burgers_K6,Burgers,6,tanh,1.0,0,61,2.6895129334143962e-17
+Burgers_K6,Burgers,6,tanh,2.0,0,61,2.2252142450014026e-17
+Burgers_K6,Burgers,6,tanh,4.0,0,61,1.947333628098848e-17
+Burgers_K6,Burgers,6,rff,0.5,0,61,3.3895695572321845e-17
+Burgers_K6,Burgers,6,rff,1.0,0,61,2.621890782388757e-17
+Burgers_K6,Burgers,6,rff,2.0,0,61,2.5803914766108207e-17
+Burgers_K6,Burgers,6,rff,4.0,0,61,2.6450044798269144e-17
+Burgers_K6,Burgers,6,poly,0.5,0,61,3.51196693672923e-17
+Burgers_K6,Burgers,6,poly,1.0,0,61,2.985699369988348e-17
+Burgers_K6,Burgers,6,poly,2.0,0,61,2.5370009162861147e-17
+Burgers_K6,Burgers,6,poly,4.0,0,61,2.238244942364342e-17
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,tanh,0.5,0,61,3.546929983052811e-17
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,tanh,1.0,0,61,2.5824331103545732e-17
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,tanh,2.0,0,61,2.241426650489012e-17
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,tanh,4.0,0,61,1.6671931400678487e-17
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,rff,0.5,0,61,2.9839772135129706e-17
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,rff,1.0,0,61,2.7826202064305214e-17
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,rff,2.0,0,61,2.3834761272099645e-17
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,rff,4.0,0,61,2.6505839121403722e-17
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,poly,0.5,0,61,3.304063556832842e-17
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,poly,1.0,0,61,2.762737271640535e-17
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,poly,2.0,0,61,2.923933481649242e-17
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,poly,4.0,0,61,2.6060821180773636e-17
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,tanh,0.5,0,61,3.996465784918872e-17
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,tanh,1.0,0,61,3.6166840275052224e-17
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,tanh,2.0,0,61,3.5046821019397243e-17
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,tanh,4.0,0,61,3.359329007408828e-17
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,rff,0.5,0,61,3.69509908092204e-17
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,rff,1.0,0,61,3.7094413622385025e-17
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,rff,2.0,0,61,3.288548817740388e-17
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,rff,4.0,0,61,3.0986549416077125e-17
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,poly,0.5,0,61,3.639052783791414e-17
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,poly,1.0,0,61,3.8336945915868854e-17
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,poly,2.0,0,61,3.2489519680035273e-17
+MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,poly,4.0,0,61,2.539441394488516e-17

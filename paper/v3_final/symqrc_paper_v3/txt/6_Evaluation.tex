@@ -96,6 +96,36 @@ Train & \Local{} & \HamRich{} & ESN-FM & ESN-200 & \HamRich{} vs ESN-FM \\
     \label{fig:lowdata-esn}
 \end{figure*}
 
+\subsection{Classical equivariant random-feature control}
+The ESN comparison rules out a weak classical explanation based only on generic non-symmetric reservoir capacity. It does not rule out a stronger explanation: perhaps \HamRich{} is effective because it is a compact equivariant feature map, not because the features are quantum expectation values. We therefore compare against cyclic/equivariant classical random features with the same 61 readout features, the same local cyclic patches, the same shared readout, the same ridge grid, and the same train/validation/test protocol.
+
+\Cref{tab:classical-rf-lowdata} shows that this stricter control changes the conclusion. On Lorenz-96 $K=6$, the best equivariant classical RF baseline is better than \HamRich{} for every low-data split. The gap is large: at 10 training samples the best RF model reaches NRMSE 0.108 versus 0.268 for \HamRich{}, and at 100 samples it reaches 0.044 versus 0.224. Across the paper-split cross-task protocol, \HamRich{} beats the best classical RF control only on Burgers at train sizes 200 and 400; it loses on the remaining 19 of 21 dataset/train settings.
+
+This does not invalidate the QRC-internal symmetry-placement result, because \HamRich{} still improves over local and readout-shared QRC baselines. It does, however, rule out a quantum-specific performance-advantage claim for the present feature map. The safer interpretation is that observable-orbit design exposes useful equivariant coordinates in QRC, while matched classical equivariant random features remain a very strong baseline.
+
+\begin{table}[t]
+\centering
+\caption{Stronger Lorenz-96 $K=6$ low-data control against 61-feature cyclic/equivariant classical random features. Lower NRMSE is better. Negative gain means the best classical RF baseline outperforms \HamRich{}.}
+\label{tab:classical-rf-lowdata}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{cccc}
+\toprule
+Train & \HamRich{} & Best equiv. RF & \HamRich{} gain \\
+\midrule
+10 & 0.268 & \textbf{0.108} & -146.9\% \\
+20 & 0.262 & \textbf{0.088} & -198.0\% \\
+30 & 0.255 & \textbf{0.071} & -257.4\% \\
+40 & 0.242 & \textbf{0.058} & -320.6\% \\
+50 & 0.235 & \textbf{0.049} & -375.6\% \\
+60 & 0.231 & \textbf{0.048} & -378.8\% \\
+70 & 0.227 & \textbf{0.046} & -395.1\% \\
+80 & 0.226 & \textbf{0.045} & -400.9\% \\
+90 & 0.225 & \textbf{0.044} & -407.1\% \\
+100 & 0.224 & \textbf{0.044} & -405.8\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \subsection{\texorpdfstring{Scaling beyond $K=6$}{Scaling beyond K=6}}
 We repeat the Lorenz-96 comparison at larger cyclic state spaces. The reviewer-strengthening scaling sweep uses $K=8$, $K=10$, and $K=12$, each with 20 paired reservoir seeds, training sizes $100,200,400$, and three feature-noise conditions: exact expectations, Gaussian 64-shot noise, and the gate-level effective model described above. \Cref{tab:scaling20} reports gains over the readout-shared baseline aggregated over the three training sizes. All aggregated gains are positive. The $K=8$ effect is smaller but stable, while $K=10$ and $K=12$ show larger gains and positive confidence intervals in all three training-size settings for every noise condition.
 

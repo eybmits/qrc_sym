@@ -110,6 +110,28 @@ python3 experiments/11_reviewer_strengthening/esn_lorenz96_baseline.py \
 python3 experiments/11_reviewer_strengthening/summarize_esn5000_stress.py
 ```
 
+Classical equivariant random-feature control:
+
+```bash
+python3 experiments/11_reviewer_strengthening/classical_equivariant_rf_ablation.py \
+  --out_dir experiments/11_reviewer_strengthening/results_classical_equiv_rf_ablation_lowdata \
+  --datasets Lorenz96_K6 \
+  --n_seeds 20 \
+  --train_sizes 10 20 30 40 50 60 70 80 90 100 \
+  --n_reps 3 \
+  --scales 0.5 1.0 2.0 4.0 \
+  --qrc_trials_path experiments/11_reviewer_strengthening/results_lowdata_train10_100/cross_task_ho_trials.csv
+
+python3 experiments/11_reviewer_strengthening/classical_equivariant_rf_ablation.py \
+  --out_dir experiments/11_reviewer_strengthening/results_classical_equiv_rf_ablation_cross_task \
+  --datasets Lorenz96_K6 Lorenz96_K8 CoupledMapLattice_K6 Advection_K6 Burgers_K6 KuramotoSivashinsky_K8 MackeyGlass_wrongCyclic_K8 \
+  --n_seeds 20 \
+  --train_sizes 100 200 400 \
+  --n_reps 3 \
+  --scales 0.5 1.0 2.0 4.0 \
+  --qrc_trials_path experiments/11_reviewer_strengthening/results_cross_task_ho_ablation_20seeds/cross_task_ho_trials.csv
+```
+
 Full paper-grade run:
 
 ```bash
@@ -166,6 +188,14 @@ Hamiltonian feature map is still statevector-based.
 - `lowdata_train10_100_esn5000_gains.png`
 - `lorenz96_esn_vs_qrc_summary.csv`
 - `lorenz96_esn_vs_qrc_paired.csv`
+- `classical_equiv_rf_trials.csv`
+- `classical_equiv_rf_combined_trials.csv`
+- `classical_equiv_rf_summary.csv`
+- `classical_equiv_rf_key_table.csv`
+- `classical_equiv_rf_paired_vs_hamrich.csv`
+- `classical_equiv_rf_equivariance.csv`
+- `classical_equiv_rf_nrmse.png`
+- `classical_equiv_rf_hamrich_vs_best_rf_gain.png`
 
 ## Saved result directories
 
@@ -181,5 +211,17 @@ Hamiltonian feature map is still statevector-based.
   ESN stress test up to 5000 recurrent states.
 - `results_lowdata_esn5000_stress/`: raw ESN-2000/ESN-5000 stress-test sweep
   used by `summarize_esn5000_stress.py`.
+- `results_classical_equiv_rf_ablation_lowdata/`: Lorenz-96 K=6 low-data
+  control against 61-feature cyclic/equivariant classical random features.
+- `results_classical_equiv_rf_ablation_cross_task/`: paper-split cross-task
+  control against 61-feature cyclic/equivariant classical random features.
 - `results_journal_scaling/`: earlier 10/10/4-seed scaling snapshot retained
   for reproducibility.
+
+## Current claim boundary
+
+The ESN stress test supports a bounded statement against non-symmetric
+classical reservoirs. The stronger cyclic/equivariant classical RF control does
+not support a quantum-specific performance advantage: it beats HamRich on all
+Lorenz-96 low-data splits and on 19 of 21 cross-task paper splits. Use the
+classical RF control as the source of truth when wording reviewer-facing claims.

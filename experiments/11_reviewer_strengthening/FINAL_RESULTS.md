@@ -231,6 +231,67 @@ Files:
 - `results_lowdata_train10_100/lorenz96_esn_vs_qrc_summary.csv`
 - `results_lowdata_train10_100/lorenz96_esn_vs_qrc_paired.csv`
 
+## Classical equivariant random-feature control
+
+The stronger classical control is saved in
+`results_classical_equiv_rf_ablation_lowdata/` and
+`results_classical_equiv_rf_ablation_cross_task/`. It uses cyclic local
+patches, shared readout, the same ridge grid, the same train/validation/test
+protocol, and 61 readout features. Each classical map has 48 site-local random
+nonlinear features plus 12 invariant context features formed by orbit-averaging
+shared local random features. Families tested: tanh random features, random
+Fourier features, and random polynomial features; the strongest row selects the
+best family/scale/repetition by validation.
+
+This control changes the claim boundary. The earlier ESN comparison remains
+true, but it is not enough to support a quantum-specific low-data advantage.
+Against the stronger equivariant RF control, HamRich loses every Lorenz-96
+low-data split and 19 of 21 cross-task paper splits. The only positive cells
+are Burgers at train sizes 200 and 400. Therefore the reviewer objection is
+substantive: the performance gain is better explained as symmetry-aware
+equivariant feature engineering unless a future quantum feature map beats this
+classical control.
+
+Low-data Lorenz-96 K=6:
+
+| Train | HamRich | Best classical equiv. RF | HamRich vs RF |
+|---:|---:|---:|---:|
+| 10 | 0.268 | 0.108 | -146.9% |
+| 20 | 0.262 | 0.088 | -198.0% |
+| 30 | 0.255 | 0.071 | -257.4% |
+| 40 | 0.242 | 0.058 | -320.6% |
+| 50 | 0.235 | 0.049 | -375.6% |
+| 60 | 0.231 | 0.048 | -378.8% |
+| 70 | 0.227 | 0.046 | -395.1% |
+| 80 | 0.226 | 0.045 | -400.9% |
+| 90 | 0.225 | 0.044 | -407.1% |
+| 100 | 0.224 | 0.044 | -405.8% |
+
+Cross-task paper splits:
+
+| Dataset | K | Train sizes where HamRich beats best RF |
+|---|---:|---|
+| Lorenz-96 | 6 | none |
+| Lorenz-96 | 8 | none |
+| Coupled Map Lattice | 6 | none |
+| Advection | 6 | none |
+| Burgers | 6 | 200, 400 |
+| Kuramoto-Sivashinsky | 8 | none |
+| Mackey-Glass wrong cyclic | 8 | none |
+
+Files:
+
+- `results_classical_equiv_rf_ablation_lowdata/README_classical_equiv_rf_ablation.md`
+- `results_classical_equiv_rf_ablation_lowdata/classical_equiv_rf_key_table.csv`
+- `results_classical_equiv_rf_ablation_lowdata/classical_equiv_rf_summary.csv`
+- `results_classical_equiv_rf_ablation_lowdata/classical_equiv_rf_paired_vs_hamrich.csv`
+- `results_classical_equiv_rf_ablation_lowdata/classical_equiv_rf_nrmse.png`
+- `results_classical_equiv_rf_ablation_cross_task/README_classical_equiv_rf_ablation.md`
+- `results_classical_equiv_rf_ablation_cross_task/classical_equiv_rf_key_table.csv`
+- `results_classical_equiv_rf_ablation_cross_task/classical_equiv_rf_summary.csv`
+- `results_classical_equiv_rf_ablation_cross_task/classical_equiv_rf_paired_vs_hamrich.csv`
+- `results_classical_equiv_rf_ablation_cross_task/classical_equiv_rf_hamrich_vs_best_rf_gain.png`
+
 ## Reproducibility commands
 
 Smoke test:
@@ -309,6 +370,28 @@ python3 experiments/11_reviewer_strengthening/esn_lorenz96_baseline.py \
   --plot_train_size 100
 
 python3 experiments/11_reviewer_strengthening/summarize_esn5000_stress.py
+```
+
+Classical equivariant RF control:
+
+```bash
+python3 experiments/11_reviewer_strengthening/classical_equivariant_rf_ablation.py \
+  --out_dir experiments/11_reviewer_strengthening/results_classical_equiv_rf_ablation_lowdata \
+  --datasets Lorenz96_K6 \
+  --n_seeds 20 \
+  --train_sizes 10 20 30 40 50 60 70 80 90 100 \
+  --n_reps 3 \
+  --scales 0.5 1.0 2.0 4.0 \
+  --qrc_trials_path experiments/11_reviewer_strengthening/results_lowdata_train10_100/cross_task_ho_trials.csv
+
+python3 experiments/11_reviewer_strengthening/classical_equivariant_rf_ablation.py \
+  --out_dir experiments/11_reviewer_strengthening/results_classical_equiv_rf_ablation_cross_task \
+  --datasets Lorenz96_K6 Lorenz96_K8 CoupledMapLattice_K6 Advection_K6 Burgers_K6 KuramotoSivashinsky_K8 MackeyGlass_wrongCyclic_K8 \
+  --n_seeds 20 \
+  --train_sizes 100 200 400 \
+  --n_reps 3 \
+  --scales 0.5 1.0 2.0 4.0 \
+  --qrc_trials_path experiments/11_reviewer_strengthening/results_cross_task_ho_ablation_20seeds/cross_task_ho_trials.csv
 ```
 
 Checks:

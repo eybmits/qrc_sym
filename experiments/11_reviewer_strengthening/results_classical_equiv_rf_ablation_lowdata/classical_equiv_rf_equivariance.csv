@@ -1,0 +1,13 @@
+dataset_key,dataset,K,family,scale,rep,feature_dim,equivariance_error
+Lorenz96_K6,Lorenz-96,6,tanh,0.5,0,61,3.944555090084762e-17
+Lorenz96_K6,Lorenz-96,6,tanh,1.0,0,61,3.2613755827677204e-17
+Lorenz96_K6,Lorenz-96,6,tanh,2.0,0,61,3.11779786623408e-17
+Lorenz96_K6,Lorenz-96,6,tanh,4.0,0,61,2.2923460125350162e-17
+Lorenz96_K6,Lorenz-96,6,rff,0.5,0,61,3.629526683089178e-17
+Lorenz96_K6,Lorenz-96,6,rff,1.0,0,61,2.5277112831739587e-17
+Lorenz96_K6,Lorenz-96,6,rff,2.0,0,61,2.5446717478947806e-17
+Lorenz96_K6,Lorenz-96,6,rff,4.0,0,61,2.3774591108356263e-17
+Lorenz96_K6,Lorenz-96,6,poly,0.5,0,61,3.389062515681474e-17
+Lorenz96_K6,Lorenz-96,6,poly,1.0,0,61,3.009507585378789e-17
+Lorenz96_K6,Lorenz-96,6,poly,2.0,0,61,2.783833433291025e-17
+Lorenz96_K6,Lorenz-96,6,poly,4.0,0,61,2.4786263688870098e-17
