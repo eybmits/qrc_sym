@@ -163,6 +163,8 @@ def make_mackey_glass_delay(K: int, need: int, seed: int = 123) -> Tuple[np.ndar
 DATASETS: Dict[str, Tuple[str, int, Callable[[int], Tuple[np.ndarray, np.ndarray, Dict[str, object]]]]] = {
     "Lorenz96_K6": ("Lorenz-96", 6, lambda need: make_l96(6, need)),
     "Lorenz96_K8": ("Lorenz-96", 8, lambda need: make_l96(8, need)),
+    "Lorenz96_K10": ("Lorenz-96", 10, lambda need: make_l96(10, need)),
+    "Lorenz96_K12": ("Lorenz-96", 12, lambda need: make_l96(12, need)),
     "CoupledMapLattice_K6": ("Coupled Map Lattice", 6, lambda need: make_cml(6, need)),
     "Advection_K6": ("Advection", 6, lambda need: make_advection(6, need)),
     "Burgers_K6": ("Burgers", 6, lambda need: make_burgers(6, need)),

@@ -1,8 +1,0 @@
-dataset_key,dataset,K,model,settings,seeds,mean_gain_vs_normal,min_gain_vs_normal,max_gain_vs_normal,positive_settings,ci_positive_settings,mean_win_rate,hamrich_gain_vs_normal,hamrich_positive_settings,hamrich_ci_positive_settings
-Lorenz96_K6,Lorenz-96,6,ham_cyclic_rich_context_qrc,9,20,0.1652037643897399,0.1336622457172811,0.2119234025888336,9,9,1.0,0.1652037643897399,9,9
-Lorenz96_K8,Lorenz-96,8,ham_cyclic_rich_context_qrc,9,20,0.032834123275111586,0.016859012311649,0.0665168564108544,9,8,0.8111111111111111,0.032834123275111586,9,8
-CoupledMapLattice_K6,Coupled Map Lattice,6,ham_cyclic_rich_context_qrc,9,20,0.23450880130555005,0.1887097955517777,0.2840041565500342,9,9,0.9277777777777777,0.23450880130555005,9,9
-Advection_K6,Advection,6,ham_cyclic_rich_context_qrc,9,20,0.453671332559197,0.23684197860211,0.8097894227225403,9,9,1.0,0.453671332559197,9,9
-Burgers_K6,Burgers,6,ham_cyclic_pairs_qrc,9,20,0.8861366768692265,0.8344676969238124,0.925691206560876,9,9,1.0,0.8694842148126004,9,9
-KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,ham_cyclic_rich_context_qrc,9,20,0.1323496827632675,0.0653837803263926,0.2423315056296333,9,9,0.9833333333333333,0.1323496827632675,9,9
-MackeyGlass_wrongCyclic_K8,Mackey-Glass wrong cyclic,8,global_random_rich_shared_qrc,9,20,-0.4729822264439691,-0.6466577569555081,-0.3677232341602238,0,0,0.0,-0.6590141708709033,0,0

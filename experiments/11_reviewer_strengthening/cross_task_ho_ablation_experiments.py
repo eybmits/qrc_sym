@@ -32,6 +32,8 @@ LADDER_MODELS = [
 DATASET_ORDER = [
     "Lorenz96_K6",
     "Lorenz96_K8",
+    "Lorenz96_K10",
+    "Lorenz96_K12",
     "CoupledMapLattice_K6",
     "Advection_K6",
     "Burgers_K6",

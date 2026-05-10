@@ -1,18 +1,30 @@
 from __future__ import annotations
 
-import shutil
+import argparse
 from pathlib import Path
+from typing import Sequence
+
+import matplotlib
+
+matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from scipy.stats import wilcoxon
 
 
-MODEL_LABELS = {
-    "ham_cyclic_rich_context_qrc": "HamRich Sym-QRC",
-    "readout_shared_sym_qrc": "shared-readout QRC",
-    "local_untied_qrc": "normal QRC",
-    "esn_feature_matched": "ESN-54 feature-matched",
+ESN_ORDER = [
+    "esn_feature_matched",
+    "esn_strong_200",
+    "esn_strong_500",
+    "esn_strong_1000",
+    "esn_strong_2000",
+    "esn_strong_5000",
+]
+
+ESN_LABELS = {
+    "esn_feature_matched": "ESN feature-matched",
     "esn_strong_200": "ESN-200",
     "esn_strong_500": "ESN-500",
     "esn_strong_1000": "ESN-1000",
@@ -20,199 +32,219 @@ MODEL_LABELS = {
     "esn_strong_5000": "ESN-5000",
 }
 
+SHORT = {
+    "esn_feature_matched": "feature_matched",
+    "esn_strong_200": "strong_200",
+    "esn_strong_500": "strong_500",
+    "esn_strong_1000": "strong_1000",
+    "esn_strong_2000": "strong_2000",
+    "esn_strong_5000": "strong_5000",
+}
 
-def summarize_model_trials(trials: pd.DataFrame) -> pd.DataFrame:
+
+def pct(value: float) -> str:
+    return f"{100.0 * float(value):+.2f}%"
+
+
+def load_paired(out_dir: Path) -> pd.DataFrame:
+    path = out_dir / "experiment_2_lowdata_fullsym_vs_esn_paired_trials.csv"
+    if not path.exists():
+        raise FileNotFoundError(f"Missing paired trials: {path}")
+    paired = pd.read_csv(path)
+    required = {"train_size", "seed", "model_esn", "qrc_nrmse", "esn_nrmse"}
+    missing = required - set(paired.columns)
+    if missing:
+        raise ValueError(f"{path} is missing columns: {sorted(missing)}")
+    return paired
+
+
+def build_long(paired: pd.DataFrame) -> pd.DataFrame:
     rows = []
-    for (model, train_size), group in trials.groupby(["model", "train_size"]):
+    for (train_size, model), group in paired.groupby(["train_size", "model_esn"]):
+        qrc = group[["seed", "qrc_nrmse"]].drop_duplicates()
+        esn = group[["seed", "esn_nrmse"]].drop_duplicates()
+        gain = (esn["esn_nrmse"].to_numpy() - qrc["qrc_nrmse"].to_numpy()) / np.maximum(
+            np.abs(esn["esn_nrmse"].to_numpy()), 1e-12
+        )
+        try:
+            p_wilcoxon = float(wilcoxon(qrc["qrc_nrmse"].to_numpy(), esn["esn_nrmse"].to_numpy()).pvalue)
+        except ValueError:
+            p_wilcoxon = np.nan
+        esn_feature_dim = {
+            "esn_feature_matched": 61,
+            "esn_strong_200": 207,
+            "esn_strong_500": 507,
+            "esn_strong_1000": 1007,
+            "esn_strong_2000": 2007,
+            "esn_strong_5000": 5007,
+        }.get(model, np.nan)
         rows.append(
             {
-                "model": model,
-                "label": MODEL_LABELS.get(model, model),
+                "dataset": "Lorenz-96",
+                "K": 6,
+                "horizon": 1,
                 "train_size": int(train_size),
-                "mean_nrmse": float(group["nrmse"].mean()),
-                "std_nrmse": float(group["nrmse"].std(ddof=1)),
                 "seeds": int(group["seed"].nunique()),
-                "mean_feature_dim": float(group["feature_dim"].mean()),
-                "mean_readout_params": float(group["readout_params"].mean()),
-                "mean_fixed_random_params": float(group.get("fixed_random_params", pd.Series([np.nan])).mean()),
+                "model_qrc": "full_symmetry_1111",
+                "model_esn": model,
+                "esn_label": ESN_LABELS.get(model, model),
+                "qrc_mean_nrmse": float(qrc["qrc_nrmse"].mean()),
+                "qrc_std_nrmse": float(qrc["qrc_nrmse"].std(ddof=1)),
+                "esn_mean_nrmse": float(esn["esn_nrmse"].mean()),
+                "esn_std_nrmse": float(esn["esn_nrmse"].std(ddof=1)),
+                "gain_qrc_vs_esn": float(np.mean(gain)),
+                "gain_qrc_vs_esn_pct": pct(float(np.mean(gain))),
+                "qrc_win_rate": float(np.mean(gain > 0.0)),
+                "p_wilcoxon": p_wilcoxon,
+                "qrc_feature_dim": 61,
+                "qrc_readout_params": 61,
+                "esn_feature_dim": esn_feature_dim,
+                "esn_readout_params": int(esn_feature_dim * 6) if not pd.isna(esn_feature_dim) else np.nan,
             }
         )
-    return pd.DataFrame(rows).sort_values(["train_size", "mean_nrmse"])
+    return pd.DataFrame(rows).sort_values(["train_size", "model_esn"])
 
 
-def build_key_table(summary: pd.DataFrame) -> pd.DataFrame:
-    esn_models = [
-        "esn_feature_matched",
-        "esn_strong_200",
-        "esn_strong_500",
-        "esn_strong_1000",
-        "esn_strong_2000",
-        "esn_strong_5000",
-    ]
-    rows = []
-    for train_size, group in summary.groupby("train_size"):
-        values = group.set_index("model")["mean_nrmse"]
-        row = {
+def build_tables(long: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    rows_all = []
+    rows_key = []
+    rows_wide = []
+    for train_size, group in long.groupby("train_size"):
+        values = group.set_index("model_esn")
+        qrc_nrmse = float(group["qrc_mean_nrmse"].iloc[0])
+        esn_nrmse = values["esn_mean_nrmse"]
+        best_model = str(esn_nrmse.idxmin())
+        best_nrmse = float(esn_nrmse.loc[best_model])
+        gain_best = float(values.loc[best_model, "gain_qrc_vs_esn"])
+        seeds = int(group["seeds"].iloc[0])
+
+        row_all = {
             "train_size": int(train_size),
-            "hamrich_nrmse": float(values["ham_cyclic_rich_context_qrc"]),
+            "seeds": seeds,
+            "full_symmetry_1111_nrmse": qrc_nrmse,
+            "esn_feature_matched_nrmse": float(esn_nrmse.get("esn_feature_matched", np.nan)),
+            "esn_200_nrmse": float(esn_nrmse.get("esn_strong_200", np.nan)),
+            "esn_500_nrmse": float(esn_nrmse.get("esn_strong_500", np.nan)),
+            "esn_1000_nrmse": float(esn_nrmse.get("esn_strong_1000", np.nan)),
+            "esn_2000_nrmse": float(esn_nrmse.get("esn_strong_2000", np.nan)),
+            "esn_5000_nrmse": float(esn_nrmse.get("esn_strong_5000", np.nan)),
+            "best_esn": best_model,
+            "best_esn_nrmse": best_nrmse,
+            "gain_full_symmetry_vs_best_esn": gain_best,
+            "gain_full_symmetry_vs_best_esn_pct": pct(gain_best),
         }
-        for model in esn_models:
-            row[f"{model}_nrmse"] = float(values[model]) if model in values else np.nan
-        esn_values = values.reindex(esn_models).dropna()
-        best_model = str(esn_values.idxmin())
-        best_nrmse = float(esn_values.loc[best_model])
-        hamrich = row["hamrich_nrmse"]
-        row.update(
+        rows_all.append(row_all)
+
+        feature = float(esn_nrmse.get("esn_feature_matched", np.nan))
+        esn5000 = float(esn_nrmse.get("esn_strong_5000", np.nan))
+        rows_key.append(
             {
-                "best_esn_label": MODEL_LABELS[best_model],
+                "train_size": int(train_size),
+                "seeds": seeds,
+                "full_symmetry_1111_nrmse": qrc_nrmse,
+                "feature_matched_esn_nrmse": feature,
+                "gain_vs_feature_matched_esn_pct": pct(float(values.loc["esn_feature_matched", "gain_qrc_vs_esn"])),
+                "esn5000_nrmse": esn5000,
+                "gain_vs_esn5000_pct": pct(float(values.loc["esn_strong_5000", "gain_qrc_vs_esn"])),
+                "best_esn": best_model,
                 "best_esn_nrmse": best_nrmse,
-                "hamrich_gain_vs_best_esn": (best_nrmse - hamrich) / max(abs(best_nrmse), 1e-12),
-                "hamrich_better_than_best_esn": bool(hamrich < best_nrmse),
+                "gain_vs_best_esn_pct": pct(gain_best),
             }
         )
-        rows.append(row)
-    return pd.DataFrame(rows).sort_values("train_size")
 
-
-def plot_nrmse(summary: pd.DataFrame, out_path: Path) -> None:
-    selected = [
-        "ham_cyclic_rich_context_qrc",
-        "esn_feature_matched",
-        "esn_strong_1000",
-        "esn_strong_2000",
-        "esn_strong_5000",
-        "local_untied_qrc",
-    ]
-    colors = {
-        "ham_cyclic_rich_context_qrc": "#b6423c",
-        "esn_feature_matched": "#2f6f9f",
-        "esn_strong_1000": "#61768a",
-        "esn_strong_2000": "#4d7c59",
-        "esn_strong_5000": "#6f4d8f",
-        "local_untied_qrc": "#8b949e",
-    }
-    plt.rcParams.update(
-        {
-            "font.size": 9,
-            "axes.spines.top": False,
-            "axes.spines.right": False,
-            "axes.linewidth": 0.8,
-            "figure.dpi": 170,
+        row_wide = {
+            "train_size": int(train_size),
+            "seeds": seeds,
+            "full_symmetry_1111_nrmse": qrc_nrmse,
         }
+        for model in ESN_ORDER:
+            sub = values.loc[model]
+            short = SHORT[model]
+            row_wide[f"{short}_nrmse"] = float(sub["esn_mean_nrmse"])
+            row_wide[f"gain_vs_{short}"] = float(sub["gain_qrc_vs_esn"])
+            row_wide[f"gain_vs_{short}_pct"] = str(sub["gain_qrc_vs_esn_pct"])
+            row_wide[f"win_vs_{short}"] = float(sub["qrc_win_rate"])
+        rows_wide.append(row_wide)
+    return (
+        pd.DataFrame(rows_all).sort_values("train_size"),
+        pd.DataFrame(rows_key).sort_values("train_size"),
+        pd.DataFrame(rows_wide).sort_values("train_size"),
     )
+
+
+def plot_nrmse(all_table: pd.DataFrame, out_path: Path) -> None:
+    series = [
+        ("full_symmetry_1111_nrmse", "Full-symmetry QRC", "#b6423c"),
+        ("esn_feature_matched_nrmse", "ESN feature-matched", "#2f6f9f"),
+        ("esn_1000_nrmse", "ESN-1000", "#61768a"),
+        ("esn_2000_nrmse", "ESN-2000", "#4d7c59"),
+        ("esn_5000_nrmse", "ESN-5000", "#6f4d8f"),
+    ]
     fig, ax = plt.subplots(figsize=(7.2, 4.2))
-    for model in selected:
-        sub = summary[summary["model"] == model].sort_values("train_size")
-        if sub.empty:
-            continue
-        ax.plot(
-            sub["train_size"],
-            sub["mean_nrmse"],
-            marker="o",
-            lw=1.7,
-            ms=4.0,
-            color=colors[model],
-            label=MODEL_LABELS[model],
-        )
+    for col, label, color in series:
+        ax.plot(all_table["train_size"], all_table[col], marker="o", lw=1.7, ms=4.0, color=color, label=label)
     ax.set_xlabel("training samples")
     ax.set_ylabel("test NRMSE")
-    ax.set_title("Lorenz-96 K=6 low-data stress test against ESNs up to 5000 states", fontweight="bold")
+    ax.set_title("Experiment 2: Lorenz-96 K=6 low-data QRC vs ESN", fontweight="bold")
     ax.grid(True, color="#d9d9d9", lw=0.45, alpha=0.8)
     ax.legend(frameon=False, ncol=2)
     fig.tight_layout()
-    fig.savefig(out_path, bbox_inches="tight")
+    fig.savefig(out_path, bbox_inches="tight", dpi=170)
     plt.close(fig)
 
 
-def plot_gains(key: pd.DataFrame, out_path: Path) -> None:
-    fig, ax = plt.subplots(figsize=(7.2, 3.7))
-    gains = 100.0 * key["hamrich_gain_vs_best_esn"]
+def plot_gain(all_table: pd.DataFrame, out_path: Path) -> None:
+    gains = 100.0 * all_table["gain_full_symmetry_vs_best_esn"].to_numpy()
     colors = np.where(gains >= 0.0, "#b6423c", "#61768a")
+    fig, ax = plt.subplots(figsize=(7.2, 3.7))
     ax.axhline(0.0, color="#111111", lw=0.8)
-    ax.bar(key["train_size"].astype(str), gains, color=colors, width=0.68)
+    ax.bar(all_table["train_size"].astype(str), gains, color=colors, width=0.68)
     for idx, value in enumerate(gains):
-        va = "bottom" if value >= 0.0 else "top"
-        y = value + (1.2 if value >= 0.0 else -1.2)
-        ax.text(idx, y, f"{value:+.1f}%", ha="center", va=va, fontsize=8)
+        ax.text(
+            idx,
+            value + (1.2 if value >= 0.0 else -1.2),
+            f"{value:+.1f}%",
+            ha="center",
+            va="bottom" if value >= 0.0 else "top",
+            fontsize=8,
+        )
     ax.set_xlabel("training samples")
-    ax.set_ylabel("HamRich gain vs best ESN")
-    ax.set_title("Positive means Sym-QRC beats the best ESN among 54/200/500/1000/2000/5000", fontweight="bold")
+    ax.set_ylabel("QRC gain vs best ESN")
+    ax.set_title("Positive means full-symmetry QRC beats the best ESN in the tested grid", fontweight="bold")
     ax.grid(True, axis="y", color="#d9d9d9", lw=0.45, alpha=0.8)
     fig.tight_layout()
-    fig.savefig(out_path, bbox_inches="tight")
+    fig.savefig(out_path, bbox_inches="tight", dpi=170)
     plt.close(fig)
 
 
-def write_report(out_dir: Path, key: pd.DataFrame) -> None:
-    wins = key[key["hamrich_better_than_best_esn"]]["train_size"].astype(int).tolist()
-    losses = key[~key["hamrich_better_than_best_esn"]]["train_size"].astype(int).tolist()
-    lines = [
-        "# ESN-5000 low-data stress test\n\n",
-        "This table combines the previous feature-matched/ESN-200/ESN-500/ESN-1000 sweep with the new ESN-2000 and ESN-5000 stress sweep. ",
-        "All rows use Lorenz-96 K=6, exact features, 20 seeds, and the train sizes 10-100.\n\n",
-        f"HamRich is better than the best ESN up to 5000 states for train sizes: {wins}. ",
-        f"The best ESN is better for train sizes: {losses}.\n\n",
-        "## Key Table\n\n",
-        key.to_markdown(index=False, floatfmt=".6f"),
-        "\n\n## Files\n\n",
-        "- `lowdata_train10_100_esn5000_key_table.csv`\n",
-        "- `lowdata_train10_100_esn5000_ablation_summary.csv`\n",
-        "- `lowdata_train10_100_esn5000_combined_trials.csv`\n",
-        "- `lowdata_train10_100_esn5000_nrmse.png`\n",
-        "- `lowdata_train10_100_esn5000_gains.png`\n",
-    ]
-    (out_dir / "README_esn5000_stress_test.md").write_text("".join(lines))
+def run(out_dir: Path) -> None:
+    paired = load_paired(out_dir)
+    long = build_long(paired)
+    all_table, key_table, wide = build_tables(long)
+    long.to_csv(out_dir / "experiment_2_lowdata_fullsym_vs_esn_long.csv", index=False)
+    all_table.to_csv(out_dir / "experiment_2_lowdata_fullsym_vs_all_esn_table.csv", index=False)
+    key_table.to_csv(out_dir / "experiment_2_lowdata_fullsym_vs_esn_key_table.csv", index=False)
+    wide.to_csv(out_dir / "experiment_2_lowdata_fullsym_vs_esn_wide.csv", index=False)
+    plot_nrmse(all_table, out_dir / "experiment_2_lowdata_fullsym_vs_esn_nrmse.png")
+    plot_gain(all_table, out_dir / "experiment_2_lowdata_fullsym_vs_best_esn_gain.png")
+    print(key_table.to_string(index=False))
+    print(f"wrote {out_dir}")
 
 
-def main() -> None:
+def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     root = Path(__file__).resolve().parent
-    base_dir = root / "results_lowdata_train10_100"
-    stress_dir = root / "results_lowdata_esn5000_stress"
-    paper_gfx = root.parents[1] / "paper" / "v3_final" / "symqrc_paper_v3" / "gfx" / "results"
-
-    old_trials = pd.read_csv(base_dir / "lorenz96_esn_vs_qrc_trials.csv")
-    stress_trials = pd.read_csv(stress_dir / "lorenz96_esn_trials.csv")
-    qrc_models = {"ham_cyclic_rich_context_qrc", "readout_shared_sym_qrc", "local_untied_qrc"}
-    esn2000_5000 = stress_trials[stress_trials["model"].isin(["esn_strong_2000", "esn_strong_5000"])]
-    combined = pd.concat(
-        [
-            old_trials[~old_trials["model"].isin(["esn_strong_2000", "esn_strong_5000"])],
-            esn2000_5000,
-        ],
-        ignore_index=True,
-        sort=False,
+    parser = argparse.ArgumentParser(description="Regenerate Experiment 2 summary tables from saved paired trials.")
+    parser.add_argument(
+        "--out_dir",
+        type=Path,
+        default=root / "experiment_2_lorenz96_k6_lowdata_fullsym_vs_esn",
     )
-    combined = combined[
-        combined["model"].isin(qrc_models | {
-            "esn_feature_matched",
-            "esn_strong_200",
-            "esn_strong_500",
-            "esn_strong_1000",
-            "esn_strong_2000",
-            "esn_strong_5000",
-        })
-    ].copy()
+    return parser.parse_args(argv)
 
-    summary = summarize_model_trials(combined)
-    key = build_key_table(summary)
 
-    combined.to_csv(base_dir / "lowdata_train10_100_esn5000_combined_trials.csv", index=False)
-    summary.to_csv(base_dir / "lowdata_train10_100_esn5000_ablation_summary.csv", index=False)
-    key.to_csv(base_dir / "lowdata_train10_100_esn5000_key_table.csv", index=False)
-    stress_trials.to_csv(base_dir / "lorenz96_esn_trials_esn2000_5000.csv", index=False)
-
-    nrmse_path = base_dir / "lowdata_train10_100_esn5000_nrmse.png"
-    gains_path = base_dir / "lowdata_train10_100_esn5000_gains.png"
-    plot_nrmse(summary, nrmse_path)
-    plot_gains(key, gains_path)
-    write_report(base_dir, key)
-
-    paper_gfx.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(nrmse_path, paper_gfx / nrmse_path.name)
-    shutil.copyfile(gains_path, paper_gfx / gains_path.name)
-
-    print(key.to_string(index=False))
-    print(f"wrote {base_dir / 'lowdata_train10_100_esn5000_key_table.csv'}")
+def main(argv: Sequence[str] | None = None) -> None:
+    args = parse_args(argv)
+    run(args.out_dir)
 
 
 if __name__ == "__main__":

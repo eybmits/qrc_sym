@@ -1,2 +1,0 @@
-dataset,K,seed,train_size,noise_condition,site,plot_len,normal_model,sym_model,normal_full_nrmse,sym_full_nrmse,full_gain_vs_normal,normal_window_nrmse,sym_window_nrmse,window_gain_vs_normal,twenty_seed_mean_gain_vs_normal
-Lorenz-96,6,0,400,exact,0,180,local_untied_qrc,ham_cyclic_rich_context_qrc,0.26962050319821823,0.20903316824650778,0.2247133813379473,0.2621676168813632,0.1937255419918437,0.2610622765072129,0.165204

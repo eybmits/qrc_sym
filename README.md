@@ -13,8 +13,8 @@ This archive contains the code, result CSVs, plots, and LaTeX sources generated 
 3. `experiments/10_final_extensions/symqrc_final_experiments_fast.py`  
    Final extensions used for the v3 paper: K=10 scaling, shot sweep, budget-fair measurement analysis, observable ablation, rollout/VPT diagnostics.
 
-4. `experiments/11_reviewer_strengthening/reviewer_strengthening_experiments.py`
-   Reviewer-strengthening experiments for gate-level effective noise, measurement grouping, resource estimates, stronger scaling, Hamiltonian x Observable diagnostics, and cross-dataset evidence classification. The final 20-seed scaling outputs are in `experiments/11_reviewer_strengthening/results_journal_scaling_20seeds/`; the matched 20-seed cross-dataset rerun is in `experiments/11_reviewer_strengthening/results_cross_dataset_20seeds/`.
+4. `experiments/11_reviewer_strengthening/README.md`
+   Clean final reviewer-strengthening package. It keeps exactly three final experiment lines: the cross-dataset E/H/O/R factorial, the Lorenz-96 K=6 low-data QRC-vs-ESN comparison, and the Lorenz-96 K=6 matched cyclic RF feature-map control.
 
 5. `paper/v3_final/symqrc_paper_v3/`
    Final LaTeX source for the rewritten paper.
@@ -32,7 +32,7 @@ This archive contains the code, result CSVs, plots, and LaTeX sources generated 
 - `experiments/08_pdebench_burgers_validation/`: periodic Burgers/PDEBench-equation validation.
 - `experiments/09_broad_cross_dataset/`: broader cross-dataset validation.
 - `experiments/10_final_extensions/`: final additions for the v3 paper.
-- `experiments/11_reviewer_strengthening/`: reviewer-focused follow-up experiments and resource/noise diagnostics.
+- `experiments/11_reviewer_strengthening/`: cleaned reviewer-facing Exp. 1/2/3 evidence package.
 - `paper/`: v3 LaTeX source and PDFs.
 - `raw_packages/`: original zip packages preserved exactly.
 - `results/`: selected result directories copied for convenience.
@@ -53,13 +53,19 @@ The code was written during iterative research exploration. The most polished sc
 
 ## Current reviewer-strengthened claim
 
-The strongest current claim is an architecture/mechanism claim, not a hardware-independent quantum-advantage claim: Hamiltonian-level cyclic QRC improves over readout-level cyclic sharing when the measurement layer exposes expressive covariant Pauli-observable orbits plus invariant context. The final saved scaling run uses Lorenz-96 `K=8`, `K=10`, and `K=12`, with 20 paired reservoir seeds for each `K`, training sizes `100,200,400`, and exact, Gaussian 64-shot, and gate-level effective noise conditions. Aggregated gains over the readout-shared baseline are positive in every saved setting, from 2.9% to 10.9%.
+The final reviewer package supports two separated claims. First, symmetry-aware
+QRC is best understood as a joint placement problem across encoding,
+Hamiltonian, observable orbits, and readout: in the cleaned 7-setting
+Experiment 1 factorial, full EHOR symmetry is the best saved configuration in
+every dataset/K setting. Second, Lorenz-96 `K=6` contains bounded regimes where
+the full-symmetry reservoir is sample-efficient against ESNs and where the
+Hamiltonian quantum feature map beats matched cyclic random features. These are
+not stated as broad quantum-advantage claims.
 
 Key reviewer-strengthening artifacts:
 
-- `experiments/11_reviewer_strengthening/FINAL_RESULTS.md`
-- `experiments/11_reviewer_strengthening/results_journal_scaling_20seeds/journal_scaling_hamrich_aggregate.csv`
-- `experiments/11_reviewer_strengthening/results_journal_scaling_20seeds/journal_scaling_hamrich_summary.csv`
-- `experiments/11_reviewer_strengthening/results_cross_dataset_20seeds/cross_dataset_20seed_verdict.csv`
-- `experiments/11_reviewer_strengthening/results_cross_dataset_20seeds/cross_dataset_20seed_by_noise.csv`
-- `experiments/11_reviewer_strengthening/results_journal_scaling_20seeds/resource_estimates.csv`
+- `experiments/11_reviewer_strengthening/README.md`
+- `experiments/11_reviewer_strengthening/experiment_1_cross_dataset_ehor_factorial/experiment_1_cross_dataset_ehor_factorial_compact_summary_formatted.csv`
+- `experiments/11_reviewer_strengthening/experiment_1_cross_dataset_ehor_factorial/experiment_1_cross_dataset_ehor_factorial_main_table_formatted.csv`
+- `experiments/11_reviewer_strengthening/experiment_2_lorenz96_k6_lowdata_fullsym_vs_esn/experiment_2_lowdata_fullsym_vs_esn_key_table.csv`
+- `experiments/11_reviewer_strengthening/experiment_3_lorenz96_k6_h_train_quantum_featuremap_vs_best_rf/experiment_3_k6_robust_positive_cells.csv`
