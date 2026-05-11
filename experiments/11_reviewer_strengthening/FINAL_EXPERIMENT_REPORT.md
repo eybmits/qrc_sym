@@ -108,6 +108,13 @@ A convenience CSV ZIP was also written outside the repo at:
 
 It contains the final CSV outputs for Exp. 1, Exp. 2, and Exp. 3. The repo-local source of truth remains the experiment folders listed above.
 
+For a short reproduction guide, use `REPRODUCE.md`. For automated validation,
+run:
+
+```bash
+python3 experiments/11_reviewer_strengthening/validate_final_package.py
+```
+
 ## Validation Counts
 
 - Exp. 1 trials: `6720` rows

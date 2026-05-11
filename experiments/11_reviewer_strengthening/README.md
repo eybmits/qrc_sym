@@ -6,10 +6,14 @@ statistical evidence tables rather than mean-only reporting.
 
 Canonical documentation:
 
+- `REPRODUCE.md`: short human-facing quickstart for validating or re-running
+  the final package.
 - `FINAL_EXPERIMENT_REPORT.md`: self-contained methods, baselines, statistical
   protocol, result verdict tables, claim boundaries, and validation counts.
 - `RESULTS_MANIFEST.csv`: machine-readable index of final CSV/plot/report
   artifacts, including row counts for CSV outputs.
+- `validate_final_package.py`: machine-facing validation script with row-count,
+  column, statistical-table, and plot-existence checks.
 
 ## Final experiment map
 
@@ -176,6 +180,7 @@ Use this after completed runs:
 
 ```bash
 python3 -m compileall -q experiments/11_reviewer_strengthening
+python3 experiments/11_reviewer_strengthening/validate_final_package.py
 
 python3 - <<'PY'
 import pandas as pd
