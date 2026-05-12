@@ -537,9 +537,87 @@ def _draw_full_pipeline_overview(ax: plt.Axes) -> None:
     ax.spines["left"].set_visible(False)
 
 
+def _draw_ehor_legend(ax: plt.Axes) -> None:
+    ax.set_axis_off()
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+
+    items = [
+        (0.00, "dot_active", "component active"),
+        (0.17, "dot_inactive", "untied"),
+        (0.28, "patch_positive", "positive gain"),
+        (0.43, "patch_negative", "negative gain"),
+        (0.58, "ci", "95% CI"),
+        (0.70, "robust", "robust positive (q<0.05, CI>0)"),
+    ]
+    for x, kind, label in items:
+        if kind == "dot_active":
+            ax.scatter(x + 0.012, 0.50, s=18, color="#534AB7", transform=ax.transAxes, clip_on=False)
+            text_x = x + 0.026
+        elif kind == "dot_inactive":
+            ax.scatter(x + 0.012, 0.50, s=18, facecolor="white", edgecolor="0.72", linewidth=0.7, transform=ax.transAxes, clip_on=False)
+            text_x = x + 0.026
+        elif kind == "patch_positive":
+            ax.add_patch(
+                FancyBboxPatch(
+                    (x, 0.37),
+                    0.018,
+                    0.24,
+                    boxstyle="round,pad=0.001,rounding_size=0.004",
+                    facecolor="#1D9E75",
+                    edgecolor="#0F6E56",
+                    linewidth=0.4,
+                    transform=ax.transAxes,
+                )
+            )
+            text_x = x + 0.026
+        elif kind == "patch_negative":
+            ax.add_patch(
+                FancyBboxPatch(
+                    (x, 0.37),
+                    0.018,
+                    0.24,
+                    boxstyle="round,pad=0.001,rounding_size=0.004",
+                    facecolor="#E24B4A",
+                    edgecolor="#A32D2D",
+                    linewidth=0.4,
+                    transform=ax.transAxes,
+                )
+            )
+            text_x = x + 0.026
+        elif kind == "ci":
+            ax.plot([x, x + 0.030], [0.50, 0.50], color="#0F6E56", linewidth=0.8, transform=ax.transAxes, clip_on=False)
+            ax.plot([x, x], [0.43, 0.57], color="#0F6E56", linewidth=0.8, transform=ax.transAxes, clip_on=False)
+            ax.plot([x + 0.030, x + 0.030], [0.43, 0.57], color="#0F6E56", linewidth=0.8, transform=ax.transAxes, clip_on=False)
+            text_x = x + 0.040
+        else:
+            ax.scatter(x + 0.012, 0.50, s=18, color="#0F6E56", transform=ax.transAxes, clip_on=False)
+            text_x = x + 0.026
+        ax.text(text_x, 0.50, label, ha="left", va="center", fontsize=BASE_FONT_PT - 2, color="0.22", transform=ax.transAxes)
+
+
 def plot_exp1_advection_landscape() -> None:
-    fig, ax = plt.subplots(figsize=(7.0, 4.65))
-    fig.subplots_adjust(left=0.035, right=0.99, top=0.965, bottom=0.12)
+    fig = plt.figure(figsize=(7.0, 4.92), facecolor="white")
+    legend_ax = fig.add_axes([0.04, 0.900, 0.92, 0.075])
+    _draw_ehor_legend(legend_ax)
+
+    card_ax = fig.add_axes([0.035, 0.055, 0.93, 0.830])
+    card_ax.set_axis_off()
+    card_ax.add_patch(
+        FancyBboxPatch(
+            (0.0, 0.0),
+            1.0,
+            1.0,
+            boxstyle="round,pad=0.010,rounding_size=0.022",
+            transform=card_ax.transAxes,
+            facecolor="white",
+            edgecolor="#D9D9D4",
+            linewidth=0.55,
+            clip_on=False,
+            zorder=0,
+        )
+    )
+    ax = card_ax.inset_axes([0.012, 0.080, 0.976, 0.875])
     _draw_config_ladder_landscape(ax, "Advection_K6")
     save_all(fig, "exp1_advection_ehor_landscape")
     plt.close(fig)
