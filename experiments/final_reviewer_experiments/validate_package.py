@@ -157,6 +157,7 @@ def validate_publication_figures() -> None:
         "exp1_configs_16_advection_k6",
         "exp1_configs_16_lorenz96_k10",
         "exp1_advection_ehor_landscape",
+        "exp2_lowdata_qrc_vs_best_esn_grid",
         "exp3_heatmap_grid_2x2",
         "exp3_heatmap_grid_4x2",
     ]

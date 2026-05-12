@@ -73,6 +73,7 @@ HEAT_POSITIONS = np.array([-1.0, -0.5, -0.25, -0.1, -0.025, -0.001, 0.001, 0.025
 
 ROOT = Path(__file__).resolve().parent
 EXP1 = ROOT / "exp1_symmetry_placement_factorial"
+EXP2 = ROOT / "exp2_low_data_qrc_vs_esn"
 EXP3 = ROOT / "exp3_quantum_feature_map_vs_cyclic_rf"
 OUT_DIR = ROOT / "publication_figures"
 OUT_DIR.mkdir(exist_ok=True)
@@ -546,6 +547,150 @@ def plot_exp1_advection_landscape() -> None:
     print("wrote exp1_advection_ehor_landscape")
 
 
+def _exp2_gain_style(gain_pct: float) -> tuple[str, str]:
+    if gain_pct >= 20.0:
+        return "#0B5A49", "white"
+    if gain_pct > 0.0:
+        return "#61C7A5", "0.12"
+    if abs(gain_pct) < 0.05:
+        return "#F3F1EA", "0.18"
+    if gain_pct > -20.0:
+        return "#F29499", "0.12"
+    return "#8B2523", "white"
+
+
+def plot_exp2_lowdata_vs_best_esn() -> None:
+    df = pd.read_csv(EXP2 / "exp2_best_esn.csv")
+    order = [
+        "Advection_K6",
+        "KuramotoSivashinsky_K8",
+        "Lorenz96_K12",
+        "Lorenz96_K10",
+        "Lorenz96_K6",
+        "Lorenz96_K8",
+        "CoupledMapLattice_K6",
+    ]
+    labels = {
+        "Advection_K6": "Advection",
+        "KuramotoSivashinsky_K8": "Kuramoto-Sivashinsky",
+        "Lorenz96_K12": "Lorenz-96 K=12",
+        "Lorenz96_K10": "Lorenz-96 K=10",
+        "Lorenz96_K6": "Lorenz-96 K=6",
+        "Lorenz96_K8": "Lorenz-96 K=8",
+        "CoupledMapLattice_K6": "Coupled Map Lattice",
+    }
+    train_sizes = list(range(10, 101, 10))
+    gains = (
+        df.pivot(index="dataset_key", columns="train_size", values="relative_gain")
+        .reindex(index=order, columns=train_sizes)
+        .to_numpy()
+        * 100.0
+    )
+
+    fig, ax = plt.subplots(figsize=(7.0, 3.55))
+    ax.set_axis_off()
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+
+    ax.text(
+        0.035,
+        0.965,
+        "Experiment 2: Low-data Full-Symmetry QRC vs. best-tuned ESN",
+        ha="left",
+        va="top",
+        fontsize=BASE_FONT_PT + 2,
+        fontweight="bold",
+    )
+    ax.text(
+        0.035,
+        0.875,
+        "The advantage is strongly dataset-dependent.",
+        ha="left",
+        va="top",
+        fontsize=BASE_FONT_PT,
+    )
+
+    legend = [
+        ("QRC strongly better", "#0B5A49"),
+        ("QRC slightly better", "#61C7A5"),
+        ("approx. equal", "#F3F1EA"),
+        ("ESN slightly better", "#F29499"),
+        ("ESN strongly better", "#8B2523"),
+    ]
+    legend_y = 0.790
+    legend_xs = [0.035, 0.250, 0.430, 0.565, 0.755]
+    for legend_x, (text, color) in zip(legend_xs, legend):
+        ax.add_patch(
+            FancyBboxPatch(
+                (legend_x, legend_y - 0.019),
+                0.015,
+                0.027,
+                boxstyle="round,pad=0.001,rounding_size=0.003",
+                facecolor=color,
+                edgecolor=color,
+                linewidth=0,
+                transform=ax.transAxes,
+            )
+        )
+        ax.text(legend_x + 0.020, legend_y - 0.006, text, ha="left", va="center", fontsize=BASE_FONT_PT - 3, color="0.20", transform=ax.transAxes)
+
+    label_x = 0.038
+    grid_x0 = 0.305
+    grid_y0 = 0.620
+    cell_w = 0.060
+    cell_h = 0.057
+    gap_x = 0.004
+    gap_y = 0.010
+    ax.text(label_x, 0.690, "Dataset", ha="left", va="center", fontsize=BASE_FONT_PT - 1, fontweight="bold", color="0.22")
+    for col, train in enumerate(train_sizes):
+        x = grid_x0 + col * (cell_w + gap_x) + cell_w / 2
+        ax.text(x, 0.690, f"{train}", ha="center", va="center", fontsize=BASE_FONT_PT - 1, fontweight="bold", color="0.22")
+
+    for row, dataset_key in enumerate(order):
+        y = grid_y0 - row * (cell_h + gap_y)
+        ax.text(label_x, y + cell_h / 2, labels[dataset_key], ha="left", va="center", fontsize=BASE_FONT_PT - 1, fontweight="bold", color="0.04")
+        for col, train in enumerate(train_sizes):
+            gain_pct = float(gains[row, col])
+            color, text_color = _exp2_gain_style(gain_pct)
+            x = grid_x0 + col * (cell_w + gap_x)
+            ax.add_patch(
+                FancyBboxPatch(
+                    (x, y),
+                    cell_w,
+                    cell_h,
+                    boxstyle="round,pad=0.002,rounding_size=0.006",
+                    facecolor=color,
+                    edgecolor="white",
+                    linewidth=0.45,
+                    transform=ax.transAxes,
+                )
+            )
+            ax.text(
+                x + cell_w / 2,
+                y + cell_h / 2,
+                f"{gain_pct:+.0f}%",
+                ha="center",
+                va="center",
+                fontsize=BASE_FONT_PT - 2,
+                fontweight="bold" if abs(gain_pct) >= 20 else "normal",
+                color=text_color,
+                transform=ax.transAxes,
+            )
+
+    ax.text(
+        0.585,
+        0.105,
+        "Columns = training samples available. Cell = relative NRMSE gain of QRC over best ESN.",
+        ha="center",
+        va="center",
+        fontsize=BASE_FONT_PT - 1,
+        color="0.24",
+    )
+    save_all(fig, "exp2_lowdata_qrc_vs_best_esn_grid")
+    plt.close(fig)
+    print("wrote exp2_lowdata_qrc_vs_best_esn_grid")
+
+
 def load_exp3_data() -> dict[str, object]:
     df = pd.read_csv(EXP3 / "exp3_paired_vs_rf.csv")
     horizons = sorted(df["horizon"].unique().tolist())
@@ -859,6 +1004,7 @@ def main() -> None:
     plot_16_configs("Advection_K6")
     plot_16_configs("Lorenz96_K10")
     plot_exp1_advection_landscape()
+    plot_exp2_lowdata_vs_best_esn()
     plot_heatmap_cards_2x2()
     plot_heatmap_grid(
         selected_keys=None,

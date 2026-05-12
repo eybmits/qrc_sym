@@ -17,7 +17,7 @@ Exp. 3,exp3_quantum_feature_map_vs_cyclic_rf/exp3_robust_positive_cells.csv,Cell
 Exp. 3,exp3_quantum_feature_map_vs_cyclic_rf/exp3_dataset_summary.csv,Dataset-level quantum/RF summary,True,7.0,
 Exp. 3,exp3_quantum_feature_map_vs_cyclic_rf/exp3_summary.csv,Aggregated NRMSE summary by dataset/horizon/train/model,True,5670.0,
 Exp. 3,exp3_quantum_feature_map_vs_cyclic_rf/plots,Per-dataset horizon/train gain heatmaps,True,,7.0
-Figures,publication_figures,Publication-ready PDF/PNG/PGF figures generated from final CSVs,True,,31.0
+Figures,publication_figures,Publication-ready PDF/PNG/PGF figures generated from final CSVs,True,,34.0
 Docs,REPRODUCE.md,Human-facing quickstart for validating and reproducing final experiments,True,,
 Docs,FINAL_REPORT.md,"Self-contained methods, baselines, statistical protocol, verdicts, and claim boundaries",True,,
 Docs,validate_package.py,"Automated package validator for row counts, statistical columns, and plots",True,,
