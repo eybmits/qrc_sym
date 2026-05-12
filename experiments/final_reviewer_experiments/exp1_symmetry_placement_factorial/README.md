@@ -21,11 +21,8 @@ python3 experiments/final_reviewer_experiments/run_exp1_symmetry_placement.py \
   --n_test 420 \
   --batch_size 180
 
-python3 experiments/final_reviewer_experiments/plot_exp1_symmetry_placement.py \
-  --trials experiments/final_reviewer_experiments/exp1_symmetry_placement_factorial/exp1_trials.csv \
-  --plot_dir experiments/final_reviewer_experiments/exp1_symmetry_placement_factorial/plots \
-  --train_sizes 100 200 400 \
-  --min_seeds 20
+python3 experiments/final_reviewer_experiments/add_exp1_statistics.py \
+  --out_dir experiments/final_reviewer_experiments/exp1_symmetry_placement_factorial
 ```
 
 ## Protocol
@@ -63,7 +60,7 @@ complete 16-cell table is stored in
 - `exp1_compact_summary.csv`: compact numeric verdict.
 - `exp1_compact_summary_formatted.csv`: compact formatted verdict.
 - `exp1_paired_vs_baseline.csv`: paired gain table.
-- `plots/`: per-dataset table plots, per-dataset gain plots, and the combined gain plot.
+- `plots/exp1_full_symmetry_gain_ci.png`: validation plot for full-symmetry gain.
 - `metadata.json`: run settings.
 - `exp1_symmetry_placement_factorial_run.log`: saved run log.
 

@@ -100,12 +100,6 @@ python3 experiments/final_reviewer_experiments/run_exp1_symmetry_placement.py \
 
 python3 experiments/final_reviewer_experiments/add_exp1_statistics.py \
   --out_dir experiments/final_reviewer_experiments/exp1_symmetry_placement_factorial
-
-python3 experiments/final_reviewer_experiments/plot_exp1_symmetry_placement.py \
-  --trials experiments/final_reviewer_experiments/exp1_symmetry_placement_factorial/exp1_trials.csv \
-  --plot_dir experiments/final_reviewer_experiments/exp1_symmetry_placement_factorial/plots \
-  --train_sizes 100 200 400 \
-  --min_seeds 20
 ```
 
 Key files:
