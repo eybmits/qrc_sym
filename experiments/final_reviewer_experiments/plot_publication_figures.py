@@ -705,6 +705,9 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
     cell_h = 0.080
     gap_x = 0.004
     gap_y = 0.012
+    grid_center_x = grid_x0 + (len(train_sizes) * cell_w + (len(train_sizes) - 1) * gap_x) / 2
+    card_ax.text(label_x, 0.910, "dataset/K", ha="left", va="center", fontsize=BASE_FONT_PT - 3, color="0.34")
+    card_ax.text(grid_center_x, 0.965, "train n", ha="center", va="center", fontsize=BASE_FONT_PT - 3, color="0.34")
     for col, train in enumerate(train_sizes):
         x = grid_x0 + col * (cell_w + gap_x) + cell_w / 2
         card_ax.text(x, 0.910, f"{train}", ha="center", va="center", fontsize=BASE_FONT_PT - 1, fontweight="bold", color="0.22")
