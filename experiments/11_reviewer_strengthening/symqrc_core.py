@@ -628,7 +628,7 @@ def write_report(args, summary, p_local, p_shared, eq, out, runtime):
 
 def parse_args():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--out_dir', default='/mnt/data/l96_ham_robust/results_fast_v1')
+    ap.add_argument('--out_dir', default='experiments/11_reviewer_strengthening/core_l96_smoke_results')
     ap.add_argument('--K_values', type=int, nargs='+', default=[6,8])
     ap.add_argument('--n_seeds', type=int, default=12)
     ap.add_argument('--seed_offset', type=int, default=0)

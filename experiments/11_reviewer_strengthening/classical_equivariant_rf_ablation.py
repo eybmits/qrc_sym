@@ -193,7 +193,12 @@ def select_best_candidates(
 
 def load_qrc_trials(path: Path, dataset_keys: Sequence[str], train_sizes: Sequence[int], n_seeds: int) -> pd.DataFrame:
     qrc = pd.read_csv(path)
-    keep_models = ["local_untied_qrc", "readout_shared_sym_qrc", "ham_cyclic_rich_context_qrc"]
+    keep_models = [
+        "local_untied_qrc",
+        "readout_shared_sym_qrc",
+        "ham_cyclic_rich_context_qrc",
+        "full_symmetry_1111_qrc",
+    ]
     return qrc[
         qrc["dataset_key"].isin(dataset_keys)
         & qrc["train_size"].isin(train_sizes)
@@ -522,7 +527,14 @@ def parse_args() -> argparse.Namespace:
     root = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser()
     parser.add_argument("--out_dir", default=str(root / "results_classical_equiv_rf_ablation_lowdata"))
-    parser.add_argument("--qrc_trials_path", default=str(root / "results_lowdata_train10_100" / "cross_task_ho_trials.csv"))
+    parser.add_argument(
+        "--qrc_trials_path",
+        default=str(
+            root
+            / "experiment_2_cross_dataset_lowdata_fullsym_vs_esn"
+            / "experiment_2_cross_dataset_lowdata_trials.csv"
+        ),
+    )
     parser.add_argument("--datasets", nargs="+", default=["Lorenz96_K6"])
     parser.add_argument("--n_seeds", type=int, default=20)
     parser.add_argument("--train_sizes", type=int, nargs="+", default=[10, 20, 30, 40, 50, 60, 70, 80, 90, 100])

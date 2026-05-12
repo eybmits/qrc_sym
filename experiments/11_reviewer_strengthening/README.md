@@ -15,6 +15,12 @@ Canonical documentation:
 - `validate_final_package.py`: machine-facing validation script with row-count,
   column, statistical-table, and plot-existence checks.
 
+The directory is intentionally final-only. Pilot/scout folders, Lorenz-only
+intermediate result folders, old `results_*` directories, and obsolete helper
+scripts were removed. The remaining Python files are either one of the three
+final experiment runners, a plotting/statistics/validation entrypoint, or a
+shared helper imported by those runners.
+
 ## Final experiment map
 
 | Experiment | Question | Final folder | Main evidence |

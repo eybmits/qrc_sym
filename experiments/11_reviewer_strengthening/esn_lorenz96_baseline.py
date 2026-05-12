@@ -293,7 +293,7 @@ def save_prediction_csv(
 
 
 def compare_against_qrc(out_dir: Path, esn_trials: pd.DataFrame) -> Tuple[pd.DataFrame, pd.DataFrame]:
-    qrc_path = out_dir / "cross_task_ho_trials.csv"
+    qrc_path = out_dir / "experiment_2_cross_dataset_lowdata_trials.csv"
     if not qrc_path.exists():
         raise FileNotFoundError(qrc_path)
     qrc = pd.read_csv(qrc_path)
@@ -301,6 +301,7 @@ def compare_against_qrc(out_dir: Path, esn_trials: pd.DataFrame) -> Tuple[pd.Dat
         "local_untied_qrc",
         "readout_shared_sym_qrc",
         "ham_cyclic_rich_context_qrc",
+        "full_symmetry_1111_qrc",
     ]
     qrc = qrc[
         (qrc["dataset_key"] == "Lorenz96_K6")
@@ -506,7 +507,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--plot_len", type=int, default=180)
     parser.add_argument(
         "--out_dir",
-        default=str(root / "results_cross_task_ho_ablation_20seeds"),
+        default=str(root / "experiment_2_cross_dataset_lowdata_fullsym_vs_esn"),
     )
     parser.add_argument(
         "--paper_gfx_dir",

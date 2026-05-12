@@ -1,11 +1,9 @@
 from __future__ import annotations
 
 import argparse
-import importlib.util
 import json
 import math
 import os
-import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -16,18 +14,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import wilcoxon
 
-
-BASE_SCRIPT = (
-    Path(__file__).resolve().parents[1]
-    / "06_l96_hamiltonian_robust_K6"
-    / "results_K6_20seeds_final"
-    / "l96_hamiltonian_symqrc_robust_fast.py"
-)
-SPEC = importlib.util.spec_from_file_location("symqrc_base", BASE_SCRIPT)
-base = importlib.util.module_from_spec(SPEC)
-assert SPEC.loader is not None
-sys.modules["symqrc_base"] = base
-SPEC.loader.exec_module(base)
+import symqrc_core as base
 
 
 OBS_VARIANTS = ["onebody", "pairs", "mixed", "rich_no_context", "rich_context"]
@@ -863,43 +850,6 @@ def write_summary_csvs(out_dir: Path) -> None:
                 .reset_index()
             )
             agg.to_csv(out_dir / "journal_scaling_hamrich_aggregate.csv", index=False)
-
-    cross_path = (
-        Path(__file__).resolve().parents[1]
-        / "09_broad_cross_dataset"
-        / "broad_symqrc_validation"
-        / "final_cross_dataset_summary"
-        / "cross_dataset_verdict.csv"
-    )
-    if cross_path.exists():
-        cross = pd.read_csv(cross_path)
-
-        def classify(row: pd.Series) -> str:
-            settings = max(1, int(row["settings"]))
-            ci_frac = float(row["settings_ci_positive"]) / settings
-            if bool(row["all_settings_positive"]) and int(row["seeds"]) >= 10 and ci_frac >= 0.8:
-                return "statistically_strong"
-            if float(row["mean_gain_vs_shared"]) > 0 and int(row["positive_settings"]) >= max(1, settings // 2):
-                return "directional_positive"
-            return "negative_or_no_systematic_gain"
-
-        cross["evidence_class"] = cross.apply(classify, axis=1)
-        cross[
-            [
-                "evidence_class",
-                "dataset_label",
-                "seeds",
-                "settings",
-                "mean_gain_vs_shared",
-                "min_gain_vs_shared",
-                "max_gain_vs_shared",
-                "positive_settings",
-                "settings_ci_positive",
-                "mean_win_rate",
-                "mean_baseline_nrmse",
-                "mean_model_nrmse",
-            ]
-        ].to_csv(out_dir / "cross_dataset_evidence_classification.csv", index=False)
 
 
 def parse_args() -> argparse.Namespace:

@@ -13,8 +13,9 @@ The final package consists of exactly three experiment lines:
 | Exp. 2 | `experiment_2_cross_dataset_lowdata_fullsym_vs_esn/` | Cross-dataset low-data full-symmetry QRC versus ESN grid. |
 | Exp. 3 | `experiment_3_cross_dataset_h_train_quantum_featuremap_vs_best_rf/` | Cross-dataset horizon/train quantum feature-map versus matched cyclic RF. |
 
-The superseded Lorenz-only folders are kept only as legacy context. New paper
-claims should use the three cross-dataset folders above.
+Superseded Lorenz-only folders and pilot/scout artifacts were removed from the
+final package. New paper claims should use only the three cross-dataset folders
+above.
 
 ## Fast Verification
 

@@ -12,7 +12,7 @@ The final evidence package contains three experiment lines:
 | Exp. 2 | `experiment_2_cross_dataset_lowdata_fullsym_vs_esn/` | Cross-dataset low-data full-symmetry QRC vs ESN grid, 7 dataset/K settings, 20 seeds, train `10..100` | 9800 |
 | Exp. 3 | `experiment_3_cross_dataset_h_train_quantum_featuremap_vs_best_rf/` | Cross-dataset horizon/train quantum feature-map vs matched cyclic RF, 7 dataset/K settings, 20 seeds, horizons `1..30` | 113400 |
 
-The old folders `experiment_2_lorenz96_k6_lowdata_fullsym_vs_esn/` and `experiment_3_lorenz96_k6_h_train_quantum_featuremap_vs_best_rf/` are superseded Lorenz-only legacy artifacts. The cross-dataset folders above are the source of truth for new paper claims.
+Superseded Lorenz-only folders and pilot/scout artifacts were removed from the final package. The cross-dataset folders above are the source of truth for new paper claims.
 
 ## Dataset/K Settings
 

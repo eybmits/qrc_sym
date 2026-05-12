@@ -1,71 +1,74 @@
-# Symmetry-aware / Hamiltonian-level QRC code release
+# SymQRC final reviewer package
 
-This archive contains the code, result CSVs, plots, and LaTeX sources generated for the SymQRC paper draft.
+This repository is the minimal reproducibility package for the final
+symmetry-aware quantum reservoir computing reviewer experiments.
 
-## Recommended starting points
+The source of truth is:
 
-1. `experiments/06_l96_hamiltonian_robust_K6/results_K6_20seeds_final/l96_hamiltonian_symqrc_robust_fast.py`  
-   Main robust Lorenz-96 K=6 Hamiltonian-level Sym-QRC experiment.
+- `experiments/11_reviewer_strengthening/`
+- `paper/v3_final/symqrc_paper_v3/`
 
-2. `experiments/09_broad_cross_dataset/scripts/broad_symqrc_validation.py`  
-   Broad cross-dataset validation on Lorenz-96, CML, Advection, Burgers, KS, and Mackey-Glass negative control.
+Older pilot experiments, raw zip archives, copied result folders, and
+superseded paper versions were removed from the final branch so that the repo
+has one clear experimental line.
 
-3. `experiments/10_final_extensions/symqrc_final_experiments_fast.py`  
-   Final extensions used for the v3 paper: K=10 scaling, shot sweep, budget-fair measurement analysis, observable ablation, rollout/VPT diagnostics.
+## Final Experiments
 
-4. `experiments/11_reviewer_strengthening/README.md`
-   Clean final reviewer-strengthening package. It keeps exactly three final experiment lines: the cross-dataset E/H/O/R factorial, the Lorenz-96 K=6 low-data QRC-vs-ESN comparison, and the Lorenz-96 K=6 matched cyclic RF feature-map control.
+| Experiment | Scope | Main folder |
+|---|---|---|
+| Exp. 1 | Cross-dataset `2^4` Encoding/Hamiltonian/Observable/Readout factorial, 7 dataset/K settings, 20 seeds, train `100/200/400`. | `experiments/11_reviewer_strengthening/experiment_1_cross_dataset_ehor_factorial/` |
+| Exp. 2 | Cross-dataset low-data full-symmetry QRC versus ESN grid, 7 dataset/K settings, 20 seeds, train `10..100`. | `experiments/11_reviewer_strengthening/experiment_2_cross_dataset_lowdata_fullsym_vs_esn/` |
+| Exp. 3 | Cross-dataset horizon/train quantum feature-map versus matched cyclic random features, 7 dataset/K settings, 20 seeds, horizons `1..30`. | `experiments/11_reviewer_strengthening/experiment_3_cross_dataset_h_train_quantum_featuremap_vs_best_rf/` |
 
-5. `paper/v3_final/symqrc_paper_v3/`
-   Final LaTeX source for the rewritten paper.
+The seven dataset/K settings are:
 
-## Folder map
+- `Lorenz96_K6`
+- `Lorenz96_K8`
+- `Lorenz96_K10`
+- `Lorenz96_K12`
+- `CoupledMapLattice_K6`
+- `Advection_K6`
+- `KuramotoSivashinsky_K8`
 
-- `experiments/00_lorenz63_poc/`: first Lorenz-63 symmetry proof-of-concept.
-- `experiments/01_lorenz63_robust/`: robust Lorenz-63 readout-projection and budget-fair checks.
-- `experiments/02_mixture_symmetry_breaking/`: mixture of symmetric and raw experts for symmetry breaking.
-- `experiments/03_l96_readout_symqrc/`: Lorenz-96 readout-level cyclic sharing experiments.
-- `experiments/04_l96_symmetry_layers/`: readout/observable/encoding/Hamiltonian symmetry-placement comparison.
-- `experiments/05_l96_hamiltonian_full/`: first full Hamiltonian-level QRC implementation.
-- `experiments/06_l96_hamiltonian_robust_K6/`: main robust K=6 Hamiltonian-level results.
-- `experiments/07_cross_dataset_initial/`: first cross-dataset pilots.
-- `experiments/08_pdebench_burgers_validation/`: periodic Burgers/PDEBench-equation validation.
-- `experiments/09_broad_cross_dataset/`: broader cross-dataset validation.
-- `experiments/10_final_extensions/`: final additions for the v3 paper.
-- `experiments/11_reviewer_strengthening/`: cleaned reviewer-facing Exp. 1/2/3 evidence package.
-- `paper/`: v3 LaTeX source and PDFs.
-- `raw_packages/`: original zip packages preserved exactly.
-- `results/`: selected result directories copied for convenience.
+## Reproduce
 
-## Environment
-
-Install dependencies with:
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-The experiments are pure Python/NumPy/SciPy simulations. Large K global statevector experiments can be slow because the Hilbert-space dimension scales as 2^K.
+Validate the saved package:
 
-## Notes
+```bash
+python3 -m compileall -q experiments/11_reviewer_strengthening
+python3 experiments/11_reviewer_strengthening/validate_final_package.py
+```
 
-The code was written during iterative research exploration. The most polished scripts are the K=6 robust script, the broad cross-dataset script, the final extensions script, and the reviewer-strengthening runner listed above.
+Expected final line:
 
-## Current reviewer-strengthened claim
+```text
+final reviewer package validation passed
+```
 
-The final reviewer package supports two separated claims. First, symmetry-aware
-QRC is best understood as a joint placement problem across encoding,
-Hamiltonian, observable orbits, and readout: in the cleaned 7-setting
-Experiment 1 factorial, full EHOR symmetry is the best saved configuration in
-every dataset/K setting. Second, Lorenz-96 `K=6` contains bounded regimes where
-the full-symmetry reservoir is sample-efficient against ESNs and where the
-Hamiltonian quantum feature map beats matched cyclic random features. These are
-not stated as broad quantum-advantage claims.
+For exact rerun commands, artifact names, statistical-test definitions, and
+claim boundaries, start here:
 
-Key reviewer-strengthening artifacts:
+```text
+experiments/11_reviewer_strengthening/REPRODUCE.md
+experiments/11_reviewer_strengthening/FINAL_EXPERIMENT_REPORT.md
+experiments/11_reviewer_strengthening/RESULTS_MANIFEST.csv
+```
 
-- `experiments/11_reviewer_strengthening/README.md`
-- `experiments/11_reviewer_strengthening/experiment_1_cross_dataset_ehor_factorial/experiment_1_cross_dataset_ehor_factorial_compact_summary_formatted.csv`
-- `experiments/11_reviewer_strengthening/experiment_1_cross_dataset_ehor_factorial/experiment_1_cross_dataset_ehor_factorial_main_table_formatted.csv`
-- `experiments/11_reviewer_strengthening/experiment_2_lorenz96_k6_lowdata_fullsym_vs_esn/experiment_2_lowdata_fullsym_vs_esn_key_table.csv`
-- `experiments/11_reviewer_strengthening/experiment_3_lorenz96_k6_h_train_quantum_featuremap_vs_best_rf/experiment_3_k6_robust_positive_cells.csv`
+## Claim Boundary
+
+The final package supports two separated claims:
+
+1. Symmetry-aware QRC is best understood as a joint placement problem across
+   encoding, Hamiltonian dynamics, observable orbits, and readout.
+2. Matched quantum feature-map gains are bounded, cell-level results against a
+   cyclic random-feature control with the same feature count, shared readout,
+   ridge protocol, seeds, splits, and candidate-selection budget.
+
+The repo does not claim hardware execution, noise robustness, or general
+quantum advantage.

@@ -11,7 +11,6 @@ import numpy as np
 import pandas as pd
 
 import classical_equivariant_rf_ablation as rf
-import lorenz_quantum_advantage_search as lqa
 import reviewer_strengthening_experiments as rev
 
 
