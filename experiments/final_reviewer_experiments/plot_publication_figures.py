@@ -374,6 +374,115 @@ def _draw_config_ladder_compact(ax_dots: plt.Axes, ax_labels: plt.Axes, ax_bars:
     ax_bars.spines["left"].set_visible(False)
 
 
+def _draw_config_ladder_landscape(ax: plt.Axes, dataset_key: str) -> None:
+    rows = _config_rows(dataset_key)
+    y = np.arange(len(rows))
+    dot_x = {"E": -66.0, "H": -62.0, "O": -58.0, "R": -54.0}
+    label_x = -47.0
+    gain_x = 98.0
+    robust_x = 103.0
+
+    ax.set_xlim(-70, 106)
+    ax.set_ylim(len(rows) - 0.5, -1.45)
+
+    for col, xpos in dot_x.items():
+        ax.text(
+            xpos,
+            -0.80,
+            col,
+            ha="center",
+            va="bottom",
+            fontsize=BASE_FONT_PT,
+            fontweight="bold",
+            color="0.20",
+            clip_on=False,
+        )
+        for yi, row in zip(y, rows):
+            active = int(row[col]) == 1
+            ax.scatter(
+                xpos,
+                yi,
+                s=17 if active else 14,
+                c="#534AB7" if active else "white",
+                edgecolors="#534AB7" if active else "0.72",
+                linewidths=0.6,
+                zorder=4,
+                clip_on=False,
+            )
+
+    ax.text(
+        label_x,
+        -0.80,
+        "Configuration",
+        ha="left",
+        va="bottom",
+        fontsize=BASE_FONT_PT,
+        fontweight="bold",
+        color="0.20",
+        clip_on=False,
+    )
+    ax.text(
+        gain_x,
+        -0.80,
+        "gain",
+        ha="right",
+        va="bottom",
+        fontsize=BASE_FONT_PT,
+        fontweight="bold",
+        color="0.20",
+        clip_on=False,
+    )
+
+    for yi, row in zip(y, rows):
+        label = str(row["label"])
+        weight = "bold" if row["baseline"] or label == "Full symmetry" else "normal"
+        ax.text(label_x, yi, label, ha="left", va="center", fontsize=BASE_FONT_PT - 1, fontweight=weight, color="0.20")
+
+    for yi, row in zip(y, rows):
+        gain = float(row["gain"])
+        if row["baseline"]:
+            ax.scatter(0, yi, s=14, color="#3A3A36", zorder=5)
+            ax.text(gain_x, yi, "reference", ha="right", va="center", fontsize=BASE_FONT_PT - 1, style="italic", color="0.30")
+            continue
+        color = "#1D9E75" if gain > 0 else "#E24B4A"
+        edge = "#0F6E56" if gain > 0 else "#A32D2D"
+        ax.barh(yi, gain, height=0.58, color=color, edgecolor=edge, linewidth=0.35, alpha=0.92, zorder=2)
+        ax.errorbar(
+            gain,
+            yi,
+            xerr=[[gain - float(row["ci_lo"])], [float(row["ci_hi"]) - gain]],
+            fmt="none",
+            ecolor=edge,
+            elinewidth=0.70,
+            capsize=1.7,
+            capthick=0.70,
+            zorder=3,
+        )
+        ax.text(
+            gain_x,
+            yi,
+            f"{gain:+.1f}%",
+            ha="right",
+            va="center",
+            fontsize=BASE_FONT_PT - 1,
+            fontweight="bold" if row["robust"] else "normal",
+            color="0.18",
+        )
+        if row["robust"]:
+            ax.scatter(robust_x, yi, s=10, color="#0F6E56", zorder=4, clip_on=False)
+
+    ax.axvline(0, color="black", linewidth=0.5, zorder=1)
+    ax.set_xticks([-10, 0, 10, 20, 40, 60, 80])
+    ax.set_xticklabels(["-10%", "0%", "10%", "20%", "40%", "60%", "80%"])
+    ax.set_yticks([])
+    ax.set_xlabel("Relative NRMSE gain vs. 0000 baseline", labelpad=2)
+    for xpos in [-10, 0, 10, 20, 40, 60, 80]:
+        ax.axvline(xpos, linestyle=":", linewidth=0.4, color="0.75", zorder=0)
+    for spine in ("left", "right", "top"):
+        ax.spines[spine].set_visible(False)
+    ax.tick_params(axis="x", length=3, width=0.5, pad=2)
+
+
 def _draw_full_pipeline_overview(ax: plt.Axes) -> None:
     df = pd.read_csv(EXP1 / "exp1_full_symmetry_statistics.csv")
     short = {
@@ -427,26 +536,14 @@ def _draw_full_pipeline_overview(ax: plt.Axes) -> None:
     ax.spines["left"].set_visible(False)
 
 
-def plot_exp1_advection_square() -> None:
-    fig = plt.figure(figsize=(5.35, 5.35))
-    gs = fig.add_gridspec(
-        1,
-        3,
-        width_ratios=[0.28, 0.88, 1.72],
-        wspace=0.03,
-        left=0.055,
-        right=0.965,
-        top=0.91,
-        bottom=0.105,
-    )
-    ax_dots = fig.add_subplot(gs[0, 0])
-    ax_labels = fig.add_subplot(gs[0, 1])
-    ax_bars = fig.add_subplot(gs[0, 2])
-    _draw_config_ladder_compact(ax_dots, ax_labels, ax_bars, "Advection_K6")
-    ax_bars.set_title("Advection $K=6$: all E/H/O/R placements", loc="left", fontsize=BASE_FONT_PT, fontweight="bold")
-    save_all(fig, "exp1_advection_ehor_square")
+def plot_exp1_advection_landscape() -> None:
+    fig, ax = plt.subplots(figsize=(7.0, 4.65))
+    fig.subplots_adjust(left=0.035, right=0.99, top=0.89, bottom=0.12)
+    _draw_config_ladder_landscape(ax, "Advection_K6")
+    fig.suptitle("All 16 E/H/O/R configurations: Advection $K=6$", x=0.035, y=0.965, ha="left", fontsize=BASE_FONT_PT + 1, fontweight="bold")
+    save_all(fig, "exp1_advection_ehor_landscape")
     plt.close(fig)
-    print("wrote exp1_advection_ehor_square")
+    print("wrote exp1_advection_ehor_landscape")
 
 
 def load_exp3_data() -> dict[str, object]:
@@ -761,7 +858,7 @@ def main() -> None:
     plot_full_pipeline_gains()
     plot_16_configs("Advection_K6")
     plot_16_configs("Lorenz96_K10")
-    plot_exp1_advection_square()
+    plot_exp1_advection_landscape()
     plot_heatmap_cards_2x2()
     plot_heatmap_grid(
         selected_keys=None,

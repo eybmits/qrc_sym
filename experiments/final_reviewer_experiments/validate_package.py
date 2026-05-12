@@ -156,7 +156,7 @@ def validate_publication_figures() -> None:
         "exp1_panel_a_full_pipeline_gains",
         "exp1_configs_16_advection_k6",
         "exp1_configs_16_lorenz96_k10",
-        "exp1_advection_ehor_square",
+        "exp1_advection_ehor_landscape",
         "exp3_heatmap_grid_2x2",
         "exp3_heatmap_grid_4x2",
     ]
