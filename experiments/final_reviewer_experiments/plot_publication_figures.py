@@ -664,9 +664,9 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
         * 100.0
     )
 
-    fig = plt.figure(figsize=(7.0, 2.05), facecolor="white")
+    fig = plt.figure(figsize=(7.0, 2.22), facecolor="white")
 
-    legend_ax = fig.add_axes([0.085, 0.770, 0.83, 0.160])
+    legend_ax = fig.add_axes([0.075, 0.835, 0.85, 0.120])
     legend_ax.set_axis_off()
     legend_ax.set_xlim(0, 1)
     legend_ax.set_ylim(0, 1)
@@ -693,7 +693,7 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
         )
         legend_ax.text(legend_x + 0.021, 0.53, text, ha="left", va="center", fontsize=BASE_FONT_PT - 3, color="0.22", transform=legend_ax.transAxes)
 
-    card_ax = fig.add_axes([0.045, 0.060, 0.91, 0.770])
+    card_ax = fig.add_axes([0.045, 0.055, 0.91, 0.745])
     card_ax.set_axis_off()
     card_ax.set_xlim(0, 1)
     card_ax.set_ylim(0, 1)
@@ -706,8 +706,8 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
     gap_x = 0.004
     gap_y = 0.012
     grid_center_x = grid_x0 + (len(train_sizes) * cell_w + (len(train_sizes) - 1) * gap_x) / 2
-    card_ax.text(label_x, 0.910, "dataset/K", ha="left", va="center", fontsize=BASE_FONT_PT - 3, color="0.34")
-    card_ax.text(grid_center_x, 0.965, "train n", ha="center", va="center", fontsize=BASE_FONT_PT - 3, color="0.34")
+    card_ax.text(label_x, 0.910, "Dataset/K", ha="left", va="center", fontsize=BASE_FONT_PT - 2, color="0.30")
+    card_ax.text(grid_center_x, 0.985, "Train size", ha="center", va="center", fontsize=BASE_FONT_PT - 2, color="0.30")
     for col, train in enumerate(train_sizes):
         x = grid_x0 + col * (cell_w + gap_x) + cell_w / 2
         card_ax.text(x, 0.910, f"{train}", ha="center", va="center", fontsize=BASE_FONT_PT - 1, fontweight="bold", color="0.22")
