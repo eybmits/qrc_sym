@@ -705,23 +705,6 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
     cell_h = 0.080
     gap_x = 0.004
     gap_y = 0.012
-    frame_pad = 0.008
-    grid_width = len(train_sizes) * cell_w + (len(train_sizes) - 1) * gap_x
-    grid_height = len(order) * cell_h + (len(order) - 1) * gap_y
-    card_ax.add_patch(
-        FancyBboxPatch(
-            (grid_x0 - frame_pad, grid_y0 - (len(order) - 1) * (cell_h + gap_y) - frame_pad),
-            grid_width + 2 * frame_pad,
-            grid_height + 2 * frame_pad,
-            boxstyle="round,pad=0.006,rounding_size=0.016",
-            transform=card_ax.transAxes,
-            facecolor="white",
-            edgecolor="#D9D9D4",
-            linewidth=0.55,
-            clip_on=False,
-            zorder=0,
-        )
-    )
     for col, train in enumerate(train_sizes):
         x = grid_x0 + col * (cell_w + gap_x) + cell_w / 2
         card_ax.text(x, 0.910, f"{train}", ha="center", va="center", fontsize=BASE_FONT_PT - 1, fontweight="bold", color="0.22")
