@@ -14,8 +14,11 @@ Canonical documentation:
   artifacts, including row counts for CSV outputs.
 - `validate_package.py`: machine-facing validation script with row-count,
   column, statistical-table, and plot-existence checks.
-- `plot_publication_figures.py`: publication-figure renderer using only the
-  final CSVs and writing PDF/PNG outputs to `publication_figures/`.
+- `plot_publication_figures.py`: publication-figure renderer for Exp. 1--3,
+  using only the final CSVs and writing PDF/PNG/PGF outputs to
+  `publication_figures/`.
+- `plot_prediction_traces.py`: publication-figure renderer for the compact
+  QRC-vs-Sym-QRC prediction-trace panels.
 
 The directory is intentionally final-only. Pilot/scout folders, Lorenz-only
 intermediate result folders, old `results_*` directories, and obsolete helper
@@ -182,6 +185,7 @@ Use this after completed runs:
 
 ```bash
 python3 experiments/final_reviewer_experiments/plot_publication_figures.py
+python3 experiments/final_reviewer_experiments/plot_prediction_traces.py
 python3 -m compileall -q experiments/final_reviewer_experiments
 python3 experiments/final_reviewer_experiments/validate_package.py
 

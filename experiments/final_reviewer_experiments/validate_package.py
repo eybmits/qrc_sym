@@ -153,17 +153,18 @@ def validate_exp3() -> None:
 
 def validate_publication_figures() -> None:
     names = [
-        "exp1_panel_a_full_pipeline_gains",
-        "exp1_configs_16_advection_k6",
-        "exp1_configs_16_lorenz96_k10",
-        "exp1_advection_ehor_landscape",
-        "exp2_lowdata_qrc_vs_best_esn_grid",
-        "exp3_heatmap_grid_2x2",
-        "exp3_heatmap_grid_4x2",
+        "fig-exp1",
+        "fig-exp2",
+        "fig-exp3",
+        "fig-timeseries-column",
+        "fig-timeseries-column-0-20",
     ]
     for name in names:
         require_file(f"publication_figures/{name}.pdf")
         require_file(f"publication_figures/{name}.png")
+        require_file(f"publication_figures/{name}.pgf")
+    for idx in range(5):
+        require_file(f"publication_figures/fig-exp3-img{idx}.png")
 
 
 def main() -> None:

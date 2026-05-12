@@ -127,6 +127,7 @@ python3 experiments/final_reviewer_experiments/validate_package.py
 - Exp. 3 trials: `113400` rows
 - Exp. 3 paired RF tests: `1890` rows
 - Exp. 3 robust-positive cells: `500` rows
-- Publication figures: `publication_figures/` contains PDF and PNG versions of
-  the main Exp. 1 and Exp. 3 paper plots; PGF is generated when LaTeX export is
-  available locally.
+- Publication figures: `publication_figures/` contains PDF, PNG, and PGF
+  versions of the final `fig-exp1`, `fig-exp2`, `fig-exp3`, and compact
+  prediction-trace figures. PGF image assets for `fig-exp3` are stored beside
+  the PGF file.

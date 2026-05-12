@@ -24,6 +24,7 @@ annotated, and plot-backed.
 
 ```bash
 python3 experiments/final_reviewer_experiments/plot_publication_figures.py
+python3 experiments/final_reviewer_experiments/plot_prediction_traces.py
 python3 experiments/final_reviewer_experiments/validate_package.py
 ```
 
@@ -41,7 +42,7 @@ The validator checks:
 - paired statistical CSVs exist and include CI, standard error, Wilcoxon `p`,
   BH `q`, win-rate, Cohen `dz`, and `robust_positive`
 - Exp. 1/2/3 plots exist
-- publication-ready PDF/PNG figures exist in `publication_figures/`
+- publication-ready PDF/PNG/PGF figures exist in `publication_figures/`
 - `ARTIFACT_MANIFEST.csv` points only to existing artifacts
 
 ## Full Reproduction
@@ -66,6 +67,7 @@ When the run finishes, validate:
 
 ```bash
 python3 experiments/final_reviewer_experiments/plot_publication_figures.py
+python3 experiments/final_reviewer_experiments/plot_prediction_traces.py
 python3 experiments/final_reviewer_experiments/validate_package.py
 ```
 
