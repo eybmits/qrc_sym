@@ -1,0 +1,23 @@
+{
+  "datasets": [
+    "Lorenz96_K6",
+    "Lorenz96_K8",
+    "Lorenz96_K10",
+    "Lorenz96_K12",
+    "CoupledMapLattice_K6",
+    "Advection_K6",
+    "KuramotoSivashinsky_K8"
+  ],
+  "n_seeds": 20,
+  "train_sizes": [
+    100,
+    200,
+    400
+  ],
+  "n_val": 220,
+  "n_test": 420,
+  "batch_size": 180,
+  "reuse_lorenz_k6": true,
+  "lorenz_k6_trials": "K6 rows are already materialized in exp1_trials.csv; the legacy seed source folder was removed during final cleanup.",
+  "elapsed_sec": 3362.356687068939
+}

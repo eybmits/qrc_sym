@@ -1,0 +1,443 @@
+"""Publication-ready plots for the final SymQRC reviewer experiment package.
+
+The script reads only the finalized CSV files in this directory and writes
+PDF/PNG figures to ``publication_figures/``. PGF export is attempted as an
+optional LaTeX-native output when a local TeX installation is available.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+
+import matplotlib as mpl
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib.colors import LinearSegmentedColormap
+
+
+COLUMN_WIDTH_IN = 7.0
+FULLWIDTH_IN = 7.0
+BASE_FONT_PT = 9
+
+mpl.rcParams.update(
+    {
+        "pdf.fonttype": 42,
+        "ps.fonttype": 42,
+        "svg.fonttype": "none",
+        "font.family": "serif",
+        "font.serif": ["Computer Modern Roman", "DejaVu Serif", "Times New Roman"],
+        "mathtext.fontset": "cm",
+        "font.size": BASE_FONT_PT,
+        "axes.titlesize": BASE_FONT_PT,
+        "axes.labelsize": BASE_FONT_PT,
+        "xtick.labelsize": BASE_FONT_PT - 1,
+        "ytick.labelsize": BASE_FONT_PT - 1,
+        "legend.fontsize": BASE_FONT_PT - 1,
+        "figure.titlesize": BASE_FONT_PT + 1,
+        "axes.linewidth": 0.5,
+        "xtick.major.width": 0.5,
+        "ytick.major.width": 0.5,
+        "xtick.major.size": 3,
+        "ytick.major.size": 3,
+        "lines.linewidth": 0.9,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "figure.dpi": 150,
+        "savefig.dpi": 300,
+        "savefig.bbox": "tight",
+        "savefig.pad_inches": 0.02,
+    }
+)
+
+HEAT_COLORS = [
+    "#791F1F",
+    "#A32D2D",
+    "#E24B4A",
+    "#F09595",
+    "#F7C1C1",
+    "#FCEBEB",
+    "#E1F5EE",
+    "#9FE1CB",
+    "#5DCAA5",
+    "#1D9E75",
+    "#0F6E56",
+    "#085041",
+]
+HEAT_POSITIONS = np.array([-1.0, -0.5, -0.25, -0.1, -0.025, -0.001, 0.001, 0.025, 0.1, 0.25, 0.5, 1.0])
+
+ROOT = Path(__file__).resolve().parent
+EXP1 = ROOT / "exp1_symmetry_placement_factorial"
+EXP3 = ROOT / "exp3_quantum_feature_map_vs_cyclic_rf"
+OUT_DIR = ROOT / "publication_figures"
+OUT_DIR.mkdir(exist_ok=True)
+
+
+def make_heatmap_cmap() -> LinearSegmentedColormap:
+    positions = (HEAT_POSITIONS - HEAT_POSITIONS[0]) / (HEAT_POSITIONS[-1] - HEAT_POSITIONS[0])
+    return LinearSegmentedColormap.from_list("symqrc_div", list(zip(positions, HEAT_COLORS)), N=512)
+
+
+def save_all(fig: plt.Figure, name: str) -> None:
+    for ext in ("pdf", "png"):
+        fig.savefig(OUT_DIR / f"{name}.{ext}")
+    try:
+        fig.savefig(OUT_DIR / f"{name}.pgf")
+    except Exception as exc:
+        print(f"  (PGF skipped for {name}: {exc})")
+
+
+def plot_full_pipeline_gains() -> None:
+    df = pd.read_csv(EXP1 / "exp1_full_symmetry_statistics.csv")
+    short = {
+        "Lorenz96_K6": "L96 $K=6$",
+        "Lorenz96_K8": "L96 $K=8$",
+        "Lorenz96_K10": "L96 $K=10$",
+        "Lorenz96_K12": "L96 $K=12$",
+        "CoupledMapLattice_K6": "CML $K=6$",
+        "Advection_K6": "Adv. $K=6$",
+        "KuramotoSivashinsky_K8": "KS $K=8$",
+    }
+    order = [
+        "Lorenz96_K6",
+        "Lorenz96_K8",
+        "Lorenz96_K10",
+        "Lorenz96_K12",
+        "CoupledMapLattice_K6",
+        "Advection_K6",
+        "KuramotoSivashinsky_K8",
+    ]
+    df = df.set_index("dataset_key").loc[order].reset_index()
+
+    gain = df["relative_gain"].to_numpy() * 100.0
+    ci_lo = df["relative_ci95_low"].to_numpy() * 100.0
+    ci_hi = df["relative_ci95_high"].to_numpy() * 100.0
+    labels = [short[k] for k in df["dataset_key"]]
+
+    fig, ax = plt.subplots(figsize=(COLUMN_WIDTH_IN, 2.4))
+    y = np.arange(len(df))
+    ax.barh(y, gain, height=0.62, color="#1D9E75", edgecolor="#0F6E56", linewidth=0.4, zorder=2)
+    ax.errorbar(
+        gain,
+        y,
+        xerr=[gain - ci_lo, ci_hi - gain],
+        fmt="none",
+        ecolor="#0F6E56",
+        elinewidth=0.8,
+        capsize=2.0,
+        capthick=0.8,
+        zorder=3,
+    )
+    for yi, value in zip(y, gain):
+        ax.text(value + 1.2, yi, f"{value:.1f}%", va="center", ha="left", fontsize=BASE_FONT_PT - 1)
+
+    ax.axvline(0, color="black", linewidth=0.5, zorder=1)
+    ax.set_yticks(y, labels)
+    ax.invert_yaxis()
+    ax.set_xlabel("Full E/H/O/R gain vs. untied baseline (%)")
+    ax.set_xlim(-2, max(85.0, float(max(gain)) * 1.18))
+    ax.set_xticks([0, 20, 40, 60, 80])
+    ax.grid(axis="x", linestyle=":", linewidth=0.4, color="0.7", zorder=0)
+    ax.tick_params(axis="y", length=0, pad=2)
+    ax.spines["left"].set_visible(False)
+    save_all(fig, "exp1_panel_a_full_pipeline_gains")
+    plt.close(fig)
+    print("wrote exp1_panel_a_full_pipeline_gains")
+
+
+def _config_rows(dataset_key: str) -> list[dict[str, object]]:
+    stats = pd.read_csv(EXP1 / "exp1_paired_statistics.csv")
+    table = pd.read_csv(EXP1 / "exp1_factorial_table.csv")
+    stats = stats[stats["dataset_key"] == dataset_key].copy()
+    table = table[table["dataset_key"] == dataset_key].copy()
+    stats["config_id_norm"] = stats["config_id"].astype(int).astype(str).str.zfill(4)
+
+    rows: list[dict[str, object]] = []
+    for _, row in table.sort_values("#").iterrows():
+        ehor = f"{int(row['E'])}{int(row['H'])}{int(row['O'])}{int(row['R'])}"
+        if ehor == "0000":
+            rows.append(
+                {
+                    "ehor": ehor,
+                    "E": 0,
+                    "H": 0,
+                    "O": 0,
+                    "R": 0,
+                    "label": "Baseline (all untied)",
+                    "gain": 0.0,
+                    "ci_lo": 0.0,
+                    "ci_hi": 0.0,
+                    "robust": False,
+                    "baseline": True,
+                }
+            )
+            continue
+        match = stats[stats["config_id_norm"] == ehor]
+        if match.empty:
+            raise ValueError(f"missing paired statistics for {dataset_key} config {ehor}")
+        s = match.iloc[0]
+        rows.append(
+            {
+                "ehor": ehor,
+                "E": int(row["E"]),
+                "H": int(row["H"]),
+                "O": int(row["O"]),
+                "R": int(row["R"]),
+                "label": str(row["configuration"]),
+                "gain": float(s["relative_gain"]) * 100.0,
+                "ci_lo": float(s["relative_ci95_low"]) * 100.0,
+                "ci_hi": float(s["relative_ci95_high"]) * 100.0,
+                "robust": bool(s["robust_positive"]),
+                "baseline": False,
+            }
+        )
+    return sorted(rows, key=lambda r: float(r["gain"]))
+
+
+def plot_16_configs(dataset_key: str, out_name: str | None = None) -> None:
+    rows = _config_rows(dataset_key)
+    n = len(rows)
+    fig_height = 0.30 * n + 0.9
+    fig = plt.figure(figsize=(COLUMN_WIDTH_IN, fig_height))
+    gs = fig.add_gridspec(1, 2, width_ratios=[0.10, 1.0], wspace=0.02)
+    ax_dots = fig.add_subplot(gs[0, 0])
+    ax_bars = fig.add_subplot(gs[0, 1], sharey=ax_dots)
+    y = np.arange(n)
+
+    ax_dots.set_xlim(-0.5, 3.5)
+    for ci, col in enumerate(["E", "H", "O", "R"]):
+        for yi, row in zip(y, rows):
+            active = int(row[col]) == 1
+            ax_dots.scatter(
+                ci,
+                yi,
+                s=22 if active else 18,
+                c="#534AB7" if active else "white",
+                edgecolors="#534AB7" if active else "0.7",
+                linewidths=0.7,
+                zorder=2,
+            )
+        ax_dots.text(ci, -0.7, col, ha="center", va="bottom", fontsize=BASE_FONT_PT, fontweight="bold")
+    ax_dots.set_ylim(n - 0.5, -1.2)
+    ax_dots.set_xticks([])
+    ax_dots.set_yticks([])
+    for spine in ax_dots.spines.values():
+        spine.set_visible(False)
+
+    gains = np.array([float(row["gain"]) for row in rows])
+    ci_los = np.array([float(row["ci_lo"]) for row in rows])
+    ci_his = np.array([float(row["ci_hi"]) for row in rows])
+    x_min = min(float(gains.min()), float(ci_los.min()))
+    x_max = max(float(gains.max()), float(ci_his.max()))
+    pad = max(1.0, (x_max - x_min) * 0.04)
+
+    for yi, row in zip(y, rows):
+        gain = float(row["gain"])
+        if row["baseline"]:
+            ax_bars.scatter(0, yi, s=18, color="#5F5E5A", zorder=3)
+            continue
+        color = "#1D9E75" if gain > 0 else "#E24B4A"
+        edge = "#0F6E56" if gain > 0 else "#A32D2D"
+        ax_bars.barh(yi, gain, height=0.62, color=color, edgecolor=edge, linewidth=0.4, alpha=0.92, zorder=2)
+        ax_bars.errorbar(
+            gain,
+            yi,
+            xerr=[[gain - float(row["ci_lo"])], [float(row["ci_hi"]) - gain]],
+            fmt="none",
+            ecolor=edge,
+            elinewidth=0.7,
+            capsize=1.8,
+            capthick=0.7,
+            zorder=3,
+        )
+
+    for yi, row in zip(y, rows):
+        if row["baseline"]:
+            ax_bars.text(x_max + pad, yi, "reference", va="center", ha="left", fontsize=BASE_FONT_PT - 1, style="italic", color="0.4")
+        else:
+            ax_bars.text(
+                x_max + pad,
+                yi,
+                f"{float(row['gain']):+.1f}%",
+                va="center",
+                ha="left",
+                fontsize=BASE_FONT_PT - 1,
+                fontweight="bold" if row["robust"] else "normal",
+            )
+            if row["robust"]:
+                ax_bars.scatter(x_max + pad * 0.4, yi, s=8, color="#0F6E56", zorder=4)
+
+    ax_bars.set_yticks(y)
+    ax_bars.set_yticklabels([str(row["label"]) for row in rows])
+    ax_bars.tick_params(axis="y", length=0, pad=2)
+    ax_bars.axvline(0, color="black", linewidth=0.5, zorder=1)
+    ax_bars.set_xlim(x_min - pad, x_max + pad * 7)
+    ax_bars.set_xlabel("Relative NRMSE gain vs. 0000 baseline (%)")
+    ax_bars.grid(axis="x", linestyle=":", linewidth=0.4, color="0.7", zorder=0)
+    ax_bars.spines["left"].set_visible(False)
+
+    pretty = {
+        "Advection_K6": "Advection ($K=6$)",
+        "Lorenz96_K10": "Lorenz-96 ($K=10$)",
+        "CoupledMapLattice_K6": "Coupled Map Lattice ($K=6$)",
+    }.get(dataset_key, dataset_key)
+    fig.suptitle(f"All 16 E/H/O/R configurations: {pretty}", fontsize=BASE_FONT_PT + 1, y=0.995)
+    save_all(fig, out_name or f"exp1_configs_16_{dataset_key.lower()}")
+    plt.close(fig)
+    print(f"wrote {out_name or f'exp1_configs_16_{dataset_key.lower()}'}")
+
+
+def load_exp3_data() -> dict[str, object]:
+    df = pd.read_csv(EXP3 / "exp3_paired_vs_rf.csv")
+    horizons = sorted(df["horizon"].unique().tolist())
+    trains = sorted(df["train_size"].unique().tolist())
+    datasets: dict[str, dict[str, np.ndarray]] = {}
+    for dataset_key in df["dataset_key"].unique():
+        sub = df[df["dataset_key"] == dataset_key]
+        gain = sub.pivot(index="horizon", columns="train_size", values="relative_gain").reindex(index=horizons, columns=trains)
+        robust = (
+            sub.pivot(index="horizon", columns="train_size", values="robust_positive")
+            .reindex(index=horizons, columns=trains)
+            .fillna(False)
+            .astype(bool)
+        )
+        datasets[dataset_key] = {"gain": gain.to_numpy(), "robust": robust.to_numpy()}
+    return {"horizons": horizons, "trains": trains, "datasets": datasets}
+
+
+def _draw_heatmap(
+    ax: plt.Axes,
+    horizons: list[int],
+    trains: list[int],
+    gain: np.ndarray,
+    robust: np.ndarray,
+    cmap: LinearSegmentedColormap,
+    title: str,
+    stats_text: str,
+    show_xlabel: bool,
+    show_ylabel: bool,
+) -> mpl.image.AxesImage:
+    grid = gain.T
+    mask = robust.T
+    im = ax.imshow(grid, aspect="auto", cmap=cmap, vmin=-1, vmax=1, interpolation="nearest", origin="upper")
+    rr, cc = np.where(mask)
+    for r, c in zip(rr, cc):
+        dot_color = "white" if abs(float(grid[r, c])) > 0.25 else "#2C2C2A"
+        ax.plot(c, r, marker=".", color=dot_color, markersize=1.6, markeredgewidth=0, linestyle="None")
+
+    h_ticks = [i for i, _ in enumerate(horizons) if i % 5 == 0]
+    if len(horizons) - 1 not in h_ticks:
+        h_ticks.append(len(horizons) - 1)
+    ax.set_xticks(h_ticks)
+    ax.set_xticklabels([horizons[i] for i in h_ticks])
+    ax.set_yticks(range(len(trains)))
+    ax.set_yticklabels(trains)
+    if show_xlabel:
+        ax.set_xlabel("Forecast horizon")
+    if show_ylabel:
+        ax.set_ylabel("Train size")
+    ax.set_title(f"{title}  {stats_text}", fontsize=BASE_FONT_PT, pad=3, loc="left")
+    ax.tick_params(length=2)
+    for spine in ("top", "right", "left", "bottom"):
+        ax.spines[spine].set_visible(True)
+        ax.spines[spine].set_linewidth(0.3)
+        ax.spines[spine].set_color("0.6")
+    return im
+
+
+def plot_heatmap_grid(selected_keys: list[str] | None, ncols: int, out_name: str) -> None:
+    data = load_exp3_data()
+    horizons = data["horizons"]
+    trains = data["trains"]
+    datasets = data["datasets"]
+    cmap = make_heatmap_cmap()
+    default_order = [
+        "Advection_K6",
+        "Lorenz96_K10",
+        "Lorenz96_K8",
+        "Lorenz96_K12",
+        "Lorenz96_K6",
+        "KuramotoSivashinsky_K8",
+        "CoupledMapLattice_K6",
+    ]
+    keys = selected_keys if selected_keys is not None else default_order
+    pretty = {
+        "Advection_K6": "Advection ($K=6$)",
+        "Lorenz96_K10": "Lorenz-96 ($K=10$)",
+        "Lorenz96_K8": "Lorenz-96 ($K=8$)",
+        "Lorenz96_K12": "Lorenz-96 ($K=12$)",
+        "Lorenz96_K6": "Lorenz-96 ($K=6$)",
+        "KuramotoSivashinsky_K8": "Kuramoto-Sivashinsky ($K=8$)",
+        "CoupledMapLattice_K6": "Coupled Map Lattice ($K=6$)",
+    }
+    n = len(keys)
+    nrows = int(np.ceil(n / ncols))
+    cell_h = 1.5
+    fig = plt.figure(figsize=(FULLWIDTH_IN, nrows * cell_h + 0.55))
+    gs = fig.add_gridspec(
+        nrows + 1,
+        ncols,
+        height_ratios=[1] * nrows + [0.07],
+        hspace=0.55,
+        wspace=0.20,
+        left=0.06,
+        right=0.99,
+        top=0.95,
+        bottom=0.10,
+    )
+    im = None
+    for idx, key in enumerate(keys):
+        row, col = divmod(idx, ncols)
+        ax = fig.add_subplot(gs[row, col])
+        info = datasets[key]
+        flat = info["gain"].flatten()
+        robust_count = int(info["robust"].sum())
+        mean_gain = float(np.nanmean(flat)) * 100.0
+        stats_text = f"{robust_count}/270 robust, mean {mean_gain:+.1f}%"
+        im = _draw_heatmap(
+            ax,
+            horizons,
+            trains,
+            info["gain"],
+            info["robust"],
+            cmap,
+            pretty[key],
+            stats_text,
+            show_xlabel=(row == nrows - 1) or (idx + ncols >= n),
+            show_ylabel=(col == 0),
+        )
+    for idx in range(n, nrows * ncols):
+        row, col = divmod(idx, ncols)
+        ax = fig.add_subplot(gs[row, col])
+        ax.set_visible(False)
+    cax = fig.add_subplot(gs[-1, :])
+    assert im is not None
+    cb = fig.colorbar(im, cax=cax, orientation="horizontal", ticks=[-1, -0.5, 0, 0.5, 1])
+    cb.set_label("Relative NRMSE gain (QRC vs. best RF), clipped to +/-100%", fontsize=BASE_FONT_PT)
+    cb.ax.set_xticklabels(["-100%", "-50%", "0", "+50%", "+100%"])
+    cb.outline.set_linewidth(0.3)
+    cb.ax.tick_params(length=2)
+    save_all(fig, out_name)
+    plt.close(fig)
+    print(f"wrote {out_name}")
+
+
+def main() -> None:
+    plot_full_pipeline_gains()
+    plot_16_configs("Advection_K6")
+    plot_16_configs("Lorenz96_K10")
+    plot_heatmap_grid(
+        selected_keys=["Advection_K6", "Lorenz96_K10", "Lorenz96_K8", "CoupledMapLattice_K6"],
+        ncols=2,
+        out_name="exp3_heatmap_grid_2x2",
+    )
+    plot_heatmap_grid(selected_keys=None, ncols=2, out_name="exp3_heatmap_grid_4x2")
+    print(f"\nAll publication figures saved to: {OUT_DIR}")
+
+
+if __name__ == "__main__":
+    main()

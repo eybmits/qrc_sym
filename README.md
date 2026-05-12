@@ -5,7 +5,7 @@ symmetry-aware quantum reservoir computing reviewer experiments.
 
 The source of truth is:
 
-- `experiments/11_reviewer_strengthening/`
+- `experiments/final_reviewer_experiments/`
 - `paper/v3_final/symqrc_paper_v3/`
 
 Older pilot experiments, raw zip archives, copied result folders, and
@@ -16,9 +16,9 @@ has one clear experimental line.
 
 | Experiment | Scope | Main folder |
 |---|---|---|
-| Exp. 1 | Cross-dataset `2^4` Encoding/Hamiltonian/Observable/Readout factorial, 7 dataset/K settings, 20 seeds, train `100/200/400`. | `experiments/11_reviewer_strengthening/experiment_1_cross_dataset_ehor_factorial/` |
-| Exp. 2 | Cross-dataset low-data full-symmetry QRC versus ESN grid, 7 dataset/K settings, 20 seeds, train `10..100`. | `experiments/11_reviewer_strengthening/experiment_2_cross_dataset_lowdata_fullsym_vs_esn/` |
-| Exp. 3 | Cross-dataset horizon/train quantum feature-map versus matched cyclic random features, 7 dataset/K settings, 20 seeds, horizons `1..30`. | `experiments/11_reviewer_strengthening/experiment_3_cross_dataset_h_train_quantum_featuremap_vs_best_rf/` |
+| Exp. 1 | Cross-dataset `2^4` Encoding/Hamiltonian/Observable/Readout factorial, 7 dataset/K settings, 20 seeds, train `100/200/400`. | `experiments/final_reviewer_experiments/exp1_symmetry_placement_factorial/` |
+| Exp. 2 | Cross-dataset low-data full-symmetry QRC versus ESN grid, 7 dataset/K settings, 20 seeds, train `10..100`. | `experiments/final_reviewer_experiments/exp2_low_data_qrc_vs_esn/` |
+| Exp. 3 | Cross-dataset horizon/train quantum feature-map versus matched cyclic random features, 7 dataset/K settings, 20 seeds, horizons `1..30`. | `experiments/final_reviewer_experiments/exp3_quantum_feature_map_vs_cyclic_rf/` |
 
 The seven dataset/K settings are:
 
@@ -41,8 +41,9 @@ pip install -r requirements.txt
 Validate the saved package:
 
 ```bash
-python3 -m compileall -q experiments/11_reviewer_strengthening
-python3 experiments/11_reviewer_strengthening/validate_final_package.py
+python3 experiments/final_reviewer_experiments/plot_publication_figures.py
+python3 -m compileall -q experiments/final_reviewer_experiments
+python3 experiments/final_reviewer_experiments/validate_package.py
 ```
 
 Expected final line:
@@ -55,9 +56,9 @@ For exact rerun commands, artifact names, statistical-test definitions, and
 claim boundaries, start here:
 
 ```text
-experiments/11_reviewer_strengthening/REPRODUCE.md
-experiments/11_reviewer_strengthening/FINAL_EXPERIMENT_REPORT.md
-experiments/11_reviewer_strengthening/RESULTS_MANIFEST.csv
+experiments/final_reviewer_experiments/REPRODUCE.md
+experiments/final_reviewer_experiments/FINAL_REPORT.md
+experiments/final_reviewer_experiments/ARTIFACT_MANIFEST.csv
 ```
 
 ## Claim Boundary

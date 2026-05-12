@@ -1,0 +1,40 @@
+{
+  "out_dir": "experiments/final_reviewer_experiments/exp2_low_data_qrc_vs_esn",
+  "datasets": [
+    "Lorenz96_K6",
+    "Lorenz96_K8",
+    "Lorenz96_K10",
+    "Lorenz96_K12",
+    "CoupledMapLattice_K6",
+    "Advection_K6",
+    "KuramotoSivashinsky_K8"
+  ],
+  "n_seeds": 20,
+  "train_sizes": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+  ],
+  "n_val": 220,
+  "n_test": 420,
+  "batch_size": 180,
+  "profiles": [
+    "feature_matched",
+    "strong_200",
+    "strong_500",
+    "strong_1000",
+    "strong_2000",
+    "strong_5000"
+  ],
+  "grid": "quick",
+  "washout": 0,
+  "seed_offset": 20260508,
+  "elapsed_sec": 4889.509509801865
+}
