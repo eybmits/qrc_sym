@@ -664,20 +664,26 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
         * 100.0
     )
 
-    fig = plt.figure(figsize=(7.0, 3.35), facecolor="white")
+    fig = plt.figure(figsize=(7.0, 2.72), facecolor="white")
 
-    legend_ax = fig.add_axes([0.04, 0.875, 0.92, 0.095])
+    legend_ax = fig.add_axes([0.04, 0.850, 0.92, 0.120])
     legend_ax.set_axis_off()
     legend_ax.set_xlim(0, 1)
     legend_ax.set_ylim(0, 1)
-    legend_ax.text(0.00, 0.58, "QRC better", ha="left", va="center", fontsize=BASE_FONT_PT - 1, color="0.22")
-    swatch_colors = ["#0B5A49", "#61C7A5", "#F3F1EA", "#F29499", "#8B2523"]
-    for idx, color in enumerate(swatch_colors):
+    legend_items = [
+        ("QRC strongly better", "#0B5A49"),
+        ("QRC slightly better", "#61C7A5"),
+        ("approx. equal", "#F3F1EA"),
+        ("ESN slightly better", "#F29499"),
+        ("ESN strongly better", "#8B2523"),
+    ]
+    legend_xs = [0.00, 0.215, 0.405, 0.555, 0.755]
+    for legend_x, (text, color) in zip(legend_xs, legend_items):
         legend_ax.add_patch(
             FancyBboxPatch(
-                (0.145 + idx * 0.036, 0.43),
-                0.030,
-                0.30,
+                (legend_x, 0.39),
+                0.018,
+                0.28,
                 boxstyle="round,pad=0.001,rounding_size=0.004",
                 facecolor=color,
                 edgecolor="#D9D9D4" if color == "#F3F1EA" else color,
@@ -685,18 +691,29 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
                 transform=legend_ax.transAxes,
             )
         )
-    legend_ax.text(0.340, 0.58, "ESN better", ha="left", va="center", fontsize=BASE_FONT_PT - 1, color="0.22")
+        legend_ax.text(legend_x + 0.024, 0.53, text, ha="left", va="center", fontsize=BASE_FONT_PT - 3, color="0.22", transform=legend_ax.transAxes)
 
-    card_ax = fig.add_axes([0.035, 0.065, 0.93, 0.785])
+    card_ax = fig.add_axes([0.035, 0.060, 0.93, 0.770])
     card_ax.set_axis_off()
     card_ax.set_xlim(0, 1)
     card_ax.set_ylim(0, 1)
+
+    label_x = 0.035
+    grid_x0 = 0.225
+    grid_y0 = 0.735
+    cell_w = 0.072
+    cell_h = 0.080
+    gap_x = 0.004
+    gap_y = 0.012
+    frame_pad = 0.008
+    grid_width = len(train_sizes) * cell_w + (len(train_sizes) - 1) * gap_x
+    grid_height = len(order) * cell_h + (len(order) - 1) * gap_y
     card_ax.add_patch(
         FancyBboxPatch(
-            (0.0, 0.0),
-            1.0,
-            1.0,
-            boxstyle="round,pad=0.010,rounding_size=0.025",
+            (grid_x0 - frame_pad, grid_y0 - (len(order) - 1) * (cell_h + gap_y) - frame_pad),
+            grid_width + 2 * frame_pad,
+            grid_height + 2 * frame_pad,
+            boxstyle="round,pad=0.006,rounding_size=0.016",
             transform=card_ax.transAxes,
             facecolor="white",
             edgecolor="#D9D9D4",
@@ -705,17 +722,9 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
             zorder=0,
         )
     )
-
-    label_x = 0.045
-    grid_x0 = 0.235
-    grid_y0 = 0.700
-    cell_w = 0.071
-    cell_h = 0.075
-    gap_x = 0.004
-    gap_y = 0.012
     for col, train in enumerate(train_sizes):
         x = grid_x0 + col * (cell_w + gap_x) + cell_w / 2
-        card_ax.text(x, 0.825, f"{train}", ha="center", va="center", fontsize=BASE_FONT_PT - 1, fontweight="bold", color="0.22")
+        card_ax.text(x, 0.900, f"{train}", ha="center", va="center", fontsize=BASE_FONT_PT - 1, fontweight="bold", color="0.22")
 
     for row, dataset_key in enumerate(order):
         y = grid_y0 - row * (cell_h + gap_y)
