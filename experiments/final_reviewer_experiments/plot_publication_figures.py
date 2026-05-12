@@ -539,9 +539,8 @@ def _draw_full_pipeline_overview(ax: plt.Axes) -> None:
 
 def plot_exp1_advection_landscape() -> None:
     fig, ax = plt.subplots(figsize=(7.0, 4.65))
-    fig.subplots_adjust(left=0.035, right=0.99, top=0.89, bottom=0.12)
+    fig.subplots_adjust(left=0.035, right=0.99, top=0.965, bottom=0.12)
     _draw_config_ladder_landscape(ax, "Advection_K6")
-    fig.suptitle("All 16 E/H/O/R configurations: Advection $K=6$", x=0.035, y=0.965, ha="left", fontsize=BASE_FONT_PT + 1, fontweight="bold")
     save_all(fig, "exp1_advection_ehor_landscape")
     plt.close(fig)
     print("wrote exp1_advection_ehor_landscape")
