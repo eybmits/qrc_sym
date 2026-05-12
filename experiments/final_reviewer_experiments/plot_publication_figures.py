@@ -648,13 +648,13 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
         "CoupledMapLattice_K6",
     ]
     labels = {
-        "Advection_K6": "Advection",
-        "KuramotoSivashinsky_K8": "Kuramoto-Sivashinsky",
-        "Lorenz96_K12": "Lorenz-96 K=12",
-        "Lorenz96_K10": "Lorenz-96 K=10",
-        "Lorenz96_K6": "Lorenz-96 K=6",
-        "Lorenz96_K8": "Lorenz-96 K=8",
-        "CoupledMapLattice_K6": "Coupled Map Lattice",
+        "Advection_K6": "Adv.",
+        "KuramotoSivashinsky_K8": "KS",
+        "Lorenz96_K12": "L96 K=12",
+        "Lorenz96_K10": "L96 K=10",
+        "Lorenz96_K6": "L96 K=6",
+        "Lorenz96_K8": "L96 K=8",
+        "CoupledMapLattice_K6": "CML",
     }
     train_sizes = list(range(10, 101, 10))
     gains = (
@@ -664,73 +664,67 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
         * 100.0
     )
 
-    fig, ax = plt.subplots(figsize=(7.0, 3.55))
-    ax.set_axis_off()
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1)
+    fig = plt.figure(figsize=(7.0, 3.35), facecolor="white")
 
-    ax.text(
-        0.035,
-        0.965,
-        "Experiment 2: Low-data Full-Symmetry QRC vs. best-tuned ESN",
-        ha="left",
-        va="top",
-        fontsize=BASE_FONT_PT + 2,
-        fontweight="bold",
-    )
-    ax.text(
-        0.035,
-        0.875,
-        "The advantage is strongly dataset-dependent.",
-        ha="left",
-        va="top",
-        fontsize=BASE_FONT_PT,
-    )
-
-    legend = [
-        ("QRC strongly better", "#0B5A49"),
-        ("QRC slightly better", "#61C7A5"),
-        ("approx. equal", "#F3F1EA"),
-        ("ESN slightly better", "#F29499"),
-        ("ESN strongly better", "#8B2523"),
-    ]
-    legend_y = 0.790
-    legend_xs = [0.035, 0.250, 0.430, 0.565, 0.755]
-    for legend_x, (text, color) in zip(legend_xs, legend):
-        ax.add_patch(
+    legend_ax = fig.add_axes([0.04, 0.875, 0.92, 0.095])
+    legend_ax.set_axis_off()
+    legend_ax.set_xlim(0, 1)
+    legend_ax.set_ylim(0, 1)
+    legend_ax.text(0.00, 0.58, "QRC better", ha="left", va="center", fontsize=BASE_FONT_PT - 1, color="0.22")
+    swatch_colors = ["#0B5A49", "#61C7A5", "#F3F1EA", "#F29499", "#8B2523"]
+    for idx, color in enumerate(swatch_colors):
+        legend_ax.add_patch(
             FancyBboxPatch(
-                (legend_x, legend_y - 0.019),
-                0.015,
-                0.027,
-                boxstyle="round,pad=0.001,rounding_size=0.003",
+                (0.145 + idx * 0.036, 0.43),
+                0.030,
+                0.30,
+                boxstyle="round,pad=0.001,rounding_size=0.004",
                 facecolor=color,
-                edgecolor=color,
-                linewidth=0,
-                transform=ax.transAxes,
+                edgecolor="#D9D9D4" if color == "#F3F1EA" else color,
+                linewidth=0.35,
+                transform=legend_ax.transAxes,
             )
         )
-        ax.text(legend_x + 0.020, legend_y - 0.006, text, ha="left", va="center", fontsize=BASE_FONT_PT - 3, color="0.20", transform=ax.transAxes)
+    legend_ax.text(0.340, 0.58, "ESN better", ha="left", va="center", fontsize=BASE_FONT_PT - 1, color="0.22")
 
-    label_x = 0.038
-    grid_x0 = 0.305
-    grid_y0 = 0.620
-    cell_w = 0.060
-    cell_h = 0.057
+    card_ax = fig.add_axes([0.035, 0.065, 0.93, 0.785])
+    card_ax.set_axis_off()
+    card_ax.set_xlim(0, 1)
+    card_ax.set_ylim(0, 1)
+    card_ax.add_patch(
+        FancyBboxPatch(
+            (0.0, 0.0),
+            1.0,
+            1.0,
+            boxstyle="round,pad=0.010,rounding_size=0.025",
+            transform=card_ax.transAxes,
+            facecolor="white",
+            edgecolor="#D9D9D4",
+            linewidth=0.55,
+            clip_on=False,
+            zorder=0,
+        )
+    )
+
+    label_x = 0.045
+    grid_x0 = 0.235
+    grid_y0 = 0.700
+    cell_w = 0.071
+    cell_h = 0.075
     gap_x = 0.004
-    gap_y = 0.010
-    ax.text(label_x, 0.690, "Dataset", ha="left", va="center", fontsize=BASE_FONT_PT - 1, fontweight="bold", color="0.22")
+    gap_y = 0.012
     for col, train in enumerate(train_sizes):
         x = grid_x0 + col * (cell_w + gap_x) + cell_w / 2
-        ax.text(x, 0.690, f"{train}", ha="center", va="center", fontsize=BASE_FONT_PT - 1, fontweight="bold", color="0.22")
+        card_ax.text(x, 0.825, f"{train}", ha="center", va="center", fontsize=BASE_FONT_PT - 1, fontweight="bold", color="0.22")
 
     for row, dataset_key in enumerate(order):
         y = grid_y0 - row * (cell_h + gap_y)
-        ax.text(label_x, y + cell_h / 2, labels[dataset_key], ha="left", va="center", fontsize=BASE_FONT_PT - 1, fontweight="bold", color="0.04")
+        card_ax.text(label_x, y + cell_h / 2, labels[dataset_key], ha="left", va="center", fontsize=BASE_FONT_PT - 1, fontweight="bold", color="0.04")
         for col, train in enumerate(train_sizes):
             gain_pct = float(gains[row, col])
             color, text_color = _exp2_gain_style(gain_pct)
             x = grid_x0 + col * (cell_w + gap_x)
-            ax.add_patch(
+            card_ax.add_patch(
                 FancyBboxPatch(
                     (x, y),
                     cell_w,
@@ -739,10 +733,10 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
                     facecolor=color,
                     edgecolor="white",
                     linewidth=0.45,
-                    transform=ax.transAxes,
+                    transform=card_ax.transAxes,
                 )
             )
-            ax.text(
+            card_ax.text(
                 x + cell_w / 2,
                 y + cell_h / 2,
                 f"{gain_pct:+.0f}%",
@@ -751,18 +745,9 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
                 fontsize=BASE_FONT_PT - 2,
                 fontweight="bold" if abs(gain_pct) >= 20 else "normal",
                 color=text_color,
-                transform=ax.transAxes,
+                transform=card_ax.transAxes,
             )
 
-    ax.text(
-        0.585,
-        0.105,
-        "Columns = training samples available. Cell = relative NRMSE gain of QRC over best ESN.",
-        ha="center",
-        va="center",
-        fontsize=BASE_FONT_PT - 1,
-        color="0.24",
-    )
     save_all(fig, "exp2_lowdata_qrc_vs_best_esn_grid")
     plt.close(fig)
     print("wrote exp2_lowdata_qrc_vs_best_esn_grid")
