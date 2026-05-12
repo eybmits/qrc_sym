@@ -664,9 +664,9 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
         * 100.0
     )
 
-    fig = plt.figure(figsize=(7.0, 2.72), facecolor="white")
+    fig = plt.figure(figsize=(7.0, 2.05), facecolor="white")
 
-    legend_ax = fig.add_axes([0.04, 0.850, 0.92, 0.120])
+    legend_ax = fig.add_axes([0.085, 0.770, 0.83, 0.160])
     legend_ax.set_axis_off()
     legend_ax.set_xlim(0, 1)
     legend_ax.set_ylim(0, 1)
@@ -677,13 +677,13 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
         ("ESN slightly better", "#F29499"),
         ("ESN strongly better", "#8B2523"),
     ]
-    legend_xs = [0.00, 0.215, 0.405, 0.555, 0.755]
+    legend_xs = [0.00, 0.190, 0.365, 0.500, 0.690]
     for legend_x, (text, color) in zip(legend_xs, legend_items):
         legend_ax.add_patch(
             FancyBboxPatch(
                 (legend_x, 0.39),
-                0.018,
-                0.28,
+                0.016,
+                0.27,
                 boxstyle="round,pad=0.001,rounding_size=0.004",
                 facecolor=color,
                 edgecolor="#D9D9D4" if color == "#F3F1EA" else color,
@@ -691,16 +691,16 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
                 transform=legend_ax.transAxes,
             )
         )
-        legend_ax.text(legend_x + 0.024, 0.53, text, ha="left", va="center", fontsize=BASE_FONT_PT - 3, color="0.22", transform=legend_ax.transAxes)
+        legend_ax.text(legend_x + 0.021, 0.53, text, ha="left", va="center", fontsize=BASE_FONT_PT - 3, color="0.22", transform=legend_ax.transAxes)
 
-    card_ax = fig.add_axes([0.035, 0.060, 0.93, 0.770])
+    card_ax = fig.add_axes([0.045, 0.060, 0.91, 0.770])
     card_ax.set_axis_off()
     card_ax.set_xlim(0, 1)
     card_ax.set_ylim(0, 1)
 
-    label_x = 0.035
-    grid_x0 = 0.225
-    grid_y0 = 0.735
+    label_x = 0.045
+    grid_x0 = 0.175
+    grid_y0 = 0.760
     cell_w = 0.072
     cell_h = 0.080
     gap_x = 0.004
@@ -724,7 +724,7 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
     )
     for col, train in enumerate(train_sizes):
         x = grid_x0 + col * (cell_w + gap_x) + cell_w / 2
-        card_ax.text(x, 0.900, f"{train}", ha="center", va="center", fontsize=BASE_FONT_PT - 1, fontweight="bold", color="0.22")
+        card_ax.text(x, 0.910, f"{train}", ha="center", va="center", fontsize=BASE_FONT_PT - 1, fontweight="bold", color="0.22")
 
     for row, dataset_key in enumerate(order):
         y = grid_y0 - row * (cell_h + gap_y)
