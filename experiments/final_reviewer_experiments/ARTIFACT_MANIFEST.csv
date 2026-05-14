@@ -1,23 +1,25 @@
 experiment,path,purpose,exists,row_count,file_count
-Exp. 1,exp1_symmetry_placement_factorial/exp1_trials.csv,Raw EHOR factorial trials,True,6720.0,
-Exp. 1,exp1_symmetry_placement_factorial/exp1_paired_statistics.csv,Paired statistical tests for all non-baseline EHOR configurations,True,105.0,
-Exp. 1,exp1_symmetry_placement_factorial/exp1_by_train_statistics.csv,Paired statistical tests split by train size,True,315.0,
-Exp. 1,exp1_symmetry_placement_factorial/exp1_full_symmetry_statistics.csv,Full-symmetry summary with CI/q/win-rate,True,7.0,
-Exp. 1,exp1_symmetry_placement_factorial/exp1_factorial_table.csv,Main EHOR table,True,112.0,
-Exp. 1,exp1_symmetry_placement_factorial/exp1_by_train.csv,EHOR summary by train size,True,336.0,
+Exp. 1,exp1_symmetry_placement_factorial/exp1_trials.csv,Raw EHOR factorial trials,True,11520,
+Exp. 1,exp1_symmetry_placement_factorial/exp1_paired_statistics.csv,Paired statistical tests for all non-baseline EHOR configurations,True,180,
+Exp. 1,exp1_symmetry_placement_factorial/exp1_by_train_statistics.csv,Paired statistical tests split by train size,True,540,
+Exp. 1,exp1_symmetry_placement_factorial/exp1_full_symmetry_statistics.csv,Full-symmetry summary with CI/q/win-rate,True,12,
+Exp. 1,exp1_symmetry_placement_factorial/exp1_full_symmetry_vs_baseline_all_tasks.csv,Paper table: full symmetry versus all-untied baseline by task,True,12,
+Exp. 1,exp1_symmetry_placement_factorial/exp1_full_symmetry_vs_baseline_by_train.csv,Appendix table: full symmetry versus baseline by train size,True,36,
+Exp. 1,exp1_symmetry_placement_factorial/exp1_factorial_table.csv,Main EHOR table,True,192,
+Exp. 1,exp1_symmetry_placement_factorial/exp1_by_train.csv,EHOR summary by train size,True,576,
 Exp. 1,exp1_symmetry_placement_factorial/plots/exp1_full_symmetry_gain_ci.png,Full-symmetry gain plot with CI,True,,
-Exp. 2,exp2_low_data_qrc_vs_esn/exp2_trials.csv,Raw QRC/ESN low-data trials,True,9800.0,
-Exp. 2,exp2_low_data_qrc_vs_esn/exp2_paired_vs_esn.csv,Paired QRC-vs-ESN statistical tests,True,420.0,
-Exp. 2,exp2_low_data_qrc_vs_esn/exp2_best_esn.csv,QRC vs best ESN per dataset/train size,True,70.0,
-Exp. 2,exp2_low_data_qrc_vs_esn/exp2_dataset_summary.csv,Dataset-level low-data ESN summary,True,7.0,
-Exp. 2,exp2_low_data_qrc_vs_esn/plots,Per-dataset gain-vs-best-ESN plots,True,,7.0
-Exp. 3,exp3_quantum_feature_map_vs_cyclic_rf/exp3_trials.csv,Raw quantum/RF horizon-train trials,True,113400.0,
-Exp. 3,exp3_quantum_feature_map_vs_cyclic_rf/exp3_paired_vs_rf.csv,Paired quantum-vs-RF statistical tests,True,1890.0,
-Exp. 3,exp3_quantum_feature_map_vs_cyclic_rf/exp3_robust_positive_cells.csv,Cells passing robust-positive criterion,True,500.0,
-Exp. 3,exp3_quantum_feature_map_vs_cyclic_rf/exp3_dataset_summary.csv,Dataset-level quantum/RF summary,True,7.0,
-Exp. 3,exp3_quantum_feature_map_vs_cyclic_rf/exp3_summary.csv,Aggregated NRMSE summary by dataset/horizon/train/model,True,5670.0,
-Exp. 3,exp3_quantum_feature_map_vs_cyclic_rf/plots,Per-dataset horizon/train gain heatmaps,True,,7.0
-Figures,publication_figures,Publication-ready PDF/PNG/PGF figures generated from final CSVs,True,,20.0
+Exp. 2,exp2_low_data_qrc_vs_esn/exp2_trials.csv,Raw QRC/ESN low-data trials,True,16800,
+Exp. 2,exp2_low_data_qrc_vs_esn/exp2_paired_vs_esn.csv,Paired QRC-vs-ESN statistical tests,True,720,
+Exp. 2,exp2_low_data_qrc_vs_esn/exp2_best_esn.csv,QRC vs best ESN per dataset/train size,True,120,
+Exp. 2,exp2_low_data_qrc_vs_esn/exp2_dataset_summary.csv,Dataset-level low-data ESN summary,True,12,
+Exp. 2,exp2_low_data_qrc_vs_esn/plots,Per-dataset gain-vs-best-ESN plots,True,,12
+Exp. 3,exp3_quantum_feature_map_vs_cyclic_rf/exp3_trials.csv,Raw quantum/RF horizon-train trials,True,194400,
+Exp. 3,exp3_quantum_feature_map_vs_cyclic_rf/exp3_paired_vs_rf.csv,Paired quantum-vs-RF statistical tests,True,3240,
+Exp. 3,exp3_quantum_feature_map_vs_cyclic_rf/exp3_robust_positive_cells.csv,Cells passing robust-positive criterion,True,943,
+Exp. 3,exp3_quantum_feature_map_vs_cyclic_rf/exp3_dataset_summary.csv,Dataset-level quantum/RF summary,True,12,
+Exp. 3,exp3_quantum_feature_map_vs_cyclic_rf/exp3_summary.csv,Aggregated NRMSE summary by dataset/horizon/train/model,True,9720,
+Exp. 3,exp3_quantum_feature_map_vs_cyclic_rf/plots,Per-dataset horizon/train gain heatmaps,True,,12
+Figures,publication_figures,Publication-ready PDF/PNG/PGF figures generated from final CSVs,True,,10
 Docs,REPRODUCE.md,Human-facing quickstart for validating and reproducing final experiments,True,,
 Docs,FINAL_REPORT.md,"Self-contained methods, baselines, statistical protocol, verdicts, and claim boundaries",True,,
 Docs,validate_package.py,"Automated package validator for row counts, statistical columns, and plots",True,,

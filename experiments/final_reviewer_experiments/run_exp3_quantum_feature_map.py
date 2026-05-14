@@ -21,15 +21,7 @@ import qrc_experiment_utils as rev
 import statistics_utils as stats
 
 
-DEFAULT_DATASETS = [
-    "Lorenz96_K6",
-    "Lorenz96_K8",
-    "Lorenz96_K10",
-    "Lorenz96_K12",
-    "CoupledMapLattice_K6",
-    "Advection_K6",
-    "KuramotoSivashinsky_K8",
-]
+DEFAULT_DATASETS = list(cross.MAIN_DATASETS)
 
 
 def make_horizon_data(
@@ -168,6 +160,8 @@ def plot_dataset_heatmaps(paired: pd.DataFrame, out_dir: Path) -> None:
         return
     plot_dir = out_dir / "plots"
     plot_dir.mkdir(parents=True, exist_ok=True)
+    for old in plot_dir.glob("exp3_*_gain_heatmap_ci.png"):
+        old.unlink()
     for dataset_key, group in paired.groupby("dataset_key"):
         pivot = group.pivot(index="horizon", columns="train_size", values="relative_gain") * 100.0
         robust = group.pivot(index="horizon", columns="train_size", values="robust_positive")
@@ -445,6 +439,9 @@ def run(args: argparse.Namespace) -> None:
         raise ValueError(f"candidate-count mismatch: quantum={len(q_candidates)} RF={len(rf_candidates)}")
     trials_path = out_dir / "exp3_trials.csv"
     trials = pd.read_csv(trials_path) if trials_path.exists() else pd.DataFrame()
+    if not trials.empty:
+        trials = trials[trials["dataset_key"].isin(args.datasets)].copy()
+        trials.to_csv(trials_path, index=False)
     for dataset_key in args.datasets:
         for seed in range(int(args.n_seeds)):
             skip = existing_keys(trials)

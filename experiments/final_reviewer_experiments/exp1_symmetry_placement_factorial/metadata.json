@@ -4,9 +4,14 @@
     "Lorenz96_K8",
     "Lorenz96_K10",
     "Lorenz96_K12",
-    "CoupledMapLattice_K6",
     "Advection_K6",
-    "KuramotoSivashinsky_K8"
+    "Advection_K8",
+    "Advection_K10",
+    "Advection_K12",
+    "KuramotoSivashinsky_K6",
+    "KuramotoSivashinsky_K8",
+    "KuramotoSivashinsky_K10",
+    "KuramotoSivashinsky_K12"
   ],
   "n_seeds": 20,
   "train_sizes": [
@@ -18,6 +23,6 @@
   "n_test": 420,
   "batch_size": 180,
   "reuse_lorenz_k6": true,
-  "lorenz_k6_trials": "K6 rows are already materialized in exp1_trials.csv; the legacy seed source folder was removed during final cleanup.",
-  "elapsed_sec": 3362.356687068939
+  "lorenz_k6_trials": "/Users/superposition/Coding/qrc_sym/experiments/final_reviewer_experiments/exp1_symmetry_placement_factorial/exp1_trials.csv",
+  "elapsed_sec": 5730.714362859726
 }

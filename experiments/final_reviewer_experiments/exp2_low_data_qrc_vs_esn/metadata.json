@@ -5,9 +5,14 @@
     "Lorenz96_K8",
     "Lorenz96_K10",
     "Lorenz96_K12",
-    "CoupledMapLattice_K6",
     "Advection_K6",
-    "KuramotoSivashinsky_K8"
+    "Advection_K8",
+    "Advection_K10",
+    "Advection_K12",
+    "KuramotoSivashinsky_K6",
+    "KuramotoSivashinsky_K8",
+    "KuramotoSivashinsky_K10",
+    "KuramotoSivashinsky_K12"
   ],
   "n_seeds": 20,
   "train_sizes": [
@@ -36,5 +41,5 @@
   "grid": "quick",
   "washout": 0,
   "seed_offset": 20260508,
-  "elapsed_sec": 4889.509509801865
+  "elapsed_sec": 4670.4452688694
 }

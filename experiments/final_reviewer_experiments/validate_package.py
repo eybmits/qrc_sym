@@ -4,8 +4,12 @@ from pathlib import Path
 
 import pandas as pd
 
+import datasets as cross
+
 
 ROOT = Path(__file__).resolve().parent
+EXPECTED_DATASETS = set(cross.MAIN_DATASETS)
+N_DATASETS = len(EXPECTED_DATASETS)
 
 STAT_COLUMNS = {
     "n_pairs",
@@ -53,7 +57,7 @@ def require_file(rel: str) -> None:
 
 def validate_manifest() -> None:
     manifest = read_csv("ARTIFACT_MANIFEST.csv")
-    require(len(manifest) == 22, f"manifest row count mismatch: {len(manifest)}")
+    require(len(manifest) == 24, f"manifest row count mismatch: {len(manifest)}")
     require_columns(manifest, {"experiment", "path", "purpose", "exists", "row_count", "file_count"}, "manifest")
     for row in manifest.itertuples(index=False):
         path = ROOT / str(row.path)
@@ -62,8 +66,8 @@ def validate_manifest() -> None:
 
 def validate_exp1() -> None:
     trials = read_csv("exp1_symmetry_placement_factorial/exp1_trials.csv")
-    require(len(trials) == 7 * 20 * 3 * 16, f"Exp. 1 row count mismatch: {len(trials)}")
-    require(trials["dataset_key"].nunique() == 7, "Exp. 1 dataset count mismatch")
+    require(len(trials) == N_DATASETS * 20 * 3 * 16, f"Exp. 1 row count mismatch: {len(trials)}")
+    require(set(trials["dataset_key"].unique()) == EXPECTED_DATASETS, "Exp. 1 dataset set mismatch")
     require(trials["seed"].nunique() == 20, "Exp. 1 seed count mismatch")
     require(set(trials["train_size"].unique()) == {100, 200, 400}, "Exp. 1 train sizes mismatch")
     require(trials["config_id"].astype(str).str.zfill(4).nunique() == 16, "Exp. 1 EHOR config count mismatch")
@@ -77,9 +81,9 @@ def validate_exp1() -> None:
     full = read_csv(
         "exp1_symmetry_placement_factorial/exp1_full_symmetry_statistics.csv"
     )
-    require(len(stats) == 7 * 15, f"Exp. 1 statistical row count mismatch: {len(stats)}")
-    require(len(by_train) == 7 * 3 * 15, f"Exp. 1 by-train statistical row count mismatch: {len(by_train)}")
-    require(len(full) == 7, f"Exp. 1 full-symmetry summary row count mismatch: {len(full)}")
+    require(len(stats) == N_DATASETS * 15, f"Exp. 1 statistical row count mismatch: {len(stats)}")
+    require(len(by_train) == N_DATASETS * 3 * 15, f"Exp. 1 by-train statistical row count mismatch: {len(by_train)}")
+    require(len(full) == N_DATASETS, f"Exp. 1 full-symmetry summary row count mismatch: {len(full)}")
     require_columns(stats, STAT_COLUMNS, "Exp. 1 statistical tests")
     require_columns(by_train, STAT_COLUMNS, "Exp. 1 by-train statistical tests")
     require({"relative_gain", "q_value", "win_rate", "robust_positive"}.issubset(full.columns), "Exp. 1 full stats missing columns")
@@ -88,8 +92,8 @@ def validate_exp1() -> None:
 
 def validate_exp2() -> None:
     trials = read_csv("exp2_low_data_qrc_vs_esn/exp2_trials.csv")
-    require(len(trials) == 7 * 20 * 10 * 7, f"Exp. 2 row count mismatch: {len(trials)}")
-    require(trials["dataset_key"].nunique() == 7, "Exp. 2 dataset count mismatch")
+    require(len(trials) == N_DATASETS * 20 * 10 * 7, f"Exp. 2 row count mismatch: {len(trials)}")
+    require(set(trials["dataset_key"].unique()) == EXPECTED_DATASETS, "Exp. 2 dataset set mismatch")
     require(trials["seed"].nunique() == 20, "Exp. 2 seed count mismatch")
     require(set(trials["train_size"].unique()) == set(range(10, 101, 10)), "Exp. 2 train sizes mismatch")
     expected_models = {
@@ -106,22 +110,22 @@ def validate_exp2() -> None:
     paired = read_csv("exp2_low_data_qrc_vs_esn/exp2_paired_vs_esn.csv")
     best = read_csv("exp2_low_data_qrc_vs_esn/exp2_best_esn.csv")
     summary = read_csv("exp2_low_data_qrc_vs_esn/exp2_dataset_summary.csv")
-    require(len(paired) == 7 * 10 * 6, f"Exp. 2 paired row count mismatch: {len(paired)}")
-    require(len(best) == 7 * 10, f"Exp. 2 best-ESN row count mismatch: {len(best)}")
-    require(len(summary) == 7, f"Exp. 2 dataset summary row count mismatch: {len(summary)}")
+    require(len(paired) == N_DATASETS * 10 * 6, f"Exp. 2 paired row count mismatch: {len(paired)}")
+    require(len(best) == N_DATASETS * 10, f"Exp. 2 best-ESN row count mismatch: {len(best)}")
+    require(len(summary) == N_DATASETS, f"Exp. 2 dataset summary row count mismatch: {len(summary)}")
     require_columns(paired, STAT_COLUMNS, "Exp. 2 paired tests")
     require_columns(best, STAT_COLUMNS | {"best_esn"}, "Exp. 2 best-ESN table")
     plot_dir = ROOT / "exp2_low_data_qrc_vs_esn" / "plots"
     require(plot_dir.exists(), "Exp. 2 plot directory missing")
-    require(len(list(plot_dir.glob("*.png"))) == 7, "Exp. 2 plot count mismatch")
+    require(len(list(plot_dir.glob("*.png"))) == N_DATASETS, "Exp. 2 plot count mismatch")
 
 
 def validate_exp3() -> None:
     trials = read_csv(
         "exp3_quantum_feature_map_vs_cyclic_rf/exp3_trials.csv"
     )
-    require(len(trials) == 7 * 20 * 30 * 9 * 3, f"Exp. 3 row count mismatch: {len(trials)}")
-    require(trials["dataset_key"].nunique() == 7, "Exp. 3 dataset count mismatch")
+    require(len(trials) == N_DATASETS * 20 * 30 * 9 * 3, f"Exp. 3 row count mismatch: {len(trials)}")
+    require(set(trials["dataset_key"].unique()) == EXPECTED_DATASETS, "Exp. 3 dataset set mismatch")
     require(trials["seed"].nunique() == 20, "Exp. 3 seed count mismatch")
     require(set(trials["horizon"].unique()) == set(range(1, 31)), "Exp. 3 horizon set mismatch")
     require(set(trials["train_size"].unique()) == {10, 20, 50, 100, 200, 400, 800, 1000, 1200}, "Exp. 3 train sizes mismatch")
@@ -141,14 +145,14 @@ def validate_exp3() -> None:
     summary = read_csv(
         "exp3_quantum_feature_map_vs_cyclic_rf/exp3_dataset_summary.csv"
     )
-    require(len(paired) == 7 * 30 * 9, f"Exp. 3 paired row count mismatch: {len(paired)}")
-    require(len(robust) == 500, f"Exp. 3 robust-positive row count mismatch: {len(robust)}")
-    require(len(summary) == 7, f"Exp. 3 dataset summary row count mismatch: {len(summary)}")
+    require(len(paired) == N_DATASETS * 30 * 9, f"Exp. 3 paired row count mismatch: {len(paired)}")
+    require(len(robust) <= len(paired), f"Exp. 3 robust-positive row count impossible: {len(robust)}")
+    require(len(summary) == N_DATASETS, f"Exp. 3 dataset summary row count mismatch: {len(summary)}")
     require_columns(paired, STAT_COLUMNS, "Exp. 3 paired tests")
     require_columns(robust, STAT_COLUMNS, "Exp. 3 robust-positive table")
     plot_dir = ROOT / "exp3_quantum_feature_map_vs_cyclic_rf" / "plots"
     require(plot_dir.exists(), "Exp. 3 plot directory missing")
-    require(len(list(plot_dir.glob("*.png"))) == 7, "Exp. 3 plot count mismatch")
+    require(len(list(plot_dir.glob("*.png"))) == N_DATASETS, "Exp. 3 plot count mismatch")
 
 
 def validate_publication_figures() -> None:

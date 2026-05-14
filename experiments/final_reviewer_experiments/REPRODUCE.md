@@ -36,9 +36,9 @@ final reviewer package validation passed
 
 The validator checks:
 
-- Exp. 1 has `6720` trials: `7 datasets x 20 seeds x 3 train sizes x 16 EHOR configs`
-- Exp. 2 has `9800` trials: `7 datasets x 20 seeds x 10 train sizes x 7 models`
-- Exp. 3 has `113400` trials: `7 datasets x 20 seeds x 30 horizons x 9 train sizes x 3 models`
+- Exp. 1 has `11520` trials: `12 datasets x 20 seeds x 3 train sizes x 16 EHOR configs`
+- Exp. 2 has `16800` trials: `12 datasets x 20 seeds x 10 train sizes x 7 models`
+- Exp. 3 has `194400` trials: `12 datasets x 20 seeds x 30 horizons x 9 train sizes x 3 models`
 - paired statistical CSVs exist and include CI, standard error, Wilcoxon `p`,
   BH `q`, win-rate, Cohen `dz`, and `robust_positive`
 - Exp. 1/2/3 plots exist
@@ -78,7 +78,7 @@ python3 experiments/final_reviewer_experiments/validate_package.py
 ```bash
 python3 experiments/final_reviewer_experiments/run_exp1_symmetry_placement.py \
   --out_dir experiments/final_reviewer_experiments/exp1_symmetry_placement_factorial \
-  --datasets Lorenz96_K6 Lorenz96_K8 Lorenz96_K10 Lorenz96_K12 CoupledMapLattice_K6 Advection_K6 KuramotoSivashinsky_K8 \
+  --datasets Lorenz96_K6 Lorenz96_K8 Lorenz96_K10 Lorenz96_K12 Advection_K6 Advection_K8 Advection_K10 Advection_K12 KuramotoSivashinsky_K6 KuramotoSivashinsky_K8 KuramotoSivashinsky_K10 KuramotoSivashinsky_K12 \
   --n_seeds 20 \
   --train_sizes 100 200 400 \
   --n_val 220 \
@@ -94,7 +94,7 @@ python3 experiments/final_reviewer_experiments/add_exp1_statistics.py \
 ```bash
 python3 experiments/final_reviewer_experiments/run_exp2_low_data_qrc_vs_esn.py \
   --out_dir experiments/final_reviewer_experiments/exp2_low_data_qrc_vs_esn \
-  --datasets Lorenz96_K6 Lorenz96_K8 Lorenz96_K10 Lorenz96_K12 CoupledMapLattice_K6 Advection_K6 KuramotoSivashinsky_K8 \
+  --datasets Lorenz96_K6 Lorenz96_K8 Lorenz96_K10 Lorenz96_K12 Advection_K6 Advection_K8 Advection_K10 Advection_K12 KuramotoSivashinsky_K6 KuramotoSivashinsky_K8 KuramotoSivashinsky_K10 KuramotoSivashinsky_K12 \
   --n_seeds 20 \
   --train_sizes 10 20 30 40 50 60 70 80 90 100 \
   --profiles feature_matched strong_200 strong_500 strong_1000 strong_2000 strong_5000 \
@@ -109,7 +109,7 @@ python3 experiments/final_reviewer_experiments/run_exp2_low_data_qrc_vs_esn.py \
 ```bash
 python3 experiments/final_reviewer_experiments/run_exp3_quantum_feature_map.py \
   --out_dir experiments/final_reviewer_experiments/exp3_quantum_feature_map_vs_cyclic_rf \
-  --datasets Lorenz96_K6 Lorenz96_K8 Lorenz96_K10 Lorenz96_K12 CoupledMapLattice_K6 Advection_K6 KuramotoSivashinsky_K8 \
+  --datasets Lorenz96_K6 Lorenz96_K8 Lorenz96_K10 Lorenz96_K12 Advection_K6 Advection_K8 Advection_K10 Advection_K12 KuramotoSivashinsky_K6 KuramotoSivashinsky_K8 KuramotoSivashinsky_K10 KuramotoSivashinsky_K12 \
   --n_seeds 20 \
   --horizons 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 \
   --train_sizes 10 20 50 100 200 400 800 1000 1200 \

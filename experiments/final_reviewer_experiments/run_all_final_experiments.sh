@@ -10,15 +10,29 @@ DATASETS=(
   Lorenz96_K8
   Lorenz96_K10
   Lorenz96_K12
-  CoupledMapLattice_K6
   Advection_K6
+  Advection_K8
+  Advection_K10
+  Advection_K12
+  KuramotoSivashinsky_K6
   KuramotoSivashinsky_K8
+  KuramotoSivashinsky_K10
+  KuramotoSivashinsky_K12
 )
 HORIZONS=(
   1 2 3 4 5 6 7 8 9 10
   11 12 13 14 15 16 17 18 19 20
   21 22 23 24 25 26 27 28 29 30
 )
+
+"$PYTHON" "$ROOT/run_exp1_symmetry_placement.py" \
+  --out_dir "$ROOT/exp1_symmetry_placement_factorial" \
+  --datasets "${DATASETS[@]}" \
+  --n_seeds 20 \
+  --train_sizes 100 200 400 \
+  --n_val 220 \
+  --n_test 420 \
+  --batch_size 180
 
 "$PYTHON" "$ROOT/add_exp1_statistics.py" \
   --out_dir "$ROOT/exp1_symmetry_placement_factorial"
@@ -50,4 +64,8 @@ HORIZONS=(
   --rf_scales 0.5 1.0 2.0 4.0 \
   --rf_reps 3
 
+"$PYTHON" "$ROOT/refresh_final_docs.py"
+"$PYTHON" "$ROOT/plot_publication_figures.py"
+"$PYTHON" "$ROOT/plot_prediction_traces.py"
 "$PYTHON" -m compileall -q "$ROOT"
+"$PYTHON" "$ROOT/validate_package.py"

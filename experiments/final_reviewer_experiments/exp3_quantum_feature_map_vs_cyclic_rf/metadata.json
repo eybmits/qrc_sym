@@ -5,9 +5,14 @@
     "Lorenz96_K8",
     "Lorenz96_K10",
     "Lorenz96_K12",
-    "CoupledMapLattice_K6",
     "Advection_K6",
-    "KuramotoSivashinsky_K8"
+    "Advection_K8",
+    "Advection_K10",
+    "Advection_K12",
+    "KuramotoSivashinsky_K6",
+    "KuramotoSivashinsky_K8",
+    "KuramotoSivashinsky_K10",
+    "KuramotoSivashinsky_K12"
   ],
   "n_seeds": 20,
   "horizons": [
@@ -84,5 +89,5 @@
   "rf_seed_offset": 20260509,
   "quantum_candidate_count": 36,
   "rf_candidate_count": 36,
-  "elapsed_sec": 48036.862303972244
+  "elapsed_sec": 88249.90610313416
 }

@@ -1878,12 +1878,6 @@
 \definecolor{textcolor}{rgb}{0.160000,0.160000,0.160000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
-\pgftext[x=0.592200in,y=2.799069in,left,bottom]{\color{textcolor}{\rmfamily\fontsize{6.600000}{7.920000}\bfseries\selectfont\catcode`\^=\active\def^{\ifmmode\sp\else\^{}\fi}\catcode`\%=\active\def%{\%}Config.}}%
-\end{pgfscope}%
-\begin{pgfscope}%
-\definecolor{textcolor}{rgb}{0.160000,0.160000,0.160000}%
-\pgfsetstrokecolor{textcolor}%
-\pgfsetfillcolor{textcolor}%
 \pgftext[x=0.592200in,y=2.732023in,left,]{\color{textcolor}{\rmfamily\fontsize{5.850000}{7.020000}\selectfont\catcode`\^=\active\def^{\ifmmode\sp\else\^{}\fi}\catcode`\%=\active\def%{\%}R only}}%
 \end{pgfscope}%
 \begin{pgfscope}%
@@ -2201,7 +2195,7 @@
 \definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
-\pgftext[x=1.819125in,y=0.417535in,,top]{\color{textcolor}{\rmfamily\fontsize{9.100000}{10.920000}\bfseries\selectfont\catcode`\^=\active\def^{\ifmmode\sp\else\^{}\fi}\catcode`\%=\active\def%{\%}NRMSE gain against baseline (%)}}%
+\pgftext[x=1.819125in,y=0.375868in,,top]{\color{textcolor}{\rmfamily\fontsize{9.100000}{10.920000}\bfseries\selectfont\catcode`\^=\active\def^{\ifmmode\sp\else\^{}\fi}\catcode`\%=\active\def%{\%}NRMSE gain against baseline (%)}}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfpathrectangle{\pgfqpoint{1.071000in}{0.567000in}}{\pgfqpoint{1.496250in}{2.283750in}}%

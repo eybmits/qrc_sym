@@ -14,15 +14,7 @@ import ehor_factorial_features as k6fac
 import qrc_experiment_utils as rev
 
 
-DEFAULT_DATASETS = [
-    "Lorenz96_K6",
-    "Lorenz96_K8",
-    "Lorenz96_K10",
-    "Lorenz96_K12",
-    "CoupledMapLattice_K6",
-    "Advection_K6",
-    "KuramotoSivashinsky_K8",
-]
+DEFAULT_DATASETS = list(cross.MAIN_DATASETS)
 
 TRIALS_FILE = "exp1_trials.csv"
 
@@ -392,6 +384,9 @@ def run(args: argparse.Namespace) -> None:
     trials_path = out_dir / TRIALS_FILE
 
     all_trials = pd.read_csv(trials_path) if trials_path.exists() else pd.DataFrame()
+    if not all_trials.empty:
+        all_trials = all_trials[all_trials["dataset_key"].isin(datasets)].copy()
+        all_trials.to_csv(trials_path, index=False)
     if args.reuse_lorenz_k6 and "Lorenz96_K6" in datasets and all_trials.empty:
         k6_rows = load_seed_rows_from_k6(Path(args.lorenz_k6_trials), train_sizes, int(args.n_seeds))
         if len(k6_rows):

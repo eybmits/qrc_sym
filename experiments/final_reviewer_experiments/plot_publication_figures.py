@@ -20,6 +20,8 @@ import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import FancyBboxPatch
 
+import datasets as cross
+
 
 BASE_FONT_PT = 9
 
@@ -80,6 +82,28 @@ OUT_DIR.mkdir(exist_ok=True)
 def make_heatmap_cmap() -> LinearSegmentedColormap:
     positions = (HEAT_POSITIONS - HEAT_POSITIONS[0]) / (HEAT_POSITIONS[-1] - HEAT_POSITIONS[0])
     return LinearSegmentedColormap.from_list("symqrc_div", list(zip(positions, HEAT_COLORS)), N=512)
+
+
+def dataset_label(dataset_key: str, *, compact: bool) -> str:
+    display, k, _ = cross.DATASETS[dataset_key]
+    if display == "Lorenz-96":
+        return f"L96 K={k}" if compact else f"Lorenz-96 (K={k})"
+    if display == "Kuramoto-Sivashinsky":
+        return f"KS K={k}" if compact else f"Kuramoto-Sivashinsky (K={k})"
+    if display == "Coupled Map Lattice":
+        return f"CML K={k}" if compact else f"Coupled Map Lattice (K={k})"
+    return f"{display} K={k}" if compact else f"{display} (K={k})"
+
+
+def dataset_color(dataset_key: str) -> str:
+    display, k, _ = cross.DATASETS[dataset_key]
+    if display == "Advection":
+        return {6: "#085041", 8: "#0F6E56", 10: "#1D9E75", 12: "#5DCAA5"}.get(k, "#1D9E75")
+    if display == "Kuramoto-Sivashinsky":
+        return {6: "#5DCAA5", 8: "#1D9E75", 10: "#0F6E56", 12: "#085041"}.get(k, "#1D9E75")
+    if display == "Lorenz-96":
+        return {6: "#E24B4A", 8: "#A32D2D", 10: "#9FE1CB", 12: "#5DCAA5"}.get(k, "#E24B4A")
+    return "#791F1F"
 
 
 
@@ -182,7 +206,6 @@ def plot_exp1_advection_landscape_ieee_column() -> None:
     dot_ax.set_axis_off()
 
     label_ax.set_xlim(0, 1)
-    label_ax.text(0.0, -0.48, "Config.", ha="left", va="bottom", fontsize=6.60, fontweight="bold", color="0.16")
     for yi, row in zip(y, rows):
         label = _compact_configuration_label(str(row["label"]))
         if label == "Full E+H+O+R":
@@ -217,7 +240,7 @@ def plot_exp1_advection_landscape_ieee_column() -> None:
     bar_ax.set_xticks([0, 20, 40, 60, 80])
     bar_ax.set_xticklabels(["0", "20", "40", "60", "80"], fontsize=5.85)
     bar_ax.set_yticks([])
-    bar_ax.set_xlabel("NRMSE gain against baseline (%)", fontsize=9.10, fontweight="bold", labelpad=1.0)
+    bar_ax.set_xlabel("NRMSE gain against baseline (%)", fontsize=9.10, fontweight="bold", labelpad=4.0)
     for spine in ("left", "right", "top"):
         bar_ax.spines[spine].set_visible(False)
     bar_ax.spines["bottom"].set_linewidth(1.25)
@@ -268,33 +291,8 @@ def plot_exp1_advection_landscape_ieee_column() -> None:
 
 def plot_exp2_lowdata_vs_best_esn() -> None:
     df = pd.read_csv(EXP2 / "exp2_best_esn.csv")
-    order = [
-        "Advection_K6",
-        "KuramotoSivashinsky_K8",
-        "Lorenz96_K12",
-        "Lorenz96_K10",
-        "Lorenz96_K6",
-        "Lorenz96_K8",
-        "CoupledMapLattice_K6",
-    ]
-    labels = {
-        "Advection_K6": "Advection K=6",
-        "KuramotoSivashinsky_K8": "KS K=8",
-        "Lorenz96_K12": "L96 K=12",
-        "Lorenz96_K10": "L96 K=10",
-        "Lorenz96_K6": "L96 K=6",
-        "Lorenz96_K8": "L96 K=8",
-        "CoupledMapLattice_K6": "CML K=6",
-    }
-    colors = {
-        "Advection_K6": "#085041",
-        "KuramotoSivashinsky_K8": "#1D9E75",
-        "Lorenz96_K12": "#5DCAA5",
-        "Lorenz96_K10": "#9FE1CB",
-        "Lorenz96_K6": "#E24B4A",
-        "Lorenz96_K8": "#A32D2D",
-        "CoupledMapLattice_K6": "#791F1F",
-    }
+    present = set(df["dataset_key"].unique())
+    order = [key for key in cross.MAIN_DATASETS if key in present]
     ultra_rc = {
         "figure.dpi": 350,
         "savefig.dpi": 700,
@@ -315,11 +313,13 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
 
         for key in order:
             sub = df[df["dataset_key"] == key].sort_values("train_size")
+            if sub.empty:
+                continue
             x = sub["train_size"].to_numpy(dtype=float)
             gain = 100.0 * sub["relative_gain"].to_numpy(dtype=float)
             lo = 100.0 * sub["relative_ci95_low"].to_numpy(dtype=float)
             hi = 100.0 * sub["relative_ci95_high"].to_numpy(dtype=float)
-            color = colors[key]
+            color = dataset_color(key)
             ax.fill_between(x, lo, hi, color=color, alpha=0.090, linewidth=0, zorder=1)
             ax.plot(
                 x,
@@ -330,7 +330,7 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
                 markeredgewidth=0,
                 markevery=1,
                 solid_capstyle="round",
-                label=labels[key],
+                label=dataset_label(key, compact=True),
                 zorder=3,
             )
 
@@ -354,7 +354,7 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
         legend = ax.legend(
             loc="lower left",
             bbox_to_anchor=(0.025, 0.055),
-            ncol=2,
+            ncol=3,
             frameon=True,
             fancybox=False,
             framealpha=0.92,
@@ -362,7 +362,7 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
             edgecolor="#BDBDBD",
             handlelength=1.05,
             handletextpad=0.28,
-            columnspacing=0.52,
+            columnspacing=0.46,
             borderpad=0.22,
             labelspacing=0.20,
         )
@@ -435,8 +435,7 @@ def _draw_card_heatmap(
     im = ax.imshow(grid, aspect="auto", cmap=cmap, vmin=-1, vmax=1, interpolation="nearest", origin="upper")
     rr, cc = np.where(mask)
     for r, c in zip(rr, cc):
-        color = "white" if abs(float(grid[r, c])) > 0.25 else "#2C2C2A"
-        ax.plot(c, r, marker=".", color=color, markersize=1.55, markeredgewidth=0, linestyle="None")
+        ax.plot(c, r, marker=".", color="#111111", markersize=1.55, markeredgewidth=0, linestyle="None")
 
     h_ticks = [i for i, _ in enumerate(horizons) if i % 5 == 0]
     if len(horizons) - 1 not in h_ticks:
@@ -463,13 +462,12 @@ def plot_heatmap_cards_2x2() -> None:
     trains = data["trains"]
     datasets = data["datasets"]
     cmap = make_heatmap_cmap()
-    keys = ["Advection_K6", "Lorenz96_K10", "Lorenz96_K8", "CoupledMapLattice_K6"]
-    titles = {
-        "Advection_K6": "Advection (K=6)",
-        "Lorenz96_K10": "Lorenz-96 (K=10)",
-        "Lorenz96_K8": "Lorenz-96 (K=8)",
-        "CoupledMapLattice_K6": "Coupled Map Lattice (K=6)",
-    }
+    preferred = ["Advection_K12", "Advection_K6", "Advection_K10", "Lorenz96_K10"]
+    keys = [key for key in preferred if key in datasets]
+    if len(keys) < 4:
+        ranked = sorted(datasets, key=lambda key: int(datasets[key]["robust"].sum()), reverse=True)
+        keys.extend(key for key in ranked if key not in keys)
+    keys = keys[:4]
 
     fig = plt.figure(figsize=(6.30, 3.70), dpi=350, facecolor="white")
     legend_ax = fig.add_axes([0.040, 0.900, 0.920, 0.075])
@@ -490,7 +488,7 @@ def plot_heatmap_cards_2x2() -> None:
     for idx, key in enumerate(keys):
         ax = fig.add_subplot(gs[idx // 2, idx % 2])
         info = datasets[key]
-        ims.append(_draw_card_heatmap(ax, horizons, trains, info["gain"], info["robust"], cmap, titles[key]))
+        ims.append(_draw_card_heatmap(ax, horizons, trains, info["gain"], info["robust"], cmap, dataset_label(key, compact=False)))
     name = "fig-exp3"
     for ext in ("pdf", "png"):
         fig.savefig(

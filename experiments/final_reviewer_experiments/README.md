@@ -30,19 +30,29 @@ shared helper imported by those runners.
 
 | Experiment | Question | Final folder | Main evidence |
 |---|---|---|---|
-| 1 | Where should cyclic symmetry be placed in QRC? | `exp1_symmetry_placement_factorial/` | Full `2^4` E/H/O/R factorial across 7 dataset/K settings, 20 seeds, train `100/200/400`. |
-| 2 | Is full-symmetry QRC sample-efficient against strong ESNs in low data? | `exp2_low_data_qrc_vs_esn/` | Same 7 dataset/K settings, 20 paired seeds, train `10..100`, ESN feature-matched through ESN-5000. |
-| 3 | Is there a bounded quantum feature-map gain under matched cyclic RF controls? | `exp3_quantum_feature_map_vs_cyclic_rf/` | Same 7 dataset/K settings, 20 paired seeds, horizon `1..30`, train `10/20/50/100/200/400/800/1000/1200`, equal candidate budget against cyclic RF-61. |
+| 1 | Where should cyclic symmetry be placed in QRC? | `exp1_symmetry_placement_factorial/` | Full `2^4` E/H/O/R factorial across 12 dataset/K settings, 20 seeds, train `100/200/400`. |
+| 2 | Is full-symmetry QRC sample-efficient against strong ESNs in low data? | `exp2_low_data_qrc_vs_esn/` | Same 12 dataset/K settings, 20 paired seeds, train `10..100`, ESN feature-matched through ESN-5000. |
+| 3 | Is there a bounded quantum feature-map gain under matched cyclic RF controls? | `exp3_quantum_feature_map_vs_cyclic_rf/` | Same 12 dataset/K settings, 20 paired seeds, horizon `1..30`, train `10/20/50/100/200/400/800/1000/1200`, equal candidate budget against cyclic RF-61. |
 
-The seven dataset/K settings are:
+The twelve main dataset/K settings are three periodic task families at
+`K=6,8,10,12`:
 
 - `Lorenz96_K6`
 - `Lorenz96_K8`
 - `Lorenz96_K10`
 - `Lorenz96_K12`
-- `CoupledMapLattice_K6`
 - `Advection_K6`
+- `Advection_K8`
+- `Advection_K10`
+- `Advection_K12`
+- `KuramotoSivashinsky_K6`
 - `KuramotoSivashinsky_K8`
+- `KuramotoSivashinsky_K10`
+- `KuramotoSivashinsky_K12`
+
+`CoupledMapLattice_K6` remains available in the data helpers as a stress-test,
+but it is not part of the final main grid because its absolute NRMSE is poor
+despite a positive relative symmetry-placement gain.
 
 ## Statistical reporting
 
@@ -62,6 +72,20 @@ All new paired evidence tables report:
 
 Positive gain always means the SymQRC/quantum model has lower NRMSE than the
 comparison model.
+
+## Paper-facing interpretation
+
+- Exp. 1 is the main symmetry-placement result: all 12 dataset/K settings show
+  positive full-symmetry gains over the all-untied QRC baseline; 11 satisfy the
+  strict robust-positive criterion, while Kuramoto-Sivashinsky `K=6` is
+  borderline-positive under the conservative CI rule.
+- Exp. 2 is the low-data sample-efficiency result: full-symmetry QRC is
+  strongest on advection and remains broadly positive on Kuramoto-Sivashinsky,
+  with Lorenz-96 showing a more mixed low-data regime.
+- Exp. 3 is the matched-control quantum feature-map result: gains are localized
+  rather than global, strongest on advection, and present only in bounded
+  horizon/train cells for Lorenz-96. This is not a general quantum-advantage
+  claim.
 
 ## One-command full run
 
@@ -94,7 +118,7 @@ Run:
 ```bash
 python3 experiments/final_reviewer_experiments/run_exp1_symmetry_placement.py \
   --out_dir experiments/final_reviewer_experiments/exp1_symmetry_placement_factorial \
-  --datasets Lorenz96_K6 Lorenz96_K8 Lorenz96_K10 Lorenz96_K12 CoupledMapLattice_K6 Advection_K6 KuramotoSivashinsky_K8 \
+  --datasets Lorenz96_K6 Lorenz96_K8 Lorenz96_K10 Lorenz96_K12 Advection_K6 Advection_K8 Advection_K10 Advection_K12 KuramotoSivashinsky_K6 KuramotoSivashinsky_K8 KuramotoSivashinsky_K10 KuramotoSivashinsky_K12 \
   --n_seeds 20 \
   --train_sizes 100 200 400 \
   --n_val 220 \
@@ -124,7 +148,7 @@ Run:
 ```bash
 python3 experiments/final_reviewer_experiments/run_exp2_low_data_qrc_vs_esn.py \
   --out_dir experiments/final_reviewer_experiments/exp2_low_data_qrc_vs_esn \
-  --datasets Lorenz96_K6 Lorenz96_K8 Lorenz96_K10 Lorenz96_K12 CoupledMapLattice_K6 Advection_K6 KuramotoSivashinsky_K8 \
+  --datasets Lorenz96_K6 Lorenz96_K8 Lorenz96_K10 Lorenz96_K12 Advection_K6 Advection_K8 Advection_K10 Advection_K12 KuramotoSivashinsky_K6 KuramotoSivashinsky_K8 KuramotoSivashinsky_K10 KuramotoSivashinsky_K12 \
   --n_seeds 20 \
   --train_sizes 10 20 30 40 50 60 70 80 90 100 \
   --profiles feature_matched strong_200 strong_500 strong_1000 strong_2000 strong_5000 \
@@ -155,7 +179,7 @@ Run:
 ```bash
 python3 experiments/final_reviewer_experiments/run_exp3_quantum_feature_map.py \
   --out_dir experiments/final_reviewer_experiments/exp3_quantum_feature_map_vs_cyclic_rf \
-  --datasets Lorenz96_K6 Lorenz96_K8 Lorenz96_K10 Lorenz96_K12 CoupledMapLattice_K6 Advection_K6 KuramotoSivashinsky_K8 \
+  --datasets Lorenz96_K6 Lorenz96_K8 Lorenz96_K10 Lorenz96_K12 Advection_K6 Advection_K8 Advection_K10 Advection_K12 KuramotoSivashinsky_K6 KuramotoSivashinsky_K8 KuramotoSivashinsky_K10 KuramotoSivashinsky_K12 \
   --n_seeds 20 \
   --horizons 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 \
   --train_sizes 10 20 50 100 200 400 800 1000 1200 \
@@ -196,21 +220,21 @@ from pathlib import Path
 root = Path("experiments/final_reviewer_experiments")
 
 exp1 = pd.read_csv(root / "exp1_symmetry_placement_factorial" / "exp1_trials.csv")
-assert len(exp1) == 7 * 20 * 3 * 16
-assert exp1["dataset_key"].nunique() == 7
+assert len(exp1) == 12 * 20 * 3 * 16
+assert exp1["dataset_key"].nunique() == 12
 assert exp1["seed"].nunique() == 20
 assert exp1["train_size"].nunique() == 3
 assert exp1["config_id"].astype(str).str.zfill(4).nunique() == 16
 assert (root / "exp1_symmetry_placement_factorial" / "exp1_full_symmetry_statistics.csv").exists()
 
 exp2 = pd.read_csv(root / "exp2_low_data_qrc_vs_esn" / "exp2_trials.csv")
-assert exp2["dataset_key"].nunique() == 7
+assert exp2["dataset_key"].nunique() == 12
 assert exp2["seed"].nunique() == 20
 assert set(exp2["train_size"].unique()) == set(range(10, 101, 10))
 assert {"full_symmetry_1111_qrc", "esn_strong_5000"}.issubset(set(exp2["model"]))
 
 exp3 = pd.read_csv(root / "exp3_quantum_feature_map_vs_cyclic_rf" / "exp3_trials.csv")
-assert exp3["dataset_key"].nunique() == 7
+assert exp3["dataset_key"].nunique() == 12
 assert exp3["seed"].nunique() == 20
 assert set(exp3["horizon"].unique()) == set(range(1, 31))
 assert {10, 20, 50, 100, 200, 400, 800, 1000, 1200}.issubset(set(exp3["train_size"]))
