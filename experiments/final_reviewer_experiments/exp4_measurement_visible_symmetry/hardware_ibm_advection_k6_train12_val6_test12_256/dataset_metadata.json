@@ -1,0 +1,12 @@
+{
+  "dataset_key": "Advection_K6",
+  "dataset": "Advection",
+  "K": 6,
+  "train_size": 12,
+  "n_val": 6,
+  "n_test": 12,
+  "total_samples": 30,
+  "generator": "Periodic linear advection sensor ring",
+  "normalization_mean": -0.01793121044457118,
+  "normalization_std": 0.6927248531173749
+}

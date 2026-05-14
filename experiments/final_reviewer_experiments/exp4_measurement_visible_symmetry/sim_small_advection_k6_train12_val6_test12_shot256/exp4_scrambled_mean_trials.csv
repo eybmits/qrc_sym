@@ -1,0 +1,7 @@
+dataset_key,dataset,K,seed,train_size,noise_condition,shots,model,scramble_id,cyclic_shift,nrmse,alpha,feature_dim,readout_params,fixed_random_params,n_scrambles,normalization_mean,normalization_std,generator
+Advection_K6,Advection,6,0,12,exact,-1,aligned_observable_assignment_qrc,-1,0,0.042686733282999,1.232846739442066e-07,61,61,46,5,-0.0179312104445711,0.6927248531173749,Periodic linear advection sensor ring
+Advection_K6,Advection,6,0,12,exact,-1,cyclic_shifted_observable_assignment_qrc,-1,1,0.0379082835593241,1.519911082952933e-06,61,61,46,5,-0.0179312104445711,0.6927248531173749,Periodic linear advection sensor ring
+Advection_K6,Advection,6,0,12,exact,-1,scrambled_mean_observable_assignment_qrc,-1,0,0.13027997752651502,9.331713465309175e-05,61,61,46,5,-0.0179312104445711,0.6927248531173749,Periodic linear advection sensor ring
+Advection_K6,Advection,6,0,12,shot256,256,aligned_observable_assignment_qrc,-1,0,0.0637043287979686,1e-08,61,61,46,5,-0.0179312104445711,0.6927248531173749,Periodic linear advection sensor ring
+Advection_K6,Advection,6,0,12,shot256,256,cyclic_shifted_observable_assignment_qrc,-1,1,0.0540489894816272,0.4328761281083053,61,61,46,5,-0.0179312104445711,0.6927248531173749,Periodic linear advection sensor ring
+Advection_K6,Advection,6,0,12,shot256,256,scrambled_mean_observable_assignment_qrc,-1,0,0.08327259645148191,0.35332328595507445,61,61,46,5,-0.0179312104445711,0.6927248531173749,Periodic linear advection sensor ring

@@ -1,7 +1,7 @@
 # Final reviewer-strengthening experiments
 
 This directory is the reviewer-facing SymQRC evidence package. The final
-structure is organized around three experiment lines, now with paired
+structure is organized around four experiment lines, now with paired
 statistical evidence tables rather than mean-only reporting.
 
 Canonical documentation:
@@ -19,10 +19,13 @@ Canonical documentation:
   `publication_figures/`.
 - `plot_prediction_traces.py`: publication-figure renderer for the compact
   QRC-vs-Sym-QRC prediction-trace panels.
+- `run_exp4_ibm_measurement_visible_symmetry.py`: optional IBM hardware
+  pilot for Exp. 4 with saved backend, layout, calibration, job, counts, and
+  transpilation provenance.
 
 The directory is intentionally final-only. Pilot/scout folders, Lorenz-only
 intermediate result folders, old `results_*` directories, and obsolete helper
-scripts were removed. The remaining Python files are either one of the three
+scripts were removed. The remaining Python files are either one of the four
 final experiment runners, a plotting/statistics/validation entrypoint, or a
 shared helper imported by those runners.
 
@@ -33,6 +36,7 @@ shared helper imported by those runners.
 | 1 | Where should cyclic symmetry be placed in QRC? | `exp1_symmetry_placement_factorial/` | Full `2^4` E/H/O/R factorial across 12 dataset/K settings, 20 seeds, train `100/200/400`. |
 | 2 | Is full-symmetry QRC sample-efficient against strong ESNs in low data? | `exp2_low_data_qrc_vs_esn/` | Same 12 dataset/K settings, 20 paired seeds, train `10..100`, ESN feature-matched through ESN-5000. |
 | 3 | Is there a bounded quantum feature-map gain under matched cyclic RF controls? | `exp3_quantum_feature_map_vs_cyclic_rf/` | Same 12 dataset/K settings, 20 paired seeds, horizon `1..30`, train `10/20/50/100/200/400/800/1000/1200`, equal candidate budget against cyclic RF-61. |
+| 4 | Is symmetry still useful when the same measured observable pool is scrambled before readout? | `exp4_measurement_visible_symmetry/` | Simulated hardware-style control on Advection `K=6`, 20 paired seeds, train `100/200/400`, exact/1024/4096-shot features, five fixed non-cyclic scrambled assignments. Optional IBM pilot: one real Full-QRC hardware run, aligned/cyclic/scrambled variants built offline from the same counts. |
 
 The twelve main dataset/K settings are three periodic task families at
 `K=6,8,10,12`:
@@ -86,6 +90,16 @@ comparison model.
   rather than global, strongest on advection, and present only in bounded
   horizon/train cells for Lorenz-96. This is not a general quantum-advantage
   claim.
+- Exp. 4 is the simulated hardware-control preparation: aligned observable
+  assignment is compared against offline-scrambled assignments built from the
+  same simulated measurement tensor. This tests measurement-visible symmetry
+  without changing feature count, measured Pauli pool, circuit depth, shot
+  count, split, ridge grid, or noise exposure.
+- The optional Exp. 4 IBM pilot is a mechanistic hardware validation of the
+  same idea. It does not compare two hardware circuits: it executes one
+  symmetric Full-QRC circuit family and reuses the same raw counts to build
+  aligned, cyclic-shifted, and non-cyclic scrambled feature assignments
+  offline.
 
 ## One-command full run
 
@@ -203,6 +217,68 @@ Key files:
 - `exp3_quantum_feature_map_vs_cyclic_rf/exp3_dataset_summary.csv`
 - `exp3_quantum_feature_map_vs_cyclic_rf/plots/`
 
+## Experiment 4: measurement-visible symmetry control
+
+Claim: on a hardware-style measurement pipeline, the observable-orbit pool is
+most useful when the measured expectation values are assigned to the site-wise
+readout in a symmetry-compatible order. The aligned and scrambled models use
+the same simulated Hamiltonian QRC feature tensor; scrambling is an offline
+non-cyclic derangement of measured feature channels.
+
+Run:
+
+```bash
+python3 experiments/final_reviewer_experiments/run_exp4_measurement_visible_symmetry.py \
+  --out_dir experiments/final_reviewer_experiments/exp4_measurement_visible_symmetry \
+  --dataset Advection_K6 \
+  --n_seeds 20 \
+  --train_sizes 100 200 400 \
+  --n_val 220 \
+  --n_test 420 \
+  --batch_size 180 \
+  --noise_conditions exact shot1024 shot4096 \
+  --n_scrambles 5
+```
+
+Key files:
+
+- `exp4_measurement_visible_symmetry/exp4_trials.csv`
+- `exp4_measurement_visible_symmetry/exp4_scrambled_mean_trials.csv`
+- `exp4_measurement_visible_symmetry/exp4_paired_aligned_vs_scrambled_mean.csv`
+- `exp4_measurement_visible_symmetry/exp4_by_train_statistics.csv`
+- `exp4_measurement_visible_symmetry/exp4_per_scramble_statistics.csv`
+- `exp4_measurement_visible_symmetry/scramble_plans.json`
+- `exp4_measurement_visible_symmetry/plots/`
+
+Completed IBM hardware pilot:
+
+```bash
+python3 experiments/final_reviewer_experiments/run_exp4_ibm_measurement_visible_symmetry.py prepare
+python3 experiments/final_reviewer_experiments/run_exp4_ibm_measurement_visible_symmetry.py submit
+python3 experiments/final_reviewer_experiments/run_exp4_ibm_measurement_visible_symmetry.py collect --wait
+python3 experiments/final_reviewer_experiments/run_exp4_ibm_measurement_visible_symmetry.py analyze
+```
+
+Default hardware scope: `Advection_K6`, train `12`, validation `6`, test
+`12`, seed `0`, `256` shots, five fixed scrambles. This is the completed
+Open-Plan pilot that fits comfortably into a 10-minute hardware budget. The
+runner uses the saved IBM account label `default-ibm-quantum-platform`, prefers
+`ibm_marrakesh`, chunks `390` circuits into two jobs, and aborts rather than
+silently changing the shot count or dataset.
+
+Hardware pilot files are stored in
+`exp4_measurement_visible_symmetry/hardware_ibm_advection_k6_train12_val6_test12_256/`.
+That folder includes the measurement plan, observable-to-feature mapping,
+backend metadata, selected physical-qubit calibration snapshot, transpilation
+metadata, job manifest, raw counts, raw expectations, feature tensors, and
+aligned-vs-scrambled analysis files when collection is complete. No IBM token
+or credential file is written.
+
+Current real-hardware result: on `ibm_marrakesh`, aligned observable assignment
+achieves test NRMSE `0.0739` versus non-cyclic scrambled mean `0.0918`, a
+`+17.3%` relative NRMSE gain over the five fixed scrambles. This is a
+mechanistic hardware demonstration, not a hardware quantum-advantage claim.
+
 ## Validation
 
 Use this after completed runs:
@@ -239,14 +315,25 @@ assert exp3["seed"].nunique() == 20
 assert set(exp3["horizon"].unique()) == set(range(1, 31))
 assert {10, 20, 50, 100, 200, 400, 800, 1000, 1200}.issubset(set(exp3["train_size"]))
 assert {"ham_cyclic_rich_context_qrc_best_grid", "classical_equiv_rf_best_61"}.issubset(set(exp3["model"]))
+
+exp4 = pd.read_csv(root / "exp4_measurement_visible_symmetry" / "exp4_trials.csv")
+assert len(exp4) == 20 * 3 * 3 * 6
+assert set(exp4["dataset_key"].unique()) == {"Advection_K6"}
+assert set(exp4["noise_condition"].unique()) == {"exact", "shot1024", "shot4096"}
+assert {"aligned_observable_assignment_qrc", "scrambled_observable_assignment_qrc"}.issubset(set(exp4["model"]))
 print("extended reviewer package checks passed")
 PY
 ```
 
 ## Claim boundary
 
-The package supports two separate claim types. First, symmetry-aware QRC is best
+The package supports three separate claim types. First, symmetry-aware QRC is best
 understood as a joint placement problem across encoding, Hamiltonian dynamics,
 observable orbits, and readout. Second, any quantum feature-map gain is reported
 only as a bounded matched-control result in the cells where paired statistics
-support it. The package does not claim general quantum advantage.
+support it. Third, the simulated measurement-visible symmetry control tests
+aligned versus scrambled observable assignment without changing the measured
+feature pool. If the optional IBM pilot is collected, it is framed only as a
+mechanistic hardware validation of measurement-visible symmetry under identical
+hardware counts, not as a hardware quantum-advantage claim. The package does
+not claim general quantum advantage.

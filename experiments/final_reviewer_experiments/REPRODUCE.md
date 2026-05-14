@@ -5,17 +5,17 @@ re-running the final reviewer-strengthening experiments.
 
 ## What Is Final
 
-The final package consists of exactly three experiment lines:
+The final package consists of four experiment lines:
 
 | Experiment | Folder | Scope |
 |---|---|---|
 | Exp. 1 | `exp1_symmetry_placement_factorial/` | Cross-dataset `2^4` Encoding/Hamiltonian/Observable/Readout factorial. |
 | Exp. 2 | `exp2_low_data_qrc_vs_esn/` | Cross-dataset low-data full-symmetry QRC versus ESN grid. |
 | Exp. 3 | `exp3_quantum_feature_map_vs_cyclic_rf/` | Cross-dataset horizon/train quantum feature-map versus matched cyclic RF. |
+| Exp. 4 | `exp4_measurement_visible_symmetry/` | Simulated hardware-style aligned observable assignment versus offline-scrambled observable assignment; optional IBM hardware pilot in a provenance subfolder. |
 
 Superseded Lorenz-only folders and pilot/scout artifacts were removed from the
-final package. New paper claims should use only the three cross-dataset folders
-above.
+final package. New paper claims should use only the final folders above.
 
 ## Fast Verification
 
@@ -39,9 +39,13 @@ The validator checks:
 - Exp. 1 has `11520` trials: `12 datasets x 20 seeds x 3 train sizes x 16 EHOR configs`
 - Exp. 2 has `16800` trials: `12 datasets x 20 seeds x 10 train sizes x 7 models`
 - Exp. 3 has `194400` trials: `12 datasets x 20 seeds x 30 horizons x 9 train sizes x 3 models`
+- Exp. 4 has `1080` trials: `1 dataset x 20 seeds x 3 train sizes x 3 noise conditions x (1 aligned + 5 scrambled assignments)`
+- if the optional Exp. 4 IBM hardware folder exists, its measurement plan,
+  backend/layout/calibration metadata, job manifest, and collected analysis
+  artifacts are checked according to the stage reached
 - paired statistical CSVs exist and include CI, standard error, Wilcoxon `p`,
   BH `q`, win-rate, Cohen `dz`, and `robust_positive`
-- Exp. 1/2/3 plots exist
+- Exp. 1/2/3/4 plots exist
 - publication-ready PDF/PNG/PGF figures exist in `publication_figures/`
 - `ARTIFACT_MANIFEST.csv` points only to existing artifacts
 
@@ -124,6 +128,69 @@ python3 experiments/final_reviewer_experiments/run_exp3_quantum_feature_map.py \
   --rf_reps 3
 ```
 
+### Exp. 4
+
+```bash
+python3 experiments/final_reviewer_experiments/run_exp4_measurement_visible_symmetry.py \
+  --out_dir experiments/final_reviewer_experiments/exp4_measurement_visible_symmetry \
+  --dataset Advection_K6 \
+  --n_seeds 20 \
+  --train_sizes 100 200 400 \
+  --n_val 220 \
+  --n_test 420 \
+  --batch_size 180 \
+  --noise_conditions exact shot1024 shot4096 \
+  --n_scrambles 5
+```
+
+### Optional Exp. 4 IBM Hardware Pilot
+
+This is not part of the long simulation run because it consumes IBM Open Plan
+quota. It executes only one symmetric Full-QRC hardware circuit family and
+builds aligned, cyclic-shifted, and non-cyclic scrambled feature assignments
+offline from the same measured counts.
+
+Default scope: `Advection_K6`, train `12`, validation `6`, test `12`, seed
+`0`, `256` shots, five fixed scrambles, IBM account label
+`default-ibm-quantum-platform`, preferred backend `ibm_marrakesh`.
+
+```bash
+python3 experiments/final_reviewer_experiments/run_exp4_ibm_measurement_visible_symmetry.py prepare
+python3 experiments/final_reviewer_experiments/run_exp4_ibm_measurement_visible_symmetry.py submit
+python3 experiments/final_reviewer_experiments/run_exp4_ibm_measurement_visible_symmetry.py collect --wait
+python3 experiments/final_reviewer_experiments/run_exp4_ibm_measurement_visible_symmetry.py analyze
+```
+
+The default output folder is:
+
+```text
+experiments/final_reviewer_experiments/exp4_measurement_visible_symmetry/hardware_ibm_advection_k6_train12_val6_test12_256/
+```
+
+Important files:
+
+- `measurement_plan.json`, `observable_feature_map.csv`, `circuit_manifest.csv`
+- `hardware_preflight.json`, `backend_metadata.json`,
+  `backend_calibration_snapshot.json`, `transpilation_metadata.json`
+- `job_manifest.csv`, `counts.jsonl.gz`
+- `raw_expectations.npz`, `feature_tensors.npz`
+- `hardware_trials.csv`, `aligned_vs_scrambled.csv`,
+  `aligned_vs_cyclic_shifted.csv`, `per_scramble.csv`
+- `hardware_result_summary.csv`, `hardware_provenance_summary.csv`
+- `plots/hardware_aligned_vs_scrambled.{pdf,png}`,
+  `plots/hardware_timeseries_site2.{pdf,png}`
+
+The saved completed pilot on `ibm_marrakesh` used `390` circuits in `2` jobs at
+`256` shots. It produced aligned test NRMSE `0.0739`, cyclic-shifted NRMSE
+`0.0582`, non-cyclic scrambled mean NRMSE `0.0918`, and a `+17.3%` aligned
+gain versus the fixed non-cyclic scrambles. This is a mechanistic hardware
+demonstration with identical raw counts for all assignments, not a hardware
+quantum-advantage claim.
+
+The runner never writes IBM tokens or credential files. It stores only the
+saved account label, backend name, job ids, and hardware metadata required to
+audit the run.
+
 ## Output Map
 
 Use `ARTIFACT_MANIFEST.csv` for machine-readable artifact lookup. It lists the
@@ -136,11 +203,17 @@ The paper-facing interpretation lives in `FINAL_REPORT.md`.
 
 ## Claim Boundary
 
-This package is an exact-expectation simulation package. It supports:
+This package is primarily a simulation package. Exp. 1--3 use exact
+expectation-value quantum features; Exp. 4 additionally simulates finite-shot
+measurement features for the aligned-vs-scrambled hardware control. The
+optional IBM pilot, when collected, is a mechanistic hardware validation with
+full backend/layout/calibration/job/counts provenance. It supports:
 
 1. a broad symmetry-placement design principle for QRC;
 2. bounded matched-control quantum feature-map gains where paired statistics
-   support them, especially on periodic advection.
+   support them, especially on periodic advection;
+3. a measurement-visible symmetry control where aligned observable assignment
+   is tested against offline-scrambled assignment using the same measured
+   feature tensor, simulated by default and optionally from IBM hardware counts.
 
-It does not claim hardware execution, noise robustness, or general quantum
-advantage.
+It does not claim general quantum advantage.

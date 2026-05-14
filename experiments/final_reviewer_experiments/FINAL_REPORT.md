@@ -9,6 +9,7 @@ This is the canonical report for the completed reviewer-strengthening experiment
 | Exp. 1 | `exp1_symmetry_placement_factorial/` | Cross-dataset `2^4` E/H/O/R symmetry-placement factorial, 12 dataset/K settings, 20 seeds, train `100/200/400` | 11520 |
 | Exp. 2 | `exp2_low_data_qrc_vs_esn/` | Cross-dataset low-data full-symmetry QRC vs ESN grid, 12 dataset/K settings, 20 seeds, train `10..100` | 16800 |
 | Exp. 3 | `exp3_quantum_feature_map_vs_cyclic_rf/` | Cross-dataset horizon/train quantum feature-map vs matched cyclic RF, 12 dataset/K settings, 20 seeds, horizons `1..30` | 194400 |
+| Exp. 4 | `exp4_measurement_visible_symmetry/` | Simulated hardware-style measurement-visible symmetry control, Advection `K=6`, 20 seeds, train `100/200/400`, exact/1024/4096-shot features, 5 fixed scrambled assignments; optional IBM hardware pilot in a provenance subfolder | 1080 |
 
 The final main grid uses three periodic task families across `K=6,8,10,12`: Lorenz--96, advection, and Kuramoto--Sivashinsky. Coupled map lattice is excluded from the main grid because it is a hard stress-test with poor absolute NRMSE, despite a positive relative symmetry-placement gain.
 
@@ -35,6 +36,8 @@ All data are normalized with the training-prefix mean and standard deviation. Va
 
 Quantum feature maps use cyclic local patches with offsets `[-2,-1,0,1,2]`, depth-2 Hamiltonian reservoirs in Exp. 1/2, and validation-selected depths `1/2/3` in Exp. 3. All trainable parameters are classical ridge-readout weights, selected on validation data before test NRMSE is reported.
 
+Exp. 4 reuses a single full-symmetry Advection `K=6` Hamiltonian feature tensor and compares the aligned observable assignment to offline-scrambled non-cyclic site derangements of the same measured Pauli-orbit feature channels. Exact, 1024-shot, and 4096-shot Gaussian measurement simulations are generated before scrambling, so aligned and scrambled readouts share the same raw simulated measurements. The optional IBM pilot executes one symmetric Full-QRC circuit family and constructs aligned, cyclic-shifted, and non-cyclic scrambled assignments offline from the same raw counts.
+
 ## Statistical Reporting
 
 All main comparisons are paired by seed and split. Statistical CSVs report mean/std NRMSE, absolute and relative gain, standard error, bootstrap 95% confidence intervals, Wilcoxon signed-rank `p`, Benjamini-Hochberg `q`, paired win-rate, paired Cohen `dz`, and `robust_positive`. A robust-positive cell requires positive mean gain, positive lower CI, `q < 0.05`, and win-rate at least `0.70`.
@@ -46,6 +49,10 @@ Exp. 1 is the main symmetry-placement result: all 12 dataset/K settings show pos
 Exp. 2 is the low-data sample-efficiency result: full-symmetry QRC is strongest on advection and remains broadly positive on Kuramoto--Sivashinsky, with Lorenz--96 showing a more mixed low-data regime.
 
 Exp. 3 is the matched-control quantum feature-map result: gains are localized rather than global, strongest on advection, and present only in bounded horizon/train cells for Lorenz--96. This is not a general quantum-advantage claim.
+
+Exp. 4 is a simulated hardware-control preparation: on Advection `K=6`, the aligned observable assignment strongly outperforms scrambled assignments built from the same simulated measurement pool, including finite-shot feature simulations. This supports the measurement-visible symmetry interpretation without changing circuit depth, shots, feature count, or hardware-noise exposure.
+
+The optional Exp. 4 IBM pilot records backend identity, account label, job ids, physical layout, selected-qubit calibration/fidelity data, transpilation depth/gate counts, measurement groups, raw counts, raw expectations, and feature tensors. It is a mechanistic hardware validation of measurement-visible symmetry, not a hardware quantum-advantage claim.
 
 ## Result Verdicts
 
@@ -100,6 +107,62 @@ Exp. 3 is the matched-control quantum feature-map result: gains are localized ra
 | Lorenz96_K6             | Lorenz-96            |   6 |     270 |               53 |                      10 |  -0.0368667 |  0.0446152 | -0.54538   |       0.402593  |             11 |                50 |   0.0446152 |    0.000748082 | -3.69%          | +4.46%         | +4.46%          |
 | Lorenz96_K8             | Lorenz-96            |   8 |     270 |              106 |                      79 |  -0.0563998 |  0.0947761 | -1.11056   |       0.448333  |             16 |              1200 |   0.0947761 |    8.60698e-06 | -5.64%          | +9.48%         | +9.48%          |
 
+### Exp. 4: Aligned Observable Assignment vs Scrambled Assignment
+
+| dataset_key   | dataset   |   K | noise_condition   |   shots |   n_pairs |   baseline_mean_nrmse |   model_mean_nrmse | gain_pct   | ci95_pct           |   win_rate |     q_value | robust_positive   |
+|:--------------|:----------|----:|:------------------|--------:|----------:|----------------------:|-------------------:|:-----------|:-------------------|-----------:|------------:|:------------------|
+| Advection_K6  | Advection |   6 | exact             |      -1 |        60 |             0.0489954 |          0.0123463 | +74.71%    | [+73.91%, +75.53%] |          1 | 1.62956e-11 | True              |
+| Advection_K6  | Advection |   6 | shot1024          |    1024 |        60 |             0.0509537 |          0.0177272 | +65.05%    | [+63.90%, +66.17%] |          1 | 1.62956e-11 | True              |
+| Advection_K6  | Advection |   6 | shot4096          |    4096 |        60 |             0.0497224 |          0.0149159 | +69.84%    | [+68.90%, +70.79%] |          1 | 1.62956e-11 | True              |
+
+### Exp. 4: Train-Size Resolved Control
+
+| dataset_key   | dataset   |   K | noise_condition   |   train_size |   n_pairs |   baseline_mean_nrmse |   model_mean_nrmse | gain_pct   | ci95_pct           |   win_rate |     q_value | robust_positive   |
+|:--------------|:----------|----:|:------------------|-------------:|----------:|----------------------:|-------------------:|:-----------|:-------------------|-----------:|------------:|:------------------|
+| Advection_K6  | Advection |   6 | exact             |          100 |        20 |             0.0545844 |          0.0124224 | +77.28%    | [+76.10%, +78.44%] |          1 | 1.90735e-06 | True              |
+| Advection_K6  | Advection |   6 | exact             |          200 |        20 |             0.0464675 |          0.0123628 | +73.46%    | [+72.27%, +74.58%] |          1 | 1.90735e-06 | True              |
+| Advection_K6  | Advection |   6 | exact             |          400 |        20 |             0.0459342 |          0.0122538 | +73.39%    | [+72.20%, +74.54%] |          1 | 1.90735e-06 | True              |
+| Advection_K6  | Advection |   6 | shot1024          |          100 |        20 |             0.0556384 |          0.0179368 | +67.73%    | [+66.10%, +69.38%] |          1 | 1.90735e-06 | True              |
+| Advection_K6  | Advection |   6 | shot1024          |          200 |        20 |             0.0489087 |          0.0177165 | +63.73%    | [+61.85%, +65.45%] |          1 | 1.90735e-06 | True              |
+| Advection_K6  | Advection |   6 | shot1024          |          400 |        20 |             0.048314  |          0.0175282 | +63.68%    | [+61.87%, +65.48%] |          1 | 1.90735e-06 | True              |
+| Advection_K6  | Advection |   6 | shot4096          |          100 |        20 |             0.0548907 |          0.0150795 | +72.52%    | [+71.17%, +73.88%] |          1 | 1.90735e-06 | True              |
+| Advection_K6  | Advection |   6 | shot4096          |          200 |        20 |             0.0474215 |          0.0149124 | +68.53%    | [+67.12%, +69.87%] |          1 | 1.90735e-06 | True              |
+| Advection_K6  | Advection |   6 | shot4096          |          400 |        20 |             0.046855  |          0.0147558 | +68.49%    | [+67.02%, +69.91%] |          1 | 1.90735e-06 | True              |
+
+## Optional IBM Hardware Pilot Status
+
+| artifact                                | exists   |
+|:----------------------------------------|:---------|
+| measurement_plan.json                   | True     |
+| hardware_preflight.json                 | True     |
+| backend_metadata.json                   | True     |
+| backend_calibration_snapshot.json       | True     |
+| transpilation_metadata.json             | True     |
+| job_manifest.csv                        | True     |
+| counts.jsonl.gz                         | True     |
+| raw_expectations.npz                    | True     |
+| feature_tensors.npz                     | True     |
+| hardware_trials.csv                     | True     |
+| aligned_vs_scrambled.csv                | True     |
+| aligned_vs_cyclic_shifted.csv           | True     |
+| per_scramble.csv                        | True     |
+| hardware_result_summary.csv             | True     |
+| hardware_provenance_summary.csv         | True     |
+| plots/hardware_aligned_vs_scrambled.png | True     |
+| plots/hardware_timeseries_site2.png     | True     |
+
+### Exp. 4 IBM Hardware Pilot Result
+
+| dataset_key   | backend_name   | account_label                |   K |   train_size |   n_val |   n_test |   shots |   measurement_groups |   circuit_count |   job_count |   aligned_nrmse |   cyclic_shifted_nrmse |   scrambled_mean_nrmse |   aligned_gain_vs_scrambled | aligned_gain_vs_scrambled_pct   | aligned_vs_scrambled_ci95_pct   |   aligned_vs_scrambled_win_rate |   aligned_vs_scrambled_p_wilcoxon |   aligned_vs_scrambled_q_value | aligned_vs_scrambled_robust_positive   |   aligned_gain_vs_cyclic_shifted | claim_boundary                                                  |
+|:--------------|:---------------|:-----------------------------|----:|-------------:|--------:|---------:|--------:|---------------------:|----------------:|------------:|----------------:|-----------------------:|-----------------------:|----------------------------:|:--------------------------------|:--------------------------------|--------------------------------:|----------------------------------:|-------------------------------:|:---------------------------------------|---------------------------------:|:----------------------------------------------------------------|
+| Advection_K6  | ibm_marrakesh  | default-ibm-quantum-platform |   6 |           12 |       6 |       12 |     256 |                   13 |             390 |           2 |       0.0738743 |              0.0582077 |              0.0917678 |                       0.173 | +17.30%                         | [+5.44%, +29.16%]               |                             0.8 |                             0.125 |                          0.125 | False                                  |                         -0.26915 | mechanistic hardware validation, not hardware quantum advantage |
+
+### Exp. 4 IBM Hardware Provenance Summary
+
+| backend_name   | backend_version   | account_label                | basis_gates   |   max_experiments |   max_shots |   jobs | job_statuses   |   submitted_circuits |   shots |   transpiler_seed |   optimization_level |   transpiled_depth_min |   transpiled_depth_max |   transpiled_depth_mean | transpiled_gate_counts_first_circuit            | selected_physical_qubits      | used_two_qubit_edges                                        | backend_calibration_last_update   |   calibration_qubit_count |   calibration_two_qubit_gate_count | raw_counts_file   | raw_expectations_file   | feature_tensor_file   |
+|:---------------|:------------------|:-----------------------------|:--------------|------------------:|------------:|-------:|:---------------|---------------------:|--------:|------------------:|---------------------:|-----------------------:|-----------------------:|------------------------:|:------------------------------------------------|:------------------------------|:------------------------------------------------------------|:----------------------------------|--------------------------:|-----------------------------------:|:------------------|:------------------------|:----------------------|
+| ibm_marrakesh  | 1.0.21            | default-ibm-quantum-platform | cz;id;rz;sx;x |               300 |      100000 |      2 | DONE           |                  390 |     256 |          20260514 |                    1 |                    270 |                    273 |                 272.769 | {"cz": 105, "measure": 6, "rz": 198, "sx": 215} | [98, 109, 110, 111, 112, 118] | [[98, 111], [109, 110], [109, 118], [110, 111], [111, 112]] | 2026-05-14T13:44:26+02:00         |                         6 |                                  5 | counts.jsonl.gz   | raw_expectations.npz    | feature_tensors.npz   |
+
 ## Claim Boundary
 
-This package is an exact-expectation simulation package. It supports a symmetry-placement design principle for QRC and bounded matched-control quantum feature-map gains in cells where paired statistics support them. It does not claim hardware execution, noise robustness, or general quantum advantage.
+This package is primarily a simulation package, plus an optional IBM hardware pilot for Exp. 4 when the corresponding provenance folder is present. Exp. 1--3 use exact expectation-value quantum features. Exp. 4 additionally simulates finite-shot measurement features for a hardware-style control; the optional IBM pilot tests the same aligned-vs-scrambled mechanism with identical hardware counts. The package supports a symmetry-placement design principle for QRC, bounded matched-control quantum feature-map gains in cells where paired statistics support them, and measurement-visible symmetry controls. It does not claim general quantum advantage.

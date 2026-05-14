@@ -64,6 +64,17 @@ HORIZONS=(
   --rf_scales 0.5 1.0 2.0 4.0 \
   --rf_reps 3
 
+"$PYTHON" "$ROOT/run_exp4_measurement_visible_symmetry.py" \
+  --out_dir "$ROOT/exp4_measurement_visible_symmetry" \
+  --dataset Advection_K6 \
+  --n_seeds 20 \
+  --train_sizes 100 200 400 \
+  --n_val 220 \
+  --n_test 420 \
+  --batch_size 180 \
+  --noise_conditions exact shot1024 shot4096 \
+  --n_scrambles 5
+
 "$PYTHON" "$ROOT/refresh_final_docs.py"
 "$PYTHON" "$ROOT/plot_publication_figures.py"
 "$PYTHON" "$ROOT/plot_prediction_traces.py"

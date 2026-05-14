@@ -1,0 +1,27 @@
+{
+  "dataset_key": "Advection_K6",
+  "dataset": "Advection",
+  "K": 6,
+  "n_seeds": 1,
+  "train_sizes": [
+    12
+  ],
+  "n_val": 6,
+  "n_test": 12,
+  "batch_size": 30,
+  "noise_conditions": [
+    "exact",
+    "shot256"
+  ],
+  "n_scrambles": 5,
+  "cyclic_shift": 1,
+  "scramble_seed": 20260514,
+  "qrc_seed_offset": 11100,
+  "noise_seed_offset": 20260514,
+  "feature_dim": 61,
+  "readout_params": 61,
+  "generator": "Periodic linear advection sensor ring",
+  "normalization_mean": -0.01793121044457118,
+  "normalization_std": 0.6927248531173749,
+  "elapsed_sec": 0.020787954330444336
+}
