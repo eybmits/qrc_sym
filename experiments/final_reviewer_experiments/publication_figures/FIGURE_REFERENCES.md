@@ -17,6 +17,9 @@ All files live in:
 | `fig:exp2_lowdata_all_curves` | `fig-exp2b.pdf` | `plot_exp2_lowdata_gain_curves_b()` | Exp. 2 compact all-dataset/K gain curves. |
 | `fig:exp3_lorenz96_k10_composite` | `fig-exp3-lorenz96-k10-composite.pdf` | `plot_exp3_lorenz96_k10_composite()` | Exp. 3 Lorenz-96 K=10 heatmap/profile/detail composite. |
 | `fig:exp3_matched_rf_heatmaps` | `fig-exp3.pdf` | `plot_heatmap_cards_2x2()` | Exp. 3 representative matched RF heatmaps. |
+| `fig:timeseries_qrc_sym_juicy` | `fig-timeseries-style02-juicy.pdf` | `plot_prediction_traces_style02_juicy()` | Real final-pipeline QRC-vs-Sym-QRC prediction traces, bold y-axis-free variant. |
+| `fig:timeseries_qrc_sym_minimal` | `fig-timeseries-style03-minimal-accent.pdf` | `plot_prediction_traces_style03_minimal_accent()` | Real final-pipeline QRC-vs-Sym-QRC prediction traces, minimal grey/accent variant. |
+| `fig:timeseries_qrc_sym_column` | `fig-timeseries-column.pdf` | `plot_prediction_traces_column()` | Column-width QRC-vs-Sym-QRC prediction-trace backup. |
 
 ## LaTeX snippets
 
@@ -47,12 +50,24 @@ All files live in:
 \end{figure}
 ```
 
+```latex
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{gfx/fig-timeseries-style02-juicy.pdf}
+    \caption{Representative prediction traces for the plain QRC and symmetry-aligned QRC variants. Curves are generated from the final data/model pipeline, not from redrawn illustrative trajectories. Lower panels show absolute prediction error.}
+    \label{fig:timeseries_qrc_sym_juicy}
+\end{figure}
+```
+
 ## Re-render command
 
 ```bash
 PYTHONPATH=experiments/final_reviewer_experiments \
 python3 experiments/final_reviewer_experiments/plot_publication_figures.py
+
+PYTHONPATH=experiments/final_reviewer_experiments \
+python3 experiments/final_reviewer_experiments/plot_prediction_traces.py
 ```
 
-The renderer writes PDF, PNG, and PGF variants. Use the PDF in the main paper
-unless the target venue specifically prefers PGF.
+The renderers write PDF, PNG, and PGF variants where supported. Use the PDF in
+the main paper unless the target venue specifically prefers PGF.

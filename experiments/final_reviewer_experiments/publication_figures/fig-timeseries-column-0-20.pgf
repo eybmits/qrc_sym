@@ -63,6 +63,12 @@
 \definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
+\pgftext[x=0.194985in,y=2.991686in,left,]{\color{textcolor}{\sffamily\fontsize{9.400000}{11.280000}\bfseries\selectfont\catcode`\^=\active\def^{\ifmmode\sp\else\^{}\fi}\catcode`\%=\active\def%{\%}a}}%
+\end{pgfscope}%
+\begin{pgfscope}%
+\definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
+\pgfsetstrokecolor{textcolor}%
+\pgfsetfillcolor{textcolor}%
 \pgftext[x=0.551250in,y=2.991686in,left,]{\color{textcolor}{\sffamily\fontsize{8.200000}{9.840000}\bfseries\selectfont\catcode`\^=\active\def^{\ifmmode\sp\else\^{}\fi}\catcode`\%=\active\def%{\%}Advection $K=6$}}%
 \end{pgfscope}%
 \begin{pgfscope}%
@@ -825,6 +831,12 @@
 \pgfpathmoveto{\pgfqpoint{0.551250in}{1.815756in}}%
 \pgfpathlineto{\pgfqpoint{3.008250in}{1.815756in}}%
 \pgfusepath{stroke}%
+\end{pgfscope}%
+\begin{pgfscope}%
+\definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
+\pgfsetstrokecolor{textcolor}%
+\pgfsetfillcolor{textcolor}%
+\pgftext[x=0.194985in,y=1.659147in,left,]{\color{textcolor}{\sffamily\fontsize{9.400000}{11.280000}\bfseries\selectfont\catcode`\^=\active\def^{\ifmmode\sp\else\^{}\fi}\catcode`\%=\active\def%{\%}b}}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%

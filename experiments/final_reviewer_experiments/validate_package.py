@@ -265,10 +265,16 @@ def validate_exp4_hardware_optional() -> None:
 def validate_publication_figures() -> None:
     names = [
         "fig-exp1",
+        "fig-exp1-k6-extra-juicy",
         "fig-exp2",
+        "fig-exp2-overview-detail",
+        "fig-exp2b",
         "fig-exp3",
+        "fig-exp3-lorenz96-k10-composite",
         "fig-timeseries-column",
         "fig-timeseries-column-0-20",
+        "fig-timeseries-style02-juicy",
+        "fig-timeseries-style03-minimal-accent",
     ]
     for name in names:
         require_file(f"publication_figures/{name}.pdf")
@@ -276,6 +282,12 @@ def validate_publication_figures() -> None:
         require_file(f"publication_figures/{name}.pgf")
     for idx in range(5):
         require_file(f"publication_figures/fig-exp3-img{idx}.png")
+    for name in [
+        "fig-exp4-timeseries-sim",
+        "fig-exp4-hardware-timeseries",
+    ]:
+        require_file(f"publication_figures/{name}.pdf")
+        require_file(f"publication_figures/{name}.png")
 
 
 def main() -> None:

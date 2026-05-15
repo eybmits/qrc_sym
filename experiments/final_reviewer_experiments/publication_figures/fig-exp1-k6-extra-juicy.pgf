@@ -39,7 +39,7 @@
 \begingroup%
 \makeatletter%
 \begin{pgfpicture}%
-\pgfpathrectangle{\pgfpointorigin}{\pgfqpoint{7.274690in}{4.597390in}}%
+\pgfpathrectangle{\pgfpointorigin}{\pgfqpoint{7.274690in}{4.785226in}}%
 \pgfusepath{use as bounding box, clip}%
 \begin{pgfscope}%
 \pgfsetbuttcap%
@@ -53,8 +53,8 @@
 \pgfsetdash{}{0pt}%
 \pgfpathmoveto{\pgfqpoint{0.000000in}{0.000000in}}%
 \pgfpathlineto{\pgfqpoint{7.274690in}{0.000000in}}%
-\pgfpathlineto{\pgfqpoint{7.274690in}{4.597390in}}%
-\pgfpathlineto{\pgfqpoint{0.000000in}{4.597390in}}%
+\pgfpathlineto{\pgfqpoint{7.274690in}{4.785226in}}%
+\pgfpathlineto{\pgfqpoint{0.000000in}{4.785226in}}%
 \pgfpathlineto{\pgfqpoint{0.000000in}{0.000000in}}%
 \pgfpathclose%
 \pgfusepath{fill}%
@@ -567,7 +567,7 @@
 \definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
-\pgftext[x=0.203081in,y=4.557390in,left,top]{\color{textcolor}{\sffamily\fontsize{20.000000}{24.000000}\bfseries\selectfont\catcode`\^=\active\def^{\ifmmode\sp\else\^{}\fi}\catcode`\%=\active\def%{\%}a}}%
+\pgftext[x=0.203081in,y=4.503887in,left,bottom]{\color{textcolor}{\sffamily\fontsize{19.000000}{22.800000}\bfseries\selectfont\catcode`\^=\active\def^{\ifmmode\sp\else\^{}\fi}\catcode`\%=\active\def%{\%}a}}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfsetrectcap%
@@ -1149,7 +1149,7 @@
 \definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
-\pgftext[x=2.630987in,y=4.557390in,left,top]{\color{textcolor}{\sffamily\fontsize{20.000000}{24.000000}\bfseries\selectfont\catcode`\^=\active\def^{\ifmmode\sp\else\^{}\fi}\catcode`\%=\active\def%{\%}b}}%
+\pgftext[x=2.630987in,y=4.503887in,left,bottom]{\color{textcolor}{\sffamily\fontsize{19.000000}{22.800000}\bfseries\selectfont\catcode`\^=\active\def^{\ifmmode\sp\else\^{}\fi}\catcode`\%=\active\def%{\%}b}}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfsetrectcap%
@@ -1731,7 +1731,7 @@
 \definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
-\pgftext[x=5.058892in,y=4.557390in,left,top]{\color{textcolor}{\sffamily\fontsize{20.000000}{24.000000}\bfseries\selectfont\catcode`\^=\active\def^{\ifmmode\sp\else\^{}\fi}\catcode`\%=\active\def%{\%}c}}%
+\pgftext[x=5.058892in,y=4.503887in,left,bottom]{\color{textcolor}{\sffamily\fontsize{19.000000}{22.800000}\bfseries\selectfont\catcode`\^=\active\def^{\ifmmode\sp\else\^{}\fi}\catcode`\%=\active\def%{\%}c}}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfsetrectcap%

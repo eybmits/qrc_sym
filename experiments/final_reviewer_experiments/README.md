@@ -14,13 +14,15 @@ Canonical documentation:
   artifacts, including row counts for CSV outputs.
 - `validate_package.py`: machine-facing validation script with row-count,
   column, statistical-table, and plot-existence checks.
-- `plot_publication_figures.py`: publication-figure renderer for Exp. 1--3,
-  using only the final CSVs and writing PDF/PNG/PGF outputs to
-  `publication_figures/`.
+- `plot_publication_figures.py`: publication-figure renderer for Exp. 1--3
+  plus static Exp. 4 paper copies, using only the final CSVs/provenance
+  artifacts and writing PDF/PNG/PGF outputs to `publication_figures/`.
 - `publication_figures/FIGURE_REFERENCES.md`: stable figure filenames,
   suggested LaTeX labels, and copy-paste captions for later paper references.
 - `plot_prediction_traces.py`: publication-figure renderer for the compact
-  QRC-vs-Sym-QRC prediction-trace panels.
+  QRC-vs-Sym-QRC prediction-trace panels. The trace variants are regenerated
+  from the same final data/model pipeline used for the saved experiments; they
+  are not hand-drawn illustrative curves.
 - `run_exp4_ibm_measurement_visible_symmetry.py`: optional IBM hardware
   pilot for Exp. 4 with saved backend, layout, calibration, job, counts, and
   transpilation provenance.

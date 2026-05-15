@@ -78,6 +78,7 @@ ROOT = Path(__file__).resolve().parent
 EXP1 = ROOT / "exp1_symmetry_placement_factorial"
 EXP2 = ROOT / "exp2_low_data_qrc_vs_esn"
 EXP3 = ROOT / "exp3_quantum_feature_map_vs_cyclic_rf"
+EXP4 = ROOT / "exp4_measurement_visible_symmetry"
 OUT_DIR = ROOT / "publication_figures"
 OUT_DIR.mkdir(exist_ok=True)
 
@@ -113,6 +114,21 @@ def dataset_color(dataset_key: str) -> str:
     if display == "Lorenz-96":
         return {6: "#E24B4A", 8: "#A32D2D", 10: "#9FE1CB", 12: "#5DCAA5"}.get(k, "#E24B4A")
     return "#791F1F"
+
+
+def panel_label(ax: plt.Axes, label: str, *, x: float = -0.120, y: float = 1.030, fontsize: float = 16.0) -> None:
+    ax.text(
+        x,
+        y,
+        label.lower(),
+        transform=ax.transAxes,
+        ha="left",
+        va="bottom",
+        fontsize=fontsize,
+        fontweight="bold",
+        color="#000000",
+        clip_on=False,
+    )
 
 
 def _matrix_column_label(dataset_key: str) -> str:
@@ -508,17 +524,7 @@ def plot_exp1_k6_ehor_distributions() -> None:
             ax_dist = axes[1, idx]
             draw_bars(ax_bar, dataset_key)
             draw_distributions(ax_dist, dataset_key)
-            ax_bar.text(
-                -0.22,
-                1.105,
-                chr(ord("a") + idx),
-                transform=ax_bar.transAxes,
-                ha="left",
-                va="top",
-                fontsize=20.0,
-                fontweight="bold",
-                color="#000000",
-            )
+            panel_label(ax_bar, chr(ord("a") + idx), x=-0.220, y=1.075, fontsize=19.0)
             ax_bar.set_box_aspect(1.0)
             ax_dist.set_box_aspect(1.0)
             if idx == 0:
@@ -597,15 +603,15 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
 
     with plt.rc_context(swarm_rc):
         fig = plt.figure(figsize=(3.95, 3.95), dpi=350, facecolor="white")
-        panel_w = 0.362
-        panel_h = 0.362
+        panel_w = 0.350
+        panel_h = 0.350
         axes = [
-            fig.add_axes([0.128, 0.592, panel_w, panel_h]),
-            fig.add_axes([0.606, 0.592, panel_w, panel_h]),
-            fig.add_axes([0.128, 0.155, panel_w, panel_h]),
-            fig.add_axes([0.606, 0.155, panel_w, panel_h]),
+            fig.add_axes([0.155, 0.592, panel_w, panel_h]),
+            fig.add_axes([0.620, 0.592, panel_w, panel_h]),
+            fig.add_axes([0.155, 0.155, panel_w, panel_h]),
+            fig.add_axes([0.620, 0.155, panel_w, panel_h]),
         ]
-        fig.text(0.055, 0.500, "NRMSE", rotation=90, ha="center", va="center", fontsize=11.4, color="0.02")
+        fig.text(0.040, 0.360, "NRMSE", rotation=90, ha="center", va="center", fontsize=11.4, color="0.02")
         for panel_idx, (ax, train_size) in enumerate(zip(axes, train_sizes, strict=True)):
             panel = subset[subset["train_size"] == train_size]
             rng = np.random.default_rng(20260515 + train_size)
@@ -639,7 +645,7 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
             y_max = float(np.max(vals_all))
             y_pad = max(0.009, 0.115 * (y_max - y_min))
             ax.set_ylim(y_min - y_pad, y_max + y_pad)
-            ax.set_title(chr(ord("A") + panel_idx), loc="left", pad=2.8, fontweight="normal")
+            panel_label(ax, chr(ord("a") + panel_idx), x=-0.155, y=1.015, fontsize=15.5)
             ax.set_xlim(-0.45, len(model_order) - 0.55)
             ax.set_xticks(np.arange(len(model_order)))
             if panel_idx in (2, 3):
@@ -803,14 +809,14 @@ def plot_exp2_gain_overview_with_detail() -> None:
         "legend.fontsize": 10.0,
         "font.weight": "normal",
         "axes.labelweight": "normal",
-        "axes.linewidth": 2.85,
-        "xtick.major.width": 2.65,
-        "ytick.major.width": 2.65,
+        "axes.linewidth": 2.35,
+        "xtick.major.width": 2.15,
+        "ytick.major.width": 2.15,
         "xtick.major.size": 6.4,
         "ytick.major.size": 6.4,
         "xtick.direction": "out",
         "ytick.direction": "out",
-        "lines.linewidth": 4.25,
+        "lines.linewidth": 3.85,
         "savefig.bbox": "tight",
         "savefig.pad_inches": 0.002,
     }
@@ -831,7 +837,7 @@ def plot_exp2_gain_overview_with_detail() -> None:
             lo = 100.0 * sub["relative_ci95_low"].to_numpy(dtype=float)
             hi = 100.0 * sub["relative_ci95_high"].to_numpy(dtype=float)
             color = dataset_color(key)
-            linewidth = 4.60 if key == detail_key else 3.65
+            linewidth = 3.55 if key == detail_key else 2.80
             alpha = 1.0 if key == detail_key else 0.88
             ax.fill_between(x, lo, hi, color=color, alpha=0.145 if key == detail_key else 0.105, linewidth=0, zorder=1)
             ax.plot(
@@ -848,7 +854,7 @@ def plot_exp2_gain_overview_with_detail() -> None:
                 zorder=4 if key == detail_key else 3,
             )
 
-        ax.axhline(0, color="0.10", lw=2.85, zorder=2)
+        ax.axhline(0, color="0.10", lw=2.25, zorder=2)
         ax.set_xlim(9, 102)
         ax.set_ylim(-410, 105)
         ax.set_yscale("symlog", linthresh=20, linscale=0.72, base=10)
@@ -857,14 +863,20 @@ def plot_exp2_gain_overview_with_detail() -> None:
         yticks = [-400, -100, -20, 0, 20, 100]
         ax.set_yticks(yticks)
         ax.set_yticklabels([f"{v:+d}%" if v > 0 else "0" if v == 0 else f"{v:d}%" for v in yticks])
+        grid_major = dict(color="#D7D7D7", linewidth=0.95, alpha=0.82, linestyle=(0, (2.2, 2.2)), zorder=0)
+        grid_minor = dict(color="#E7E7E7", linewidth=0.72, alpha=0.72, linestyle=(0, (1.5, 2.4)), zorder=0)
+        ax.set_axisbelow(True)
+        ax.grid(which="major", axis="both", **grid_major)
+        ax.grid(which="minor", axis="x", **grid_minor)
         ax.set_xlabel("Training samples", labelpad=1.0, fontweight="normal")
         ax.set_ylabel("Gain (%)", labelpad=1.0, fontweight="normal")
+        panel_label(ax, "a")
         ax.tick_params(axis="both", which="major", pad=1.2)
         ax.tick_params(axis="x", which="minor", width=1.80, length=4.0)
         for spine in ("top", "right"):
             ax.spines[spine].set_visible(False)
         for spine in ("left", "bottom"):
-            ax.spines[spine].set_linewidth(2.85)
+            ax.spines[spine].set_linewidth(2.35)
         legend = ax.legend(
             loc="lower left",
             bbox_to_anchor=(0.025, 0.025),
@@ -874,17 +886,18 @@ def plot_exp2_gain_overview_with_detail() -> None:
             framealpha=0.90,
             facecolor="white",
             edgecolor="#BDBDBD",
-            handlelength=1.02,
+            handlelength=0.25,
             handletextpad=0.24,
-            columnspacing=0.31,
+            columnspacing=0.26,
             borderaxespad=0.00,
             borderpad=0.18,
             labelspacing=0.10,
         )
         legend.get_frame().set_linewidth(1.00)
         for line in legend.get_lines():
-            line.set_linewidth(4.15)
-            line.set_markersize(6.70)
+            line.set_linestyle("None")
+            line.set_linewidth(0.0)
+            line.set_markersize(7.20)
         detail_trials = trials[trials["dataset_key"] == detail_key].copy()
         train_sizes = sorted(detail_trials["train_size"].unique().tolist())
         qrc_frame = (
@@ -942,7 +955,7 @@ def plot_exp2_gain_overview_with_detail() -> None:
                 marker="o",
                 markersize=7.10,
                 markeredgewidth=0,
-                linewidth=lw + 1.75,
+                linewidth=lw + 0.85,
                 alpha=0.98,
                 label=label,
                 zorder=3,
@@ -955,7 +968,7 @@ def plot_exp2_gain_overview_with_detail() -> None:
             marker="o",
             markersize=7.85,
             markeredgewidth=0,
-            linewidth=4.70,
+            linewidth=3.55,
             solid_capstyle="round",
             label="QRC L96 K=6",
             zorder=5,
@@ -965,12 +978,15 @@ def plot_exp2_gain_overview_with_detail() -> None:
         ax_detail.set_xticks(np.arange(10, 101, 10), minor=True)
         ax_detail.set_xlabel("Training samples", labelpad=1.0, fontweight="normal")
         ax_detail.set_ylabel("NRMSE", labelpad=1.0, fontweight="normal")
+        panel_label(ax_detail, "b")
         ax_detail.tick_params(axis="both", which="major", pad=1.2)
         ax_detail.tick_params(axis="x", which="minor", width=1.80, length=4.0)
-        ax_detail.grid(color="white", linewidth=1.55, zorder=1)
+        ax_detail.set_axisbelow(True)
+        ax_detail.grid(which="major", axis="both", **grid_major)
+        ax_detail.grid(which="minor", axis="x", **grid_minor)
         ax_detail.text(0.455, 0.930, "QRC better", transform=ax_detail.transAxes, ha="center", va="top", fontsize=9.75, color="#0B4F84", fontweight="normal")
         ax_detail.text(0.945, 0.835, "ESN better", transform=ax_detail.transAxes, ha="right", va="top", fontsize=9.75, color="#8F1D1D", fontweight="normal")
-        ax_detail.legend(
+        detail_legend = ax_detail.legend(
             loc="lower left",
             bbox_to_anchor=(0.025, 0.025),
             ncol=2,
@@ -980,17 +996,21 @@ def plot_exp2_gain_overview_with_detail() -> None:
             facecolor="white",
             edgecolor="#BDBDBD",
             fontsize=9.85,
-            handlelength=1.20,
-            handletextpad=0.28,
-            columnspacing=0.42,
+            handlelength=0.25,
+            handletextpad=0.24,
+            columnspacing=0.34,
             borderaxespad=0.00,
             borderpad=0.24,
             labelspacing=0.16,
         )
+        for line in detail_legend.get_lines():
+            line.set_linestyle("None")
+            line.set_linewidth(0.0)
+            line.set_markersize(7.35)
         for spine in ("top", "right"):
             ax_detail.spines[spine].set_visible(False)
         for spine in ("left", "bottom"):
-            ax_detail.spines[spine].set_linewidth(2.85)
+            ax_detail.spines[spine].set_linewidth(2.35)
 
         name = "fig-exp2-overview-detail"
         for ext in ("pdf", "png"):
@@ -1046,7 +1066,7 @@ def _draw_card_heatmap(
     grid = gain.T
     mask = robust.T
     card_ax.set_axis_off()
-    card_ax.text(0.018, 0.982, panel, ha="left", va="top", fontsize=9.2, fontweight="normal", color="0.06")
+    panel_label(card_ax, panel, x=0.018, y=0.945, fontsize=11.8)
 
     left = 0.165 if show_ylabel else 0.035
     width = 0.805 if show_ylabel else 0.935
@@ -1104,7 +1124,7 @@ def plot_heatmap_cards_2x2() -> None:
         row, col = divmod(idx, 2)
         ax = fig.add_subplot(gs[row, col])
         info = datasets[key]
-        panel = chr(ord("A") + idx)
+        panel = chr(ord("a") + idx)
         ims.append(
             _draw_card_heatmap(
                 ax,
@@ -1223,7 +1243,7 @@ def plot_exp3_lorenz96_k10_composite() -> None:
         ax_a.tick_params(axis="both", length=0, pad=1.2)
         ax_a.set_xlabel("horizon", labelpad=1.0)
         ax_a.set_ylabel("train", labelpad=1.0)
-        ax_a.set_title("A", loc="left", fontweight="normal", pad=2.0)
+        panel_label(ax_a, "a", x=-0.090, y=1.018, fontsize=15.5)
         cax = panel_a.inset_axes([0.902, 0.300, 0.048, 0.430], transform=panel_a.transAxes)
         cax.imshow(
             np.linspace(1.0, -1.0, 2048)[:, None],
@@ -1277,7 +1297,19 @@ def plot_exp3_lorenz96_k10_composite() -> None:
             ax.grid(True, which="both", color=grid_color, linewidth=1.18, alpha=0.94)
             ax.set_xlabel("train", labelpad=1.0)
             ax.set_ylabel("NRMSE", labelpad=1.0)
-            ax.set_title(f"{panel}  h={horizon}", loc="left", fontweight="normal", pad=2.0)
+            panel_label(ax, panel, x=-0.090, y=1.018, fontsize=15.5)
+            ax.text(
+                0.085,
+                1.020,
+                f"h={horizon}",
+                transform=ax.transAxes,
+                ha="left",
+                va="bottom",
+                fontsize=12.4,
+                fontweight="normal",
+                color="#000000",
+                clip_on=False,
+            )
             ax.legend(
                 loc="lower left",
                 frameon=False,
@@ -1293,7 +1325,7 @@ def plot_exp3_lorenz96_k10_composite() -> None:
                 ax.spines[spine].set_linewidth(2.30)
 
         ax_c = fig.add_subplot(gs[1, 0])
-        draw_horizon_curves(ax_c, 14, "C")
+        draw_horizon_curves(ax_c, 14, "c")
 
         ax_b = fig.add_subplot(gs[0, 1])
         paired_ds = paired[paired["dataset_key"] == dataset_key].copy()
@@ -1330,7 +1362,7 @@ def plot_exp3_lorenz96_k10_composite() -> None:
         ax_b.set_xticks([1, 5, 10, 15, 20, 25, 30])
         ax_b.set_xlabel("horizon", labelpad=1.0)
         ax_b.set_ylabel("max gain (%)", labelpad=1.0)
-        ax_b.set_title("B", loc="left", fontweight="normal", pad=2.0)
+        panel_label(ax_b, "b", x=-0.090, y=1.018, fontsize=15.5)
         ax_b.grid(True, color=grid_color, linewidth=1.18, alpha=0.94)
         for spine in ("top", "right"):
             ax_b.spines[spine].set_visible(False)
@@ -1338,7 +1370,7 @@ def plot_exp3_lorenz96_k10_composite() -> None:
             ax_b.spines[spine].set_linewidth(2.30)
 
         ax_d = fig.add_subplot(gs[1, 1])
-        draw_horizon_curves(ax_d, 3, "D")
+        draw_horizon_curves(ax_d, 3, "d")
         ax_d.set_ylabel("")
 
         name = "fig-exp3-lorenz96-k10-composite"
@@ -1361,6 +1393,52 @@ def plot_exp3_lorenz96_k10_composite() -> None:
     print("wrote fig-exp3-lorenz96-k10-composite")
 
 
+def plot_exp4_static_timeseries_copies() -> None:
+    sources = [
+        (
+            "fig-exp4-timeseries-sim",
+            EXP4
+            / "sim_small_advection_k6_train12_val6_test12_shot256"
+            / "plots"
+            / "exp4_timeseries_aligned_scrambled.png",
+        ),
+        (
+            "fig-exp4-hardware-timeseries",
+            EXP4
+            / "hardware_ibm_advection_k6_train12_val6_test12_256"
+            / "plots"
+            / "hardware_timeseries_site2.png",
+        ),
+    ]
+    rc = {
+        "font.family": "sans-serif",
+        "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
+        "pdf.fonttype": 42,
+        "ps.fonttype": 42,
+    }
+    with plt.rc_context(rc):
+        for name, source in sources:
+            if not source.exists():
+                continue
+            image = plt.imread(source)
+            h, w = image.shape[:2]
+            fig = plt.figure(figsize=(w / 700.0, h / 700.0), dpi=700, facecolor="white")
+            ax = fig.add_axes([0.0, 0.0, 1.0, 1.0])
+            ax.imshow(image)
+            ax.set_axis_off()
+            panel_label(ax, "a", x=0.012, y=0.982, fontsize=15.5)
+            fig.savefig(OUT_DIR / f"{name}.pdf", facecolor="white", edgecolor="none", bbox_inches="tight", pad_inches=0.0)
+            fig.savefig(
+                OUT_DIR / f"{name}.png",
+                facecolor="white",
+                edgecolor="none",
+                bbox_inches="tight",
+                pad_inches=0.0,
+                dpi=700,
+            )
+            plt.close(fig)
+            print(f"wrote {name}")
+
 
 def main() -> None:
     plot_exp1_single_factor_vs_full()
@@ -1370,6 +1448,7 @@ def main() -> None:
     plot_exp2_gain_overview_with_detail()
     plot_heatmap_cards_2x2()
     plot_exp3_lorenz96_k10_composite()
+    plot_exp4_static_timeseries_copies()
     print(f"\nAll publication figures saved to: {OUT_DIR}")
 
 

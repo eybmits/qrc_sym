@@ -47,6 +47,8 @@ The validator checks:
   BH `q`, win-rate, Cohen `dz`, and `robust_positive`
 - Exp. 1/2/3/4 plots exist
 - publication-ready PDF/PNG/PGF figures exist in `publication_figures/`
+- prediction-trace variants are regenerated from the real final data/model
+  pipeline rather than illustrative redrawn curves
 - `ARTIFACT_MANIFEST.csv` points only to existing artifacts
 
 ## Full Reproduction
