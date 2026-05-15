@@ -1,0 +1,58 @@
+# Publication figure references
+
+This file records the current publication-ready figure files and suggested
+LaTeX labels/captions so the final plots can be referenced consistently later.
+
+All files live in:
+
+`experiments/final_reviewer_experiments/publication_figures/`
+
+## Canonical figures
+
+| Suggested label | PDF file | Source function | Paper role |
+|---|---|---|---|
+| `fig:exp1_symmetry_placement` | `fig-exp1.pdf` | `plot_exp1_single_factor_vs_full()` | Exp. 1 symmetry-placement summary. |
+| `fig:exp1_k6_ehor_distributions` | `fig-exp1-k6-extra-juicy.pdf` | `plot_exp1_k6_ehor_distributions()` | Exp. 1 K=6 EHOR landscape plus baseline/full trial distributions. |
+| `fig:exp2_lowdata_overview_detail` | `fig-exp2-overview-detail.pdf` | `plot_exp2_gain_overview_with_detail()` | Exp. 2 low-data overview plus Lorenz-96 K=6 ESN detail. |
+| `fig:exp2_lowdata_all_curves` | `fig-exp2b.pdf` | `plot_exp2_lowdata_gain_curves_b()` | Exp. 2 compact all-dataset/K gain curves. |
+| `fig:exp3_lorenz96_k10_composite` | `fig-exp3-lorenz96-k10-composite.pdf` | `plot_exp3_lorenz96_k10_composite()` | Exp. 3 Lorenz-96 K=10 heatmap/profile/detail composite. |
+| `fig:exp3_matched_rf_heatmaps` | `fig-exp3.pdf` | `plot_heatmap_cards_2x2()` | Exp. 3 representative matched RF heatmaps. |
+
+## LaTeX snippets
+
+```latex
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{gfx/fig-exp1-k6-extra-juicy.pdf}
+    \caption{Experiment 1 K=6 symmetry-placement landscapes. Top row: relative NRMSE gains of all 16 E/H/O/R configurations against the all-untied baseline; brackets group single, pair, and triple symmetry placements, and the dark green bar marks the best observed EHOR configuration in each dataset. Bottom row: paired trial-level NRMSE distributions for the all-untied baseline and full-symmetry model across 20 seeds and three training sizes.}
+    \label{fig:exp1_k6_ehor_distributions}
+\end{figure*}
+```
+
+```latex
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{gfx/fig-exp2-overview-detail.pdf}
+    \caption{Experiment 2 low-data comparison. Left: relative NRMSE gain of full-symmetry QRC over the best ESN for each dataset/K setting. Positive values favor QRC. Right: Lorenz--96 \(K=6\) detail showing the full-symmetry QRC NRMSE curve against all ESN reservoir-size baselines; blue/red background regions indicate training sizes where QRC or the best ESN has lower mean NRMSE.}
+    \label{fig:exp2_lowdata_overview_detail}
+\end{figure}
+```
+
+```latex
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{gfx/fig-exp3-lorenz96-k10-composite.pdf}
+    \caption{Experiment 3 matched-control quantum feature-map diagnostics for Lorenz--96 \(K=10\). Panel A shows the horizon-by-train heatmap of relative QRC gain against the matched cyclic random-feature baseline, with black dots marking robust-positive cells. Panel B summarizes the best quantum gain over training size as a function of forecast horizon. Panels C and D expand representative horizons, showing mean test NRMSE for QRC and RF across training sizes.}
+    \label{fig:exp3_lorenz96_k10_composite}
+\end{figure}
+```
+
+## Re-render command
+
+```bash
+PYTHONPATH=experiments/final_reviewer_experiments \
+python3 experiments/final_reviewer_experiments/plot_publication_figures.py
+```
+
+The renderer writes PDF, PNG, and PGF variants. Use the PDF in the main paper
+unless the target venue specifically prefers PGF.

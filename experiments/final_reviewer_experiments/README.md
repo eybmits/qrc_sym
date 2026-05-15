@@ -17,6 +17,8 @@ Canonical documentation:
 - `plot_publication_figures.py`: publication-figure renderer for Exp. 1--3,
   using only the final CSVs and writing PDF/PNG/PGF outputs to
   `publication_figures/`.
+- `publication_figures/FIGURE_REFERENCES.md`: stable figure filenames,
+  suggested LaTeX labels, and copy-paste captions for later paper references.
 - `plot_prediction_traces.py`: publication-figure renderer for the compact
   QRC-vs-Sym-QRC prediction-trace panels.
 - `run_exp4_ibm_measurement_visible_symmetry.py`: optional IBM hardware

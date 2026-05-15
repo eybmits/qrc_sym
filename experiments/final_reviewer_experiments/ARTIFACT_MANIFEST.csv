@@ -46,6 +46,11 @@ Exp. 4 Hardware,exp4_measurement_visible_symmetry/hardware_ibm_advection_k6_trai
 Exp. 4 Hardware,exp4_measurement_visible_symmetry/hardware_ibm_advection_k6_train12_val6_test12_256/plots/hardware_aligned_vs_scrambled.png,IBM pilot NRMSE bar plot,True,,
 Exp. 4 Hardware,exp4_measurement_visible_symmetry/hardware_ibm_advection_k6_train12_val6_test12_256/plots/hardware_timeseries_site2.png,IBM pilot prediction-trace plot,True,,
 Figures,publication_figures,Publication-ready PDF/PNG/PGF figures generated from final CSVs,True,,12
+Figures,publication_figures/FIGURE_REFERENCES.md,Stable figure filenames and suggested LaTeX labels/captions,True,,
+Figures,publication_figures/fig-exp1-k6-extra-juicy.pdf,Exp. 1 K=6 EHOR gain landscape plus baseline/full trial distributions,True,,
+Figures,publication_figures/fig-exp2-overview-detail.pdf,Exp. 2 low-data overview plus Lorenz-96 K=6 ESN detail figure,True,,
+Figures,publication_figures/fig-exp2b.pdf,Exp. 2 compact all-dataset/K gain-curve figure,True,,
+Figures,publication_figures/fig-exp3-lorenz96-k10-composite.pdf,Exp. 3 Lorenz-96 K=10 matched-control composite figure,True,,
 Docs,REPRODUCE.md,Human-facing quickstart for validating and reproducing final experiments,True,,
 Docs,FINAL_REPORT.md,"Self-contained methods, baselines, statistical protocol, verdicts, and claim boundaries",True,,
 Docs,validate_package.py,"Automated package validator for row counts, statistical columns, and plots",True,,
