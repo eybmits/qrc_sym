@@ -378,26 +378,27 @@ def plot_exp1_k6_ehor_distributions() -> None:
     rc = {
         "font.family": "sans-serif",
         "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
+        "mathtext.fontset": "dejavusans",
         "figure.dpi": 350,
         "savefig.dpi": 700,
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
-        "font.size": 10.2,
-        "axes.labelsize": 10.7,
-        "xtick.labelsize": 9.2,
-        "ytick.labelsize": 9.2,
-        "axes.titlesize": 11.4,
+        "font.size": 10.4,
+        "axes.labelsize": 10.8,
+        "xtick.labelsize": 10.0,
+        "ytick.labelsize": 9.6,
+        "axes.titlesize": 10.8,
         "font.weight": "normal",
         "axes.labelweight": "normal",
         "axes.titleweight": "normal",
-        "axes.linewidth": 2.35,
-        "lines.linewidth": 3.45,
-        "lines.markersize": 5.4,
-        "patch.linewidth": 1.15,
-        "xtick.major.width": 2.15,
-        "ytick.major.width": 2.15,
-        "xtick.major.size": 5.3,
-        "ytick.major.size": 5.3,
+        "axes.linewidth": 2.05,
+        "lines.linewidth": 2.85,
+        "lines.markersize": 4.05,
+        "patch.linewidth": 0.85,
+        "xtick.major.width": 1.90,
+        "ytick.major.width": 1.90,
+        "xtick.major.size": 4.9,
+        "ytick.major.size": 4.9,
         "xtick.direction": "out",
         "ytick.direction": "out",
         "axes.spines.top": False,
@@ -428,9 +429,9 @@ def plot_exp1_k6_ehor_distributions() -> None:
                 bar_colors.append(colors["positive"])
             else:
                 bar_colors.append(colors["negative"])
-        ax.bar(x, gains, color=bar_colors, edgecolor="white", linewidth=1.25, zorder=3)
+        ax.bar(x, gains, color=bar_colors, edgecolor="white", linewidth=0.70, zorder=3)
         ax.axhline(0, color="#000000", lw=2.05, zorder=2)
-        ax.grid(axis="y", color="0.86", alpha=0.95, lw=1.08, zorder=0)
+        ax.grid(axis="y", color="0.84", alpha=0.92, lw=0.82, zorder=0)
         ax.set_axisbelow(True)
         ax.yaxis.set_major_locator(MaxNLocator(nbins=4, prune="upper"))
 
@@ -450,23 +451,23 @@ def plot_exp1_k6_ehor_distributions() -> None:
             f"{full_val:+.0f}",
             ha="center",
             va="bottom",
-            fontsize=13.0,
+            fontsize=8.2,
             color=colors["full"],
             fontweight="bold",
             clip_on=False,
         )
 
         trans = blended_transform_factory(ax.transData, ax.transAxes)
-        bracket_y_top = -0.043
-        bracket_y_bot = -0.078
-        text_y = -0.098
+        bracket_y_top = -0.040
+        bracket_y_bot = -0.077
+        text_y = -0.102
         for label, start, end in groups:
             ax.plot(
                 [start - 0.35, start - 0.35, end + 0.35, end + 0.35],
                 [bracket_y_top, bracket_y_bot, bracket_y_bot, bracket_y_top],
                 transform=trans,
                 color="#000000",
-                lw=1.35,
+                lw=1.05,
                 clip_on=False,
                 zorder=10,
             )
@@ -477,7 +478,7 @@ def plot_exp1_k6_ehor_distributions() -> None:
                 ha="center",
                 va="top",
                 transform=trans,
-                fontsize=8.6,
+                fontsize=5.9,
                 fontweight="normal",
                 clip_on=False,
             )
@@ -496,27 +497,35 @@ def plot_exp1_k6_ehor_distributions() -> None:
             ax.scatter(
                 np.full(vals.size, xpos, dtype=float) + jitter,
                 vals,
-                s=29,
+                s=13.5,
                 color=color,
                 alpha=0.82,
                 edgecolors="white",
-                linewidths=0.60,
+                linewidths=0.36,
                 zorder=3,
             )
-            ax.scatter([xpos], [np.median(vals)], marker="_", s=410, color="#000000", linewidth=3.20, zorder=4)
+            ax.scatter([xpos], [np.median(vals)], marker="_", s=210, color="#000000", linewidth=2.35, zorder=4)
         ax.set_xticks([0, 1])
-        ax.set_xticklabels(["baseline", "full sym."], fontsize=9.5, fontweight="normal")
+        ax.set_xticklabels(["baseline", "full sym."], fontsize=6.5, fontweight="normal")
         ax.set_xlim(-0.50, 1.50)
         ax.yaxis.set_major_locator(MaxNLocator(nbins=4))
-        ax.grid(axis="y", color="0.86", alpha=0.95, lw=1.08, zorder=0)
+        ax.grid(axis="y", color="0.84", alpha=0.92, lw=0.82, zorder=0)
         ax.set_axisbelow(True)
 
     with plt.rc_context(rc):
         fig, axes = plt.subplots(
             2,
             3,
-            figsize=(7.55, 4.62),
-            gridspec_kw=dict(hspace=0.290, wspace=0.125, height_ratios=[1.0, 1.0], left=0.068, right=0.997, bottom=0.078, top=0.962),
+            figsize=(4.85, 3.12),
+            gridspec_kw=dict(
+                hspace=0.400,
+                wspace=0.260,
+                height_ratios=[1.0, 1.0],
+                left=0.112,
+                right=0.992,
+                bottom=0.118,
+                top=0.905,
+            ),
             facecolor="white",
         )
         for idx, dataset_key in enumerate(datasets):
@@ -524,12 +533,12 @@ def plot_exp1_k6_ehor_distributions() -> None:
             ax_dist = axes[1, idx]
             draw_bars(ax_bar, dataset_key)
             draw_distributions(ax_dist, dataset_key)
-            panel_label(ax_bar, chr(ord("a") + idx), x=-0.220, y=1.075, fontsize=19.0)
+            panel_label(ax_bar, chr(ord("a") + idx), x=-0.165, y=1.045, fontsize=13.2)
             ax_bar.set_box_aspect(1.0)
             ax_dist.set_box_aspect(1.0)
             if idx == 0:
-                ax_bar.set_ylabel("Gain vs baseline (%)", labelpad=3.5)
-                ax_dist.set_ylabel("NRMSE", labelpad=3.5)
+                ax_bar.set_ylabel("Gain vs baseline (%)", labelpad=2.0)
+                ax_dist.set_ylabel("NRMSE", labelpad=2.0)
 
         name = "fig-exp1-k6-extra-juicy"
         for ext in ("pdf", "png"):
@@ -538,12 +547,12 @@ def plot_exp1_k6_ehor_distributions() -> None:
                 facecolor="white",
                 edgecolor="none",
                 bbox_inches="tight",
-                pad_inches=0.04,
+                pad_inches=0.012,
                 dpi=700 if ext == "png" else None,
             )
         try:
             pgf_path = OUT_DIR / f"{name}.pgf"
-            fig.savefig(pgf_path, facecolor="white", edgecolor="none", bbox_inches="tight", pad_inches=0.04)
+            fig.savefig(pgf_path, facecolor="white", edgecolor="none", bbox_inches="tight", pad_inches=0.012)
             pgf_path.write_text("\n".join(line.rstrip() for line in pgf_path.read_text().splitlines()) + "\n")
         except Exception as exc:
             print(f"  (PGF skipped for {name}: {exc})")
@@ -581,7 +590,7 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
         "savefig.dpi": 700,
         "font.size": 10.4,
         "axes.titlesize": 12.0,
-        "axes.labelsize": 10.8,
+        "axes.labelsize": 9.4,
         "xtick.labelsize": 10.0,
         "ytick.labelsize": 9.6,
         "axes.linewidth": 2.25,
@@ -802,27 +811,41 @@ def plot_exp2_gain_overview_with_detail() -> None:
         "savefig.dpi": 700,
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
-        "font.size": 12.4,
-        "axes.labelsize": 14.5,
-        "xtick.labelsize": 12.2,
-        "ytick.labelsize": 11.8,
-        "legend.fontsize": 10.0,
+        "font.size": 10.4,
+        "axes.labelsize": 10.8,
+        "xtick.labelsize": 10.0,
+        "ytick.labelsize": 9.6,
+        "legend.fontsize": 6.0,
         "font.weight": "normal",
         "axes.labelweight": "normal",
-        "axes.linewidth": 2.35,
-        "xtick.major.width": 2.15,
-        "ytick.major.width": 2.15,
-        "xtick.major.size": 6.4,
-        "ytick.major.size": 6.4,
+        "axes.linewidth": 2.05,
+        "xtick.major.width": 1.90,
+        "ytick.major.width": 1.90,
+        "xtick.major.size": 4.9,
+        "ytick.major.size": 4.9,
         "xtick.direction": "out",
         "ytick.direction": "out",
-        "lines.linewidth": 3.85,
-        "savefig.bbox": "tight",
-        "savefig.pad_inches": 0.002,
+        "lines.linewidth": 2.85,
+        "savefig.bbox": None,
+        "savefig.pad_inches": 0.0,
     }
     with plt.rc_context(curve_rc):
-        fig = plt.figure(figsize=(6.85, 3.75), dpi=350, facecolor="white")
-        gs = fig.add_gridspec(1, 2, left=0.108, right=0.992, top=0.928, bottom=0.245, wspace=0.325, width_ratios=[1.00, 1.00])
+        common_spine_lw = 2.05
+        common_axis_lw = 1.90
+        common_line_lw = 2.85
+        common_marker_size = 4.05
+        common_legend_marker = 3.20
+        fig = plt.figure(figsize=(4.25, 2.18), dpi=350, facecolor="white")
+        gs = fig.add_gridspec(
+            1,
+            2,
+            left=0.178,
+            right=0.992,
+            top=0.865,
+            bottom=0.225,
+            wspace=0.405,
+            width_ratios=[1.00, 1.00],
+        )
         ax = fig.add_subplot(gs[0, 0])
         ax_detail = fig.add_subplot(gs[0, 1])
         ax.set_box_aspect(1.0)
@@ -837,7 +860,7 @@ def plot_exp2_gain_overview_with_detail() -> None:
             lo = 100.0 * sub["relative_ci95_low"].to_numpy(dtype=float)
             hi = 100.0 * sub["relative_ci95_high"].to_numpy(dtype=float)
             color = dataset_color(key)
-            linewidth = 3.55 if key == detail_key else 2.80
+            linewidth = common_line_lw
             alpha = 1.0 if key == detail_key else 0.88
             ax.fill_between(x, lo, hi, color=color, alpha=0.145 if key == detail_key else 0.105, linewidth=0, zorder=1)
             ax.plot(
@@ -845,7 +868,7 @@ def plot_exp2_gain_overview_with_detail() -> None:
                 gain,
                 color=color,
                 marker="o",
-                markersize=7.75 if key == detail_key else 6.15,
+                markersize=common_marker_size,
                 markeredgewidth=0,
                 linewidth=linewidth,
                 alpha=alpha,
@@ -854,8 +877,8 @@ def plot_exp2_gain_overview_with_detail() -> None:
                 zorder=4 if key == detail_key else 3,
             )
 
-        ax.axhline(0, color="0.10", lw=2.25, zorder=2)
-        ax.set_xlim(9, 102)
+        ax.axhline(0, color="0.10", lw=common_spine_lw, zorder=2)
+        ax.set_xlim(8, 104)
         ax.set_ylim(-410, 105)
         ax.set_yscale("symlog", linthresh=20, linscale=0.72, base=10)
         ax.set_xticks([10, 25, 50, 75, 100])
@@ -870,13 +893,13 @@ def plot_exp2_gain_overview_with_detail() -> None:
         ax.grid(which="minor", axis="x", **grid_minor)
         ax.set_xlabel("Training samples", labelpad=1.0, fontweight="normal")
         ax.set_ylabel("Gain (%)", labelpad=1.0, fontweight="normal")
-        panel_label(ax, "a")
+        panel_label(ax, "a", x=-0.130, y=1.035, fontsize=13.2)
         ax.tick_params(axis="both", which="major", pad=1.2)
-        ax.tick_params(axis="x", which="minor", width=1.80, length=4.0)
+        ax.tick_params(axis="x", which="minor", width=common_axis_lw * 0.75, length=3.3)
         for spine in ("top", "right"):
             ax.spines[spine].set_visible(False)
         for spine in ("left", "bottom"):
-            ax.spines[spine].set_linewidth(2.35)
+            ax.spines[spine].set_linewidth(common_spine_lw)
         legend = ax.legend(
             loc="lower left",
             bbox_to_anchor=(0.025, 0.025),
@@ -886,18 +909,18 @@ def plot_exp2_gain_overview_with_detail() -> None:
             framealpha=0.90,
             facecolor="white",
             edgecolor="#BDBDBD",
-            handlelength=0.25,
-            handletextpad=0.24,
-            columnspacing=0.26,
+            handlelength=0.18,
+            handletextpad=0.18,
+            columnspacing=0.18,
             borderaxespad=0.00,
-            borderpad=0.18,
-            labelspacing=0.10,
+            borderpad=0.12,
+            labelspacing=0.06,
         )
-        legend.get_frame().set_linewidth(1.00)
+        legend.get_frame().set_linewidth(0.80)
         for line in legend.get_lines():
             line.set_linestyle("None")
             line.set_linewidth(0.0)
-            line.set_markersize(7.20)
+            line.set_markersize(common_legend_marker)
         detail_trials = trials[trials["dataset_key"] == detail_key].copy()
         train_sizes = sorted(detail_trials["train_size"].unique().tolist())
         qrc_frame = (
@@ -941,7 +964,7 @@ def plot_exp2_gain_overview_with_detail() -> None:
             qrc_wins = best_gain.get(int(train_size), 0.0) > 0.0
             ax_detail.axvspan(
                 max(9.0, edges[idx]),
-                min(101.0, edges[idx + 1]),
+                min(104.0, edges[idx + 1]),
                 color="#EAF3FA" if qrc_wins else "#FCEEEE",
                 alpha=0.95 if qrc_wins else 0.90,
                 zorder=0,
@@ -953,9 +976,9 @@ def plot_exp2_gain_overview_with_detail() -> None:
                 y,
                 color=color,
                 marker="o",
-                markersize=7.10,
+                markersize=common_marker_size,
                 markeredgewidth=0,
-                linewidth=lw + 0.85,
+                linewidth=common_line_lw,
                 alpha=0.98,
                 label=label,
                 zorder=3,
@@ -966,26 +989,26 @@ def plot_exp2_gain_overview_with_detail() -> None:
             y_qrc,
             color=qrc_color,
             marker="o",
-            markersize=7.85,
+            markersize=common_marker_size,
             markeredgewidth=0,
-            linewidth=3.55,
+            linewidth=common_line_lw,
             solid_capstyle="round",
             label="QRC L96 K=6",
             zorder=5,
         )
-        ax_detail.set_xlim(9, 101)
+        ax_detail.set_xlim(8, 104)
         ax_detail.set_xticks([10, 25, 50, 75, 100])
         ax_detail.set_xticks(np.arange(10, 101, 10), minor=True)
         ax_detail.set_xlabel("Training samples", labelpad=1.0, fontweight="normal")
         ax_detail.set_ylabel("NRMSE", labelpad=1.0, fontweight="normal")
-        panel_label(ax_detail, "b")
+        panel_label(ax_detail, "b", x=-0.130, y=1.035, fontsize=13.2)
         ax_detail.tick_params(axis="both", which="major", pad=1.2)
-        ax_detail.tick_params(axis="x", which="minor", width=1.80, length=4.0)
+        ax_detail.tick_params(axis="x", which="minor", width=common_axis_lw * 0.75, length=3.3)
         ax_detail.set_axisbelow(True)
         ax_detail.grid(which="major", axis="both", **grid_major)
         ax_detail.grid(which="minor", axis="x", **grid_minor)
-        ax_detail.text(0.455, 0.930, "QRC better", transform=ax_detail.transAxes, ha="center", va="top", fontsize=9.75, color="#0B4F84", fontweight="normal")
-        ax_detail.text(0.945, 0.835, "ESN better", transform=ax_detail.transAxes, ha="right", va="top", fontsize=9.75, color="#8F1D1D", fontweight="normal")
+        ax_detail.text(0.455, 0.930, "QRC better", transform=ax_detail.transAxes, ha="center", va="top", fontsize=5.8, color="#0B4F84", fontweight="normal")
+        ax_detail.text(0.945, 0.835, "ESN better", transform=ax_detail.transAxes, ha="right", va="top", fontsize=5.8, color="#8F1D1D", fontweight="normal")
         detail_legend = ax_detail.legend(
             loc="lower left",
             bbox_to_anchor=(0.025, 0.025),
@@ -995,22 +1018,22 @@ def plot_exp2_gain_overview_with_detail() -> None:
             framealpha=0.90,
             facecolor="white",
             edgecolor="#BDBDBD",
-            fontsize=9.85,
-            handlelength=0.25,
-            handletextpad=0.24,
-            columnspacing=0.34,
+            fontsize=5.85,
+            handlelength=0.18,
+            handletextpad=0.18,
+            columnspacing=0.22,
             borderaxespad=0.00,
-            borderpad=0.24,
-            labelspacing=0.16,
+            borderpad=0.14,
+            labelspacing=0.08,
         )
         for line in detail_legend.get_lines():
             line.set_linestyle("None")
             line.set_linewidth(0.0)
-            line.set_markersize(7.35)
+            line.set_markersize(common_legend_marker)
         for spine in ("top", "right"):
             ax_detail.spines[spine].set_visible(False)
         for spine in ("left", "bottom"):
-            ax_detail.spines[spine].set_linewidth(2.35)
+            ax_detail.spines[spine].set_linewidth(common_spine_lw)
 
         name = "fig-exp2-overview-detail"
         for ext in ("pdf", "png"):
@@ -1019,12 +1042,12 @@ def plot_exp2_gain_overview_with_detail() -> None:
                 facecolor="white",
                 edgecolor="none",
                 bbox_inches="tight",
-                pad_inches=0.07,
+                pad_inches=0.012,
                 dpi=700 if ext == "png" else None,
             )
         try:
             pgf_path = OUT_DIR / f"{name}.pgf"
-            fig.savefig(pgf_path, facecolor="white", edgecolor="none", bbox_inches="tight", pad_inches=0.07)
+            fig.savefig(pgf_path, facecolor="white", edgecolor="none", bbox_inches="tight", pad_inches=0.012)
             pgf_path.write_text("\n".join(line.rstrip() for line in pgf_path.read_text().splitlines()) + "\n")
         except Exception as exc:
             print(f"  (PGF skipped for {name}: {exc})")
@@ -1200,54 +1223,68 @@ def plot_exp3_lorenz96_k10_composite() -> None:
         "savefig.dpi": 700,
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
-        "font.size": 11.6,
-        "axes.titlesize": 11.6,
-        "axes.labelsize": 11.6,
-        "xtick.labelsize": 10.4,
-        "ytick.labelsize": 10.4,
-        "axes.linewidth": 2.30,
-        "xtick.major.width": 2.10,
-        "ytick.major.width": 2.10,
-        "xtick.major.size": 6.1,
-        "ytick.major.size": 6.1,
+        "font.size": 10.4,
+        "axes.titlesize": 12.0,
+        "axes.labelsize": 10.8,
+        "xtick.labelsize": 10.0,
+        "ytick.labelsize": 9.6,
+        "axes.linewidth": 2.05,
+        "xtick.major.width": 1.90,
+        "ytick.major.width": 1.90,
+        "xtick.major.size": 4.9,
+        "ytick.major.size": 4.9,
         "xtick.direction": "out",
         "ytick.direction": "out",
-        "lines.linewidth": 3.75,
+        "lines.linewidth": 2.85,
+        "savefig.bbox": None,
+        "savefig.pad_inches": 0.0,
     }
 
     with plt.rc_context(line_rc):
-        fig = plt.figure(figsize=(7.20, 4.96), dpi=350, facecolor="white")
-        gs = fig.add_gridspec(2, 2, left=0.064, right=0.992, top=0.965, bottom=0.090, hspace=0.300, wspace=0.310)
+        fig = plt.figure(figsize=(3.95, 3.95), dpi=350, facecolor="white")
+        gs = fig.add_gridspec(2, 2, left=0.122, right=0.972, top=0.948, bottom=0.115, hspace=0.380, wspace=0.430)
 
         panel_a = fig.add_subplot(gs[0, 0])
         panel_a.set_axis_off()
-        ax_a = panel_a.inset_axes([0.000, 0.000, 0.865, 1.000])
+        ax_a = panel_a.inset_axes([0.000, 0.000, 1.000, 0.915])
         heat = info["gain"].T
         robust = info["robust"].T
         ax_a.imshow(heat, aspect="auto", cmap=cmap, vmin=-1, vmax=1, interpolation="nearest", origin="upper")
         rr, cc = np.where(robust)
         if len(rr):
-            ax_a.plot(cc, rr, ".", color="#111111", markersize=3.05, markeredgewidth=0, linestyle="None")
+            ax_a.plot(cc, rr, ".", color="#111111", markersize=1.85, markeredgewidth=0, linestyle="None")
         h_to_col = {horizon: idx for idx, horizon in enumerate(horizons)}
-        h_ticks = [i for i, _ in enumerate(horizons) if i % 5 == 0]
-        if len(horizons) - 1 not in h_ticks:
-            h_ticks.append(len(horizons) - 1)
+        h_ticks = [i for i, horizon in enumerate(horizons) if horizon in {1, 6, 11, 21, 30}]
         ax_a.set_xticks(h_ticks)
         ax_a.set_xticklabels([horizons[i] for i in h_ticks])
         ax_a.set_yticks(range(len(trains)))
         ax_a.set_yticklabels(trains)
         ax_a.set_xticks(np.arange(-0.5, len(horizons), 1), minor=True)
         ax_a.set_yticks(np.arange(-0.5, len(trains), 1), minor=True)
-        ax_a.grid(which="minor", color="white", linewidth=0.88, alpha=0.86)
+        ax_a.grid(which="minor", color="white", linewidth=0.48, alpha=0.86)
         ax_a.tick_params(which="minor", bottom=False, left=False)
         ax_a.tick_params(axis="both", length=0, pad=1.2)
         ax_a.set_xlabel("horizon", labelpad=1.0)
         ax_a.set_ylabel("train", labelpad=1.0)
-        panel_label(ax_a, "a", x=-0.090, y=1.018, fontsize=15.5)
-        cax = panel_a.inset_axes([0.902, 0.300, 0.048, 0.430], transform=panel_a.transAxes)
+        legend_cmap = soften_cmap(cmap, amount=0.055, name="symqrc_div_legend_soft")
+        legend_box = FancyBboxPatch(
+            (0.772, 0.050),
+            0.220,
+            0.440,
+            boxstyle="round,pad=0.010,rounding_size=0.010",
+            transform=ax_a.transAxes,
+            facecolor="white",
+            edgecolor="none",
+            alpha=0.86,
+            linewidth=0,
+            zorder=4,
+        )
+        ax_a.add_patch(legend_box)
+        cax = ax_a.inset_axes([0.805, 0.205, 0.038, 0.255], transform=ax_a.transAxes)
+        cax.set_zorder(6)
         cax.imshow(
-            np.linspace(1.0, -1.0, 2048)[:, None],
-            cmap=cmap,
+            np.linspace(1.0, -1.0, 4096)[:, None],
+            cmap=legend_cmap,
             vmin=-1,
             vmax=1,
             aspect="auto",
@@ -1257,16 +1294,16 @@ def plot_exp3_lorenz96_k10_composite() -> None:
         cax.set_yticks([])
         for spine in cax.spines.values():
             spine.set_visible(False)
-        panel_a.text(0.962, 0.730, "+100", transform=panel_a.transAxes, ha="left", va="center", fontsize=8.2, color="0.08")
-        panel_a.text(0.962, 0.515, "0", transform=panel_a.transAxes, ha="left", va="center", fontsize=8.2, color="0.08")
-        panel_a.text(0.962, 0.300, "-100", transform=panel_a.transAxes, ha="left", va="center", fontsize=8.2, color="0.08")
-        panel_a.plot([0.912], [0.185], ".", transform=panel_a.transAxes, color="#111111", markersize=6.8, clip_on=False)
-        panel_a.text(0.940, 0.185, "robust", transform=panel_a.transAxes, ha="left", va="center", fontsize=8.2, color="0.08")
+        ax_a.text(0.858, 0.460, "+100", transform=ax_a.transAxes, ha="left", va="center", fontsize=5.0, color="0.08", zorder=7)
+        ax_a.text(0.858, 0.333, "0", transform=ax_a.transAxes, ha="left", va="center", fontsize=5.0, color="0.08", zorder=7)
+        ax_a.text(0.858, 0.205, "-100", transform=ax_a.transAxes, ha="left", va="center", fontsize=5.0, color="0.08", zorder=7)
+        ax_a.plot([0.805], [0.105], ".", transform=ax_a.transAxes, color="#111111", markersize=3.4, clip_on=False, zorder=7)
+        ax_a.text(0.834, 0.105, "robust", transform=ax_a.transAxes, ha="left", va="center", fontsize=5.0, color="0.08", zorder=7)
         for spine in ("top", "right"):
             ax_a.spines[spine].set_visible(False)
         for spine in ("left", "bottom"):
             ax_a.spines[spine].set_visible(True)
-            ax_a.spines[spine].set_linewidth(2.30)
+            ax_a.spines[spine].set_linewidth(2.05)
 
         def draw_horizon_curves(ax: plt.Axes, horizon: int, panel: str) -> None:
             sub = summary[(summary["dataset_key"] == dataset_key) & (summary["horizon"] == horizon)].copy()
@@ -1281,12 +1318,14 @@ def plot_exp3_lorenz96_k10_composite() -> None:
                 lo = np.maximum(y_vals - 1.96 * se, 1e-8)
                 hi = y_vals + 1.96 * se
                 ax.fill_between(x_vals, lo, hi, color=color, alpha=0.22, linewidth=0, zorder=1)
-                ax.plot(x_vals, y_vals, color=color, marker="o", markersize=5.55, markeredgewidth=0, linewidth=4.05, label=label, zorder=3)
+                ax.plot(x_vals, y_vals, color=color, marker="o", markersize=3.85, markeredgewidth=0, linewidth=2.85, label=label, zorder=3)
             ax.set_xscale("log")
             ax.set_yscale("log")
-            ax.set_xlim(9, 1300)
+            ax.set_xlim(9, 1550)
             ax.set_xticks([10, 50, 200, 1200])
             ax.set_xticklabels(["10", "50", "200", "1200"])
+            ax.yaxis.set_major_formatter(mpl.ticker.FuncFormatter(lambda value, _: f"{value:.2g}"))
+            ax.yaxis.set_minor_formatter(mpl.ticker.NullFormatter())
             y_all = np.concatenate(
                 [
                     qrc["mean_nrmse"].to_numpy(dtype=float),
@@ -1294,10 +1333,9 @@ def plot_exp3_lorenz96_k10_composite() -> None:
                 ]
             )
             ax.set_ylim(float(np.min(y_all)) * 0.88, float(np.max(y_all)) * 1.10)
-            ax.grid(True, which="both", color=grid_color, linewidth=1.18, alpha=0.94)
+            ax.grid(True, which="both", color=grid_color, linewidth=0.76, alpha=0.94)
             ax.set_xlabel("train", labelpad=1.0)
             ax.set_ylabel("NRMSE", labelpad=1.0)
-            panel_label(ax, panel, x=-0.090, y=1.018, fontsize=15.5)
             ax.text(
                 0.085,
                 1.020,
@@ -1305,24 +1343,30 @@ def plot_exp3_lorenz96_k10_composite() -> None:
                 transform=ax.transAxes,
                 ha="left",
                 va="bottom",
-                fontsize=12.4,
+                fontsize=10.4,
                 fontweight="normal",
                 color="#000000",
                 clip_on=False,
             )
             ax.legend(
-                loc="lower left",
-                frameon=False,
-                fontsize=7.8,
-                handlelength=0.90,
-                handletextpad=0.25,
-                borderaxespad=0.10,
+                loc="lower right",
+                bbox_to_anchor=(0.970, 0.030),
+                frameon=True,
+                fontsize=6.8,
+                handlelength=0.82,
+                handletextpad=0.22,
+                borderpad=0.18,
+                borderaxespad=0.0,
                 labelspacing=0.12,
+                facecolor="white",
+                edgecolor="0.72",
+                framealpha=0.92,
+                fancybox=False,
             )
             for spine in ("top", "right"):
                 ax.spines[spine].set_visible(False)
             for spine in ("left", "bottom"):
-                ax.spines[spine].set_linewidth(2.30)
+                ax.spines[spine].set_linewidth(2.05)
 
         ax_c = fig.add_subplot(gs[1, 0])
         draw_horizon_curves(ax_c, 14, "c")
@@ -1355,23 +1399,41 @@ def plot_exp3_lorenz96_k10_composite() -> None:
                     prev = None
             if start is not None and prev is not None:
                 ax_b.axvspan(start - 0.5, prev + 0.5, color=rf_color, alpha=0.12, zorder=0)
-        ax_b.axhline(0, color="0.12", linewidth=2.15, zorder=2)
-        ax_b.plot(x, y, color=qrc_color, marker="o", markersize=5.70, markeredgewidth=0, linewidth=4.15, zorder=3)
-        ax_b.set_xlim(0.5, 30.5)
+        ax_b.axhline(0, color="0.12", linewidth=1.90, zorder=2)
+        ax_b.plot(x, y, color=qrc_color, marker="o", markersize=4.05, markeredgewidth=0, linewidth=2.95, zorder=3)
+        ax_b.set_xlim(0.5, 31.5)
         ax_b.set_ylim(float(np.nanmin(y)) - 2.5, float(np.nanmax(y)) + 1.6)
         ax_b.set_xticks([1, 5, 10, 15, 20, 25, 30])
         ax_b.set_xlabel("horizon", labelpad=1.0)
         ax_b.set_ylabel("max gain (%)", labelpad=1.0)
-        panel_label(ax_b, "b", x=-0.090, y=1.018, fontsize=15.5)
-        ax_b.grid(True, color=grid_color, linewidth=1.18, alpha=0.94)
+        ax_b.yaxis.set_label_coords(-0.255, 0.5)
+        ax_b.grid(True, color=grid_color, linewidth=0.76, alpha=0.94)
         for spine in ("top", "right"):
             ax_b.spines[spine].set_visible(False)
         for spine in ("left", "bottom"):
-            ax_b.spines[spine].set_linewidth(2.30)
+            ax_b.spines[spine].set_linewidth(2.05)
 
         ax_d = fig.add_subplot(gs[1, 1])
         draw_horizon_curves(ax_d, 3, "d")
         ax_d.set_ylabel("")
+
+        for label, anchor_ax in [
+            ("a", panel_a),
+            ("b", ax_b),
+            ("c", ax_c),
+            ("d", ax_d),
+        ]:
+            bbox = anchor_ax.get_position()
+            fig.text(
+                bbox.x0 - 0.010,
+                bbox.y1 + 0.006,
+                label,
+                ha="left",
+                va="bottom",
+                fontsize=13.2,
+                fontweight="bold",
+                color="#000000",
+            )
 
         name = "fig-exp3-lorenz96-k10-composite"
         for ext in ("pdf", "png"):
@@ -1379,13 +1441,13 @@ def plot_exp3_lorenz96_k10_composite() -> None:
                 OUT_DIR / f"{name}.{ext}",
                 facecolor="white",
                 edgecolor="none",
-                bbox_inches="tight",
-                pad_inches=0.002,
+                bbox_inches=None,
+                pad_inches=0.0,
                 dpi=700 if ext == "png" else None,
             )
         try:
             pgf_path = OUT_DIR / f"{name}.pgf"
-            fig.savefig(pgf_path, facecolor="white", edgecolor="none", bbox_inches="tight", pad_inches=0.002)
+            fig.savefig(pgf_path, facecolor="white", edgecolor="none", bbox_inches=None, pad_inches=0.0)
             pgf_path.write_text("\n".join(line.rstrip() for line in pgf_path.read_text().splitlines()) + "\n")
         except Exception as exc:
             print(f"  (PGF skipped for {name}: {exc})")
