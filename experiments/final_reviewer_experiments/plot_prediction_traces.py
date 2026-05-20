@@ -25,21 +25,26 @@ OUT_DIR.mkdir(exist_ok=True)
 
 
 MEDIUM_RC = {
-    "font.family": "sans-serif",
-    "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
-    "font.size": 8.5,
-    "axes.labelsize": 8.5,
-    "xtick.labelsize": 7.5,
-    "ytick.labelsize": 7.5,
-    "axes.linewidth": 1.05,
-    "lines.linewidth": 2.0,
-    "lines.markersize": 3.0,
-    "xtick.major.width": 1.0,
-    "ytick.major.width": 1.0,
-    "xtick.major.size": 3.2,
-    "ytick.major.size": 3.2,
-    "xtick.direction": "out",
-    "ytick.direction": "out",
+    "font.family": "serif",
+    "font.serif": ["Computer Modern Roman", "Times New Roman", "DejaVu Serif"],
+    "mathtext.fontset": "cm",
+    "font.size": 8.8,
+    "axes.labelsize": 9.2,
+    "xtick.labelsize": 8.1,
+    "ytick.labelsize": 8.1,
+    "axes.linewidth": 0.95,
+    "lines.linewidth": 1.55,
+    "lines.markersize": 3.3,
+    "xtick.major.width": 0.95,
+    "ytick.major.width": 0.95,
+    "xtick.minor.width": 0.70,
+    "ytick.minor.width": 0.70,
+    "xtick.major.size": 3.3,
+    "ytick.major.size": 3.3,
+    "xtick.minor.size": 2.0,
+    "ytick.minor.size": 2.0,
+    "xtick.direction": "in",
+    "ytick.direction": "in",
     "figure.dpi": 350,
     "savefig.dpi": 700,
     "savefig.bbox": "tight",
@@ -52,19 +57,43 @@ MEDIUM_RC = {
 mpl.rcParams.update(MEDIUM_RC)
 
 
-def panel_label(ax: plt.Axes, label: str, *, x: float = -0.080, y: float = 0.72, fontsize: float = 9.6) -> None:
+def panel_label(
+    ax: plt.Axes,
+    label: str,
+    *,
+    x: float = -0.080,
+    y: float = 0.72,
+    fontsize: float = 9.6,
+    ha: str = "left",
+    va: str = "center",
+) -> None:
+    clean = label.strip().lower()
+    if not (clean.startswith("(") and clean.endswith(")")):
+        clean = f"({clean})"
     ax.text(
         x,
         y,
-        label.lower(),
+        clean,
         transform=ax.transAxes,
-        ha="left",
-        va="center",
+        ha=ha,
+        va=va,
         fontsize=fontsize,
-        fontweight="bold",
+        fontweight="normal",
         color="#000000",
         clip_on=False,
     )
+
+
+def _boxed_axes(ax: plt.Axes, *, grid: bool = True) -> None:
+    for spine in ax.spines.values():
+        spine.set_visible(True)
+        spine.set_color("0.15")
+        spine.set_linewidth(float(mpl.rcParams.get("axes.linewidth", 0.95)))
+    ax.tick_params(axis="both", which="both", top=True, right=True)
+    if grid:
+        ax.grid(which="major", axis="both", color="0.83", linestyle="--", linewidth=0.65, alpha=0.80)
+        ax.grid(which="minor", axis="both", color="0.90", linestyle="--", linewidth=0.45, alpha=0.75)
+    ax.set_axisbelow(True)
 
 
 @dataclass(frozen=True)
@@ -268,9 +297,9 @@ def plot_prediction_traces(start_step: int = 0, max_step: int = 100, output_name
             plot_frame = frame[(frame["test_step"] >= start_step) & (frame["test_step"] <= max_step)].copy()
             x = plot_frame["test_step"].to_numpy()
             lines = [
-                ax.plot(x, plot_frame["truth"], color=COLORS["truth"], lw=2.00, solid_capstyle="round", label="truth", zorder=2)[0],
-                ax.plot(x, plot_frame["QRC"], color=COLORS["QRC"], lw=1.45, alpha=0.78, solid_capstyle="round", label="QRC", zorder=3)[0],
-                ax.plot(x, plot_frame["Sym-QRC"], color=COLORS["Sym-QRC"], lw=1.65, alpha=0.86, solid_capstyle="round", label="Sym-QRC", zorder=5)[0],
+                ax.plot(x, plot_frame["truth"], color=COLORS["truth"], lw=1.75, solid_capstyle="round", label="truth", zorder=2)[0],
+                ax.plot(x, plot_frame["QRC"], color=COLORS["QRC"], lw=1.25, alpha=0.82, solid_capstyle="round", label="QRC", zorder=3)[0],
+                ax.plot(x, plot_frame["Sym-QRC"], color=COLORS["Sym-QRC"], lw=1.45, alpha=0.90, solid_capstyle="round", label="Sym-QRC", zorder=5)[0],
             ]
             if not handles:
                 handles = lines
@@ -278,7 +307,7 @@ def plot_prediction_traces(start_step: int = 0, max_step: int = 100, output_name
 
             head_ax.axis("off")
             panel_label(head_ax, chr(ord("a") + idx), x=-0.070, y=0.72, fontsize=9.8)
-            head_ax.text(0.000, 0.72, case.title, transform=head_ax.transAxes, ha="left", va="center", fontsize=8.50, fontweight="bold")
+            head_ax.text(0.000, 0.72, case.title, transform=head_ax.transAxes, ha="left", va="center", fontsize=8.50, fontweight="normal")
             window_metrics = {
                 model: _window_nrmse(plot_frame["truth"].to_numpy(), plot_frame[model].to_numpy())
                 for model in TRACE_MODELS
@@ -299,33 +328,23 @@ def plot_prediction_traces(start_step: int = 0, max_step: int = 100, output_name
             ax.set_xticks(x_ticks)
             ax.tick_params(axis="x", labelbottom=False)
             ax.tick_params(axis="y", pad=2)
-            for spine in ("top", "right"):
-                ax.spines[spine].set_visible(False)
-            ax.spines["left"].set_color("#8F8A80")
-            ax.spines["bottom"].set_color("#8F8A80")
-            ax.spines["left"].set_linewidth(1.05)
-            ax.spines["bottom"].set_linewidth(1.05)
+            _boxed_axes(ax, grid=False)
 
             for model in TRACE_MODELS:
                 err = plot_frame[f"abs_error_{model}"].to_numpy()
                 err_ax.fill_between(x, err, 0, color=COLORS[model], alpha=0.12 if model != "Sym-QRC" else 0.10, lw=0)
-                err_ax.plot(x, err, color=COLORS[model], lw=1.00, alpha=0.78 if model != "Sym-QRC" else 0.86)
+                err_ax.plot(x, err, color=COLORS[model], lw=0.95, alpha=0.78 if model != "Sym-QRC" else 0.86)
             err_ax.grid(False)
             max_err = max(float(plot_frame[f"abs_error_{model}"].max()) for model in TRACE_MODELS)
             err_ax.set_ylim(0, max_err * 1.14 + 1e-12)
             err_ax.set_xlim(start_step, max_step)
             err_ax.set_xticks(x_ticks)
-            err_ax.set_xlabel("test step", fontweight="bold", labelpad=1.0)
+            err_ax.set_xlabel("test step", fontweight="normal", labelpad=1.0)
             err_ax.tick_params(axis="both", pad=2)
-            for spine in ("top", "right"):
-                err_ax.spines[spine].set_visible(False)
-            err_ax.spines["left"].set_color("#8F8A80")
-            err_ax.spines["bottom"].set_color("#8F8A80")
-            err_ax.spines["left"].set_linewidth(1.05)
-            err_ax.spines["bottom"].set_linewidth(1.05)
+            _boxed_axes(err_ax, grid=False)
 
-        pred_axes[0].set_ylabel("target", fontweight="bold", labelpad=4)
-        err_axes[0].set_ylabel(r"$|\mathrm{err}|$", fontweight="bold", labelpad=3)
+        pred_axes[0].set_ylabel("target", fontweight="normal", labelpad=4)
+        err_axes[0].set_ylabel(r"$|\mathrm{err}|$", fontweight="normal", labelpad=3)
         pred_axes[1].set_yticklabels([])
         err_axes[1].set_yticklabels([])
 
@@ -377,9 +396,9 @@ def plot_prediction_traces_column(start_step: int = 0, max_step: int = 100, outp
             plot_frame = frame[(frame["test_step"] >= start_step) & (frame["test_step"] <= max_step)].copy()
             x = plot_frame["test_step"].to_numpy()
             lines = [
-                pred_ax.plot(x, plot_frame["truth"], color=COLORS["truth"], lw=2.00, solid_capstyle="round", label="truth", zorder=2)[0],
-                pred_ax.plot(x, plot_frame["QRC"], color=COLORS["QRC"], lw=1.45, alpha=0.78, solid_capstyle="round", label="QRC", zorder=3)[0],
-                pred_ax.plot(x, plot_frame["Sym-QRC"], color=COLORS["Sym-QRC"], lw=1.65, alpha=0.86, solid_capstyle="round", label="Sym-QRC", zorder=5)[0],
+                pred_ax.plot(x, plot_frame["truth"], color=COLORS["truth"], lw=1.75, solid_capstyle="round", label="truth", zorder=2)[0],
+                pred_ax.plot(x, plot_frame["QRC"], color=COLORS["QRC"], lw=1.25, alpha=0.82, solid_capstyle="round", label="QRC", zorder=3)[0],
+                pred_ax.plot(x, plot_frame["Sym-QRC"], color=COLORS["Sym-QRC"], lw=1.45, alpha=0.90, solid_capstyle="round", label="Sym-QRC", zorder=5)[0],
             ]
             if idx == 0:
                 legend = pred_ax.legend(
@@ -399,7 +418,7 @@ def plot_prediction_traces_column(start_step: int = 0, max_step: int = 100, outp
                     fontsize=6.80,
                 )
                 for line in legend.get_lines():
-                    line.set_linewidth(2.00)
+                    line.set_linewidth(1.55)
 
             window_metrics = {
                 model: _window_nrmse(plot_frame["truth"].to_numpy(), plot_frame[model].to_numpy())
@@ -407,7 +426,7 @@ def plot_prediction_traces_column(start_step: int = 0, max_step: int = 100, outp
             }
             header_ax.axis("off")
             panel_label(header_ax, chr(ord("a") + idx), x=-0.145, y=0.70, fontsize=9.4)
-            header_ax.text(0.000, 0.70, case.title, transform=header_ax.transAxes, ha="left", va="center", fontsize=8.20, fontweight="bold")
+            header_ax.text(0.000, 0.70, case.title, transform=header_ax.transAxes, ha="left", va="center", fontsize=8.20, fontweight="normal")
             header_ax.text(
                 0.000,
                 0.10,
@@ -429,31 +448,25 @@ def plot_prediction_traces_column(start_step: int = 0, max_step: int = 100, outp
             pred_ax.tick_params(axis="x", labelbottom=False)
             pred_ax.tick_params(axis="y", pad=1.4)
             pred_ax.grid(False)
-            pred_ax.set_ylabel("target", fontweight="bold", labelpad=3.0)
+            pred_ax.set_ylabel("target", fontweight="normal", labelpad=3.0)
+            _boxed_axes(pred_ax, grid=False)
 
             for model in TRACE_MODELS:
                 err = plot_frame[f"abs_error_{model}"].to_numpy()
                 err_ax.fill_between(x, err, 0, color=COLORS[model], alpha=0.12 if model != "Sym-QRC" else 0.10, lw=0)
-                err_ax.plot(x, err, color=COLORS[model], lw=1.00, alpha=0.78 if model != "Sym-QRC" else 0.86)
+                err_ax.plot(x, err, color=COLORS[model], lw=0.95, alpha=0.78 if model != "Sym-QRC" else 0.86)
             max_err = max(float(plot_frame[f"abs_error_{model}"].max()) for model in TRACE_MODELS)
             err_ax.set_ylim(0, max_err * 1.14 + 1e-12)
             err_ax.set_xlim(start_step, max_step)
             err_ax.set_xticks(x_ticks)
             if idx == len(CASES) - 1:
-                err_ax.set_xlabel("test step", fontweight="bold", labelpad=1.0)
+                err_ax.set_xlabel("test step", fontweight="normal", labelpad=1.0)
             else:
                 err_ax.tick_params(axis="x", labelbottom=False)
-            err_ax.set_ylabel(r"$|\mathrm{err}|$", fontweight="bold", labelpad=2.0)
+            err_ax.set_ylabel(r"$|\mathrm{err}|$", fontweight="normal", labelpad=2.0)
             err_ax.tick_params(axis="both", pad=1.4)
             err_ax.grid(False)
-
-            for ax in (pred_ax, err_ax):
-                for spine in ("top", "right"):
-                    ax.spines[spine].set_visible(False)
-                ax.spines["left"].set_color("#8F8A80")
-                ax.spines["bottom"].set_color("#8F8A80")
-                ax.spines["left"].set_linewidth(1.05)
-                ax.spines["bottom"].set_linewidth(1.05)
+            _boxed_axes(err_ax, grid=False)
 
         with plt.rc_context({"savefig.bbox": None, "savefig.pad_inches": 0.0}):
             for ext in ("pdf", "png"):
@@ -500,12 +513,12 @@ def _timeseries_style_axes(figsize: tuple[float, float]) -> tuple[plt.Figure, di
     gs = fig.add_gridspec(
         5,
         1,
-        height_ratios=[3.2, 1.0, 0.62, 3.2, 1.0],
-        hspace=0.18,
-        left=0.13,
-        right=0.97,
-        top=0.94,
-        bottom=0.08,
+        height_ratios=[3.55, 1.02, 0.48, 3.55, 1.02],
+        hspace=0.13,
+        left=0.105,
+        right=0.988,
+        top=0.958,
+        bottom=0.068,
     )
     return fig, {
         "adv_main": fig.add_subplot(gs[0]),
@@ -521,40 +534,24 @@ def _variant_plot_frame(frame: pd.DataFrame, start_step: int, max_step: int) -> 
 
 def plot_prediction_traces_style02_juicy(start_step: int = 0, max_step: int = 100) -> None:
     computed = [_compute_case(case) for case in CASES]
-    rc = {
-        "font.family": "sans-serif",
-        "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
-        "font.size": 9.6,
-        "axes.labelsize": 10.2,
-        "xtick.labelsize": 8.8,
-        "ytick.labelsize": 8.8,
-        "axes.linewidth": 1.75,
-        "lines.linewidth": 2.95,
-        "patch.linewidth": 1.0,
-        "xtick.major.width": 1.55,
-        "ytick.major.width": 1.55,
-        "xtick.major.size": 4.2,
-        "ytick.major.size": 4.2,
-        "xtick.direction": "out",
-        "ytick.direction": "out",
-        "axes.labelweight": "normal",
-        "axes.titleweight": "bold",
-        "axes.spines.top": False,
-        "axes.spines.right": False,
-        "pdf.fonttype": 42,
-        "ps.fonttype": 42,
+    rc = MEDIUM_RC | {
+        "font.size": 8.35,
+        "axes.labelsize": 8.75,
+        "xtick.labelsize": 7.55,
+        "ytick.labelsize": 7.55,
+        "legend.fontsize": 6.55,
     }
     with plt.rc_context(rc):
-        fig = plt.figure(figsize=(4.16, 4.62), dpi=350, facecolor="white")
+        fig = plt.figure(figsize=(3.35, 3.50), dpi=350, facecolor="white")
         gs = fig.add_gridspec(
             7,
             1,
             height_ratios=[0.30, 2.90, 0.74, 0.32, 0.30, 2.90, 0.74],
-            hspace=0.050,
-            left=0.070,
-            right=0.985,
-            top=0.968,
-            bottom=0.090,
+            hspace=0.055,
+            left=0.060,
+            right=0.988,
+            top=0.965,
+            bottom=0.100,
         )
         axes = {
             "adv_header": fig.add_subplot(gs[0]),
@@ -577,9 +574,9 @@ def plot_prediction_traces_style02_juicy(start_step: int = 0, max_step: int = 10
             qrc = plot_frame["QRC"].to_numpy()
             sym = plot_frame["Sym-QRC"].to_numpy()
             lines = [
-                main_ax.plot(x, truth, color="#000000", lw=3.20, alpha=1.00, label="truth", zorder=5, solid_capstyle="round")[0],
-                main_ax.plot(x, qrc, color="#E24B4A", lw=2.05, alpha=0.58, label="QRC", zorder=3, solid_capstyle="round")[0],
-                main_ax.plot(x, sym, color="#1D9E75", lw=2.45, alpha=0.86, label="Sym-QRC", zorder=6, solid_capstyle="round")[0],
+                main_ax.plot(x, truth, color="#20201F", lw=1.45, alpha=1.00, label="truth", zorder=5, solid_capstyle="round")[0],
+                main_ax.plot(x, qrc, color="#E24B4A", lw=1.05, alpha=0.64, label="QRC", zorder=3, solid_capstyle="round")[0],
+                main_ax.plot(x, sym, color="#1D9E75", lw=1.25, alpha=0.88, label="Sym-QRC", zorder=6, solid_capstyle="round")[0],
             ]
             if not handles:
                 handles = lines
@@ -587,14 +584,14 @@ def plot_prediction_traces_style02_juicy(start_step: int = 0, max_step: int = 10
             header_ax.set_xlim(0, 1)
             header_ax.set_ylim(0, 1)
             header_ax.axis("off")
-            panel_label(header_ax, chr(ord("a") + idx), x=-0.075, y=0.50, fontsize=13.6)
+            panel_label(header_ax, chr(ord("a") + idx), x=-0.070, y=0.50, fontsize=10.0)
             header_ax.text(
                 0.000,
                 0.50,
                 f"NRMSE: QRC {_window_nrmse(truth, qrc):.3f}   Sym {_window_nrmse(truth, sym):.3f}",
                 transform=header_ax.transAxes,
-                fontsize=8.2,
-                color="#333333",
+                fontsize=7.25,
+                color="0.25",
                 ha="left",
                 va="center",
             )
@@ -604,61 +601,63 @@ def plot_prediction_traces_style02_juicy(start_step: int = 0, max_step: int = 10
             main_ax.set_ylim(y_min - y_pad, y_max + y_pad)
             main_ax.set_xlim(start_step, max_step)
             main_ax.tick_params(axis="x", labelbottom=False)
-            main_ax.tick_params(axis="y", left=False, labelleft=False)
+            main_ax.tick_params(axis="y", labelleft=False, pad=1.0)
             main_ax.tick_params(axis="x", pad=1.8)
-            main_ax.spines["left"].set_visible(False)
-            main_ax.grid(False)
+            _boxed_axes(main_ax, grid=True)
 
             err_qrc = np.abs(truth - qrc)
             err_sym = np.abs(truth - sym)
-            err_ax.fill_between(x, 0, err_qrc, color="#E24B4A", alpha=0.30, linewidth=0)
-            err_ax.fill_between(x, 0, err_sym, color="#1D9E75", alpha=0.44, linewidth=0)
-            err_ax.plot(x, err_qrc, color="#E24B4A", lw=0.95, alpha=0.86)
-            err_ax.plot(x, err_sym, color="#1D9E75", lw=1.05, alpha=0.94)
+            err_ax.fill_between(x, 0, err_qrc, color="#E24B4A", alpha=0.19, linewidth=0)
+            err_ax.fill_between(x, 0, err_sym, color="#1D9E75", alpha=0.24, linewidth=0)
+            err_ax.plot(x, err_qrc, color="#E24B4A", lw=0.70, alpha=0.82)
+            err_ax.plot(x, err_sym, color="#1D9E75", lw=0.78, alpha=0.88)
             err_ax.set_ylim(0, max(float(err_qrc.max()), float(err_sym.max())) * 1.18 + 1e-12)
             err_ax.set_xlim(start_step, max_step)
             if idx == len(CASES) - 1:
                 err_ax.set_xlabel("test step", labelpad=1.0)
             else:
                 err_ax.tick_params(axis="x", labelbottom=False)
-            err_ax.tick_params(axis="y", left=False, labelleft=False)
+            err_ax.tick_params(axis="y", labelleft=False, pad=1.0)
             err_ax.tick_params(axis="x", pad=1.8)
-            err_ax.spines["left"].set_visible(False)
-            err_ax.grid(False)
+            _boxed_axes(err_ax, grid=True)
 
-        axes["adv_main"].legend(
+        legend = axes["adv_main"].legend(
             handles,
             labels,
             loc="upper right",
-            frameon=False,
-            fontsize=8.1,
-            handlelength=1.25,
-            handletextpad=0.28,
-            borderaxespad=0.10,
-            labelspacing=0.25,
+            frameon=True,
+            fancybox=False,
+            framealpha=0.88,
+            facecolor="white",
+            edgecolor="0.70",
+            handlelength=1.12,
+            handletextpad=0.34,
+            borderaxespad=0.18,
+            borderpad=0.18,
+            labelspacing=0.18,
         )
+        legend.get_frame().set_linewidth(0.48)
+        for line in legend.get_lines():
+            line.set_linewidth(1.25)
         _save_timeseries_variant(fig, "fig-timeseries-style02-juicy")
 
 
 def plot_prediction_traces_style03_minimal_accent(start_step: int = 0, max_step: int = 100) -> None:
     computed = [_compute_case(case) for case in CASES]
-    rc = {
-        "font.family": "sans-serif",
-        "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],
-        "font.size": 9.0,
-        "axes.labelsize": 9.0,
-        "xtick.labelsize": 8.0,
-        "ytick.labelsize": 8.0,
-        "axes.linewidth": 0.6,
-        "lines.linewidth": 1.5,
-        "axes.spines.top": False,
-        "axes.spines.right": False,
-        "axes.spines.left": False,
-        "pdf.fonttype": 42,
-        "ps.fonttype": 42,
+    rc = MEDIUM_RC | {
+        "font.size": 10.8,
+        "axes.labelsize": 11.2,
+        "xtick.labelsize": 9.8,
+        "ytick.labelsize": 9.8,
+        "axes.linewidth": 1.18,
+        "lines.linewidth": 2.35,
+        "xtick.major.width": 1.16,
+        "ytick.major.width": 1.16,
+        "xtick.major.size": 4.0,
+        "ytick.major.size": 4.0,
     }
     with plt.rc_context(rc):
-        fig, axes = _timeseries_style_axes((5.0, 6.0))
+        fig, axes = _timeseries_style_axes((6.00, 6.72))
         handles: list[plt.Line2D] = []
         labels: list[str] = []
         for idx, (case, (frame, _metrics)) in enumerate(zip(CASES, computed)):
@@ -671,23 +670,22 @@ def plot_prediction_traces_style03_minimal_accent(start_step: int = 0, max_step:
             qrc = plot_frame["QRC"].to_numpy()
             sym = plot_frame["Sym-QRC"].to_numpy()
             lines = [
-                main_ax.plot(x, truth, color="#666666", lw=1.8, alpha=0.85, label="truth", zorder=3)[0],
-                main_ax.plot(x, qrc, color="#AAAAAA", lw=1.2, linestyle="--", label="QRC", zorder=2)[0],
-                main_ax.plot(x, sym, color="#0B6E4F", lw=2.0, label="Sym-QRC", zorder=4)[0],
+                main_ax.plot(x, truth, color="#000000", lw=2.26, alpha=0.80, label="truth", zorder=4, solid_capstyle="round")[0],
+                main_ax.plot(x, qrc, color="#9E9E9E", lw=1.86, alpha=0.75, linestyle="--", label="QRC", zorder=2, solid_capstyle="round")[0],
+                main_ax.plot(x, sym, color="#0B6E4F", lw=2.72, alpha=0.97, label="Sym-QRC", zorder=6, solid_capstyle="round")[0],
             ]
             if not handles:
                 handles = lines
                 labels = [line.get_label() for line in lines]
-            panel_label(main_ax, chr(ord("a") + idx), x=-0.105, y=1.070, fontsize=11.5)
-            main_ax.text(0.020, 1.060, case.title, transform=main_ax.transAxes, fontsize=9.5, fontweight="bold", color="#222222", ha="left", va="bottom")
+            panel_label(main_ax, chr(ord("a") + idx), x=-0.105, y=1.070, fontsize=12.2)
             main_ax.text(
-                0.990,
+                0.020,
                 1.060,
-                f"QRC {_window_nrmse(truth, qrc):.3f}  ·  Sym {_window_nrmse(truth, sym):.3f}",
+                f"NRMSE: QRC {_window_nrmse(truth, qrc):.3f}  ·  Sym-QRC {_window_nrmse(truth, sym):.3f}",
                 transform=main_ax.transAxes,
-                fontsize=7.5,
-                color="#888888",
-                ha="right",
+                fontsize=9.3,
+                color="#4A4A4A",
+                ha="left",
                 va="bottom",
             )
             y_min = min(float(plot_frame[col].min()) for col in ["truth", "QRC", "Sym-QRC"])
@@ -697,24 +695,38 @@ def plot_prediction_traces_style03_minimal_accent(start_step: int = 0, max_step:
             main_ax.set_xlim(start_step, max_step)
             main_ax.set_ylabel("target")
             main_ax.tick_params(axis="x", labelbottom=False)
-            main_ax.tick_params(left=False, labelleft=False)
+            _boxed_axes(main_ax, grid=False)
 
             err_qrc = np.abs(truth - qrc)
             err_sym = np.abs(truth - sym)
             err_ax.fill_between(x, 0, err_qrc, color="#CCCCCC", alpha=0.50, linewidth=0)
             err_ax.fill_between(x, 0, err_sym, color="#0B6E4F", alpha=0.50, linewidth=0)
-            err_ax.plot(x, err_qrc, color="#9E9E9E", lw=0.75, alpha=0.70)
-            err_ax.plot(x, err_sym, color="#0B6E4F", lw=0.85, alpha=0.88)
+            err_ax.plot(x, err_qrc, color="#9E9E9E", lw=1.28, alpha=0.73)
+            err_ax.plot(x, err_sym, color="#0B6E4F", lw=1.54, alpha=0.92)
             err_ax.set_ylim(0, max(float(err_qrc.max()), float(err_sym.max())) * 1.18 + 1e-12)
             err_ax.set_xlim(start_step, max_step)
             err_ax.set_ylabel(r"$|\mathrm{err}|$", color="#888888")
-            err_ax.tick_params(left=False, labelleft=False)
+            _boxed_axes(err_ax, grid=False)
             if idx == len(CASES) - 1:
                 err_ax.set_xlabel("test step")
             else:
                 err_ax.tick_params(axis="x", labelbottom=False)
 
-        axes["adv_main"].legend(handles, labels, loc="upper right", frameon=False, fontsize=7.5, handlelength=1.4, handletextpad=0.35)
+        axes["adv_main"].legend(
+            handles,
+            labels,
+            loc="upper right",
+            frameon=True,
+            fancybox=False,
+            framealpha=0.92,
+            facecolor="white",
+            edgecolor="0.72",
+            fontsize=7.9,
+            handlelength=1.25,
+            handletextpad=0.35,
+            borderpad=0.20,
+            labelspacing=0.12,
+        )
         _save_timeseries_variant(fig, "fig-timeseries-style03-minimal-accent")
 
 
