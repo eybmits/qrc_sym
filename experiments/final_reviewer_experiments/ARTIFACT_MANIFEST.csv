@@ -58,6 +58,7 @@ Figures,publication_figures/fig-timeseries-column.pdf,Prediction-trace QRC-vs-Sy
 Figures,publication_figures/fig-timeseries-column-0-20.pdf,Prediction-trace 20-step zoom variant from real final-pipeline predictions,True,,
 Figures,publication_figures/fig-timeseries-style02-juicy.pdf,Prediction-trace bold-and-juicy y-axis-free variant from real final-pipeline predictions,True,,
 Figures,publication_figures/fig-timeseries-style03-minimal-accent.pdf,Prediction-trace minimal grey/accent variant from real final-pipeline predictions,True,,
+Figures,publication_figures/fig-timeseries-radical-02-model-lanes.pdf,Prediction-trace model-lane variant with repeated truth traces and delta panel from real final-pipeline predictions,True,,
 Figures,publication_figures/fig-exp4-timeseries-sim.pdf,Exp. 4 simulated aligned-vs-scrambled prediction trace,True,,
 Figures,publication_figures/fig-exp4-hardware-timeseries.pdf,Exp. 4 IBM pilot aligned-vs-scrambled prediction trace,True,,
 Docs,REPRODUCE.md,Human-facing quickstart for validating and reproducing final experiments,True,,

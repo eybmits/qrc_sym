@@ -782,17 +782,17 @@ def plot_exp1_aligned_composite() -> None:
     rc = BOXED_PHYSICS_RC | {
         "figure.dpi": 350,
         "savefig.dpi": 700,
-        "font.size": 7.05,
-        "axes.labelsize": 7.45,
-        "xtick.labelsize": 5.9,
-        "ytick.labelsize": 6.15,
-        "legend.fontsize": 5.35,
-        "axes.linewidth": 0.90,
-        "xtick.major.width": 0.90,
-        "ytick.major.width": 0.90,
-        "xtick.major.size": 2.85,
-        "ytick.major.size": 2.85,
-        "lines.linewidth": 1.40,
+        "font.size": 8.8,
+        "axes.labelsize": 9.2,
+        "xtick.labelsize": 7.6,
+        "ytick.labelsize": 7.6,
+        "legend.fontsize": 6.2,
+        "axes.linewidth": 0.95,
+        "xtick.major.width": 0.95,
+        "ytick.major.width": 0.95,
+        "xtick.major.size": 3.3,
+        "ytick.major.size": 3.3,
+        "lines.linewidth": 1.55,
         "savefig.bbox": None,
         "savefig.pad_inches": 0.0,
     }
@@ -831,12 +831,12 @@ def plot_exp1_aligned_composite() -> None:
         full_idx = config_order.index(highlight_config)
         full_val = float(gains[full_idx])
         label_dx = 0.48 if dataset_key in {"Lorenz96_K6", "Advection_K6"} else 0.18
-        ax.text(full_idx - label_dx, full_val, f"{full_val:+.0f}", ha="center", va="bottom", fontsize=7.2, color=k6_colors["full"], fontweight="bold", clip_on=False)
+        ax.text(full_idx - label_dx, full_val, f"{full_val:+.0f}", ha="center", va="bottom", fontsize=8.4, color=k6_colors["full"], fontweight="bold", clip_on=False)
 
         trans = blended_transform_factory(ax.transData, ax.transAxes)
         for label, start, end in ehor_groups:
-            ax.plot([start - 0.35, start - 0.35, end + 0.35, end + 0.35], [-0.050, -0.087, -0.087, -0.050], transform=trans, color="#000000", lw=0.58, clip_on=False, zorder=10)
-            ax.text((start + end) / 2.0, -0.108, label, ha="center", va="top", transform=trans, fontsize=5.35, fontweight="normal", clip_on=False)
+            ax.plot([start - 0.35, start - 0.35, end + 0.35, end + 0.35], [-0.047, -0.082, -0.082, -0.047], transform=trans, color="#000000", lw=0.66, clip_on=False, zorder=10)
+            ax.text((start + end) / 2.0, -0.102, label, ha="center", va="top", transform=trans, fontsize=6.2, fontweight="normal", clip_on=False)
 
     def draw_k6_distribution(ax: plt.Axes, dataset_key: str) -> None:
         rng = np.random.default_rng(20260515)
@@ -852,7 +852,7 @@ def plot_exp1_aligned_composite() -> None:
             ax.scatter(np.full(vals.size, xpos, dtype=float) + jitter, vals, s=10.4, color=color, alpha=0.82, edgecolors="white", linewidths=0.30, zorder=3)
             ax.scatter([xpos], [np.median(vals)], marker="_", s=132, color="#000000", linewidth=1.45, zorder=4)
         ax.set_xticks([0, 1])
-        ax.set_xticklabels(["baseline", "full sym."], fontsize=6.0, fontweight="normal")
+        ax.set_xticklabels(["baseline", "full sym."], fontsize=7.4, fontweight="normal")
         ax.set_xlim(-0.50, 1.50)
         ax.yaxis.set_major_locator(MaxNLocator(nbins=4))
         _boxed_axes(ax, grid=True, minor_x=False)
@@ -905,8 +905,8 @@ def plot_exp1_aligned_composite() -> None:
         ax.set_xlabel("gain vs baseline (%)", fontweight="normal", labelpad=1.3)
         ax.set_xticks(np.arange(0, 101, 25), minor=True)
         _boxed_axes(ax, grid=True, minor_x=True)
-        ax.tick_params(axis="x", pad=1.0, labelsize=6.55)
-        ax.tick_params(axis="y", pad=1.0, labelsize=6.55)
+        ax.tick_params(axis="x", pad=1.0, labelsize=7.6)
+        ax.tick_params(axis="y", pad=1.0, labelsize=7.6)
         legend = ax.legend(
             loc="lower right",
             bbox_to_anchor=(0.988, 0.014),
@@ -922,44 +922,44 @@ def plot_exp1_aligned_composite() -> None:
             labelspacing=0.13,
             borderaxespad=0.0,
             borderpad=0.22,
-            fontsize=5.72,
+            fontsize=6.35,
         )
         legend.get_frame().set_linewidth(0.58)
 
     with plt.rc_context(rc):
-        fig = plt.figure(figsize=(7.62, 3.76), dpi=350, facecolor="white")
+        fig = plt.figure(figsize=(7.35, 3.42), dpi=350, facecolor="white")
         gs = fig.add_gridspec(
             2,
             4,
-            width_ratios=[1.0, 1.0, 1.0, 1.72],
+            width_ratios=[1.0, 1.0, 1.0, 1.70],
             height_ratios=[1.0, 1.0],
-            left=0.052,
-            right=0.995,
-            bottom=0.153,
-            top=0.902,
-            hspace=0.372,
-            wspace=0.178,
+            left=0.044,
+            right=0.992,
+            bottom=0.132,
+            top=0.915,
+            hspace=0.338,
+            wspace=0.146,
         )
         for idx, dataset_key in enumerate(k6_datasets):
             ax_bar = fig.add_subplot(gs[0, idx])
             ax_dist = fig.add_subplot(gs[1, idx])
             draw_k6_bars(ax_bar, dataset_key)
             draw_k6_distribution(ax_dist, dataset_key)
-            panel_label(ax_bar, chr(ord("a") + idx), x=-0.128, y=1.048, fontsize=8.2)
+            panel_label(ax_bar, chr(ord("a") + idx), x=-0.128, y=1.050, fontsize=9.2)
             if idx == 0:
                 ax_bar.set_ylabel("Gain vs baseline (%)", labelpad=1.2)
                 ax_dist.set_ylabel("NRMSE", labelpad=1.2)
 
         ax_overview = fig.add_subplot(gs[:, 3])
         draw_overview(ax_overview)
-        panel_label(ax_overview, "d", x=-0.112, y=1.026, fontsize=8.2)
+        panel_label(ax_overview, "d", x=-0.112, y=1.028, fontsize=9.2)
 
         name = "fig-exp1-aligned-composite"
         for ext in ("pdf", "png"):
-            fig.savefig(OUT_DIR / f"{name}.{ext}", facecolor="white", edgecolor="none", bbox_inches=None, pad_inches=0.0, dpi=700 if ext == "png" else None)
+            fig.savefig(OUT_DIR / f"{name}.{ext}", facecolor="white", edgecolor="none", bbox_inches="tight", pad_inches=0.018, dpi=700 if ext == "png" else None)
         try:
             pgf_path = OUT_DIR / f"{name}.pgf"
-            fig.savefig(pgf_path, facecolor="white", edgecolor="none", bbox_inches=None, pad_inches=0.0)
+            fig.savefig(pgf_path, facecolor="white", edgecolor="none", bbox_inches="tight", pad_inches=0.018)
             pgf_path.write_text("\n".join(line.rstrip() for line in pgf_path.read_text().splitlines()) + "\n")
         except Exception as exc:
             print(f"  (PGF skipped for {name}: {exc})")

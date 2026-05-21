@@ -19,6 +19,7 @@ All files live in:
 | `fig:exp3_matched_rf_heatmaps` | `fig-exp3.pdf` | `plot_heatmap_cards_2x2()` | Exp. 3 representative matched RF heatmaps. |
 | `fig:timeseries_qrc_sym_juicy` | `fig-timeseries-style02-juicy.pdf` | `plot_prediction_traces_style02_juicy()` | Real final-pipeline QRC-vs-Sym-QRC prediction traces, bold y-axis-free variant. |
 | `fig:timeseries_qrc_sym_minimal` | `fig-timeseries-style03-minimal-accent.pdf` | `plot_prediction_traces_style03_minimal_accent()` | Real final-pipeline QRC-vs-Sym-QRC prediction traces, minimal grey/accent variant. |
+| `fig:timeseries_qrc_sym_lanes` | `fig-timeseries-radical-02-model-lanes.pdf` | `plot_prediction_traces_model_lanes()` | Current selected prediction-trace figure: separated truth, QRC, and Sym-QRC lanes with a delta panel. |
 | `fig:timeseries_qrc_sym_column` | `fig-timeseries-column.pdf` | `plot_prediction_traces_column()` | Column-width QRC-vs-Sym-QRC prediction-trace backup. |
 
 ## LaTeX snippets
@@ -47,6 +48,15 @@ All files live in:
     \includegraphics[width=\columnwidth]{gfx/fig-exp3-lorenz96-k10-composite.pdf}
     \caption{Experiment 3 matched-control quantum feature-map diagnostics for Lorenz--96 \(K=10\). Panel A shows the horizon-by-train heatmap of relative QRC gain against the matched cyclic random-feature baseline, with black dots marking robust-positive cells. Panel B summarizes the best quantum gain over training size as a function of forecast horizon. Panels C and D expand representative horizons, showing mean test NRMSE for QRC and RF across training sizes.}
     \label{fig:exp3_lorenz96_k10_composite}
+\end{figure}
+```
+
+```latex
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{gfx/fig-timeseries-radical-02-model-lanes.pdf}
+    \caption{Representative prediction traces shown as separated model lanes. The same ground-truth trajectory is repeated with QRC and symmetry-aligned QRC outputs to make local deviations visually explicit; lower panels show the delta-error structure.}
+    \label{fig:timeseries_qrc_sym_lanes}
 \end{figure}
 ```
 

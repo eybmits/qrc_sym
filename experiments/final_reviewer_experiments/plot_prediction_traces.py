@@ -642,23 +642,135 @@ def plot_prediction_traces_style02_juicy(start_step: int = 0, max_step: int = 10
         _save_timeseries_variant(fig, "fig-timeseries-style02-juicy")
 
 
-def plot_prediction_traces_style03_minimal_accent(start_step: int = 0, max_step: int = 100) -> None:
-    computed = [_compute_case(case) for case in CASES]
+TIMESERIES_STYLE03_PALETTES = [
+    {
+        "slug": "emerald",
+        "outfile": "fig-timeseries-style03-minimal-accent",
+        "truth": "#000000",
+        "qrc": "#9E9E9E",
+        "qrc_fill": "#CCCCCC",
+        "sym": "#0B6E4F",
+        "text": "#4A4A4A",
+        "err_label": "#888888",
+    },
+    {
+        "slug": "teal",
+        "outfile": "fig-timeseries-style03-teal",
+        "truth": "#000000",
+        "qrc": "#8E9A9E",
+        "qrc_fill": "#C7D0D2",
+        "sym": "#007C89",
+        "text": "#3F4A4D",
+        "err_label": "#7C878A",
+    },
+    {
+        "slug": "blue",
+        "outfile": "fig-timeseries-style03-blue",
+        "truth": "#000000",
+        "qrc": "#9AA2B2",
+        "qrc_fill": "#CBD0DA",
+        "sym": "#2458A7",
+        "text": "#3D4658",
+        "err_label": "#7D8493",
+    },
+    {
+        "slug": "violet",
+        "outfile": "fig-timeseries-style03-violet",
+        "truth": "#000000",
+        "qrc": "#A8A0B2",
+        "qrc_fill": "#D0CAD8",
+        "sym": "#6E40AA",
+        "text": "#4A4258",
+        "err_label": "#81778E",
+    },
+    {
+        "slug": "copper",
+        "outfile": "fig-timeseries-style03-copper",
+        "truth": "#000000",
+        "qrc": "#A59A92",
+        "qrc_fill": "#D1C9C2",
+        "sym": "#B45A2B",
+        "text": "#56463E",
+        "err_label": "#887C74",
+    },
+]
+
+
+CREATIVE_TIMESERIES_STYLES = [
+    dict(name="v01 glass emerald", outfile="fig-timeseries-creative-01-glass-emerald", truth="#111111", qrc="#9EA4A6", sym="#087455", qrc_fill="#C9CED0", sym_fill="#087455", qrc_ls=(0, (4, 2)), sym_ls="-", truth_alpha=0.82, qrc_alpha=0.72, sym_alpha=0.98, glow=True, markers=False, bg="#FFFFFF", grid="#DFDFDF", err="wash"),
+    dict(name="v02 coral mint", outfile="fig-timeseries-creative-02-coral-mint", truth="#222222", qrc="#F05A56", sym="#26A77A", qrc_fill="#F7B3B0", sym_fill="#26A77A", qrc_ls=(0, (2, 1.8)), sym_ls="-", truth_alpha=0.74, qrc_alpha=0.78, sym_alpha=0.98, glow=False, markers=True, bg="#FFFFFF", grid="#E6E0DC", err="ribbon"),
+    dict(name="v03 indigo amber", outfile="fig-timeseries-creative-03-indigo-amber", truth="#171A22", qrc="#D79B2E", sym="#3454A4", qrc_fill="#ECD6A7", sym_fill="#3454A4", qrc_ls=(0, (5, 2)), sym_ls="-", truth_alpha=0.78, qrc_alpha=0.78, sym_alpha=0.98, glow=True, markers=True, bg="#FBFBFF", grid="#DDE1EC", err="outline"),
+    dict(name="v04 ink rose", outfile="fig-timeseries-creative-04-ink-rose", truth="#121212", qrc="#C95B7A", sym="#274C77", qrc_fill="#E7B5C4", sym_fill="#274C77", qrc_ls=(0, (1.2, 1.2)), sym_ls="-", truth_alpha=0.86, qrc_alpha=0.72, sym_alpha=0.96, glow=False, markers=False, bg="#FEFEFD", grid="#E3E0DC", err="stripe"),
+    dict(name="v05 graphite lime", outfile="fig-timeseries-creative-05-graphite-lime", truth="#1C1C1C", qrc="#8E8E8E", sym="#77A832", qrc_fill="#CBCBCB", sym_fill="#77A832", qrc_ls="--", sym_ls="-", truth_alpha=0.78, qrc_alpha=0.74, sym_alpha=1.0, glow=True, markers=False, bg="#FFFFFF", grid="#E1E1E1", err="wash"),
+    dict(name="v06 ocean vermilion", outfile="fig-timeseries-creative-06-ocean-vermilion", truth="#202020", qrc="#D84A36", sym="#006D77", qrc_fill="#F0B3AA", sym_fill="#006D77", qrc_ls=(0, (6, 2)), sym_ls="-", truth_alpha=0.80, qrc_alpha=0.80, sym_alpha=0.98, glow=False, markers=True, bg="#FCFEFF", grid="#DDE8EA", err="ribbon"),
+    dict(name="v07 royal moss", outfile="fig-timeseries-creative-07-royal-moss", truth="#111111", qrc="#7D5BA6", sym="#446A46", qrc_fill="#CDBFDB", sym_fill="#446A46", qrc_ls=(0, (3, 2, 1, 2)), sym_ls="-", truth_alpha=0.82, qrc_alpha=0.75, sym_alpha=0.98, glow=True, markers=True, bg="#FFFEFF", grid="#E5E0E8", err="outline"),
+    dict(name="v08 slate apricot", outfile="fig-timeseries-creative-08-slate-apricot", truth="#222222", qrc="#F4A261", sym="#2A6F97", qrc_fill="#F6D4B6", sym_fill="#2A6F97", qrc_ls=":", sym_ls="-", truth_alpha=0.82, qrc_alpha=0.82, sym_alpha=1.0, glow=False, markers=False, bg="#FFFFFF", grid="#E2E6E8", err="stripe"),
+    dict(name="v09 black gold teal", outfile="fig-timeseries-creative-09-black-gold-teal", truth="#000000", qrc="#C9A227", sym="#00897B", qrc_fill="#E9DDA5", sym_fill="#00897B", qrc_ls=(0, (4.5, 1.5)), sym_ls="-", truth_alpha=0.76, qrc_alpha=0.78, sym_alpha=0.98, glow=True, markers=False, bg="#FFFDF7", grid="#E9E0C8", err="wash"),
+    dict(name="v10 blueberry ash", outfile="fig-timeseries-creative-10-blueberry-ash", truth="#181818", qrc="#A9B0BA", sym="#2F5CAA", qrc_fill="#D7DCE3", sym_fill="#2F5CAA", qrc_ls="--", sym_ls="-", truth_alpha=0.84, qrc_alpha=0.80, sym_alpha=0.98, glow=False, markers=True, bg="#FFFFFF", grid="#DDE2EA", err="ribbon"),
+    dict(name="v11 ruby pine", outfile="fig-timeseries-creative-11-ruby-pine", truth="#1A1A1A", qrc="#B23A48", sym="#136F63", qrc_fill="#E2A4AA", sym_fill="#136F63", qrc_ls=(0, (2, 2)), sym_ls="-", truth_alpha=0.78, qrc_alpha=0.76, sym_alpha=1.0, glow=True, markers=True, bg="#FFFDFD", grid="#E6DDDD", err="outline"),
+    dict(name="v12 cyan charcoal", outfile="fig-timeseries-creative-12-cyan-charcoal", truth="#292929", qrc="#A0A6AA", sym="#00A6A6", qrc_fill="#D5D9DB", sym_fill="#00A6A6", qrc_ls=(0, (5, 1.5, 1, 1.5)), sym_ls="-", truth_alpha=0.72, qrc_alpha=0.72, sym_alpha=0.98, glow=True, markers=False, bg="#FAFFFF", grid="#DAE7E7", err="stripe"),
+    dict(name="v13 aubergine jade", outfile="fig-timeseries-creative-13-aubergine-jade", truth="#151515", qrc="#8B3A62", sym="#2BB673", qrc_fill="#D8AFC4", sym_fill="#2BB673", qrc_ls="--", sym_ls="-", truth_alpha=0.84, qrc_alpha=0.78, sym_alpha=0.98, glow=False, markers=True, bg="#FFFFFF", grid="#E4DCE1", err="wash"),
+    dict(name="v14 denim clay", outfile="fig-timeseries-creative-14-denim-clay", truth="#242424", qrc="#A65A3F", sym="#1F6F8B", qrc_fill="#D9B4A7", sym_fill="#1F6F8B", qrc_ls=(0, (3, 1.4)), sym_ls="-", truth_alpha=0.78, qrc_alpha=0.80, sym_alpha=0.98, glow=True, markers=False, bg="#FEFEFC", grid="#DFE4E5", err="ribbon"),
+    dict(name="v15 neon scientific", outfile="fig-timeseries-creative-15-neon-scientific", truth="#111111", qrc="#FF5A5F", sym="#00A878", qrc_fill="#FFC5C7", sym_fill="#00A878", qrc_ls=(0, (6, 2)), sym_ls="-", truth_alpha=0.80, qrc_alpha=0.76, sym_alpha=1.0, glow=True, markers=True, bg="#FFFFFF", grid="#E2E2E2", err="outline"),
+    dict(name="v16 sepia green", outfile="fig-timeseries-creative-16-sepia-green", truth="#281F1B", qrc="#9C8174", sym="#52796F", qrc_fill="#D1C3BD", sym_fill="#52796F", qrc_ls=(0, (2.5, 1.5)), sym_ls="-", truth_alpha=0.78, qrc_alpha=0.80, sym_alpha=0.98, glow=False, markers=False, bg="#FFFDF9", grid="#E6DED7", err="stripe"),
+    dict(name="v17 lavender forest", outfile="fig-timeseries-creative-17-lavender-forest", truth="#171717", qrc="#9A8C98", sym="#386641", qrc_fill="#D1CAD0", sym_fill="#386641", qrc_ls=":", sym_ls="-", truth_alpha=0.82, qrc_alpha=0.76, sym_alpha=1.0, glow=True, markers=True, bg="#FFFEFF", grid="#E4E0E6", err="wash"),
+    dict(name="v18 electric blue red", outfile="fig-timeseries-creative-18-electric-blue-red", truth="#000000", qrc="#E63946", sym="#0077B6", qrc_fill="#F4A3AA", sym_fill="#0077B6", qrc_ls=(0, (4, 1.2)), sym_ls="-", truth_alpha=0.75, qrc_alpha=0.78, sym_alpha=0.98, glow=True, markers=False, bg="#FFFFFF", grid="#DDE6EF", err="ribbon"),
+    dict(name="v19 olive crimson", outfile="fig-timeseries-creative-19-olive-crimson", truth="#1D1D1B", qrc="#B0413E", sym="#6B8E23", qrc_fill="#E0AAA8", sym_fill="#6B8E23", qrc_ls="--", sym_ls="-", truth_alpha=0.82, qrc_alpha=0.80, sym_alpha=0.98, glow=False, markers=True, bg="#FFFFFB", grid="#E3E2D8", err="outline"),
+    dict(name="v20 mono accent", outfile="fig-timeseries-creative-20-mono-accent", truth="#101010", qrc="#777777", sym="#0B6E4F", qrc_fill="#C7C7C7", sym_fill="#0B6E4F", qrc_ls=(0, (2, 1.2)), sym_ls="-", truth_alpha=0.88, qrc_alpha=0.70, sym_alpha=1.0, glow=False, markers=False, bg="#FFFFFF", grid="#E0E0E0", err="stripe"),
+]
+
+
+RADICAL_TIMESERIES_STYLES = [
+    dict(name="r01 gap ribbons", outfile="fig-timeseries-radical-01-gap-ribbons", mode="gap", err="signed", truth="#111111", qrc="#E24B4A", sym="#0B6E4F", bg="#FFFFFF", grid="#E2E2E2"),
+    dict(name="r02 model lanes", outfile="fig-timeseries-radical-02-model-lanes", mode="lanes", err="zero_deviation", truth="#222222", qrc="#E24B4A", sym="#008F6A", bg="#FFFFFF", grid="#E6E6E6"),
+    dict(name="r03 residual skyline", outfile="fig-timeseries-radical-03-residual-skyline", mode="shadow", err="stems", truth="#111111", qrc="#A8A8A8", sym="#0F766E", bg="#FFFFFF", grid="#E1E1E1"),
+    dict(name="r04 heat strip", outfile="fig-timeseries-radical-04-heat-strip", mode="minimal", err="heatstrip", truth="#121212", qrc="#C0C0C0", sym="#2458A7", bg="#FFFFFF", grid="#E5E7EE"),
+    dict(name="r05 highlighter", outfile="fig-timeseries-radical-05-highlighter", mode="highlighter", err="wash", truth="#151515", qrc="#FFB703", sym="#087455", bg="#FFFDF6", grid="#EEE7D5"),
+    dict(name="r06 neon dark", outfile="fig-timeseries-radical-06-neon-dark", mode="neon", err="barcode", truth="#F6F6F6", qrc="#FF4D6D", sym="#00DFA2", bg="#111217", grid="#2C2F38"),
+    dict(name="r07 blueprint", outfile="fig-timeseries-radical-07-blueprint", mode="gap", err="signed", truth="#0B1D2A", qrc="#6BAED6", sym="#1D4ED8", bg="#F7FBFF", grid="#BFD7EA"),
+    dict(name="r08 newspaper", outfile="fig-timeseries-radical-08-newspaper", mode="lanes", err="stems", truth="#000000", qrc="#8A8A8A", sym="#333333", bg="#FFFFFC", grid="#DDDDDD"),
+    dict(name="r09 target spotlight", outfile="fig-timeseries-radical-09-target-spotlight", mode="spotlight", err="wash", truth="#111111", qrc="#D95F02", sym="#1B9E77", bg="#FFFFFF", grid="#E0E0E0"),
+    dict(name="r10 signed delta", outfile="fig-timeseries-radical-10-signed-delta", mode="minimal", err="signed", truth="#151515", qrc="#B0413E", sym="#00897B", bg="#FFFFFF", grid="#E0E0E0"),
+    dict(name="r11 offset traces", outfile="fig-timeseries-radical-11-offset-traces", mode="offset", err="barcode", truth="#111111", qrc="#8D99AE", sym="#2A9D8F", bg="#FFFFFF", grid="#E4E8EA"),
+    dict(name="r12 confidence bands", outfile="fig-timeseries-radical-12-confidence-bands", mode="bands", err="wash", truth="#111111", qrc="#7D5BA6", sym="#00A878", bg="#FFFFFF", grid="#E6E2EA"),
+    dict(name="r13 red vs green", outfile="fig-timeseries-radical-13-red-vs-green", mode="gap", err="stems", truth="#000000", qrc="#D62828", sym="#2A9D8F", bg="#FFFFFF", grid="#E6E6E6"),
+    dict(name="r14 sand ink", outfile="fig-timeseries-radical-14-sand-ink", mode="highlighter", err="heatstrip", truth="#2B2118", qrc="#C08457", sym="#52796F", bg="#FFFCF5", grid="#E6DCCE"),
+    dict(name="r15 lab notes", outfile="fig-timeseries-radical-15-lab-notes", mode="dots", err="signed", truth="#222222", qrc="#A0A0A0", sym="#0B6E4F", bg="#FFFFFF", grid="#D9D9D9"),
+    dict(name="r16 ocean pulse", outfile="fig-timeseries-radical-16-ocean-pulse", mode="neon", err="wash", truth="#061A23", qrc="#FF6B6B", sym="#00A6A6", bg="#F8FEFF", grid="#D4EEF2"),
+    dict(name="r17 amber forest", outfile="fig-timeseries-radical-17-amber-forest", mode="spotlight", err="barcode", truth="#171717", qrc="#D69F2A", sym="#386641", bg="#FFFFFF", grid="#E8E0CB"),
+    dict(name="r18 split horizon", outfile="fig-timeseries-radical-18-split-horizon", mode="offset", err="signed", truth="#111111", qrc="#C95B7A", sym="#2F5CAA", bg="#FFFFFF", grid="#E8E1E8"),
+    dict(name="r19 clean poster", outfile="fig-timeseries-radical-19-clean-poster", mode="minimal", err="stems", truth="#111111", qrc="#A7A7A7", sym="#00A878", bg="#FFFFFF", grid="#F0F0F0"),
+    dict(name="r20 matrix strip", outfile="fig-timeseries-radical-20-matrix-strip", mode="shadow", err="heatstrip", truth="#111111", qrc="#888888", sym="#0B6E4F", bg="#FFFFFF", grid="#E0E0E0"),
+]
+
+
+def _plot_prediction_traces_style03_palette(
+    computed: list[tuple[pd.DataFrame, dict[str, float]]],
+    *,
+    start_step: int,
+    max_step: int,
+    palette: dict[str, str],
+) -> None:
     rc = MEDIUM_RC | {
-        "font.size": 10.8,
-        "axes.labelsize": 11.2,
-        "xtick.labelsize": 9.8,
-        "ytick.labelsize": 9.8,
-        "axes.linewidth": 1.18,
-        "lines.linewidth": 2.35,
-        "xtick.major.width": 1.16,
-        "ytick.major.width": 1.16,
-        "xtick.major.size": 4.0,
-        "ytick.major.size": 4.0,
+        "font.size": 8.8,
+        "axes.labelsize": 9.2,
+        "xtick.labelsize": 8.1,
+        "ytick.labelsize": 8.1,
+        "legend.fontsize": 6.8,
+        "axes.linewidth": 0.95,
+        "lines.linewidth": 1.55,
+        "xtick.major.width": 0.95,
+        "ytick.major.width": 0.95,
+        "xtick.minor.width": 0.70,
+        "ytick.minor.width": 0.70,
+        "xtick.major.size": 3.3,
+        "ytick.major.size": 3.3,
+        "xtick.minor.size": 2.0,
+        "ytick.minor.size": 2.0,
     }
     with plt.rc_context(rc):
-        fig, axes = _timeseries_style_axes((6.00, 6.72))
-        handles: list[plt.Line2D] = []
+        fig, axes = _timeseries_style_axes((3.48, 4.45))
+        handles = []
         labels: list[str] = []
         for idx, (case, (frame, _metrics)) in enumerate(zip(CASES, computed)):
             prefix = "adv" if case.dataset_key == "Advection_K6" else "lor"
@@ -670,21 +782,49 @@ def plot_prediction_traces_style03_minimal_accent(start_step: int = 0, max_step:
             qrc = plot_frame["QRC"].to_numpy()
             sym = plot_frame["Sym-QRC"].to_numpy()
             lines = [
-                main_ax.plot(x, truth, color="#000000", lw=2.26, alpha=0.80, label="truth", zorder=4, solid_capstyle="round")[0],
-                main_ax.plot(x, qrc, color="#9E9E9E", lw=1.86, alpha=0.75, linestyle="--", label="QRC", zorder=2, solid_capstyle="round")[0],
-                main_ax.plot(x, sym, color="#0B6E4F", lw=2.72, alpha=0.97, label="Sym-QRC", zorder=6, solid_capstyle="round")[0],
+                main_ax.plot(
+                    x,
+                    truth,
+                    color=palette["truth"],
+                    lw=1.46,
+                    alpha=0.82,
+                    label="truth",
+                    zorder=4,
+                    solid_capstyle="round",
+                )[0],
+                main_ax.plot(
+                    x,
+                    qrc,
+                    color=palette["qrc"],
+                    lw=1.10,
+                    alpha=0.76,
+                    linestyle="--",
+                    label="QRC",
+                    zorder=2,
+                    solid_capstyle="round",
+                )[0],
+                main_ax.plot(
+                    x,
+                    sym,
+                    color=palette["sym"],
+                    lw=1.62,
+                    alpha=0.98,
+                    label="Sym-QRC",
+                    zorder=6,
+                    solid_capstyle="round",
+                )[0],
             ]
             if not handles:
                 handles = lines
                 labels = [line.get_label() for line in lines]
-            panel_label(main_ax, chr(ord("a") + idx), x=-0.105, y=1.070, fontsize=12.2)
+            panel_label(main_ax, chr(ord("a") + idx), x=-0.105, y=1.075, fontsize=8.9)
             main_ax.text(
                 0.020,
                 1.060,
                 f"NRMSE: QRC {_window_nrmse(truth, qrc):.3f}  ·  Sym-QRC {_window_nrmse(truth, sym):.3f}",
                 transform=main_ax.transAxes,
-                fontsize=9.3,
-                color="#4A4A4A",
+                fontsize=6.9,
+                color=palette["text"],
                 ha="left",
                 va="bottom",
             )
@@ -695,18 +835,18 @@ def plot_prediction_traces_style03_minimal_accent(start_step: int = 0, max_step:
             main_ax.set_xlim(start_step, max_step)
             main_ax.set_ylabel("target")
             main_ax.tick_params(axis="x", labelbottom=False)
-            _boxed_axes(main_ax, grid=False)
+            _boxed_axes(main_ax, grid=True)
 
             err_qrc = np.abs(truth - qrc)
             err_sym = np.abs(truth - sym)
-            err_ax.fill_between(x, 0, err_qrc, color="#CCCCCC", alpha=0.50, linewidth=0)
-            err_ax.fill_between(x, 0, err_sym, color="#0B6E4F", alpha=0.50, linewidth=0)
-            err_ax.plot(x, err_qrc, color="#9E9E9E", lw=1.28, alpha=0.73)
-            err_ax.plot(x, err_sym, color="#0B6E4F", lw=1.54, alpha=0.92)
+            err_ax.fill_between(x, 0, err_qrc, color=palette["qrc_fill"], alpha=0.50, linewidth=0)
+            err_ax.fill_between(x, 0, err_sym, color=palette["sym"], alpha=0.50, linewidth=0)
+            err_ax.plot(x, err_qrc, color=palette["qrc"], lw=0.86, alpha=0.76)
+            err_ax.plot(x, err_sym, color=palette["sym"], lw=1.02, alpha=0.94)
             err_ax.set_ylim(0, max(float(err_qrc.max()), float(err_sym.max())) * 1.18 + 1e-12)
             err_ax.set_xlim(start_step, max_step)
-            err_ax.set_ylabel(r"$|\mathrm{err}|$", color="#888888")
-            _boxed_axes(err_ax, grid=False)
+            err_ax.set_ylabel(r"$|\mathrm{err}|$", color=palette["err_label"])
+            _boxed_axes(err_ax, grid=True)
             if idx == len(CASES) - 1:
                 err_ax.set_xlabel("test step")
             else:
@@ -721,13 +861,648 @@ def plot_prediction_traces_style03_minimal_accent(start_step: int = 0, max_step:
             framealpha=0.92,
             facecolor="white",
             edgecolor="0.72",
-            fontsize=7.9,
-            handlelength=1.25,
-            handletextpad=0.35,
-            borderpad=0.20,
+            fontsize=6.8,
+            handlelength=1.05,
+            handletextpad=0.30,
+            borderpad=0.16,
             labelspacing=0.12,
         )
-        _save_timeseries_variant(fig, "fig-timeseries-style03-minimal-accent")
+        _save_timeseries_variant(fig, str(palette["outfile"]))
+
+
+def plot_prediction_traces_style03_minimal_accent(start_step: int = 0, max_step: int = 100) -> None:
+    computed = [_compute_case(case) for case in CASES]
+    _plot_prediction_traces_style03_palette(
+        computed,
+        start_step=start_step,
+        max_step=max_step,
+        palette=TIMESERIES_STYLE03_PALETTES[0],
+    )
+
+
+def _creative_boxed_axes(ax: plt.Axes, spec: dict[str, object]) -> None:
+    ax.set_facecolor(str(spec.get("bg", "#FFFFFF")))
+    for spine in ax.spines.values():
+        spine.set_visible(True)
+        spine.set_color("#1F1F1F")
+        spine.set_linewidth(0.92)
+    ax.tick_params(axis="both", which="both", top=True, right=True)
+    grid_color = str(spec.get("grid", "#E0E0E0"))
+    ax.grid(which="major", axis="both", color=grid_color, linestyle="--", linewidth=0.58, alpha=0.82)
+    ax.set_axisbelow(True)
+
+
+def _creative_line(
+    ax: plt.Axes,
+    x: np.ndarray,
+    y: np.ndarray,
+    *,
+    color: str,
+    lw: float,
+    alpha: float,
+    linestyle: object = "-",
+    label: str | None = None,
+    zorder: int = 3,
+    glow: bool = False,
+    markers: bool = False,
+    marker: str = "o",
+) -> plt.Line2D:
+    if glow:
+        ax.plot(
+            x,
+            y,
+            color=color,
+            lw=lw + 2.4,
+            alpha=0.16,
+            linestyle=linestyle,
+            solid_capstyle="round",
+            dash_capstyle="round",
+            zorder=zorder - 1,
+        )
+    return ax.plot(
+        x,
+        y,
+        color=color,
+        lw=lw,
+        alpha=alpha,
+        linestyle=linestyle,
+        label=label,
+        marker=marker if markers else None,
+        markevery=12 if markers else None,
+        markersize=2.4 if markers else None,
+        markerfacecolor="white" if markers else None,
+        markeredgewidth=0.55 if markers else None,
+        markeredgecolor=color if markers else None,
+        solid_capstyle="round",
+        dash_capstyle="round",
+        zorder=zorder,
+    )[0]
+
+
+def _draw_creative_error_panel(
+    ax: plt.Axes,
+    x: np.ndarray,
+    err_qrc: np.ndarray,
+    err_sym: np.ndarray,
+    spec: dict[str, object],
+) -> None:
+    qrc_color = str(spec["qrc"])
+    sym_color = str(spec["sym"])
+    qrc_fill = str(spec["qrc_fill"])
+    err_mode = str(spec.get("err", "wash"))
+    if err_mode == "stripe":
+        ax.fill_between(x, 0, err_qrc, color=qrc_fill, alpha=0.22, linewidth=0)
+        ax.vlines(x[::5], 0, err_sym[::5], color=sym_color, linewidth=0.60, alpha=0.55)
+        ax.plot(x, err_qrc, color=qrc_color, lw=0.72, alpha=0.58)
+        ax.plot(x, err_sym, color=sym_color, lw=1.02, alpha=0.96)
+    elif err_mode == "outline":
+        ax.fill_between(x, 0, err_qrc, color=qrc_fill, alpha=0.18, linewidth=0)
+        ax.fill_between(x, 0, err_sym, color=sym_color, alpha=0.16, linewidth=0)
+        ax.plot(x, err_qrc, color=qrc_color, lw=0.98, alpha=0.72, linestyle=spec.get("qrc_ls", "--"))
+        ax.plot(x, err_sym, color=sym_color, lw=1.16, alpha=0.98)
+    elif err_mode == "ribbon":
+        ax.fill_between(x, 0, err_qrc, color=qrc_fill, alpha=0.36, linewidth=0)
+        ax.fill_between(x, 0, err_sym, color=sym_color, alpha=0.30, linewidth=0)
+        ax.plot(x, err_qrc, color=qrc_color, lw=0.86, alpha=0.78)
+        ax.plot(x, err_sym, color=sym_color, lw=1.08, alpha=0.98)
+    else:
+        ax.fill_between(x, 0, err_qrc, color=qrc_fill, alpha=0.46, linewidth=0)
+        ax.fill_between(x, 0, err_sym, color=sym_color, alpha=0.42, linewidth=0)
+        ax.plot(x, err_qrc, color=qrc_color, lw=0.78, alpha=0.70)
+        ax.plot(x, err_sym, color=sym_color, lw=1.02, alpha=0.96)
+
+
+def _plot_prediction_traces_creative_style(
+    computed: list[tuple[pd.DataFrame, dict[str, float]]],
+    *,
+    start_step: int,
+    max_step: int,
+    spec: dict[str, object],
+) -> None:
+    rc = MEDIUM_RC | {
+        "font.size": 8.7,
+        "axes.labelsize": 9.0,
+        "xtick.labelsize": 7.9,
+        "ytick.labelsize": 7.9,
+        "legend.fontsize": 6.8,
+        "axes.linewidth": 0.92,
+        "lines.linewidth": 1.50,
+        "xtick.major.width": 0.92,
+        "ytick.major.width": 0.92,
+        "xtick.major.size": 3.2,
+        "ytick.major.size": 3.2,
+    }
+    with plt.rc_context(rc):
+        fig, axes = _timeseries_style_axes((3.48, 4.45))
+        handles: list[plt.Line2D] = []
+        labels: list[str] = []
+        for idx, (case, (frame, _metrics)) in enumerate(zip(CASES, computed)):
+            prefix = "adv" if case.dataset_key == "Advection_K6" else "lor"
+            main_ax = axes[f"{prefix}_main"]
+            err_ax = axes[f"{prefix}_err"]
+            plot_frame = _variant_plot_frame(frame, start_step, max_step)
+            x = plot_frame["test_step"].to_numpy()
+            truth = plot_frame["truth"].to_numpy()
+            qrc = plot_frame["QRC"].to_numpy()
+            sym = plot_frame["Sym-QRC"].to_numpy()
+
+            lines = [
+                _creative_line(
+                    main_ax,
+                    x,
+                    truth,
+                    color=str(spec["truth"]),
+                    lw=1.55,
+                    alpha=float(spec.get("truth_alpha", 0.80)),
+                    label="truth",
+                    zorder=4,
+                    glow=False,
+                    markers=False,
+                ),
+                _creative_line(
+                    main_ax,
+                    x,
+                    qrc,
+                    color=str(spec["qrc"]),
+                    lw=1.13,
+                    alpha=float(spec.get("qrc_alpha", 0.76)),
+                    linestyle=spec.get("qrc_ls", "--"),
+                    label="QRC",
+                    zorder=2,
+                    glow=False,
+                    markers=False,
+                ),
+                _creative_line(
+                    main_ax,
+                    x,
+                    sym,
+                    color=str(spec["sym"]),
+                    lw=1.70,
+                    alpha=float(spec.get("sym_alpha", 0.98)),
+                    linestyle=spec.get("sym_ls", "-"),
+                    label="Sym-QRC",
+                    zorder=6,
+                    glow=bool(spec.get("glow", False)),
+                    markers=bool(spec.get("markers", False)),
+                    marker="o",
+                ),
+            ]
+            if not handles:
+                handles = lines
+                labels = [line.get_label() for line in lines]
+
+            panel_label(main_ax, chr(ord("a") + idx), x=-0.105, y=1.075, fontsize=8.9)
+            main_ax.text(
+                0.020,
+                1.060,
+                f"NRMSE: QRC {_window_nrmse(truth, qrc):.3f}  ·  Sym-QRC {_window_nrmse(truth, sym):.3f}",
+                transform=main_ax.transAxes,
+                fontsize=6.9,
+                color=str(spec.get("truth", "#333333")),
+                alpha=0.72,
+                ha="left",
+                va="bottom",
+            )
+            y_min = min(float(plot_frame[col].min()) for col in ["truth", "QRC", "Sym-QRC"])
+            y_max = max(float(plot_frame[col].max()) for col in ["truth", "QRC", "Sym-QRC"])
+            y_pad = 0.085 * (y_max - y_min + 1e-12)
+            main_ax.set_ylim(y_min - y_pad, y_max + y_pad)
+            main_ax.set_xlim(start_step, max_step)
+            main_ax.set_ylabel("target")
+            main_ax.tick_params(axis="x", labelbottom=False)
+            _creative_boxed_axes(main_ax, spec)
+
+            err_qrc = np.abs(truth - qrc)
+            err_sym = np.abs(truth - sym)
+            _draw_creative_error_panel(err_ax, x, err_qrc, err_sym, spec)
+            err_ax.set_ylim(0, max(float(err_qrc.max()), float(err_sym.max())) * 1.18 + 1e-12)
+            err_ax.set_xlim(start_step, max_step)
+            err_ax.set_ylabel(r"$|\mathrm{err}|$", color=str(spec.get("qrc", "#888888")), alpha=0.70)
+            _creative_boxed_axes(err_ax, spec)
+            if idx == len(CASES) - 1:
+                err_ax.set_xlabel("test step")
+            else:
+                err_ax.tick_params(axis="x", labelbottom=False)
+
+        legend = axes["adv_main"].legend(
+            handles,
+            labels,
+            loc="upper right",
+            frameon=True,
+            fancybox=False,
+            framealpha=0.88,
+            facecolor="white",
+            edgecolor="0.72",
+            fontsize=6.8,
+            handlelength=1.05,
+            handletextpad=0.30,
+            borderpad=0.16,
+            labelspacing=0.12,
+        )
+        legend.get_frame().set_linewidth(0.52)
+        _save_timeseries_variant(fig, str(spec["outfile"]))
+
+
+def plot_prediction_traces_creative_twenty(start_step: int = 0, max_step: int = 100) -> None:
+    computed = [_compute_case(case) for case in CASES]
+    for spec in CREATIVE_TIMESERIES_STYLES:
+        _plot_prediction_traces_creative_style(
+            computed,
+            start_step=start_step,
+            max_step=max_step,
+            spec=spec,
+        )
+    preview_paths = [OUT_DIR / f"{spec['outfile']}.png" for spec in CREATIVE_TIMESERIES_STYLES]
+    with plt.rc_context(MEDIUM_RC | {"font.size": 7.2, "axes.linewidth": 0.0}):
+        fig, axes = plt.subplots(5, 4, figsize=(12.0, 20.5), dpi=220, facecolor="white")
+        for ax, spec, path in zip(axes.flat, CREATIVE_TIMESERIES_STYLES, preview_paths):
+            ax.imshow(plt.imread(path))
+            ax.set_title(str(spec["name"]), loc="left", fontsize=9.0, pad=2.0)
+            ax.axis("off")
+        for ax in axes.flat[len(CREATIVE_TIMESERIES_STYLES) :]:
+            ax.axis("off")
+        fig.subplots_adjust(left=0.010, right=0.990, top=0.985, bottom=0.010, wspace=0.080, hspace=0.135)
+        fig.savefig(
+            OUT_DIR / "fig-timeseries-creative-20-overview.png",
+            facecolor="white",
+            edgecolor="none",
+            bbox_inches="tight",
+            pad_inches=0.04,
+            dpi=350,
+        )
+        fig.savefig(
+            OUT_DIR / "fig-timeseries-creative-20-overview.pdf",
+            facecolor="white",
+            edgecolor="none",
+            bbox_inches="tight",
+            pad_inches=0.04,
+        )
+        plt.close(fig)
+    print(f"wrote {OUT_DIR / 'fig-timeseries-creative-20-overview.png'}")
+
+
+def _radical_axes(figsize: tuple[float, float], *, bg: str) -> tuple[plt.Figure, dict[str, plt.Axes]]:
+    fig = plt.figure(figsize=figsize, dpi=350, facecolor=bg)
+    gs = fig.add_gridspec(
+        5,
+        1,
+        height_ratios=[3.55, 1.02, 0.48, 3.55, 1.02],
+        hspace=0.13,
+        left=0.105,
+        right=0.988,
+        top=0.958,
+        bottom=0.068,
+    )
+    return fig, {
+        "adv_main": fig.add_subplot(gs[0]),
+        "adv_err": fig.add_subplot(gs[1]),
+        "lor_main": fig.add_subplot(gs[3]),
+        "lor_err": fig.add_subplot(gs[4]),
+    }
+
+
+def _radical_box(ax: plt.Axes, spec: dict[str, object], *, grid: bool = True) -> None:
+    bg = str(spec.get("bg", "#FFFFFF"))
+    edge = "#F4F4F4" if bg.startswith("#11") else "#171717"
+    grid_color = str(spec.get("grid", "#E0E0E0"))
+    ax.set_facecolor(bg)
+    for spine in ax.spines.values():
+        spine.set_visible(True)
+        spine.set_linewidth(0.90)
+        spine.set_color(edge)
+    ax.tick_params(axis="both", which="both", top=True, right=True, colors=edge)
+    if grid:
+        ax.grid(which="major", axis="both", color=grid_color, linestyle="--", linewidth=0.60, alpha=0.86)
+    ax.set_axisbelow(True)
+
+
+def _draw_radical_main(
+    ax: plt.Axes,
+    x: np.ndarray,
+    truth: np.ndarray,
+    qrc: np.ndarray,
+    sym: np.ndarray,
+    spec: dict[str, object],
+) -> list[plt.Line2D]:
+    mode = str(spec.get("mode", "minimal"))
+    truth_c = str(spec["truth"])
+    qrc_c = str(spec["qrc"])
+    sym_c = str(spec["sym"])
+    handles: list[plt.Line2D] = []
+
+    if mode == "lanes":
+        span = max(np.ptp(truth), 1e-6)
+        shift = 1.35 * span
+        lanes = [("truth", truth, truth_c, 2 * shift, "-"), ("QRC", qrc, qrc_c, shift, "--"), ("Sym-QRC", sym, sym_c, 0.0, "-")]
+        label_x = min(max(float(x.min()) + 22.0, float(x.min()) + 8.0), float(x.max()) - 18.0)
+        label_idx = int(np.argmin(np.abs(x - label_x)))
+        extra_label_down = float(spec.get("lane_label_extra_down", 0.0)) * span
+        label_down = {
+            "truth": 0.22 * span + extra_label_down,
+            "QRC": 0.20 * span + extra_label_down,
+            "Sym-QRC": 0.18 * span + extra_label_down,
+        }
+        for label, y, color, offset, ls in lanes:
+            truth_alpha = 0.94 if label == "truth" else 0.82
+            truth_lw = 1.62 if label == "truth" else 1.72
+            ax.plot(
+                x,
+                truth + offset,
+                color=truth_c,
+                lw=truth_lw,
+                alpha=truth_alpha,
+                zorder=2,
+                solid_capstyle="round",
+            )
+            model_lw = 1.58 if label == "QRC" else 1.96 if label == "Sym-QRC" else 1.62
+            line = ax.plot(x, y + offset, color=color, lw=model_lw, alpha=0.96, linestyle=ls, zorder=4, label=label)[0]
+            handles.append(line)
+            ax.text(
+                label_x,
+                float(y[label_idx] + offset - label_down[label]),
+                label,
+                ha="left",
+                va="center",
+                fontsize=5.8,
+                color=color,
+                zorder=9,
+                bbox=dict(facecolor="white", edgecolor="none", alpha=0.78, pad=0.25),
+            )
+        ax.set_yticks([])
+        return handles
+
+    if mode == "offset":
+        span = max(np.ptp(truth), 1e-6)
+        ax.plot(x, truth + 0.34 * span, color=truth_c, lw=1.18, alpha=0.75, label="truth")
+        ax.plot(x, qrc, color=qrc_c, lw=1.18, alpha=0.82, linestyle="--", label="QRC")
+        ax.plot(x, sym - 0.34 * span, color=sym_c, lw=1.66, alpha=0.98, label="Sym-QRC")
+        ax.text(0.018, 0.84, "truth", transform=ax.transAxes, fontsize=5.8, color=truth_c)
+        ax.text(0.018, 0.52, "QRC", transform=ax.transAxes, fontsize=5.8, color=qrc_c)
+        ax.text(0.018, 0.20, "Sym-QRC", transform=ax.transAxes, fontsize=5.8, color=sym_c)
+        return ax.get_lines()[-3:]
+
+    if mode == "gap":
+        ax.fill_between(x, truth, qrc, color=qrc_c, alpha=0.13, linewidth=0)
+        ax.fill_between(x, truth, sym, color=sym_c, alpha=0.18, linewidth=0)
+    elif mode == "shadow":
+        ax.plot(x, qrc, color=qrc_c, lw=5.0, alpha=0.18, solid_capstyle="round", zorder=1)
+    elif mode == "highlighter":
+        ax.plot(x, qrc, color=qrc_c, lw=6.0, alpha=0.20, solid_capstyle="round", zorder=1)
+        ax.plot(x, sym, color=sym_c, lw=6.4, alpha=0.14, solid_capstyle="round", zorder=2)
+    elif mode == "neon":
+        ax.plot(x, qrc, color=qrc_c, lw=4.8, alpha=0.16, solid_capstyle="round", zorder=1)
+        ax.plot(x, sym, color=sym_c, lw=5.6, alpha=0.18, solid_capstyle="round", zorder=2)
+    elif mode == "spotlight":
+        ax.axvspan(28, 55, color=sym_c, alpha=0.07, linewidth=0)
+        ax.axvspan(70, 98, color=qrc_c, alpha=0.06, linewidth=0)
+    elif mode == "bands":
+        ax.fill_between(x, qrc, qrc + np.std(truth) * 0.055, color=qrc_c, alpha=0.14, linewidth=0)
+        ax.fill_between(x, sym, sym - np.std(truth) * 0.055, color=sym_c, alpha=0.18, linewidth=0)
+    elif mode == "dots":
+        ax.scatter(x[::6], qrc[::6], s=7, color=qrc_c, alpha=0.52, zorder=3)
+        ax.scatter(x[::6], sym[::6], s=9, color=sym_c, alpha=0.74, zorder=5)
+
+    truth_line = ax.plot(x, truth, color=truth_c, lw=1.48, alpha=0.82, label="truth", zorder=4, solid_capstyle="round")[0]
+    qrc_line = ax.plot(x, qrc, color=qrc_c, lw=1.06, alpha=0.78, linestyle=(0, (4, 2)), label="QRC", zorder=3, solid_capstyle="round", dash_capstyle="round")[0]
+    sym_line = ax.plot(x, sym, color=sym_c, lw=1.78, alpha=0.99, label="Sym-QRC", zorder=6, solid_capstyle="round")[0]
+    return [truth_line, qrc_line, sym_line]
+
+
+def _draw_radical_err(
+    ax: plt.Axes,
+    x: np.ndarray,
+    truth: np.ndarray,
+    qrc: np.ndarray,
+    sym: np.ndarray,
+    spec: dict[str, object],
+) -> None:
+    err_mode = str(spec.get("err", "wash"))
+    qrc_c = str(spec["qrc"])
+    sym_c = str(spec["sym"])
+    qrc_err = np.abs(truth - qrc)
+    sym_err = np.abs(truth - sym)
+    signed_qrc = qrc - truth
+    signed_sym = sym - truth
+
+    if err_mode == "signed":
+        lim = 1.12 * max(float(np.max(np.abs(signed_qrc))), float(np.max(np.abs(signed_sym))), 1e-12)
+        ax.axhline(0, color="#111111", lw=0.52, alpha=0.72)
+        ax.fill_between(x, 0, signed_qrc, color=qrc_c, alpha=0.20, linewidth=0)
+        ax.fill_between(x, 0, signed_sym, color=sym_c, alpha=0.25, linewidth=0)
+        ax.plot(x, signed_qrc, color=qrc_c, lw=0.82, alpha=0.76)
+        ax.plot(x, signed_sym, color=sym_c, lw=1.04, alpha=0.95)
+        ax.set_ylim(-lim, lim)
+        ax.set_ylabel("delta", color="0.35")
+    elif err_mode == "stems":
+        scale = max(float(qrc_err.max()), float(sym_err.max()), 1e-12)
+        ax.vlines(x[::4], 0, qrc_err[::4], color=qrc_c, alpha=0.24, linewidth=0.52)
+        ax.vlines(x[::4], 0, sym_err[::4], color=sym_c, alpha=0.58, linewidth=0.74)
+        ax.plot(x, qrc_err, color=qrc_c, lw=0.62, alpha=0.46)
+        ax.plot(x, sym_err, color=sym_c, lw=1.02, alpha=0.94)
+        ax.set_ylim(0, scale * 1.18)
+        ax.set_ylabel(r"$|\mathrm{err}|$", color="0.45")
+    elif err_mode == "heatstrip":
+        scale = max(float(qrc_err.max()), float(sym_err.max()), 1e-12)
+        image = np.vstack([qrc_err / scale, sym_err / scale])
+        cmap = mpl.colors.LinearSegmentedColormap.from_list("err_strip", ["#FFFFFF", qrc_c, sym_c], N=128)
+        ax.imshow(image, aspect="auto", extent=[x.min(), x.max(), 0, 1], origin="lower", cmap=cmap, alpha=0.82, interpolation="nearest")
+        ax.plot(x, np.full_like(x, 0.50), color="white", lw=0.80, alpha=0.9)
+        ax.text(x.min() + 1.0, 0.75, "QRC err", fontsize=5.7, color="#222222", va="center")
+        ax.text(x.min() + 1.0, 0.25, "Sym err", fontsize=5.7, color="#222222", va="center")
+        ax.set_ylim(0, 1)
+        ax.set_yticks([])
+    elif err_mode == "barcode":
+        scale = max(float(qrc_err.max()), float(sym_err.max()), 1e-12)
+        ax.bar(x[::2], qrc_err[::2], width=1.25, color=qrc_c, alpha=0.18, linewidth=0)
+        ax.bar(x[::2], sym_err[::2], width=1.25, color=sym_c, alpha=0.42, linewidth=0)
+        ax.plot(x, sym_err, color=sym_c, lw=0.88, alpha=0.86)
+        ax.set_ylim(0, scale * 1.18)
+        ax.set_ylabel(r"$|\mathrm{err}|$", color="0.45")
+    elif err_mode == "delta_gap":
+        delta = qrc_err - sym_err
+        lim = 1.15 * max(float(np.max(np.abs(delta))), 1e-12)
+        ax.axhline(0, color="#111111", lw=0.70, alpha=0.80)
+        ax.bar(
+            x[::2],
+            delta[::2],
+            width=1.12,
+            color=np.where(delta[::2] >= 0, sym_c, qrc_c),
+            alpha=0.22,
+            linewidth=0,
+        )
+        ax.fill_between(x, 0, delta, where=delta >= 0, color=sym_c, alpha=0.26, interpolate=True, linewidth=0)
+        ax.fill_between(x, 0, delta, where=delta < 0, color=qrc_c, alpha=0.24, interpolate=True, linewidth=0)
+        ax.plot(x, delta, color=sym_c, lw=1.08, alpha=0.96, solid_capstyle="round")
+        ax.set_ylim(-lim, lim)
+        ax.set_ylabel(r"$\Delta|\mathrm{err}|$", color="0.35")
+    elif err_mode == "zero_deviation":
+        dev_qrc = qrc - truth
+        dev_sym = sym - truth
+        lim = 1.15 * max(float(np.max(np.abs(dev_qrc))), float(np.max(np.abs(dev_sym))), 1e-12)
+        ax.axhline(0, color="#111111", lw=0.92, alpha=0.84)
+        ax.fill_between(x, 0, dev_qrc, color=qrc_c, alpha=0.16, linewidth=0)
+        ax.fill_between(x, 0, dev_sym, color=sym_c, alpha=0.24, linewidth=0)
+        ax.plot(
+            x,
+            dev_qrc,
+            color=qrc_c,
+            lw=1.32,
+            alpha=0.86,
+            linestyle=(0, (3.0, 2.0)),
+            dash_capstyle="round",
+            solid_capstyle="round",
+        )
+        ax.plot(x, dev_sym, color=sym_c, lw=1.68, alpha=0.98, solid_capstyle="round")
+        ax.set_ylim(-lim, lim)
+        ax.set_ylabel(r"$\Delta$", color="0.35")
+    else:
+        scale = max(float(qrc_err.max()), float(sym_err.max()), 1e-12)
+        ax.fill_between(x, 0, qrc_err, color=qrc_c, alpha=0.18, linewidth=0)
+        ax.fill_between(x, 0, sym_err, color=sym_c, alpha=0.34, linewidth=0)
+        ax.plot(x, qrc_err, color=qrc_c, lw=0.78, alpha=0.58)
+        ax.plot(x, sym_err, color=sym_c, lw=1.08, alpha=0.92)
+        ax.set_ylim(0, scale * 1.18)
+        ax.set_ylabel(r"$|\mathrm{err}|$", color="0.45")
+
+
+def _plot_prediction_traces_radical_style(
+    computed: list[tuple[pd.DataFrame, dict[str, float]]],
+    *,
+    start_step: int,
+    max_step: int,
+    spec: dict[str, object],
+) -> None:
+    bg = str(spec.get("bg", "#FFFFFF"))
+    text_color = "#F6F6F6" if bg.startswith("#11") else "#111111"
+    rc = MEDIUM_RC | {
+        "font.size": 8.4,
+        "axes.labelsize": 8.8,
+        "xtick.labelsize": 7.5,
+        "ytick.labelsize": 7.5,
+        "legend.fontsize": 6.4,
+        "axes.linewidth": 0.90,
+        "xtick.major.width": 0.90,
+        "ytick.major.width": 0.90,
+        "xtick.major.size": 3.0,
+        "ytick.major.size": 3.0,
+    }
+    with plt.rc_context(rc):
+        fig, axes = _radical_axes((3.48, 4.45), bg=bg)
+        handles: list[plt.Line2D] = []
+        labels: list[str] = []
+        for idx, (case, (frame, _metrics)) in enumerate(zip(CASES, computed)):
+            prefix = "adv" if case.dataset_key == "Advection_K6" else "lor"
+            main_ax = axes[f"{prefix}_main"]
+            err_ax = axes[f"{prefix}_err"]
+            plot_frame = _variant_plot_frame(frame, start_step, max_step)
+            x = plot_frame["test_step"].to_numpy()
+            truth = plot_frame["truth"].to_numpy()
+            qrc = plot_frame["QRC"].to_numpy()
+            sym = plot_frame["Sym-QRC"].to_numpy()
+
+            panel_spec = dict(spec)
+            if idx == 1 and str(spec.get("mode")) == "lanes":
+                panel_spec["lane_label_extra_down"] = 0.07
+            case_handles = _draw_radical_main(main_ax, x, truth, qrc, sym, panel_spec)
+            if not handles:
+                handles = case_handles[:3]
+                labels = [h.get_label() for h in handles]
+            panel_label(main_ax, chr(ord("a") + idx), x=-0.105, y=1.075, fontsize=8.7)
+            main_ax.text(
+                0.020,
+                1.060,
+                f"NRMSE: QRC {_window_nrmse(truth, qrc):.3f}  ·  Sym-QRC {_window_nrmse(truth, sym):.3f}",
+                transform=main_ax.transAxes,
+                fontsize=6.6,
+                color=text_color,
+                alpha=0.74,
+                ha="left",
+                va="bottom",
+            )
+            if str(spec.get("mode")) != "lanes":
+                y_min = min(float(plot_frame[col].min()) for col in ["truth", "QRC", "Sym-QRC"])
+                y_max = max(float(plot_frame[col].max()) for col in ["truth", "QRC", "Sym-QRC"])
+                y_pad = 0.085 * (y_max - y_min + 1e-12)
+                main_ax.set_ylim(y_min - y_pad, y_max + y_pad)
+            main_ax.set_xlim(start_step, max_step)
+            main_ax.set_ylabel("target")
+            main_ax.tick_params(axis="x", labelbottom=False)
+            _radical_box(main_ax, spec)
+
+            _draw_radical_err(err_ax, x, truth, qrc, sym, spec)
+            err_ax.set_xlim(start_step, max_step)
+            _radical_box(err_ax, spec)
+            if idx == len(CASES) - 1:
+                err_ax.set_xlabel("test step")
+            else:
+                err_ax.tick_params(axis="x", labelbottom=False)
+
+        if handles and str(spec.get("mode")) not in {"lanes", "offset"}:
+            leg = axes["adv_main"].legend(
+                handles,
+                labels,
+                loc="upper right",
+                frameon=True,
+                fancybox=False,
+                framealpha=0.86,
+                facecolor="#FFFFFF",
+                edgecolor="0.72",
+                handlelength=1.10,
+                handletextpad=0.30,
+                borderpad=0.16,
+                labelspacing=0.12,
+            )
+            leg.get_frame().set_linewidth(0.48)
+        _save_timeseries_variant(fig, str(spec["outfile"]))
+
+
+def plot_prediction_traces_radical_twenty(start_step: int = 0, max_step: int = 100) -> None:
+    computed = [_compute_case(case) for case in CASES]
+    for spec in RADICAL_TIMESERIES_STYLES:
+        _plot_prediction_traces_radical_style(
+            computed,
+            start_step=start_step,
+            max_step=max_step,
+            spec=spec,
+        )
+    preview_paths = [OUT_DIR / f"{spec['outfile']}.png" for spec in RADICAL_TIMESERIES_STYLES]
+    with plt.rc_context(MEDIUM_RC | {"font.size": 7.2, "axes.linewidth": 0.0}):
+        fig, axes = plt.subplots(5, 4, figsize=(12.0, 20.5), dpi=220, facecolor="white")
+        for ax, spec, path in zip(axes.flat, RADICAL_TIMESERIES_STYLES, preview_paths):
+            ax.imshow(plt.imread(path))
+            ax.set_title(str(spec["name"]), loc="left", fontsize=9.0, pad=2.0)
+            ax.axis("off")
+        for ax in axes.flat[len(RADICAL_TIMESERIES_STYLES) :]:
+            ax.axis("off")
+        fig.subplots_adjust(left=0.010, right=0.990, top=0.985, bottom=0.010, wspace=0.080, hspace=0.135)
+        fig.savefig(
+            OUT_DIR / "fig-timeseries-radical-20-overview.png",
+            facecolor="white",
+            edgecolor="none",
+            bbox_inches="tight",
+            pad_inches=0.04,
+            dpi=350,
+        )
+        fig.savefig(
+            OUT_DIR / "fig-timeseries-radical-20-overview.pdf",
+            facecolor="white",
+            edgecolor="none",
+            bbox_inches="tight",
+            pad_inches=0.04,
+        )
+        plt.close(fig)
+    print(f"wrote {OUT_DIR / 'fig-timeseries-radical-20-overview.png'}")
+
+
+def plot_prediction_traces_model_lanes(start_step: int = 0, max_step: int = 100) -> None:
+    """Render the selected publication model-lane prediction-trace variant."""
+    computed = [_compute_case(case) for case in CASES]
+    _plot_prediction_traces_radical_style(
+        computed,
+        start_step=start_step,
+        max_step=max_step,
+        spec=RADICAL_TIMESERIES_STYLES[1],
+    )
 
 
 def _style_3d_axis(ax: plt.Axes) -> None:
@@ -874,3 +1649,4 @@ if __name__ == "__main__":
     plot_prediction_traces_column(start_step=0, max_step=20, output_name="fig-timeseries-column-0-20")
     plot_prediction_traces_style02_juicy(start_step=0, max_step=100)
     plot_prediction_traces_style03_minimal_accent(start_step=0, max_step=100)
+    plot_prediction_traces_model_lanes(start_step=0, max_step=100)
