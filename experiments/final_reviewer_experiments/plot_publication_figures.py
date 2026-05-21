@@ -1196,7 +1196,7 @@ def plot_exp2_gain_overview_with_detail(layout: str = "horizontal") -> None:
     present = set(best["dataset_key"].unique())
     order = [key for key in cross.MAIN_DATASETS if key in present]
     detail_key = "Lorenz96_K6"
-    qrc_color = dataset_color(detail_key)
+    qrc_color = "#1D9E75"
     esn_models = [
         ("esn_feature_matched", "ESN-61", "#9ECAE1", 1.95),
         ("esn_strong_200", "ESN-200", "#FDB863", 1.95),
@@ -1371,7 +1371,7 @@ def plot_exp2_gain_overview_with_detail(layout: str = "horizontal") -> None:
         ax_detail.set_ylim(ymin - pad, ymax + pad)
 
         regime_boundary = float(train_sizes[5])
-        ax_detail.axvspan(9.0, regime_boundary, color="#EAF3FA", alpha=0.95, zorder=0)
+        ax_detail.axvspan(9.0, regime_boundary, color="#EAF7F1", alpha=0.95, zorder=0)
         ax_detail.axvspan(regime_boundary, 104.0, color="#FCEEEE", alpha=0.90, zorder=0)
         for _, label, color, lw, x, y, lo, hi in detail_curves:
             ax_detail.fill_between(x, lo, hi, color=color, alpha=0.135, linewidth=0, zorder=1)
@@ -1413,7 +1413,7 @@ def plot_exp2_gain_overview_with_detail(layout: str = "horizontal") -> None:
         ax_detail.set_axisbelow(True)
         ax_detail.grid(which="major", axis="both", **grid_major)
         ax_detail.grid(which="minor", axis="x", **grid_minor)
-        ax_detail.text(0.390, 0.925, "QRC better", transform=ax_detail.transAxes, ha="center", va="top", fontsize=7.2, color="#0B4F84", fontweight="normal")
+        ax_detail.text(0.390, 0.925, "QRC better", transform=ax_detail.transAxes, ha="center", va="top", fontsize=7.2, color="#0B6E4F", fontweight="normal")
         ax_detail.text(0.945, 0.835, "ESN better", transform=ax_detail.transAxes, ha="right", va="top", fontsize=7.2, color="#8F1D1D", fontweight="normal")
         detail_legend = ax_detail.legend(
             loc="lower left",

@@ -1193,7 +1193,11 @@ def _draw_radical_main(
     if mode == "lanes":
         span = max(np.ptp(truth), 1e-6)
         shift = 1.35 * span
-        lanes = [("truth", truth, truth_c, 2 * shift, "-"), ("QRC", qrc, qrc_c, shift, "--"), ("Sym-QRC", sym, sym_c, 0.0, "-")]
+        lanes = [
+            ("truth", truth, truth_c, 2 * shift, "-"),
+            ("QRC", qrc, qrc_c, shift, (0, (3.0, 2.0))),
+            ("Sym-QRC", sym, sym_c, 0.0, (0, (3.0, 2.0))),
+        ]
         label_x = min(max(float(x.min()) + 22.0, float(x.min()) + 8.0), float(x.max()) - 18.0)
         label_idx = int(np.argmin(np.abs(x - label_x)))
         extra_label_down = float(spec.get("lane_label_extra_down", 0.0)) * span
@@ -1204,7 +1208,7 @@ def _draw_radical_main(
         }
         for label, y, color, offset, ls in lanes:
             truth_alpha = 0.94 if label == "truth" else 0.82
-            truth_lw = 1.62 if label == "truth" else 1.72
+            truth_lw = 1.55
             ax.plot(
                 x,
                 truth + offset,
@@ -1214,7 +1218,7 @@ def _draw_radical_main(
                 zorder=2,
                 solid_capstyle="round",
             )
-            model_lw = 1.58 if label == "QRC" else 1.96 if label == "Sym-QRC" else 1.62
+            model_lw = 1.55
             line = ax.plot(x, y + offset, color=color, lw=model_lw, alpha=0.96, linestyle=ls, zorder=4, label=label)[0]
             handles.append(line)
             ax.text(
@@ -1346,13 +1350,22 @@ def _draw_radical_err(
             x,
             dev_qrc,
             color=qrc_c,
-            lw=1.32,
+            lw=1.55,
             alpha=0.86,
             linestyle=(0, (3.0, 2.0)),
             dash_capstyle="round",
             solid_capstyle="round",
         )
-        ax.plot(x, dev_sym, color=sym_c, lw=1.68, alpha=0.98, solid_capstyle="round")
+        ax.plot(
+            x,
+            dev_sym,
+            color=sym_c,
+            lw=1.55,
+            alpha=0.98,
+            linestyle=(0, (3.0, 2.0)),
+            dash_capstyle="round",
+            solid_capstyle="round",
+        )
         ax.set_ylim(-lim, lim)
         ax.set_ylabel(r"$\Delta$", color="0.35")
     else:
