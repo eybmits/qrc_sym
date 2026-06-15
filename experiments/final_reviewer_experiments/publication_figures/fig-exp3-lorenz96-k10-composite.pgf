@@ -3790,7 +3790,7 @@
 \definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
-\pgftext[x=1.983885in,y=2.971846in,,bottom,rotate=90.000000]{\color{textcolor}{\rmfamily\fontsize{9.200000}{11.040000}\selectfont\catcode`\^=\active\def^{\ifmmode\sp\else\^{}\fi}\catcode`\%=\active\def%{\%}max gain (%)}}%
+\pgftext[x=2.072760in,y=2.971846in,,bottom,rotate=90.000000]{\color{textcolor}{\rmfamily\fontsize{9.200000}{11.040000}\selectfont\catcode`\^=\active\def^{\ifmmode\sp\else\^{}\fi}\catcode`\%=\active\def%{\%}max gain (%)}}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfpathrectangle{\pgfqpoint{2.361604in}{2.231221in}}{\pgfqpoint{1.481250in}{1.481250in}}%

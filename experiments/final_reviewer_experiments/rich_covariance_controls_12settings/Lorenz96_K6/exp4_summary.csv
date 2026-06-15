@@ -1,0 +1,10 @@
+dataset_key,dataset,K,noise_condition,train_size,model,mean_nrmse,std_nrmse,n,feature_dim,readout_params
+Lorenz96_K6,Lorenz-96,6,exact,100,aligned_observable_assignment_qrc,0.22576854598528945,0.030409915041518246,20,61,61
+Lorenz96_K6,Lorenz-96,6,exact,100,cyclic_shifted_observable_assignment_qrc,0.22342700818368538,0.031570066575260264,20,61,61
+Lorenz96_K6,Lorenz-96,6,exact,100,scrambled_observable_assignment_qrc,0.27333997377274,0.013842000217181122,100,61,61
+Lorenz96_K6,Lorenz-96,6,exact,200,aligned_observable_assignment_qrc,0.22503089635691215,0.030968242772391335,20,61,61
+Lorenz96_K6,Lorenz-96,6,exact,200,cyclic_shifted_observable_assignment_qrc,0.22258951251468187,0.03201735515276278,20,61,61
+Lorenz96_K6,Lorenz-96,6,exact,200,scrambled_observable_assignment_qrc,0.26944924165134837,0.015696622110790263,100,61,61
+Lorenz96_K6,Lorenz-96,6,exact,400,aligned_observable_assignment_qrc,0.22637299747825135,0.03104561887157107,20,61,61
+Lorenz96_K6,Lorenz-96,6,exact,400,cyclic_shifted_observable_assignment_qrc,0.22388469026536667,0.032403702190963786,20,61,61
+Lorenz96_K6,Lorenz-96,6,exact,400,scrambled_observable_assignment_qrc,0.2677299064065457,0.016129426981893038,100,61,61

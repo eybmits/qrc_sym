@@ -118,6 +118,12 @@ COLORS = {
     "Sym-QRC": "#1D9E75",
 }
 
+MATCHED_STYLE_COLORS = {
+    "truth": "#20201F",
+    "QRC": "#E24B4A",
+    "Sym-QRC": "#1D9E75",
+}
+
 TRACE_MODELS = ["QRC", "Sym-QRC"]
 
 
@@ -366,6 +372,169 @@ def plot_prediction_traces(start_step: int = 0, max_step: int = 100, output_name
     print(f"wrote {OUT_DIR / f'{output_name}.pdf'}")
 
 
+def plot_prediction_traces_offset_ladder(start_step: int = 0, max_step: int = 100, output_name: str = "fig-timeseries") -> None:
+    computed = [_compute_case(case) for case in CASES]
+    trace_data = pd.concat([item[0] for item in computed], ignore_index=True)
+    trace_data.to_csv(OUT_DIR / "fig_timeseries_trace_data.csv", index=False)
+    start_step = int(max(0, start_step))
+    max_step = int(max(start_step + 1, min(max_step, int(trace_data["test_step"].max()))))
+    x_ticks = list(range(0, max_step + 1, 20)) if max_step - start_step > 60 else list(range(start_step, max_step + 1, 10))
+
+    summary_rows = []
+    for case, (_, metrics) in zip(CASES, computed):
+        for model in ["ESN", "QRC", "Sym-QRC"]:
+            summary_rows.append(
+                {
+                    "dataset_key": case.dataset_key,
+                    "seed": case.seed,
+                    "train_size": case.train_size,
+                    "site": case.site,
+                    "model": model,
+                    "nrmse": metrics[model],
+                    "alpha": metrics[f"alpha_{model}"],
+                }
+            )
+    pd.DataFrame(summary_rows).to_csv(OUT_DIR / "fig_timeseries_summary.csv", index=False)
+
+    ladder_rc = MEDIUM_RC | {
+        "font.size": 9.8,
+        "axes.labelsize": 10.6,
+        "xtick.labelsize": 8.7,
+        "ytick.labelsize": 9.0,
+        "legend.fontsize": 7.8,
+        "axes.linewidth": 1.08,
+        "xtick.major.width": 1.08,
+        "ytick.major.width": 1.08,
+        "xtick.minor.width": 0.80,
+        "ytick.minor.width": 0.80,
+        "xtick.major.size": 4.1,
+        "ytick.major.size": 4.1,
+        "xtick.minor.size": 2.5,
+        "ytick.minor.size": 2.5,
+        "lines.linewidth": 1.90,
+        "savefig.bbox": "tight",
+        "savefig.pad_inches": 0.002,
+    }
+
+    with plt.rc_context(ladder_rc):
+        fig = plt.figure(figsize=(3.38, 3.72), dpi=350, facecolor="white")
+        gs = fig.add_gridspec(
+            6,
+            1,
+            height_ratios=[0.20, 1.10, 0.38, 0.20, 1.10, 0.38],
+            left=0.160,
+            right=0.992,
+            top=0.956,
+            bottom=0.104,
+            hspace=0.070,
+        )
+        lane_offsets = {"truth": 1.12, "QRC": 0.0, "Sym-QRC": -1.12}
+        lane_styles = {
+            "truth": dict(color=MATCHED_STYLE_COLORS["truth"], lw=1.98, ls="-", alpha=0.98),
+            "truth_overlay": dict(color=MATCHED_STYLE_COLORS["truth"], lw=1.30, ls="-", alpha=0.78),
+            "QRC": dict(color=MATCHED_STYLE_COLORS["QRC"], lw=1.98, ls=(0, (4.2, 1.7)), alpha=0.94),
+            "Sym-QRC": dict(color=MATCHED_STYLE_COLORS["Sym-QRC"], lw=1.98, ls=(0, (4.2, 1.7)), alpha=0.96),
+        }
+        lane_labels = {"truth": "truth", "QRC": "QRC", "Sym-QRC": "Sym-QRC"}
+
+        for idx, (case, (frame, _metrics)) in enumerate(zip(CASES, computed)):
+            head_ax = fig.add_subplot(gs[3 * idx, 0])
+            ax = fig.add_subplot(gs[3 * idx + 1, 0])
+            err_ax = fig.add_subplot(gs[3 * idx + 2, 0], sharex=ax)
+            head_ax.axis("off")
+            plot_frame = frame[(frame["test_step"] >= start_step) & (frame["test_step"] <= max_step)].copy()
+            x = plot_frame["test_step"].to_numpy()
+            values = plot_frame[["truth", "QRC", "Sym-QRC"]].to_numpy(dtype=float)
+            center = float(np.mean(plot_frame["truth"]))
+            scale = float(np.nanmax(np.abs(values - center)))
+            if scale <= 1e-12:
+                scale = 1.0
+
+            window_metrics = {
+                model: _window_nrmse(plot_frame["truth"].to_numpy(), plot_frame[model].to_numpy())
+                for model in TRACE_MODELS
+            }
+            panel_label(head_ax, chr(ord("a") + idx), x=-0.158, y=0.54, fontsize=11.4)
+            head_ax.text(
+                0.020,
+                0.54,
+                f"NRMSE: QRC {window_metrics['QRC']:.3f} $\\cdot$ Sym-QRC {window_metrics['Sym-QRC']:.3f}",
+                transform=head_ax.transAxes,
+                ha="left",
+                va="center",
+                fontsize=7.8,
+                color="0.22",
+                clip_on=False,
+            )
+
+            truth_lane = 0.33 * (plot_frame["truth"].to_numpy(dtype=float) - center) / scale
+            ax.plot(x, truth_lane + lane_offsets["truth"], **lane_styles["truth"])
+            for model in TRACE_MODELS:
+                ax.plot(x, truth_lane + lane_offsets[model], **lane_styles["truth_overlay"])
+                y = 0.33 * (plot_frame[model].to_numpy(dtype=float) - center) / scale + lane_offsets[model]
+                ax.plot(x, y, **lane_styles[model])
+
+            label_idx = min(len(x) - 1, max(0, int(round(0.135 * len(x)))))
+            label_offsets = (
+                {"truth": 0.175, "QRC": 0.185, "Sym-QRC": 0.185}
+                if idx == 0
+                else {"truth": -0.220, "QRC": -0.275, "Sym-QRC": 0.215}
+            )
+            for model in ["truth", "QRC", "Sym-QRC"]:
+                y_ref = truth_lane + lane_offsets[model] if model == "truth" else 0.33 * (plot_frame[model].to_numpy(dtype=float) - center) / scale + lane_offsets[model]
+                ax.text(
+                    float(x[label_idx]) + 1.0,
+                    float(y_ref[label_idx]) + label_offsets[model],
+                    lane_labels[model],
+                    fontsize=7.0,
+                    color=lane_styles["truth"]["color"] if model == "truth" else lane_styles[model]["color"],
+                    ha="left",
+                    va="center",
+                    bbox=dict(facecolor="white", edgecolor="none", alpha=0.72, pad=0.12),
+                    zorder=10,
+                )
+
+            ax.set_ylim(-1.62, 1.55)
+            ax.set_yticks([-1.12, 0.0, 1.12])
+            ax.set_yticklabels([])
+            ax.set_ylabel("target", fontweight="normal", labelpad=2.0)
+            ax.tick_params(axis="x", labelbottom=False)
+            ax.set_xlim(start_step, max_step)
+            ax.set_xticks(x_ticks)
+            _boxed_axes(ax, grid=False)
+            ax.grid(which="major", axis="both", color="#D7D7D7", linewidth=0.78, alpha=0.82, linestyle=(0, (2.2, 2.2)), zorder=0)
+            ax.grid(which="minor", axis="x", color="#E7E7E7", linewidth=0.54, alpha=0.60, linestyle=(0, (1.5, 2.4)), zorder=0)
+
+            qrc_delta = (plot_frame["QRC"].to_numpy(dtype=float) - plot_frame["truth"].to_numpy(dtype=float)) / scale
+            sym_delta = (plot_frame["Sym-QRC"].to_numpy(dtype=float) - plot_frame["truth"].to_numpy(dtype=float)) / scale
+            err_ax.axhline(0.0, color="0.10", lw=1.02, zorder=1)
+            err_ax.plot(x, qrc_delta, color=MATCHED_STYLE_COLORS["QRC"], lw=1.88, ls=(0, (4.2, 1.7)), alpha=0.94, zorder=3)
+            err_ax.plot(x, sym_delta, color=MATCHED_STYLE_COLORS["Sym-QRC"], lw=1.88, ls=(0, (4.2, 1.7)), alpha=0.96, zorder=4)
+            max_abs = max(0.05, float(np.nanmax(np.abs(np.r_[qrc_delta, sym_delta]))))
+            preferred_tick = 0.2 if idx == 0 else 1.0
+            tick = preferred_tick if preferred_tick >= max_abs else next(value for value in (0.2, 0.5, 1.0, 2.0, 5.0) if value >= max_abs)
+            err_ax.set_ylim(-1.12 * tick, 1.12 * tick)
+            err_ax.set_yticks([-tick, 0.0, tick])
+            if tick < 1.0:
+                err_ax.set_yticklabels([f"-{tick:.1f}", "0", f"{tick:.1f}"])
+            else:
+                err_ax.set_yticklabels([f"-{tick:.0f}", "0", f"{tick:.0f}"])
+            err_ax.set_ylabel(r"$\Delta$", fontweight="normal", labelpad=2.5)
+            err_ax.set_xlim(start_step, max_step)
+            err_ax.set_xticks(x_ticks)
+            if idx == len(CASES) - 1:
+                err_ax.set_xlabel("test step", fontweight="normal", labelpad=1.0)
+            else:
+                err_ax.tick_params(axis="x", labelbottom=False)
+            _boxed_axes(err_ax, grid=False)
+            err_ax.grid(which="major", axis="both", color="#D7D7D7", linewidth=0.78, alpha=0.82, linestyle=(0, (2.2, 2.2)), zorder=0)
+            err_ax.grid(which="minor", axis="x", color="#E7E7E7", linewidth=0.54, alpha=0.60, linestyle=(0, (1.5, 2.4)), zorder=0)
+
+        _save_all(fig, output_name)
+        plt.close(fig)
+    print(f"wrote {OUT_DIR / f'{output_name}.pdf'}")
+
+
 def plot_prediction_traces_column(start_step: int = 0, max_step: int = 100, output_name: str = "fig-timeseries-column") -> None:
     computed = [_compute_case(case) for case in CASES]
     trace_data = pd.concat([item[0] for item in computed], ignore_index=True)
@@ -532,7 +701,11 @@ def _variant_plot_frame(frame: pd.DataFrame, start_step: int, max_step: int) -> 
     return frame[(frame["test_step"] >= start_step) & (frame["test_step"] <= max_step)].copy()
 
 
-def plot_prediction_traces_style02_juicy(start_step: int = 0, max_step: int = 100) -> None:
+def plot_prediction_traces_style02_juicy(
+    start_step: int = 0,
+    max_step: int = 100,
+    output_name: str = "fig-timeseries-style02-juicy",
+) -> None:
     computed = [_compute_case(case) for case in CASES]
     rc = MEDIUM_RC | {
         "font.size": 8.35,
@@ -639,7 +812,7 @@ def plot_prediction_traces_style02_juicy(start_step: int = 0, max_step: int = 10
         legend.get_frame().set_linewidth(0.48)
         for line in legend.get_lines():
             line.set_linewidth(1.25)
-        _save_timeseries_variant(fig, "fig-timeseries-style02-juicy")
+        _save_timeseries_variant(fig, output_name)
 
 
 TIMESERIES_STYLE03_PALETTES = [
@@ -1658,6 +1831,7 @@ def plot_prediction_traces_3d() -> None:
 
 
 if __name__ == "__main__":
+    plot_prediction_traces_offset_ladder(start_step=0, max_step=100, output_name="fig-timeseries")
     plot_prediction_traces_column(start_step=0, max_step=100, output_name="fig-timeseries-column")
     plot_prediction_traces_column(start_step=0, max_step=20, output_name="fig-timeseries-column-0-20")
     plot_prediction_traces_style02_juicy(start_step=0, max_step=100)

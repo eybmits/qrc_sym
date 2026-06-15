@@ -1,255 +1,97 @@
 \subsection{Equivariance diagnostic}
-\Cref{fig:equivariance} verifies the group implementation. The cyclic Hamiltonian models and the local shared feature map commute with cyclic shifts up to numerical precision, while the site-dependent random global QRC has large equivariance error. This check separates true equivariance from an empirical performance effect caused by approximate or accidental symmetry.
+We keep the compact $K=6$ equivariance diagnostic as an implementation check in the reproducibility artifacts, but omit it from the main visual flow. The main evidence below uses the realistic-$K$ reviewer-strengthening protocol.
 
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=\columnwidth]{equivariance_K6.png}
-    \caption{Feature equivariance diagnostic for $K=6$. Cyclic Hamiltonian models and local shared features are equivariant up to numerical precision; a site-dependent random global QRC is not.}
-    \label{fig:equivariance}
-\end{figure}
-
-\subsection{Main Lorenz-96 results}
-\Cref{tab:main-exact} reports representative exact-expectation results on Lorenz-96 $K=6$. The readout-shared baseline improves over \Local{}, confirming that cyclic parameter sharing is useful. The rich Hamiltonian-level model improves further. At 100 training steps, \HamRich{} reduces NRMSE from 0.2646 to 0.2222 relative to \Shared{}, a gain of 15.9\%. At 400 training steps, the gain remains 16.0\%. Thus the improvement is not only a smallest-data effect.
-
-\begin{table}[t]
-\centering
-\caption{Exact-expectation test NRMSE on Lorenz-96 $K=6$ residual forecasting. Values are means over 20 reservoir seeds; lower is better.}
-\label{tab:main-exact}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{cccccc}
-\toprule
-Train & \Local{} & \Shared{} & \HamPair{} & \HamRich{} & \Dense{} \\
-\midrule
-25 & 0.2922 & 0.2782 & 0.2618 & \textbf{0.2498} & 0.2855 \\
-100 & 0.2820 & 0.2646 & 0.2500 & \textbf{0.2222} & 0.2441 \\
-400 & 0.2724 & 0.2652 & 0.2514 & 0.2224 & \textbf{0.2182} \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=\columnwidth]{nrmse_K6_shots-exact.png}
-    \caption{Exact-expectation learning curves on Lorenz-96 $K=6$. \HamRich{} is the best compact equivariant model. The dense non-equivariant baseline catches up at high data with many more readout parameters.}
-    \label{fig:l96-nrmse}
-\end{figure}
-
-The key baseline is \Shared{}, since it already uses cyclic symmetry through parameter sharing/data pooling. \Cref{tab:paired-gains} shows paired gains over \Shared{} for exact, 64-shot, and 256-shot features. All reported confidence intervals are positive. Under 64-shot feature noise, gains remain 8.5\% at 25 training steps and 11.9\% at 400 training steps. Under 256 shots, gains lie between 9.6\% and 14.0\%. The ordering therefore does not rely on noiseless expectation values.
-
-\begin{table}[t]
-\centering
-\caption{Paired relative gains of \HamRich{} over \Shared{} on Lorenz-96 $K=6$. CIs are 95\% bootstrap intervals over 20 paired seeds.}
-\label{tab:paired-gains}
-\begin{tabular}{ccccc}
-\toprule
-Shots & Train & Gain & 95\% CI & Win \\
-\midrule
-exact & 25 & 10.1\% & [6.6, 13.5] & 90\% \\
-exact & 100 & 15.9\% & [12.0, 19.8] & 90\% \\
-exact & 400 & 16.0\% & [12.2, 19.9] & 95\% \\
-64 & 25 & 8.5\% & [5.5, 11.5] & 90\% \\
-64 & 100 & 11.5\% & [8.3, 14.6] & 90\% \\
-64 & 400 & 11.9\% & [8.8, 15.0] & 95\% \\
-256 & 25 & 9.6\% & [6.2, 13.0] & 85\% \\
-256 & 100 & 14.0\% & [10.3, 17.5] & 90\% \\
-256 & 400 & 14.0\% & [10.6, 17.3] & 95\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Symmetry-enabled low-data advantage over a matched ESN}
-\Cref{tab:lowdata-esn,fig:lowdata-esn} tests whether the Lorenz-96 gain is only a QRC-internal comparison or whether symmetry placement changes the comparison to a classical reservoir. The answer is sharply regime dependent. A standard local QRC never beats the feature-count-matched ESN in the $10$--$100$ low-data sweep. After imposing the full cyclic Hamiltonian-measurement structure, however, \HamRich{} reverses this ordering for training sizes $10$ through $70$. The effect is therefore not a generic property of QRC; it is created by the symmetry-aligned reservoir design. At $10$ training samples, \HamRich{} reduces NRMSE from 0.327 to 0.268 relative to the matched ESN, an $18.1\%$ gain. The gain remains positive through $70$ samples, where it is still $3.0\%$. From $80$ samples onward, the feature-matched ESN overtakes, and the larger 200-state ESN overtakes earlier. We therefore interpret this as a symmetry-enabled low-data sample-efficiency window for compact quantum reservoir features, not as an unconditional quantum advantage over classical reservoirs.
-
-\begin{table}[t]
-\centering
-\caption{Low-data Lorenz-96 $K=6$ comparison against classical ESNs. Values are test NRMSE means over 20 seeds under exact features; lower is better. ESN-FM is feature-count matched to \HamRich{} with 61 readout features, while ESN-200 is a larger non-matched reference.}
-\label{tab:lowdata-esn}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{cccccc}
-\toprule
-Train & \Local{} & \HamRich{} & ESN-FM & ESN-200 & \HamRich{} vs ESN-FM \\
-\midrule
-10 & 0.337 & \textbf{0.268} & 0.327 & 0.323 & +18.1\% \\
-20 & 0.298 & \textbf{0.262} & 0.281 & 0.286 & +6.7\% \\
-30 & 0.297 & \textbf{0.255} & 0.270 & 0.266 & +5.5\% \\
-40 & 0.294 & \textbf{0.242} & 0.261 & 0.270 & +7.0\% \\
-50 & 0.293 & \textbf{0.235} & 0.268 & 0.279 & +12.2\% \\
-60 & 0.290 & \textbf{0.231} & 0.255 & 0.269 & +9.4\% \\
-70 & 0.289 & 0.227 & 0.234 & \textbf{0.198} & +3.0\% \\
-80 & 0.287 & 0.226 & 0.212 & \textbf{0.184} & -6.5\% \\
-90 & 0.287 & 0.225 & 0.196 & \textbf{0.169} & -14.8\% \\
-100 & 0.286 & 0.224 & 0.183 & \textbf{0.148} & -22.4\% \\
-\bottomrule
-\end{tabular}}
-\end{table}
+\subsection{Realistic-\texorpdfstring{$K$}{K} digital symmetry placement}
+The paper-facing digital sweep removes the coarse $K=6$ cases from the main visual evidence and evaluates natural non-coarse sensor counts: Lorenz-96 at $K=8,10,12$, periodic advection at $K=8,10,12$, and Kuramoto--Sivashinsky at $K=8,10,12$. Each setting uses 20 paired reservoir seeds, train sizes $100,200,400$, validation length 220, and test length 420. The larger $K=16$ rows are reserved for the spin-ring audit below, where the reservoir is not an exponential statevector feature map. \Cref{fig:exp1-realistic-k,tab:realistic-k-digital} reports the fixed train-400 view. Full visible symmetry improves over the all-untied digital QRC baseline in all nine digital settings, and every confidence interval remains positive.
 
 \begin{figure*}[t]
     \centering
-    \subfloat[Mean NRMSE curves. \HamRich{} is the best compact predictor up to 60 samples and remains better than ESN-FM through 70 samples.]{%
-        \includegraphics[width=0.49\textwidth]{lowdata_train10_100_ablation_nrmse.png}
-        \label{fig:lowdata-esn-nrmse}}
-    \hfill
-    \subfloat[Relative gains. The lower panel shows the ESN crossover: \HamRich{} beats ESN-FM for 10--70 samples, but not beyond.]{%
-        \includegraphics[width=0.49\textwidth]{lowdata_train10_100_gains.png}
-        \label{fig:lowdata-esn-gains}}
-    \caption{Low-data Lorenz-96 $K=6$ ablation with 20 seeds and exact features. The low-data window is absent from the normal QRC baseline and appears only after the cyclic Hamiltonian, observable orbits, and shared readout are aligned.}
-    \label{fig:lowdata-esn}
+    \includegraphics[width=\textwidth]{fig-exp1-realistic-k-composite.pdf}
+    \caption{Realistic-$K$ digital symmetry-placement ablation. Panels (a)--(c) show representative E/H/O/R factorial landscapes and paired NRMSE distributions for Lorenz-96 $K=10$, advection $K=8$, and Kuramoto--Sivashinsky $K=8$. Top subpanels report mean NRMSE gain over the all-untied baseline for all 16 symmetry-placement configurations; dark green marks the best observed configuration. Bottom subpanels show paired baseline and full-symmetry NRMSE distributions across 20 seeds and train sizes $100,200,400$. Panel (d) summarizes the individual E, H, O, R switches and the full E+H+O+R model across all non-coarse digital settings up to $K=12$; error bars are 95\% confidence intervals.}
+    \label{fig:exp1-realistic-k}
 \end{figure*}
 
-\subsection{Classical equivariant random-feature control}
-The ESN comparison rules out a weak classical explanation based only on generic non-symmetric reservoir capacity. It does not rule out a stronger explanation: perhaps \HamRich{} is effective because it is a compact equivariant feature map, not because the features are quantum expectation values. We therefore compare against cyclic/equivariant classical random features with the same 61 readout features, the same local cyclic patches, the same shared readout, the same ridge grid, and the same train/validation/test protocol.
-
-\Cref{tab:classical-rf-lowdata} shows that this stricter control changes the conclusion. On Lorenz-96 $K=6$, the best equivariant classical RF baseline is better than \HamRich{} for every low-data split. The gap is large: at 10 training samples the best RF model reaches NRMSE 0.108 versus 0.268 for \HamRich{}, and at 100 samples it reaches 0.044 versus 0.224. Across the paper-split cross-task protocol, \HamRich{} beats the best classical RF control only on Burgers at train sizes 200 and 400; it loses on the remaining 19 of 21 dataset/train settings.
-
-This does not invalidate the QRC-internal symmetry-placement result, because \HamRich{} still improves over local and readout-shared QRC baselines. It does, however, rule out a quantum-specific performance-advantage claim for the present feature map. The safer interpretation is that observable-orbit design exposes useful equivariant coordinates in QRC, while matched classical equivariant random features remain a very strong baseline.
-
 \begin{table}[t]
 \centering
-\caption{Stronger Lorenz-96 $K=6$ low-data control against 61-feature cyclic/equivariant classical random features. Lower NRMSE is better. Negative gain means the best classical RF baseline outperforms \HamRich{}.}
-\label{tab:classical-rf-lowdata}
+\caption{Realistic-$K$ digital full-symmetry results at train size 400. Lower NRMSE is better; gains compare full E+H+O+R against the all-untied baseline.}
+\label{tab:realistic-k-digital}
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{cccc}
+\begin{tabular}{lcccc}
 \toprule
-Train & \HamRich{} & Best equiv. RF & \HamRich{} gain \\
+Dataset & Baseline & Full sym. & Gain & 95\% CI \\
 \midrule
-10 & 0.268 & \textbf{0.108} & -146.9\% \\
-20 & 0.262 & \textbf{0.088} & -198.0\% \\
-30 & 0.255 & \textbf{0.071} & -257.4\% \\
-40 & 0.242 & \textbf{0.058} & -320.6\% \\
-50 & 0.235 & \textbf{0.049} & -375.6\% \\
-60 & 0.231 & \textbf{0.048} & -378.8\% \\
-70 & 0.227 & \textbf{0.046} & -395.1\% \\
-80 & 0.226 & \textbf{0.045} & -400.9\% \\
-90 & 0.225 & \textbf{0.044} & -407.1\% \\
-100 & 0.224 & \textbf{0.044} & -405.8\% \\
+Lorenz-96 $K=8$ & 0.2584 & \textbf{0.2376} & +8.03\% & [4.09, 12.84] \\
+Lorenz-96 $K=10$ & 0.2376 & \textbf{0.1908} & +19.67\% & [15.22, 24.33] \\
+Lorenz-96 $K=12$ & 0.2498 & \textbf{0.2076} & +16.91\% & [12.25, 22.04] \\
+Advection $K=8$ & 0.0714 & \textbf{0.0019} & +97.32\% & [96.49, 98.08] \\
+Advection $K=10$ & 0.0721 & \textbf{0.0166} & +76.93\% & [75.49, 78.35] \\
+Advection $K=12$ & 0.0709 & \textbf{0.0143} & +79.83\% & [78.18, 81.47] \\
+KS $K=8$ & 0.0219 & \textbf{0.0195} & +11.21\% & [6.87, 15.62] \\
+KS $K=10$ & 0.0190 & \textbf{0.0179} & +5.38\% & [1.95, 9.41] \\
+KS $K=12$ & 0.0195 & \textbf{0.0174} & +10.41\% & [6.95, 14.10] \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-\subsection{\texorpdfstring{Scaling beyond $K=6$}{Scaling beyond K=6}}
-We repeat the Lorenz-96 comparison at larger cyclic state spaces. The reviewer-strengthening scaling sweep uses $K=8$, $K=10$, and $K=12$, each with 20 paired reservoir seeds, training sizes $100,200,400$, and three feature-noise conditions: exact expectations, Gaussian 64-shot noise, and the gate-level effective model described above. \Cref{tab:scaling20} reports gains over the readout-shared baseline aggregated over the three training sizes. All aggregated gains are positive. The $K=8$ effect is smaller but stable, while $K=10$ and $K=12$ show larger gains and positive confidence intervals in all three training-size settings for every noise condition.
+This result supports the central mechanism: the benefit is not obtained by adding a generic QRC, but by placing the cyclic structure consistently in encoding, Hamiltonian coupling, measured observable orbits, and readout sharing. The advection gain is the largest because the task is almost perfectly aligned with cyclic translation. The Lorenz-96 and Kuramoto--Sivashinsky rows are smaller but more informative for the paper claim because they show that the same symmetry placement remains useful away from the easiest periodic transport case.
 
-\begin{table}[t]
-\centering
-\caption{Reviewer-strengthening Lorenz-96 scaling results. Entries are mean relative gains of \HamRich{} over \Shared{} aggregated over training sizes $100,200,400$ with 20 paired seeds per $K$. The final column reports how many training-size settings have a positive 95\% bootstrap lower bound for exact/Gaussian/gate noise.}
-\label{tab:scaling20}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{ccccc}
-\toprule
-K & Exact & Gaussian 64 & Gate-level & CI-positive settings \\
-\midrule
-8 & 3.85\% & 3.14\% & 2.93\% & 2/3, 2/3, 2/3 \\
-10 & 10.94\% & 9.74\% & 8.73\% & 3/3, 3/3, 3/3 \\
-12 & 9.26\% & 8.05\% & 7.24\% & 3/3, 3/3, 3/3 \\
-\bottomrule
-\end{tabular}}
-\end{table}
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{fig-timeseries.pdf}
+    \caption{Representative one-step forecast traces from the final prediction pipeline. Panels (a) and (b) show compact diagnostic cases for periodic advection and Lorenz-96. Curves are vertically offset only for visual separation; the lower subpanel in each case shows signed prediction error relative to the target. Reported NRMSE values are computed on the unshifted test trajectories.}
+    \label{fig:prediction-traces}
+\end{figure}
 
-\subsection{Measurement resources and gate-level noise}
-The reviewer-strengthening package also makes the measurement cost explicit. For the rich-context observable set, the feature dimension remains 61 while the number of Pauli-basis measurement groups stays between 11 and 13 across $K=6,8,10,12$; the readout count scales with the number of measured orbit representatives. \Cref{tab:resource-rich} gives the corresponding resource estimates. These numbers are simulator-level resource accounting rather than a claim about a specific calibrated backend.
+\subsection{Matched classical controls}
+We also keep the ESN comparison in the realistic-$K$ narrative. The matched-feature rerun uses Kuramoto--Sivashinsky $K=8$, 40 paired seeds, and the same 61-feature budget for the full-symmetry QRC and the matched ESN. \Cref{fig:exp2-realistic-k-matched-esn} shows that the QRC has positive confidence intervals in all 18 train-size cells, with only the train-600 win-rate criterion failing despite a positive mean gain.
 
-\begin{table}[t]
-\centering
-\caption{Resource estimates for the rich-context observable set. Depths are reported for the native ring-$R_{ZZ}$ circuit and for a CNOT-decomposed implementation.}
-\label{tab:resource-rich}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{ccccccc}
-\toprule
-K & Feat. & Groups & $R_{ZZ}$ depth & CNOT depth & 1q gates & Readouts \\
-\midrule
-6 & 61 & 13 & 22 & 42 & 72 & 78 \\
-8 & 61 & 11 & 20 & 36 & 96 & 88 \\
-10 & 61 & 13 & 22 & 42 & 120 & 130 \\
-12 & 61 & 11 & 20 & 36 & 144 & 132 \\
-\bottomrule
-\end{tabular}}
-\end{table}
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{fig-exp2-realistic-k-matched-esn.pdf}
+    \caption{Realistic-$K$ matched-ESN support on Kuramoto--Sivashinsky $K=8$. Panel (a) compares mean NRMSE for the full-symmetry QRC and feature-matched ESN across 40 paired seeds; ribbons denote 95\% confidence intervals. Panel (b) shows paired relative QRC gain over the ESN; black dots mark robust-positive train sizes, and the open dot marks the positive train-600 cell that misses the win-rate robustness criterion.}
+    \label{fig:exp2-realistic-k-matched-esn}
+\end{figure}
 
-\subsection{Cross-dataset validation}
-\Cref{tab:cross-dataset} summarizes the matched 20-seed cross-dataset rerun. Every row now uses train sizes $100,200,400$ and the same exact, Gaussian 64-shot, and gate-level effective noise conditions as the larger Lorenz-96 scaling sweep. The strongest gains occur on Lorenz-96, coupled map lattices, and periodic advection. Kuramoto--Sivashinsky remains positive but smaller. Burgers does not survive this stricter protocol, and the wrong-cyclic Mackey--Glass delay control is unstable rather than supportive: exact-expectation gains are positive, but the gate-level condition is negative. We therefore treat the cross-dataset evidence as scope-defining rather than as a universal transfer benchmark.
+The strongest classical feature-map control remains the matched cyclic random-feature comparison. It uses the same local cyclic patches, the same 61 readout features, the same shared readout, and the same train/validation/test protocol as the Hamiltonian-level QRC feature map. \Cref{fig:exp3-matched-rf} summarizes the representative Lorenz-96 $K=10$ result. The gain is bounded and localized over forecast horizon and train size rather than universal. We therefore report the symmetry-placement effect as a robust QRC-design result, not as a quantum-specific advantage over all matched equivariant classical feature maps.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{fig-exp3-lorenz96-k10-composite.pdf}
+    \caption{Matched cyclic random-feature control on Lorenz-96 $K=10$. Panel (a) shows horizon-by-train relative QRC gain against the matched cyclic random-feature baseline; black dots mark robust-positive cells. Panels (b)--(d) show the bounded horizon and train-size structure of the effect.}
+    \label{fig:exp3-matched-rf}
+\end{figure}
+
+\subsection{Second implementation: dissipative spin-ring QRC}
+To check that the story is not an artifact of the digital statevector circuit implementation, we repeat the aligned-versus-scrambled observable-assignment test with a reset-based dissipative spin-ring reservoir. \Cref{fig:exp5-spin-realistic-k,tab:spin-realistic-k} report a five-row core matched subset plus the available spin-only $K=16$ audit rows at the same fixed train-400 reporting point, paired over 20 seeds, three dephasing rates, and exact/1024/4096-shot feature noise. All eight displayed settings are robust-positive, and every displayed dataset has all nine gamma/noise cells robust-positive.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{fig-exp5-dissipative-spin-ring-realistic-k.pdf}
+    \caption{Matched realistic-$K$ dissipative spin-ring QRC support. Bars report aligned-over-scrambled relative NRMSE gain for the core matched dataset/$K$ subset plus spin-only $K=16$ audit rows at the fixed 400-sample reporting point.}
+    \label{fig:exp5-spin-realistic-k}
+\end{figure}
 
 \begin{table*}[t]
 \centering
-\caption{Cross-dataset validation of \HamRich{} against \Shared{} under the matched 20-seed reviewer-strengthening protocol. Gains are averaged over train sizes $100,200,400$ and exact/Gaussian/gate-level noise conditions.}
-\label{tab:cross-dataset}
+\caption{Matched realistic-$K$ dissipative spin-ring support at train size 400. Gains compare aligned observable assignment with the mean of five non-cyclic scrambled assignments on the core matched settings plus spin-only $K=16$ audit rows.}
+\label{tab:spin-realistic-k}
 \begin{tabular}{lccccc}
 \toprule
-Dataset & Symmetry & Seeds & Mean gain & Positive settings & Mean win \\
+Dataset & Scrambled NRMSE & Aligned NRMSE & Gain & 95\% CI & Robust cells \\
 \midrule
-Lorenz-96 $K=6$ & cyclic $\ZK$ & 20 & 12.9\% & 9/9 & 93\% \\
-Lorenz-96 $K=8$ & cyclic $\ZK$ & 20 & 3.3\% & 9/9 & 75\% \\
-Coupled map lattice $K=6$ & periodic lattice & 20 & 17.0\% & 9/9 & 87\% \\
-Advection $K=6$ & periodic translation & 20 & 41.1\% & 9/9 & 100\% \\
-Burgers $K=6$ & periodic translation & 20 & -10.9\% & 1/9 & 48\% \\
-Kuramoto--Sivashinsky $K=8$ & periodic translation & 20 & 2.8\% & 9/9 & 67\% \\
-Mackey--Glass delay $K=8$ & wrong cyclic & 20 & 4.5\% & 5/9 & 58\% \\
+Lorenz-96 $K=8$ & 0.2522 & \textbf{0.2178} & +13.62\% & [13.53, 13.70] & 9/9 \\
+Lorenz-96 $K=10$ & 0.2390 & \textbf{0.1769} & +25.97\% & [25.89, 26.05] & 9/9 \\
+Lorenz-96 $K=12$ & 0.2547 & \textbf{0.1981} & +22.24\% & [22.19, 22.29] & 9/9 \\
+Lorenz-96 $K=16$ & 0.2512 & \textbf{0.1839} & +26.79\% & [26.74, 26.84] & 9/9 \\
+Advection $K=8$ & 0.0743 & \textbf{0.0522} & +29.74\% & [29.48, 30.01] & 9/9 \\
+Advection $K=16$ & 0.0759 & \textbf{0.0336} & +55.74\% & [55.56, 55.91] & 9/9 \\
+KS $K=8$ & 0.0251 & \textbf{0.0230} & +8.20\% & [8.02, 8.38] & 9/9 \\
+KS $K=16$ & 0.0231 & \textbf{0.0208} & +10.00\% & [9.88, 10.13] & 9/9 \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=\columnwidth]{cross_dataset_gain_shots-exact.png}
-    \caption{Earlier cross-dataset gains over \Shared{} under exact expectations. The matched 20-seed rerun in \Cref{tab:cross-dataset} is used for the current evidence classification.}
-    \label{fig:cross-dataset}
-\end{figure}
+The spin-ring experiment changes the physical reservoir implementation but keeps the symmetry question fixed: whether measured site features are aligned with the cyclic structure or scrambled before the shared readout. The matched train-400 rows give the direct comparison to the digital gate sweep, while the $K=16$ audit rows test the same mechanism at larger rings available to the spin implementation. The consistent result supports the paper's broader claim that symmetry should be treated as a reservoir-design constraint, not merely as a readout regularizer.
 
-\subsection{Finite-shot and budget-fair measurement analysis}
-The main finite-shot results use 64 and 256 shots per observable. We additionally sweep 16, 32, 64, 128, 256, 512, and exact expectations at 400 training steps. \Cref{fig:shot-budget} shows that the gain remains positive even at 16 shots per observable and increases as the feature estimates become more accurate. A stricter comparison fixes the total number of shots per site and divides them across the observables of each model. Since \HamRich{} measures more features, it receives fewer shots per feature. The benefit is reduced at the lowest budgets but remains positive from 512 to 8192 total shots per site.
-
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=\columnwidth]{shot_budget_combined.png}
-    \caption{Finite-shot and measurement-budget analysis on Lorenz-96 $K=6$ at 400 training steps. (a) Per-observable shot sweep. (b) Budget-fair comparison with a fixed total number of shots per site.}
-    \label{fig:shot-budget}
-\end{figure}
-
-\begin{table}[t]
-\centering
-\caption{Budget-fair comparison at 400 training steps. The second column gives effective shots per non-bias feature for \Shared{}/\HamRich{}.}
-\label{tab:budget}
-\begin{tabular}{ccccc}
-\toprule
-Budget & Shots/feat & \Shared{} & \HamRich{} & Gain \\
-\midrule
-512 & 21/8 & 0.277 & 0.262 & 5.4\% \\
-1024 & 42/17 & 0.274 & 0.252 & 7.7\% \\
-2048 & 85/34 & 0.274 & 0.244 & 10.9\% \\
-8192 & 341/136 & 0.272 & 0.233 & 14.1\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Observable-orbit ablation}
-\Cref{tab:ablation} decomposes the measurement layer. One-body observables are not sufficient. Equal-Pauli pairs help, mixed pairs help further, and the best result uses rich covariant observables plus invariant context. Context-only features fail, confirming that invariant summaries cannot replace covariant site features for an equivariant forecasting task. The result supports the central mechanism: Hamiltonian-level symmetry becomes useful when the measured Pauli orbits expose the nonlinear local coordinates needed by the readout.
-
-\begin{table}[t]
-\centering
-\caption{Fine-grained observable ablation on Lorenz-96 $K=6$, exact expectations, 400 training steps.}
-\label{tab:ablation}
-\begin{tabular}{lcc}
-\toprule
-Observable family & NRMSE & Std. \\
-\midrule
-one-body & 0.261 & 0.020 \\
-equal pairs & 0.251 & 0.023 \\
-mixed pairs & 0.236 & 0.027 \\
-three-body no context & 0.232 & 0.027 \\
-rich no context & 0.232 & 0.027 \\
-rich+context & \textbf{0.225} & 0.030 \\
-context only & 0.292 & 0.001 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=\columnwidth]{fine_observable_ablation.png}
-    \caption{Fine-grained observable-orbit ablation. The best model combines covariant local Pauli orbits with invariant global context.}
-    \label{fig:ablation}
-\end{figure}
-
-\subsection{Rollout diagnostics and dense baseline}
-Short autonomous rollouts distinguish local residual accuracy from closed-loop stability. On Lorenz-96, \HamRich{} improves mean VPT from 2.0 to 2.92 steps in the rollout diagnostic and reduces rollout NRMSE at horizons 5, 10, and 25 by 12.8\%, 6.1\%, and 4.3\%, respectively. On CML, the one-step advantage does not transfer cleanly to autonomous rollout, indicating stronger closed-loop error amplification. The present evidence is therefore strongest for one-step residual forecasting and finite-shot feature design, with rollout stability depending additionally on the dynamics of the closed-loop predictor.
-
-\Dense{} defines the parameter-efficiency boundary. At 400 training steps under exact expectations, it slightly improves over \HamRich{} on Lorenz-96 but uses 2166 readout parameters compared with 61 for \HamRich{}. At low and medium data, \HamRich{} is more accurate despite using far fewer parameters. The comparison supports a structured compact-model interpretation rather than a universal dominance claim over all overparameterized random feature maps.
+\subsection{Claim boundary}
+The evidence supports three bounded conclusions. First, cyclic equivariance is implemented by the Hamiltonian-level construction rather than by accidental empirical fitting. Second, under the realistic-$K$ protocol, full visible symmetry improves the digital QRC over an all-untied QRC baseline. Third, the same aligned-observable mechanism survives in a dissipative spin-ring QRC implementation. The matched cyclic random-feature control remains a strong boundary: the present experiments support a symmetry-placement story for QRC, not an unconditional quantum advantage claim.

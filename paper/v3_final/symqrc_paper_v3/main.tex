@@ -1,45 +1,81 @@
 \documentclass[10pt,conference]{IEEEtran}
 \IEEEoverridecommandlockouts
-
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{multirow}
 \usepackage{array}
 \usepackage{tabularx}
-\usepackage{algorithm2e}
-\usepackage{url}
-\usepackage{cite}
-\usepackage{microtype}
-\usepackage[caption=false,font=footnotesize]{subfig}
-\usepackage[hidelinks]{hyperref}
-\usepackage{cleveref}
 \usepackage{xcolor}
-\usepackage{balance}
+\usepackage{bm}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{orcidlink}
+\usepackage[caption=false,font=footnotesize]{subfig}
+\usepackage[linesnumbered,algoruled,boxed,lined]{algorithm2e}
+\usepackage{tikz}
+\usetikzlibrary{quantikz2,arrows.meta}
+\usepackage{cleveref}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% To unify figure/table references for \autoref{}
+\renewcommand{\tableautorefname}{Tab.}
+\renewcommand{\figureautorefname}{Fig.}
+\renewcommand{\algorithmautorefname}{Alg.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Custom imports and commands
 \graphicspath{{gfx/}{gfx/results/}}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\interdisplaylinepenalty=2500
+\raggedbottom
 
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Span}{\operatorname{span}}
 \newcommand{\ZK}{\mathbb{Z}_K}
 \newcommand{\R}{\mathbb{R}}
-\newcommand{\HamRich}{\textsc{Ham-Rich}}
-\newcommand{\HamPair}{\textsc{Ham-Pair}}
-\newcommand{\HamOne}{\textsc{Ham-One}}
-\newcommand{\Shared}{\textsc{Shared}}
-\newcommand{\Local}{\textsc{Local-Untied}}
-\newcommand{\Dense}{\textsc{Dense-Global}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Hil}{\mathcal{H}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\SM}{S_{\M}}
+\newcommand{\Eflag}{\mathrm{E}}
+\newcommand{\Hflag}{\mathrm{H}}
+\newcommand{\Oflag}{\mathrm{O}}
+\newcommand{\Rflag}{\mathrm{R}}
 \newcommand{\nrmse}{\mathrm{NRMSE}}
+\newcommand{\qrc}{\mathrm{QRC}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\enc}{\mathrm{enc}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Local}{\textsc{Local}}
+\newcommand{\Shared}{\textsc{Shared}}
+\newcommand{\HamPair}{\textsc{HamPair}}
+\newcommand{\HamRich}{\textsc{HamRich}}
+\newcommand{\HamOne}{\textsc{HamOne}}
+\newcommand{\Dense}{\textsc{Dense}}
+\DeclareRobustCommand{\orcid}[1]{\,\orcidlink{#1}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{document}
 
-\title{Where Should Symmetry Live in Quantum Reservoir Computing?\\
-Hamiltonian-Level Equivariance and Observable-Orbit Measurements Across Cyclic Dynamical Systems}
+\title{Where Should Symmetry Live in Quantum Reservoir Computing?}
 
-\author{\IEEEauthorblockN{Markus Baumann}
-\IEEEauthorblockA{LMU Munich\\
-\texttt{markus.baumann@ifi.lmu.de}}}
-
+\author{%
+\IEEEauthorblockN{%
+Markus Baumann\IEEEauthorrefmark{1}\orcid{0009-0007-3575-1006}\thanks{Corresponding author: \href{mailto:markus.baumann@campus.lmu.de}{markus.baumann@campus.lmu.de}.},
+Michael Poppel\IEEEauthorrefmark{1}\orcid{0009-0005-1141-0974},
+Maximilian Zorn\IEEEauthorrefmark{1}\orcid{0009-0006-2750-7495},
+Claudia Linnhoff-Popien\IEEEauthorrefmark{1}\orcid{0000-0001-6284-9286},
+and Jonas Stein\IEEEauthorrefmark{1}\orcid{0000-0001-5727-9151}}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}\textit{QAR-Lab, Department of Computer Science, LMU Munich, Munich, Germany}}
+}
 \maketitle
 
 \begin{abstract}
@@ -50,25 +86,27 @@ Hamiltonian-Level Equivariance and Observable-Orbit Measurements Across Cyclic D
 \label{sec:introduction}
 \input{txt/1_Introduction}
 
-\section{Background: Symmetry Placement in QRC}
+\section{Preliminaries}
 \label{sec:background}
 \input{txt/2_Background}
 
-\section{Related Work and Research Gap}
+\section{Related Work}
 \label{sec:relatedwork}
 \input{txt/3_Related-Work}
 
-\section{Hamiltonian-Level Cyclic QRC}
+\section{Methodology}
 \label{sec:methodology}
 \input{txt/4_Methodology}
 
-\section{Experimental Protocol}
+\section{Experimental Setup}
 \label{sec:setup}
 \input{txt/5_Experimental-Setup}
 
-\section{Results}
+\section{Evaluation}
 \label{sec:evaluation}
+\label{sec:experiments}
 \input{txt/6_Evaluation}
+\clearpage
 
 \section{Discussion}
 \label{sec:discussion}
@@ -78,10 +116,15 @@ Hamiltonian-Level Equivariance and Observable-Orbit Measurements Across Cyclic D
 \label{sec:conclusion}
 \input{txt/8_Conclusion}
 
-\section*{Author Contributions}
-M.B. developed the research question, implemented the simulation framework, conducted the experiments, analyzed the results, and wrote the manuscript.
+\section*{Artifact Availability}
+The associated artifact package contains the final CSVs for the realistic-$K$ digital symmetry-placement rerun, the matched ESN and matched cyclic random-feature controls, the dissipative spin-ring support experiment, the publication-figure renderer, and validation scripts. All numerical claims in the main figures and tables are derived from these files. The digital gate results are exact statevector expectation-value simulations; the spin-ring support is a reset-based dissipative reservoir simulation with dephasing and finite-shot feature-noise audits, including the spin-only $K=16$ audit rows reported in the main spin-ring support table. No hardware quantum-advantage claim is made.
 
-\balance
-\bibliographystyle{unsrt}
+\clearpage
+\appendices
+\input{txt/8_Appendix_Tables}
+\input{txt/9_Implementation_Details}
+
+\bibliographystyle{IEEEtran}
+\sloppy
 \bibliography{references}
 \end{document}

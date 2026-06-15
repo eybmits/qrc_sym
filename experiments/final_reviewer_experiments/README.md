@@ -1,7 +1,7 @@
 # Final reviewer-strengthening experiments
 
 This directory is the reviewer-facing SymQRC evidence package. The final
-structure is organized around four experiment lines, now with paired
+structure is organized around five experiment lines, now with paired
 statistical evidence tables rather than mean-only reporting.
 
 Canonical documentation:
@@ -14,9 +14,13 @@ Canonical documentation:
   artifacts, including row counts for CSV outputs.
 - `validate_package.py`: machine-facing validation script with row-count,
   column, statistical-table, and plot-existence checks.
-- `plot_publication_figures.py`: publication-figure renderer for Exp. 1--3
-  plus static Exp. 4 paper copies, using only the final CSVs/provenance
+- `plot_publication_figures.py`: publication-figure renderer for Exp. 1--3,
+  the realistic-K Exp. 1/5 paper figures, and static Exp. 4 paper copies,
+  using only the final CSVs/provenance
   artifacts and writing PDF/PNG/PGF outputs to `publication_figures/`.
+- `sync_paper_figures.py`: deterministic copy step for the selected
+  paper-facing PDFs from `publication_figures/` into
+  `paper/v3_final/symqrc_paper_v3/gfx/`.
 - `publication_figures/FIGURE_REFERENCES.md`: stable figure filenames,
   suggested LaTeX labels, and copy-paste captions for later paper references.
 - `plot_prediction_traces.py`: publication-figure renderer for the compact
@@ -26,10 +30,13 @@ Canonical documentation:
 - `run_exp4_ibm_measurement_visible_symmetry.py`: optional IBM hardware
   pilot for Exp. 4 with saved backend, layout, calibration, job, counts, and
   transpilation provenance.
+- `run_exp5_dissipative_spin_ring_validation.py`: supporting reset-based
+  dissipative spin-ring QRC validation of the aligned-versus-scrambled
+  measurement-visible symmetry mechanism.
 
 The directory is intentionally final-only. Pilot/scout folders, Lorenz-only
 intermediate result folders, old `results_*` directories, and obsolete helper
-scripts were removed. The remaining Python files are either one of the four
+scripts were removed. The remaining Python files are either one of the five
 final experiment runners, a plotting/statistics/validation entrypoint, or a
 shared helper imported by those runners.
 
@@ -41,6 +48,7 @@ shared helper imported by those runners.
 | 2 | Is full-symmetry QRC sample-efficient against strong ESNs in low data? | `exp2_low_data_qrc_vs_esn/` | Same 12 dataset/K settings, 20 paired seeds, train `10..100`, ESN feature-matched through ESN-5000. |
 | 3 | Is there a bounded quantum feature-map gain under matched cyclic RF controls? | `exp3_quantum_feature_map_vs_cyclic_rf/` | Same 12 dataset/K settings, 20 paired seeds, horizon `1..30`, train `10/20/50/100/200/400/800/1000/1200`, equal candidate budget against cyclic RF-61. |
 | 4 | Is symmetry still useful when the same measured observable pool is scrambled before readout? | `exp4_measurement_visible_symmetry/` | Simulated hardware-style control on Advection `K=6`, 20 paired seeds, train `100/200/400`, exact/1024/4096-shot features, five fixed non-cyclic scrambled assignments. Optional IBM pilot: one real Full-QRC hardware run, aligned/cyclic/scrambled variants built offline from the same counts. |
+| 5 | Does the same mechanism survive in a second QRC implementation? | `exp5_dissipative_spin_ring_validation/` | Supporting reset-based mean-field dissipative spin-ring QRC on the same 12 dataset/K settings, 20 seeds, train `50/100/200/400`, gamma `0/0.03/0.08`, exact/1024/4096-shot feature noise, five fixed scrambled assignments. |
 
 The twelve main dataset/K settings are three periodic task families at
 `K=6,8,10,12`:
@@ -99,6 +107,13 @@ comparison model.
   same simulated measurement tensor. This tests measurement-visible symmetry
   without changing feature count, measured Pauli pool, circuit depth, shot
   count, split, ridge grid, or noise exposure.
+- Exp. 5 is a supporting two-implementation check: the same aligned-versus-
+  scrambled mechanism is tested in a reset-based mean-field dissipative
+  spin-ring QRC across the same 12 dataset/K settings. The paper-facing
+  protocol fixes `train_size=400` for every setting; all 12 settings are
+  robust-positive, and each is robust in all 9 gamma/noise cells. The full
+  train/noise/gamma grid is retained in the CSVs and validator. This supports a
+  bounded symmetry-design principle, not a universal advantage claim.
 - The optional Exp. 4 IBM pilot is a mechanistic hardware validation of the
   same idea. It does not compare two hardware circuits: it executes one
   symmetric Full-QRC circuit family and reuses the same raw counts to build
@@ -289,6 +304,7 @@ Use this after completed runs:
 
 ```bash
 python3 experiments/final_reviewer_experiments/plot_publication_figures.py
+python3 experiments/final_reviewer_experiments/sync_paper_figures.py
 python3 experiments/final_reviewer_experiments/plot_prediction_traces.py
 python3 -m compileall -q experiments/final_reviewer_experiments
 python3 experiments/final_reviewer_experiments/validate_package.py

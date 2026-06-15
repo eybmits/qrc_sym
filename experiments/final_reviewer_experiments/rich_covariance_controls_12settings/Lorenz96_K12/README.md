@@ -1,0 +1,71 @@
+# Experiment 4: Simulated measurement-visible symmetry test
+
+This experiment prepares the proposed hardware control in simulation. It does not compare a symmetric circuit to a non-symmetric circuit. Instead, it runs one symmetric Hamiltonian QRC feature map, applies the same simulated measurement noise to the same Pauli-orbit feature pool, and compares two offline assignments of those measured features to the shared site-wise readout.
+
+## Question / claim boundary
+
+Does the Pauli-orbit feature pool help because its symmetry-compatible site assignment is visible to the readout? The aligned and scrambled models use identical circuits, qubits, feature count, measurement budget, shot condition, validation/test split, and ridge grid. The only changed object is the assignment of measured expectation values to site-wise feature channels.
+
+## Protocol
+
+- Dataset: `Lorenz96_K12` (Lorenz-96 K=12).
+- Seeds: 20 paired reservoir seeds.
+- Train sizes: 100, 200, 400.
+- Validation/test: 220/420.
+- Noise conditions: exact.
+- Scrambled controls: 5 fixed non-cyclic derangements per non-bias feature channel.
+- Cyclic-shift sanity control: fixed shift `1`. This preserves cyclic structure and should be much closer to aligned than non-cyclic scrambles.
+- Aligned model: `E=1,H=1,O=1,R=1` full-symmetry assignment.
+- Cyclic-shifted model: same feature tensor shifted by a global cyclic site offset before shared readout training.
+- Scrambled model: same measured feature tensor, but every non-bias observable channel is assigned through a fixed non-cyclic site derangement before shared readout training.
+- Statistics: paired bootstrap 95% CI, Wilcoxon signed-rank p-value, BH q-value, win-rate, and paired Cohen dz. Positive gain means aligned has lower NRMSE than the scrambled control.
+
+## Overall paired aligned-vs-scrambled-mean result
+
+| dataset_key   | dataset   |   K | noise_condition   |   shots | baseline_model                           | model                             |   n_pairs |   baseline_mean_nrmse |   model_mean_nrmse |   baseline_std_nrmse |   model_std_nrmse |   abs_gain |   abs_gain_se |   abs_ci95_low |   abs_ci95_high |   relative_gain |   relative_gain_se |   relative_ci95_low |   relative_ci95_high |   win_rate |   p_wilcoxon |   cohen_dz |     q_value | robust_positive   | gain_pct   | ci95_pct           |
+|:--------------|:----------|----:|:------------------|--------:|:-----------------------------------------|:----------------------------------|----------:|----------------------:|-------------------:|---------------------:|------------------:|-----------:|--------------:|---------------:|----------------:|----------------:|-------------------:|--------------------:|---------------------:|-----------:|-------------:|-----------:|------------:|:------------------|:-----------|:-------------------|
+| Lorenz96_K12  | Lorenz-96 |  12 | exact             |      -1 | scrambled_mean_observable_assignment_qrc | aligned_observable_assignment_qrc |        60 |              0.255141 |           0.211408 |           0.00207098 |         0.0272837 |  0.0437335 |    0.00331266 |      0.0376483 |       0.0505375 |        0.172045 |          0.0132106 |            0.150025 |             0.197196 |          1 |  1.62956e-11 |    1.70436 | 1.62956e-11 | True              | +17.20%    | [+15.00%, +19.72%] |
+
+## By-train paired result
+
+| dataset_key   | dataset   |   K | noise_condition   |   shots |   train_size | baseline_model                           | model                             |   n_pairs |   baseline_mean_nrmse |   model_mean_nrmse |   baseline_std_nrmse |   model_std_nrmse |   abs_gain |   abs_gain_se |   abs_ci95_low |   abs_ci95_high |   relative_gain |   relative_gain_se |   relative_ci95_low |   relative_ci95_high |   win_rate |   p_wilcoxon |   cohen_dz |     q_value | robust_positive   | gain_pct   | ci95_pct           |
+|:--------------|:----------|----:|:------------------|--------:|-------------:|:-----------------------------------------|:----------------------------------|----------:|----------------------:|-------------------:|---------------------:|------------------:|-----------:|--------------:|---------------:|----------------:|----------------:|-------------------:|--------------------:|---------------------:|-----------:|-------------:|-----------:|------------:|:------------------|:-----------|:-------------------|
+| Lorenz96_K12  | Lorenz-96 |  12 | exact             |      -1 |          100 | scrambled_mean_observable_assignment_qrc | aligned_observable_assignment_qrc |        20 |              0.255897 |           0.214039 |          0.000985899 |         0.0268416 |  0.0418578 |    0.00580747 |      0.031165  |       0.0536708 |        0.163903 |          0.0228985 |            0.123115 |             0.208366 |          1 |  1.90735e-06 |    1.61167 | 1.90735e-06 | True              | +16.39%    | [+12.31%, +20.84%] |
+| Lorenz96_K12  | Lorenz-96 |  12 | exact             |      -1 |          200 | scrambled_mean_observable_assignment_qrc | aligned_observable_assignment_qrc |        20 |              0.255436 |           0.21262  |          0.00160312  |         0.0276731 |  0.0428161 |    0.00588546 |      0.032118  |       0.0553149 |        0.168144 |          0.0233729 |            0.124677 |             0.215582 |          1 |  1.90735e-06 |    1.62672 | 1.90735e-06 | True              | +16.81%    | [+12.47%, +21.56%] |
+| Lorenz96_K12  | Lorenz-96 |  12 | exact             |      -1 |          400 | scrambled_mean_observable_assignment_qrc | aligned_observable_assignment_qrc |        20 |              0.254091 |           0.207564 |          0.00281471  |         0.0283003 |  0.0465265 |    0.005764   |      0.0357792 |       0.0580656 |        0.18409  |          0.0233073 |            0.143858 |             0.229438 |          1 |  1.90735e-06 |    1.80493 | 1.90735e-06 | True              | +18.41%    | [+14.39%, +22.94%] |
+
+## Overall paired aligned-vs-cyclic-shifted result
+
+| dataset_key   | dataset   |   K | noise_condition   |   shots | baseline_model                           | model                             |   n_pairs |   baseline_mean_nrmse |   model_mean_nrmse |   baseline_std_nrmse |   model_std_nrmse |    abs_gain |   abs_gain_se |   abs_ci95_low |   abs_ci95_high |   relative_gain |   relative_gain_se |   relative_ci95_low |   relative_ci95_high |   win_rate |   p_wilcoxon |   cohen_dz |    q_value | robust_positive   | gain_pct   | ci95_pct         |
+|:--------------|:----------|----:|:------------------|--------:|:-----------------------------------------|:----------------------------------|----------:|----------------------:|-------------------:|---------------------:|------------------:|------------:|--------------:|---------------:|----------------:|----------------:|-------------------:|--------------------:|---------------------:|-----------:|-------------:|-----------:|-----------:|:------------------|:-----------|:-----------------|
+| Lorenz96_K12  | Lorenz-96 |  12 | exact             |      -1 | cyclic_shifted_observable_assignment_qrc | aligned_observable_assignment_qrc |        60 |              0.208292 |           0.211408 |            0.0264545 |         0.0272837 | -0.00311543 |   0.000944691 |    -0.00490836 |      -0.0012633 |      -0.0150909 |         0.00482859 |           -0.024359 |          -0.00537126 |   0.366667 |   0.00308274 |  -0.425747 | 0.00308274 | False             | -1.51%     | [-2.44%, -0.54%] |
+
+## By-train paired aligned-vs-cyclic-shifted result
+
+| dataset_key   | dataset   |   K | noise_condition   |   shots |   train_size | baseline_model                           | model                             |   n_pairs |   baseline_mean_nrmse |   model_mean_nrmse |   baseline_std_nrmse |   model_std_nrmse |    abs_gain |   abs_gain_se |   abs_ci95_low |   abs_ci95_high |   relative_gain |   relative_gain_se |   relative_ci95_low |   relative_ci95_high |   win_rate |   p_wilcoxon |   cohen_dz |   q_value | robust_positive   | gain_pct   | ci95_pct         |
+|:--------------|:----------|----:|:------------------|--------:|-------------:|:-----------------------------------------|:----------------------------------|----------:|----------------------:|-------------------:|---------------------:|------------------:|------------:|--------------:|---------------:|----------------:|----------------:|-------------------:|--------------------:|---------------------:|-----------:|-------------:|-----------:|----------:|:------------------|:-----------|:-----------------|
+| Lorenz96_K12  | Lorenz-96 |  12 | exact             |      -1 |          100 | cyclic_shifted_observable_assignment_qrc | aligned_observable_assignment_qrc |        20 |              0.210444 |           0.214039 |            0.0266284 |         0.0268416 | -0.00359461 |    0.00151405 |    -0.00667421 |    -0.000843477 |      -0.017595  |         0.00760098 |          -0.0325087 |          -0.00257587 |        0.3 |     0.044054 |  -0.53088  |  0.132162 | False             | -1.76%     | [-3.25%, -0.26%] |
+| Lorenz96_K12  | Lorenz-96 |  12 | exact             |      -1 |          200 | cyclic_shifted_observable_assignment_qrc | aligned_observable_assignment_qrc |        20 |              0.209763 |           0.21262  |            0.0270218 |         0.0276731 | -0.0028568  |    0.00171139 |    -0.00607925 |     0.000375317 |      -0.0139351 |         0.00875682 |          -0.0302775 |           0.0033987  |        0.4 |     0.113987 |  -0.373265 |  0.132727 | False             | -1.39%     | [-3.03%, +0.34%] |
+| Lorenz96_K12  | Lorenz-96 |  12 | exact             |      -1 |          400 | cyclic_shifted_observable_assignment_qrc | aligned_observable_assignment_qrc |        20 |              0.204669 |           0.207564 |            0.0267014 |         0.0283003 | -0.00289487 |    0.00175341 |    -0.00621701 |     0.000663402 |      -0.0137425 |         0.00906904 |          -0.030476  |           0.00500996 |        0.4 |     0.132727 |  -0.369174 |  0.132727 | False             | -1.37%     | [-3.05%, +0.50%] |
+
+## Per-scramble diagnostic
+
+| dataset_key   | dataset   |   K | noise_condition   |   shots |   scramble_id | baseline_model                      | model                             |   n_pairs |   baseline_mean_nrmse |   model_mean_nrmse |   baseline_std_nrmse |   model_std_nrmse |   abs_gain |   abs_gain_se |   abs_ci95_low |   abs_ci95_high |   relative_gain |   relative_gain_se |   relative_ci95_low |   relative_ci95_high |   win_rate |   p_wilcoxon |   cohen_dz |     q_value | robust_positive   | gain_pct   |
+|:--------------|:----------|----:|:------------------|--------:|--------------:|:------------------------------------|:----------------------------------|----------:|----------------------:|-------------------:|---------------------:|------------------:|-----------:|--------------:|---------------:|----------------:|----------------:|-------------------:|--------------------:|---------------------:|-----------:|-------------:|-----------:|------------:|:------------------|:-----------|
+| Lorenz96_K12  | Lorenz-96 |  12 | exact             |      -1 |             0 | scrambled_observable_assignment_qrc | aligned_observable_assignment_qrc |        60 |              0.25482  |           0.211408 |           0.0024923  |         0.0272837 |  0.0434126 |    0.00328864 |      0.037412  |       0.0502334 |        0.171066 |          0.0131435 |            0.148859 |             0.196022 |          1 |  1.62956e-11 |    1.70422 | 1.62956e-11 | True              | +17.11%    |
+| Lorenz96_K12  | Lorenz-96 |  12 | exact             |      -1 |             1 | scrambled_observable_assignment_qrc | aligned_observable_assignment_qrc |        60 |              0.254791 |           0.211408 |           0.00282866 |         0.0272837 |  0.0433836 |    0.00326131 |      0.0371881 |       0.0496649 |        0.171052 |          0.0130804 |            0.146528 |             0.197383 |          1 |  1.62956e-11 |    1.71735 | 1.62956e-11 | True              | +17.11%    |
+| Lorenz96_K12  | Lorenz-96 |  12 | exact             |      -1 |             2 | scrambled_observable_assignment_qrc | aligned_observable_assignment_qrc |        60 |              0.255505 |           0.211408 |           0.00213352 |         0.0272837 |  0.0440974 |    0.0033302  |      0.0378668 |       0.0504772 |        0.173171 |          0.0132473 |            0.146513 |             0.198555 |          1 |  1.62956e-11 |    1.70949 | 1.62956e-11 | True              | +17.32%    |
+| Lorenz96_K12  | Lorenz-96 |  12 | exact             |      -1 |             3 | scrambled_observable_assignment_qrc | aligned_observable_assignment_qrc |        60 |              0.255096 |           0.211408 |           0.00192849 |         0.0272837 |  0.0436884 |    0.00337186 |      0.0375115 |       0.0505612 |        0.171719 |          0.0133704 |            0.147225 |             0.198016 |          1 |  1.62956e-11 |    1.67271 | 1.62956e-11 | True              | +17.17%    |
+| Lorenz96_K12  | Lorenz-96 |  12 | exact             |      -1 |             4 | scrambled_observable_assignment_qrc | aligned_observable_assignment_qrc |        60 |              0.255493 |           0.211408 |           0.00194619 |         0.0272837 |  0.0440854 |    0.00332238 |      0.0379829 |       0.0510105 |        0.173158 |          0.0132313 |            0.148227 |             0.199467 |          1 |  1.62956e-11 |    1.71305 | 1.62956e-11 | True              | +17.32%    |
+
+## Files
+
+- `exp4_trials.csv`: aligned and per-derangement scrambled trials.
+- `exp4_scrambled_mean_trials.csv`: aligned rows plus the mean over fixed scrambled assignments for each paired seed/split/noise cell.
+- `exp4_paired_aligned_vs_scrambled_mean.csv`: main paired statistical table.
+- `exp4_paired_aligned_vs_cyclic_shifted.csv`: paired sanity-control table.
+- `exp4_by_train_statistics.csv`: train-size-resolved paired statistical table.
+- `exp4_by_train_cyclic_shifted_statistics.csv`: train-size-resolved cyclic-shift sanity table.
+- `exp4_per_scramble_statistics.csv`: diagnostic table for each fixed derangement.
+- `plots/exp4_aligned_vs_scrambled_by_train.{pdf,png}`.
+- `metadata.json`.

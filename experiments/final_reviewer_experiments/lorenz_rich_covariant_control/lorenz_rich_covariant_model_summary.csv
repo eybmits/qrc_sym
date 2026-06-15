@@ -1,0 +1,10 @@
+dataset_key,dataset,K,noise_condition,train_size,model,mean_nrmse,std_nrmse,n,feature_dim,readout_params,paper_model
+Lorenz96_K6,Lorenz-96,6,exact,100,aligned_observable_assignment_qrc,0.2257685459852894,0.0304099150415182,20,61,61,Rich covariant orbit-complete QRC
+Lorenz96_K6,Lorenz-96,6,exact,100,cyclic_shifted_observable_assignment_qrc,0.2234270081836853,0.0315700665752602,20,61,61,Cyclic-shift sanity control
+Lorenz96_K6,Lorenz-96,6,exact,100,scrambled_observable_assignment_qrc,0.27333997377274,0.0138420002171811,100,61,61,Rich non-covariant matched scramble
+Lorenz96_K6,Lorenz-96,6,exact,200,aligned_observable_assignment_qrc,0.2250308963569121,0.0309682427723913,20,61,61,Rich covariant orbit-complete QRC
+Lorenz96_K6,Lorenz-96,6,exact,200,cyclic_shifted_observable_assignment_qrc,0.2225895125146818,0.0320173551527627,20,61,61,Cyclic-shift sanity control
+Lorenz96_K6,Lorenz-96,6,exact,200,scrambled_observable_assignment_qrc,0.2694492416513483,0.0156966221107902,100,61,61,Rich non-covariant matched scramble
+Lorenz96_K6,Lorenz-96,6,exact,400,aligned_observable_assignment_qrc,0.2263729974782513,0.031045618871571,20,61,61,Rich covariant orbit-complete QRC
+Lorenz96_K6,Lorenz-96,6,exact,400,cyclic_shifted_observable_assignment_qrc,0.2238846902653666,0.0324037021909637,20,61,61,Cyclic-shift sanity control
+Lorenz96_K6,Lorenz-96,6,exact,400,scrambled_observable_assignment_qrc,0.2677299064065457,0.016129426981893,100,61,61,Rich non-covariant matched scramble

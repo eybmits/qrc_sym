@@ -17,7 +17,7 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
 from matplotlib.lines import Line2D
 from matplotlib.patches import FancyBboxPatch
 from matplotlib.ticker import MaxNLocator
@@ -105,9 +105,12 @@ HEAT_POSITIONS = np.array([-1.0, -0.5, -0.25, -0.1, -0.025, -0.001, 0.001, 0.025
 
 ROOT = Path(__file__).resolve().parent
 EXP1 = ROOT / "exp1_symmetry_placement_factorial"
+EXP1_REALISTIC = ROOT / "exp1_symmetry_placement_realistic_k"
 EXP2 = ROOT / "exp2_low_data_qrc_vs_esn"
+EXP2_MATCHED_KS = ROOT / "exp2_qrc_vs_matched_esn_ks_k8_longtrain"
 EXP3 = ROOT / "exp3_quantum_feature_map_vs_cyclic_rf"
 EXP4 = ROOT / "exp4_measurement_visible_symmetry"
+EXP5_REALISTIC = ROOT / "exp5_dissipative_spin_ring_realistic_k"
 OUT_DIR = ROOT / "publication_figures"
 OUT_DIR.mkdir(exist_ok=True)
 
@@ -137,11 +140,11 @@ def dataset_label(dataset_key: str, *, compact: bool) -> str:
 def dataset_color(dataset_key: str) -> str:
     display, k, _ = cross.DATASETS[dataset_key]
     if display == "Advection":
-        return {6: "#085041", 8: "#0F6E56", 10: "#1D9E75", 12: "#5DCAA5"}.get(k, "#1D9E75")
+        return {6: "#085041", 8: "#0F6E56", 10: "#1D9E75", 12: "#5DCAA5", 16: "#9FE1CB"}.get(k, "#1D9E75")
     if display == "Kuramoto-Sivashinsky":
-        return {6: "#5DCAA5", 8: "#1D9E75", 10: "#0F6E56", 12: "#085041"}.get(k, "#1D9E75")
+        return {6: "#5DCAA5", 8: "#1D9E75", 10: "#0F6E56", 12: "#085041", 16: "#9FE1CB"}.get(k, "#1D9E75")
     if display == "Lorenz-96":
-        return {6: "#E24B4A", 8: "#A32D2D", 10: "#9FE1CB", 12: "#5DCAA5"}.get(k, "#E24B4A")
+        return {6: "#E24B4A", 8: "#A32D2D", 10: "#9FE1CB", 12: "#5DCAA5", 16: "#1D9E75"}.get(k, "#E24B4A")
     return "#791F1F"
 
 
@@ -209,6 +212,176 @@ def _matrix_column_label(dataset_key: str) -> str:
     display, k, _ = cross.DATASETS[dataset_key]
     short = {"Advection": "Adv", "Lorenz-96": "L96", "Kuramoto-Sivashinsky": "KS"}.get(display, display)
     return f"{short}\n{k}"
+
+
+def _realistic_dataset_order(keys: set[str], *, spin: bool) -> list[str]:
+    attr = "SPIN_REALISTIC_DATASETS" if spin else "DIGITAL_REALISTIC_DATASETS"
+    preferred = list(getattr(cross, attr, []))
+    ordered = [key for key in preferred if key in keys]
+    if len(ordered) == len(keys):
+        return ordered
+
+    def fallback_key(key: str) -> tuple[int, int, str]:
+        display, k, _ = cross.DATASETS[key]
+        family_order = {"Lorenz-96": 0, "Advection": 1, "Kuramoto-Sivashinsky": 2}.get(display, 9)
+        return (family_order, int(k), key)
+
+    return sorted(keys, key=fallback_key)
+
+
+def _short_realistic_label(dataset_key: str) -> str:
+    display, k, _ = cross.DATASETS[dataset_key]
+    prefix = {
+        "Lorenz-96": "L96",
+        "Advection": "Adv",
+        "Kuramoto-Sivashinsky": "KS",
+    }.get(display, display)
+    return f"{prefix} K={k}"
+
+
+def _gain_cmap() -> LinearSegmentedColormap:
+    return LinearSegmentedColormap.from_list(
+        "symqrc_gain",
+        [
+            (0.00, "#791F1F"),
+            (0.24, "#E24B4A"),
+            (0.49, "#FCEBEB"),
+            (0.50, "#E1F5EE"),
+            (0.74, "#22B589"),
+            (1.00, "#075140"),
+        ],
+        N=256,
+    )
+
+
+def plot_exp1_realistic_k() -> None:
+    train400 = pd.read_csv(EXP1_REALISTIC / "exp1_by_train_statistics.csv")
+    train400 = train400[
+        (train400["config_id"].astype(str).str.zfill(4) == "1111")
+        & (train400["train_size"] == 400)
+    ].copy()
+    if train400.empty:
+        raise ValueError("missing Exp. 1 realistic-K train=400 full-symmetry rows")
+    order = _realistic_dataset_order(set(train400["dataset_key"]), spin=False)
+    train400 = train400.set_index("dataset_key").loc[order].reset_index()
+
+    with plt.rc_context(
+        BOXED_PHYSICS_RC
+        | {
+            "figure.dpi": 350,
+            "savefig.dpi": 700,
+            "font.size": 8.4,
+            "axes.labelsize": 8.8,
+            "xtick.labelsize": 7.8,
+            "ytick.labelsize": 7.8,
+            "legend.fontsize": 6.8,
+            "savefig.bbox": "tight",
+            "savefig.pad_inches": 0.002,
+        }
+    ):
+        fig, ax = plt.subplots(figsize=(3.38, 2.25), dpi=350, facecolor="white")
+        y = np.arange(len(train400))
+        gain = 100.0 * train400["relative_gain"].to_numpy(dtype=float)
+        lo = 100.0 * train400["relative_ci95_low"].to_numpy(dtype=float)
+        hi = 100.0 * train400["relative_ci95_high"].to_numpy(dtype=float)
+        colors = [dataset_color(key) for key in train400["dataset_key"]]
+        ax.barh(y, gain, color=colors, edgecolor="#202020", linewidth=0.42, height=0.58, zorder=3)
+        ax.errorbar(gain, y, xerr=[gain - lo, hi - gain], fmt="none", color="#202020", lw=0.72, capsize=1.8, zorder=4)
+        for yi, val, low, high in zip(y, gain, lo, hi):
+            ax.text(
+                val + 1.6,
+                yi,
+                f"{val:+.1f}%",
+                va="center",
+                ha="left",
+                fontsize=7.2,
+                color="#101010",
+            )
+        ax.axvline(0, color="#111111", lw=0.82, zorder=2)
+        ax.set_yticks(y, [_short_realistic_label(key) for key in train400["dataset_key"]])
+        ax.invert_yaxis()
+        ax.set_xlim(0, max(105.0, float(np.nanmax(hi)) + 8.0))
+        ax.set_xlabel("Full-symmetry gain at train=400 (%)", labelpad=1.0)
+        ax.set_ylabel("")
+        _boxed_axes(ax, grid=True)
+        ax.grid(axis="y", visible=False)
+        ax.tick_params(axis="both", which="major", pad=1.5)
+        ax.text(
+            0.985,
+            0.035,
+            "20 paired seeds",
+            transform=ax.transAxes,
+            ha="right",
+            va="bottom",
+            fontsize=6.8,
+            color="0.24",
+        )
+        fig.tight_layout(pad=0.14)
+        _save_all(fig, "fig-exp1-realistic-k", tight=True, pad=0.002)
+        plt.close(fig)
+    print("wrote fig-exp1-realistic-k")
+
+
+def plot_exp5_realistic_k() -> None:
+    paper = pd.read_csv(EXP5_REALISTIC / "exp5_train400_summary.csv")
+    if paper.empty:
+        raise ValueError("missing Exp. 5 realistic-K summary rows")
+    order = _realistic_dataset_order(set(paper["dataset_key"]), spin=True)
+    missing = set(cross.SPIN_REALISTIC_DATASETS) - set(order)
+    if missing:
+        raise ValueError(f"missing Exp. 5 realistic-K spin rows: {sorted(missing)}")
+    paper = paper[paper["dataset_key"].isin(order)].copy()
+    paper = paper.set_index("dataset_key").loc[order].reset_index()
+
+    with plt.rc_context(
+        BOXED_PHYSICS_RC
+        | {
+            "figure.dpi": 350,
+            "savefig.dpi": 700,
+            "font.size": 8.7,
+            "axes.labelsize": 9.1,
+            "xtick.labelsize": 8.0,
+            "ytick.labelsize": 8.1,
+            "legend.fontsize": 6.8,
+            "savefig.bbox": "tight",
+            "savefig.pad_inches": 0.002,
+        }
+    ):
+        fig, ax_bar = plt.subplots(figsize=(3.38, 3.08), dpi=350, facecolor="white")
+        y = np.arange(len(paper))
+        gain = 100.0 * paper["relative_gain"].to_numpy(dtype=float)
+        lo = 100.0 * paper["relative_ci95_low"].to_numpy(dtype=float)
+        hi = 100.0 * paper["relative_ci95_high"].to_numpy(dtype=float)
+        gain_cmap = _gain_cmap()
+        gain_vmin = -5.0
+        gain_vmax = max(60.0, float(np.nanmax(hi)) * 1.02)
+        gain_norm = TwoSlopeNorm(vmin=gain_vmin, vcenter=0.0, vmax=gain_vmax)
+        colors = [gain_cmap(gain_norm(val)) for val in gain]
+        ax_bar.barh(y, gain, color=colors, edgecolor="#202020", linewidth=0.42, height=0.58, zorder=3)
+        ax_bar.errorbar(gain, y, xerr=[gain - lo, hi - gain], fmt="none", color="#202020", lw=0.72, capsize=1.8, zorder=4)
+        for yi, val in zip(y, gain):
+            ax_bar.text(
+                val + 2.6,
+                yi,
+                f"{val:+.1f}%",
+                va="center",
+                ha="left",
+                fontsize=6.8,
+                color="#101010",
+            )
+        ax_bar.axvline(0, color="#111111", lw=0.82, zorder=2)
+        ax_bar.set_yticks(y, [_short_realistic_label(key) for key in paper["dataset_key"]])
+        ax_bar.invert_yaxis()
+        ax_bar.set_xlim(0, max(72.0, float(np.nanmax(hi)) + 14.0))
+        ax_bar.set_xlabel("Aligned gain at train=400 (%)", labelpad=1.0)
+        _boxed_axes(ax_bar, grid=True)
+        ax_bar.grid(axis="y", visible=False)
+        ax_bar.tick_params(axis="both", which="major", pad=1.5)
+        fig.tight_layout(pad=0.14)
+
+        _save_all(fig, "fig-exp5-dissipative-spin-ring-realistic-k", tight=True, pad=0.002)
+        plt.close(fig)
+    print("wrote fig-exp5-dissipative-spin-ring-realistic-k")
 
 
 
@@ -745,18 +918,37 @@ def plot_exp1_k6_ehor_distributions() -> None:
     print("wrote fig-exp1-k6-extra-juicy")
 
 
-def plot_exp1_aligned_composite() -> None:
-    """Exp. 1 composite: three K=6 EHOR panels plus a 12-setting overview panel."""
+def plot_exp1_aligned_composite(
+    representative_k: int = 12,
+    output_suffix: str = "",
+    representative_datasets: list[str] | None = None,
+    exp_dir: Path | None = None,
+    overview_order: list[str] | None = None,
+    overview_xlim: tuple[float, float] = (-14.0, 105.0),
+    overview_xticks: list[float] | None = None,
+    output_name: str | None = None,
+) -> None:
+    """Exp. 1 composite: three EHOR panels plus a 12-setting overview panel."""
 
-    factorial = pd.read_csv(EXP1 / "exp1_factorial_table.csv").copy()
-    trials = pd.read_csv(EXP1 / "exp1_trials.csv").copy()
-    stats = pd.read_csv(EXP1 / "exp1_paired_statistics.csv").copy()
+    source_dir = EXP1 if exp_dir is None else exp_dir
+    factorial = pd.read_csv(source_dir / "exp1_factorial_table.csv").copy()
+    trials = pd.read_csv(source_dir / "exp1_trials.csv").copy()
+    stats = pd.read_csv(source_dir / "exp1_paired_statistics.csv").copy()
     factorial["EHOR_norm"] = factorial["EHOR"].astype(int).astype(str).str.zfill(4)
     factorial["gain_pct"] = factorial["gain_vs_baseline"].fillna(0.0).astype(float) * 100.0
     trials["config_norm"] = trials["config_id"].astype(int).astype(str).str.zfill(4)
     stats["ehor"] = stats["config_id"].astype(int).astype(str).str.zfill(4)
 
-    k6_datasets = ["Lorenz96_K6", "Advection_K6", "KuramotoSivashinsky_K6"]
+    if representative_datasets is None:
+        if representative_k not in {6, 8, 10, 12}:
+            raise ValueError(f"unsupported representative_k={representative_k}")
+        representative_datasets = [
+            f"Lorenz96_K{representative_k}",
+            f"Advection_K{representative_k}",
+            f"KuramotoSivashinsky_K{representative_k}",
+        ]
+    if len(representative_datasets) != 3:
+        raise ValueError("representative_datasets must contain exactly three dataset keys")
     config_order = [
         "0000", "1000", "0100", "0010", "0001",
         "1100", "1010", "1001", "0110", "0101", "0011",
@@ -769,13 +961,16 @@ def plot_exp1_aligned_composite() -> None:
         "negative": "#E24B4A",
         "full": "#085041",
     }
-    overview_order = [
-        "Lorenz96_K6", "Lorenz96_K8", "Lorenz96_K10", "Lorenz96_K12",
-        "Advection_K6", "Advection_K8", "Advection_K10", "Advection_K12",
-        "KuramotoSivashinsky_K6", "KuramotoSivashinsky_K8",
-        "KuramotoSivashinsky_K10", "KuramotoSivashinsky_K12",
-    ]
+    if overview_order is None:
+        overview_order = [
+            "Lorenz96_K6", "Lorenz96_K8", "Lorenz96_K10", "Lorenz96_K12",
+            "Advection_K6", "Advection_K8", "Advection_K10", "Advection_K12",
+            "KuramotoSivashinsky_K6", "KuramotoSivashinsky_K8",
+            "KuramotoSivashinsky_K10", "KuramotoSivashinsky_K12",
+        ]
     overview_order = [key for key in overview_order if key in set(stats["dataset_key"])]
+    if not overview_order:
+        raise ValueError(f"no overview datasets found in {source_dir}")
     overview_configs = [("1000", "E"), ("0100", "H"), ("0010", "O"), ("0001", "R"), ("1111", "E+H+O+R")]
     overview_colors = {"E": "#3B6EA8", "H": "#D98C18", "O": "#1D9E75", "R": "#D94B4B", "E+H+O+R": "#183A5A"}
 
@@ -818,19 +1013,22 @@ def plot_exp1_aligned_composite() -> None:
         ax.bar(x, gains, color=bar_colors, edgecolor="white", linewidth=0.40, zorder=3)
         ax.axhline(0, color="#000000", lw=1.00, zorder=2)
         _boxed_axes(ax, grid=True, minor_x=False)
+        ax.tick_params(axis="y", pad=0.8)
         ax.yaxis.set_major_locator(MaxNLocator(nbins=4, prune="upper"))
         ymin = float(np.nanmin(gains))
         ymax = float(np.nanmax(gains))
         yrange = max(1.0, ymax - ymin)
         ax.set_ylim(min(ymin, -0.7) - max(0.7, 0.035 * yrange), ymax + max(4.0, 0.150 * yrange))
-        if dataset_key == "Advection_K6":
+        if dataset_key == "Lorenz96_K12":
+            ax.set_yticks([0, 6, 12])
+        if dataset_key in {"Advection_K8", "Advection_K12"}:
             ax.set_yticks([0, 30, 60])
         ax.set_xlim(-0.75, len(config_order) - 0.25)
         ax.set_xticks([])
         ax.tick_params(axis="x", length=0)
         full_idx = config_order.index(highlight_config)
         full_val = float(gains[full_idx])
-        label_dx = 0.48 if dataset_key in {"Lorenz96_K6", "Advection_K6"} else 0.18
+        label_dx = 0.72 if full_idx >= len(config_order) - 2 else 0.36
         ax.text(full_idx - label_dx, full_val, f"{full_val:+.0f}", ha="center", va="bottom", fontsize=8.4, color=k6_colors["full"], fontweight="bold", clip_on=False)
 
         trans = blended_transform_factory(ax.transData, ax.transAxes)
@@ -840,26 +1038,80 @@ def plot_exp1_aligned_composite() -> None:
 
     def draw_k6_distribution(ax: plt.Axes, dataset_key: str) -> None:
         rng = np.random.default_rng(20260515)
-        for xpos, (config, color) in enumerate([("0000", k6_colors["baseline"]), ("1111", k6_colors["full"])]):
-            vals = (
-                trials[(trials["dataset_key"] == dataset_key) & (trials["config_norm"] == config)]
-                .sort_values(["train_size", "seed"])["nrmse"]
-                .to_numpy(dtype=float)
+        baseline = (
+            trials[(trials["dataset_key"] == dataset_key) & (trials["config_norm"] == "0000")]
+            [["train_size", "seed", "nrmse"]]
+            .rename(columns={"nrmse": "baseline_nrmse"})
+        )
+        full = (
+            trials[(trials["dataset_key"] == dataset_key) & (trials["config_norm"] == "1111")]
+            [["train_size", "seed", "nrmse"]]
+            .rename(columns={"nrmse": "full_nrmse"})
+        )
+        paired = baseline.merge(full, on=["train_size", "seed"], how="inner", validate="one_to_one")
+        if paired.empty:
+            raise ValueError(f"missing paired Exp. 1 trial rows for {dataset_key}")
+
+        base_values = paired["baseline_nrmse"].to_numpy(dtype=float)
+        full_values = paired["full_nrmse"].to_numpy(dtype=float)
+        for xpos, values, color in [
+            (0.0, base_values, k6_colors["negative"]),
+            (1.0, full_values, k6_colors["full"]),
+        ]:
+            jitter = rng.uniform(-0.17, 0.17, size=values.size)
+            ax.scatter(
+                xpos + jitter,
+                values,
+                s=12.2,
+                color=color,
+                alpha=0.86,
+                edgecolors="white",
+                linewidths=0.30,
+                zorder=3,
             )
-            if vals.size == 0:
-                raise ValueError(f"missing Exp. 1 trial rows for {dataset_key} config {config}")
-            jitter = rng.uniform(-0.22, 0.22, size=vals.size)
-            ax.scatter(np.full(vals.size, xpos, dtype=float) + jitter, vals, s=10.4, color=color, alpha=0.82, edgecolors="white", linewidths=0.30, zorder=3)
-            ax.scatter([xpos], [np.median(vals)], marker="_", s=132, color="#000000", linewidth=1.45, zorder=4)
+            ax.scatter([xpos], [np.median(values)], marker="_", s=150, color="#000000", linewidth=1.45, zorder=4)
+
+        full_stats = stats[(stats["dataset_key"] == dataset_key) & (stats["ehor"] == "1111")]
+        if not full_stats.empty:
+            row = full_stats.iloc[0]
+            rel_gain = 100.0 * float(row["relative_gain"])
+            q_value = float(row["q_value"]) if "q_value" in row and pd.notna(row["q_value"]) else np.nan
+            if np.isfinite(q_value):
+                q_text = "q<1e-8" if q_value < 1e-8 else (f"q={q_value:.1e}" if q_value < 1e-3 else f"q={q_value:.3f}")
+                annotation = f"paired {rel_gain:+.0f}%\n{q_text}"
+            else:
+                annotation = f"paired {rel_gain:+.0f}%"
+            ax.text(
+                0.975,
+                0.945,
+                annotation,
+                transform=ax.transAxes,
+                ha="right",
+                va="top",
+                fontsize=5.9,
+                color=k6_colors["full"],
+                fontweight="normal",
+                bbox=dict(facecolor="white", edgecolor="none", alpha=0.78, pad=0.65),
+                zorder=8,
+            )
+        all_values = np.concatenate([base_values, full_values])
+        ymin = float(np.nanmin(all_values))
+        ymax = float(np.nanmax(all_values))
+        yrange = max(1e-9, ymax - ymin)
+        pad = max(0.001, 0.12 * yrange)
+        if ymax < 0.05:
+            pad = max(0.0006, 0.18 * yrange)
+        ax.set_ylim(max(0.0, ymin - pad), ymax + pad)
+        ax.yaxis.set_major_locator(MaxNLocator(nbins=4))
         ax.set_xticks([0, 1])
         ax.set_xticklabels(["baseline", "full sym."], fontsize=7.4, fontweight="normal")
-        ax.set_xlim(-0.50, 1.50)
-        ax.yaxis.set_major_locator(MaxNLocator(nbins=4))
+        ax.set_xlim(-0.45, 1.45)
         _boxed_axes(ax, grid=True, minor_x=False)
+        ax.tick_params(axis="y", pad=0.8)
 
     def draw_overview(ax: plt.Axes) -> None:
         y = np.arange(len(overview_order), dtype=float)
-        bar_height = 0.168
+        bar_height = 0.168 if len(overview_order) <= 7 else 0.132
         offsets = (np.arange(len(overview_configs)) - (len(overview_configs) - 1) / 2.0) * bar_height
         for conf_idx, (ehor, label) in enumerate(overview_configs):
             gains, lows, highs = [], [], []
@@ -896,14 +1148,16 @@ def plot_exp1_aligned_composite() -> None:
                 zorder=4,
             )
         ax.axvline(0, color="0.10", linewidth=1.02, zorder=2)
-        ax.set_xlim(-14, 105)
+        ax.set_xlim(*overview_xlim)
         ax.set_ylim(-0.65, len(overview_order) - 0.35)
         ax.invert_yaxis()
-        ax.set_xticks([0, 50, 100])
+        ax.set_xticks([0, 50, 100] if overview_xticks is None else overview_xticks)
         ax.set_yticks(y)
         ax.set_yticklabels([_matrix_column_label(key) for key in overview_order])
         ax.set_xlabel("gain vs baseline (%)", fontweight="normal", labelpad=1.3)
-        ax.set_xticks(np.arange(0, 101, 25), minor=True)
+        minor_min = np.ceil(overview_xlim[0] / 25.0) * 25.0
+        minor_max = np.floor(overview_xlim[1] / 25.0) * 25.0
+        ax.set_xticks(np.arange(minor_min, minor_max + 0.1, 25.0), minor=True)
         _boxed_axes(ax, grid=True, minor_x=True)
         ax.tick_params(axis="x", pad=1.0, labelsize=7.6)
         ax.tick_params(axis="y", pad=1.0, labelsize=7.6)
@@ -922,7 +1176,7 @@ def plot_exp1_aligned_composite() -> None:
             labelspacing=0.13,
             borderaxespad=0.0,
             borderpad=0.22,
-            fontsize=6.35,
+            fontsize=6.10,
         )
         legend.get_frame().set_linewidth(0.58)
 
@@ -931,16 +1185,16 @@ def plot_exp1_aligned_composite() -> None:
         gs = fig.add_gridspec(
             2,
             4,
-            width_ratios=[1.0, 1.0, 1.0, 1.70],
+            width_ratios=[1.0, 1.0, 1.0, 1.63],
             height_ratios=[1.0, 1.0],
             left=0.044,
             right=0.992,
             bottom=0.132,
             top=0.915,
             hspace=0.338,
-            wspace=0.146,
+            wspace=0.218,
         )
-        for idx, dataset_key in enumerate(k6_datasets):
+        for idx, dataset_key in enumerate(representative_datasets):
             ax_bar = fig.add_subplot(gs[0, idx])
             ax_dist = fig.add_subplot(gs[1, idx])
             draw_k6_bars(ax_bar, dataset_key)
@@ -954,7 +1208,7 @@ def plot_exp1_aligned_composite() -> None:
         draw_overview(ax_overview)
         panel_label(ax_overview, "d", x=-0.112, y=1.028, fontsize=9.2)
 
-        name = "fig-exp1-aligned-composite"
+        name = output_name or f"fig-exp1-aligned-composite{output_suffix}"
         for ext in ("pdf", "png"):
             fig.savefig(OUT_DIR / f"{name}.{ext}", facecolor="white", edgecolor="none", bbox_inches="tight", pad_inches=0.018, dpi=700 if ext == "png" else None)
         try:
@@ -964,7 +1218,33 @@ def plot_exp1_aligned_composite() -> None:
         except Exception as exc:
             print(f"  (PGF skipped for {name}: {exc})")
         plt.close(fig)
-    print("wrote fig-exp1-aligned-composite")
+    print(f"wrote {name}")
+
+
+def plot_exp1_realistic_k_composite() -> None:
+    plot_exp1_aligned_composite(
+        output_suffix="-realistic-k",
+        representative_datasets=[
+            "Lorenz96_K10",
+            "Advection_K8",
+            "KuramotoSivashinsky_K8",
+        ],
+        exp_dir=EXP1,
+        output_name="fig-exp1-realistic-k-composite",
+        overview_order=[
+            "Lorenz96_K8",
+            "Lorenz96_K10",
+            "Lorenz96_K12",
+            "Advection_K8",
+            "Advection_K10",
+            "Advection_K12",
+            "KuramotoSivashinsky_K8",
+            "KuramotoSivashinsky_K10",
+            "KuramotoSivashinsky_K12",
+        ],
+        overview_xlim=(-14.0, 105.0),
+        overview_xticks=[0, 50, 100],
+    )
 
 
 
@@ -1063,6 +1343,17 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
             if panel_idx == 1:
                 ax.set_yticks([0.20, 0.22, 0.24, 0.26, 0.28])
             panel_label(ax, chr(ord("a") + panel_idx), x=-0.090, y=1.020, fontsize=8.4)
+            ax.text(
+                0.985,
+                1.020,
+                f"train={train_size}",
+                transform=ax.transAxes,
+                ha="right",
+                va="bottom",
+                fontsize=6.4,
+                color="0.04",
+                clip_on=False,
+            )
             ax.set_xlim(-0.45, len(model_order) - 0.55)
             ax.set_xticks(np.arange(len(model_order)))
             if panel_idx in (2, 3):
@@ -1083,6 +1374,149 @@ def plot_exp2_lowdata_vs_best_esn() -> None:
             print(f"  (PGF skipped for {name}: {exc})")
         plt.close(fig)
     print("wrote fig-exp2")
+
+
+def plot_exp2_realistic_k_capacity_control() -> None:
+    trials = pd.read_csv(EXP2 / "exp2_trials.csv")
+    paired = pd.read_csv(EXP2 / "exp2_paired_vs_esn.csv")
+    dataset_key = "Lorenz96_K8"
+    models = ["full_symmetry_1111_qrc", "esn_feature_matched"]
+    subset = trials[(trials["dataset_key"] == dataset_key) & (trials["model"].isin(models))].copy()
+    paired = paired[
+        (paired["dataset_key"] == dataset_key)
+        & (paired["baseline_model"] == "esn_feature_matched")
+        & (paired["model"] == "full_symmetry_1111_qrc")
+    ].sort_values("train_size")
+    if subset.empty or paired.empty:
+        raise ValueError(f"missing fixed matched-ESN rows for {dataset_key}")
+
+    train_sizes = paired["train_size"].to_numpy(dtype=float)
+    grouped = subset.groupby(["train_size", "model"])["nrmse"].agg(["mean", "std", "count"])
+    qrc = grouped.xs("full_symmetry_1111_qrc", level="model").reindex(paired["train_size"])
+    esn = grouped.xs("esn_feature_matched", level="model").reindex(paired["train_size"])
+    if qrc.isna().any().any() or esn.isna().any().any():
+        raise ValueError("fixed matched-ESN audit has incomplete train-size coverage")
+
+    qrc_mean = qrc["mean"].to_numpy(dtype=float)
+    esn_mean = esn["mean"].to_numpy(dtype=float)
+    qrc_ci = 1.96 * qrc["std"].to_numpy(dtype=float) / np.sqrt(qrc["count"].to_numpy(dtype=float))
+    esn_ci = 1.96 * esn["std"].to_numpy(dtype=float) / np.sqrt(esn["count"].to_numpy(dtype=float))
+    gain = 100.0 * paired["relative_gain"].to_numpy(dtype=float)
+    gain_lo = 100.0 * paired["relative_ci95_low"].to_numpy(dtype=float)
+    gain_hi = 100.0 * paired["relative_ci95_high"].to_numpy(dtype=float)
+    robust = paired["robust_positive"].to_numpy(dtype=bool)
+
+    rc = BOXED_PHYSICS_RC | {
+        "figure.dpi": 350,
+        "savefig.dpi": 700,
+        "font.size": 8.6,
+        "axes.labelsize": 9.1,
+        "xtick.labelsize": 7.6,
+        "ytick.labelsize": 7.8,
+        "legend.fontsize": 6.8,
+        "axes.linewidth": 0.95,
+        "lines.linewidth": 1.55,
+        "savefig.bbox": None,
+        "savefig.pad_inches": 0.0,
+    }
+    qrc_color = "#1D9E75"
+    esn_color = "#E24B4A"
+    green_band = "#EAF7F1"
+    red_band = "#FCEEEE"
+    with plt.rc_context(rc):
+        fig = plt.figure(figsize=(3.38, 3.18), dpi=350, facecolor="white")
+        gs = fig.add_gridspec(
+            2,
+            1,
+            left=0.155,
+            right=0.975,
+            top=0.935,
+            bottom=0.155,
+            hspace=0.135,
+            height_ratios=[1.38, 0.82],
+        )
+        ax_n = fig.add_subplot(gs[0, 0])
+        ax_g = fig.add_subplot(gs[1, 0], sharex=ax_n)
+        for ax in (ax_n, ax_g):
+            ax.set_xlim(8.0, 102.0)
+            ax.set_xticks([10, 20, 40, 60, 80, 100])
+            ax.set_xticks(train_sizes, minor=True)
+            _boxed_axes(ax, grid=False, minor_x=True)
+            ax.grid(which="major", axis="both", color="#D7D7D7", linewidth=0.82, alpha=0.82, linestyle=(0, (2.2, 2.2)), zorder=0)
+            ax.grid(which="minor", axis="x", color="#E7E7E7", linewidth=0.55, alpha=0.60, linestyle=(0, (1.5, 2.4)), zorder=0)
+
+        y_min = min(float(np.min(qrc_mean - qrc_ci)), float(np.min(esn_mean - esn_ci)))
+        y_max = max(float(np.max(qrc_mean + qrc_ci)), float(np.max(esn_mean + esn_ci)))
+        y_pad = 0.12 * (y_max - y_min)
+        ax_n.set_ylim(y_min - y_pad, y_max + y_pad)
+        ax_n.fill_between(train_sizes, qrc_mean - qrc_ci, qrc_mean + qrc_ci, color=qrc_color, alpha=0.14, linewidth=0, zorder=2)
+        ax_n.fill_between(train_sizes, esn_mean - esn_ci, esn_mean + esn_ci, color=esn_color, alpha=0.13, linewidth=0, zorder=1)
+        ax_n.plot(
+            train_sizes,
+            qrc_mean,
+            color=qrc_color,
+            marker="o",
+            markersize=3.2,
+            markeredgewidth=0.50,
+            markeredgecolor="white",
+            label="Sym-QRC L96 K=8",
+            zorder=4,
+        )
+        ax_n.plot(
+            train_sizes,
+            esn_mean,
+            color=esn_color,
+            marker="o",
+            markersize=3.2,
+            markeredgewidth=0.50,
+            markeredgecolor="white",
+            label="matched ESN-61",
+            zorder=3,
+        )
+        ax_n.set_ylabel("NRMSE", labelpad=1.0)
+        ax_n.tick_params(axis="x", labelbottom=False)
+        ax_n.legend(
+            loc="upper right",
+            frameon=True,
+            fancybox=False,
+            framealpha=0.92,
+            facecolor="white",
+            edgecolor="#BDBDBD",
+            borderpad=0.25,
+            handlelength=1.35,
+            handletextpad=0.38,
+            labelspacing=0.18,
+        ).get_frame().set_linewidth(0.55)
+        panel_label(ax_n, "a", x=-0.110, y=1.018, fontsize=10.0)
+
+        ax_g.axhspan(0, 18, color=green_band, alpha=0.88, zorder=-1)
+        ax_g.axhspan(-18, 0, color=red_band, alpha=0.80, zorder=-1)
+        ax_g.axhline(0, color="0.10", lw=0.90, zorder=2)
+        ax_g.fill_between(train_sizes, gain_lo, gain_hi, color=qrc_color, alpha=0.15, linewidth=0, zorder=2)
+        ax_g.plot(
+            train_sizes,
+            gain,
+            color=qrc_color,
+            marker="o",
+            markersize=3.2,
+            markeredgewidth=0.50,
+            markeredgecolor="white",
+            zorder=4,
+        )
+        ax_g.scatter(train_sizes[robust], gain[robust], s=10, color="black", linewidths=0, zorder=5)
+        ax_g.set_ylim(-18.0, 18.0)
+        ax_g.set_yticks([-10, 0, 10])
+        ax_g.set_ylabel("Gain (%)", labelpad=1.0)
+        ax_g.set_xlabel("Training samples", labelpad=0.8)
+        ax_g.text(10.5, 16.4, "QRC better", ha="left", va="top", fontsize=6.9, color="#0B6E4F")
+        ax_g.text(10.5, -16.4, "ESN better", ha="left", va="bottom", fontsize=6.9, color="#8F1D1D")
+        panel_label(ax_g, "b", x=-0.110, y=1.018, fontsize=10.0)
+        ax_g.tick_params(axis="both", which="major", pad=1.2)
+        ax_n.tick_params(axis="both", which="major", pad=1.2)
+        name = "fig-exp2-realistic-k-capacity-control"
+        _save_all(fig, name, tight=True, pad=0.006)
+        plt.close(fig)
+    print("wrote fig-exp2-realistic-k-capacity-control")
 
 
 def plot_exp2_lowdata_gain_curves_b() -> None:
@@ -1198,12 +1632,12 @@ def plot_exp2_gain_overview_with_detail(layout: str = "horizontal") -> None:
     detail_key = "Lorenz96_K6"
     qrc_color = "#1D9E75"
     esn_models = [
-        ("esn_feature_matched", "ESN-61", "#9ECAE1", 1.95),
-        ("esn_strong_200", "ESN-200", "#FDB863", 1.95),
-        ("esn_strong_500", "ESN-500", "#F57C00", 2.05),
-        ("esn_strong_1000", "ESN-1000", "#C5B0D5", 1.95),
-        ("esn_strong_2000", "ESN-2000", "#6A3D9A", 2.05),
-        ("esn_strong_5000", "ESN-5000", "#A65628", 2.15),
+        ("esn_feature_matched", "ESN-61", "#F6B8B8", 1.95),
+        ("esn_strong_200", "ESN-200", "#F28E8E", 1.95),
+        ("esn_strong_500", "ESN-500", "#E24B4A", 2.05),
+        ("esn_strong_1000", "ESN-1000", "#C73535", 1.95),
+        ("esn_strong_2000", "ESN-2000", "#A32D2D", 2.05),
+        ("esn_strong_5000", "ESN-5000", "#791F1F", 2.15),
     ]
     curve_rc = BOXED_PHYSICS_RC | {
         "figure.dpi": 350,
@@ -1459,6 +1893,175 @@ def plot_exp2_gain_overview_with_detail(layout: str = "horizontal") -> None:
                 print(f"  (PGF skipped for {output_name}: {exc})")
         plt.close(fig)
     print(f"wrote {name}")
+
+
+def plot_exp2_realistic_k_matched_esn() -> None:
+    best = pd.read_csv(EXP2_MATCHED_KS / "exp2_best_esn.csv")
+    trials = pd.read_csv(EXP2_MATCHED_KS / "exp2_trials.csv")
+    dataset_key = "KuramotoSivashinsky_K8"
+    best = best[best["dataset_key"] == dataset_key].sort_values("train_size").copy()
+    trials = trials[trials["dataset_key"] == dataset_key].copy()
+    if best.empty or trials.empty:
+        raise ValueError("missing matched ESN rerun rows for KuramotoSivashinsky_K8")
+
+    train_sizes = best["train_size"].to_numpy(dtype=float)
+    qrc = (
+        trials[trials["model"] == "full_symmetry_1111_qrc"]
+        .groupby("train_size")["nrmse"]
+        .agg(["mean", "std", "count"])
+        .reindex(best["train_size"])
+    )
+    esn = (
+        trials[trials["model"] == "esn_feature_matched"]
+        .groupby("train_size")["nrmse"]
+        .agg(["mean", "std", "count"])
+        .reindex(best["train_size"])
+    )
+    if qrc.isna().any().any() or esn.isna().any().any():
+        raise ValueError("matched ESN rerun has incomplete train-size coverage")
+
+    qrc_mean = qrc["mean"].to_numpy(dtype=float)
+    esn_mean = esn["mean"].to_numpy(dtype=float)
+    qrc_ci = 1.96 * qrc["std"].to_numpy(dtype=float) / np.sqrt(qrc["count"].to_numpy(dtype=float))
+    esn_ci = 1.96 * esn["std"].to_numpy(dtype=float) / np.sqrt(esn["count"].to_numpy(dtype=float))
+    gain = 100.0 * best["relative_gain"].to_numpy(dtype=float)
+    gain_lo = 100.0 * best["relative_ci95_low"].to_numpy(dtype=float)
+    gain_hi = 100.0 * best["relative_ci95_high"].to_numpy(dtype=float)
+    robust = best["robust_positive"].to_numpy(dtype=bool)
+
+    rc = BOXED_PHYSICS_RC | {
+        "figure.dpi": 350,
+        "savefig.dpi": 700,
+        "font.size": 8.6,
+        "axes.labelsize": 9.1,
+        "xtick.labelsize": 7.3,
+        "ytick.labelsize": 7.8,
+        "legend.fontsize": 6.8,
+        "axes.linewidth": 0.95,
+        "lines.linewidth": 1.55,
+        "savefig.bbox": None,
+        "savefig.pad_inches": 0.0,
+    }
+    qrc_color = "#1D9E75"
+    esn_color = "#E24B4A"
+    green_band = "#EAF7F1"
+    red_band = "#FCEEEE"
+    with plt.rc_context(rc):
+        fig = plt.figure(figsize=(3.38, 3.18), dpi=350, facecolor="white")
+        gs = fig.add_gridspec(
+            2,
+            1,
+            left=0.155,
+            right=0.975,
+            top=0.935,
+            bottom=0.155,
+            hspace=0.135,
+            height_ratios=[1.38, 0.82],
+        )
+        ax_n = fig.add_subplot(gs[0, 0])
+        ax_g = fig.add_subplot(gs[1, 0], sharex=ax_n)
+
+        x_min, x_max = 9.0, 1320.0
+        for ax in (ax_n, ax_g):
+            ax.set_xscale("log")
+            ax.set_xlim(x_min, x_max)
+            _boxed_axes(ax, grid=False)
+            ax.grid(which="major", axis="both", color="#D7D7D7", linewidth=0.82, alpha=0.82, linestyle=(0, (2.2, 2.2)), zorder=0)
+            ax.grid(which="minor", axis="x", color="#E7E7E7", linewidth=0.55, alpha=0.60, linestyle=(0, (1.5, 2.4)), zorder=0)
+
+        y_min = min(float(np.min(qrc_mean - qrc_ci)), float(np.min(esn_mean - esn_ci)))
+        y_max = max(float(np.max(qrc_mean + qrc_ci)), float(np.max(esn_mean + esn_ci)))
+        y_pad = 0.13 * (y_max - y_min)
+        ax_n.set_ylim(y_min - y_pad, y_max + y_pad)
+        ax_n.fill_between(train_sizes, qrc_mean - qrc_ci, qrc_mean + qrc_ci, color=qrc_color, alpha=0.14, linewidth=0, zorder=2)
+        ax_n.fill_between(train_sizes, esn_mean - esn_ci, esn_mean + esn_ci, color=esn_color, alpha=0.13, linewidth=0, zorder=1)
+        ax_n.plot(
+            train_sizes,
+            qrc_mean,
+            color=qrc_color,
+            marker="o",
+            markersize=3.2,
+            markeredgewidth=0.50,
+            markeredgecolor="white",
+            label="Sym-QRC KS K=8",
+            zorder=4,
+        )
+        ax_n.plot(
+            train_sizes,
+            esn_mean,
+            color=esn_color,
+            marker="o",
+            markersize=3.2,
+            markeredgewidth=0.50,
+            markeredgecolor="white",
+            label="matched ESN-61",
+            zorder=3,
+        )
+        ax_n.set_ylabel("NRMSE", labelpad=1.0)
+        ax_n.tick_params(axis="x", labelbottom=False)
+        ax_n.legend(
+            loc="upper right",
+            frameon=True,
+            fancybox=False,
+            framealpha=0.92,
+            facecolor="white",
+            edgecolor="#BDBDBD",
+            borderpad=0.25,
+            handlelength=1.35,
+            handletextpad=0.38,
+            labelspacing=0.18,
+        ).get_frame().set_linewidth(0.55)
+        panel_label(ax_n, "a", x=-0.110, y=1.018, fontsize=10.0)
+
+        ax_g.axhspan(0, 25, color=green_band, alpha=0.88, zorder=-1)
+        ax_g.axhspan(-4, 0, color=red_band, alpha=0.80, zorder=-1)
+        ax_g.axhline(0, color="0.10", lw=0.90, zorder=2)
+        ax_g.fill_between(train_sizes, gain_lo, gain_hi, color=qrc_color, alpha=0.15, linewidth=0, zorder=2)
+        ax_g.plot(
+            train_sizes,
+            gain,
+            color=qrc_color,
+            marker="o",
+            markersize=3.2,
+            markeredgewidth=0.50,
+            markeredgecolor="white",
+            zorder=4,
+        )
+        ax_g.scatter(
+            train_sizes[robust],
+            gain[robust],
+            s=10,
+            color="black",
+            linewidths=0,
+            zorder=5,
+        )
+        ax_g.scatter(
+            train_sizes[~robust],
+            gain[~robust],
+            s=18,
+            facecolor="white",
+            edgecolor="black",
+            linewidth=0.65,
+            zorder=5,
+        )
+        ax_g.set_ylim(-1.0, 24.0)
+        ax_g.set_yticks([0, 10, 20])
+        ax_g.set_ylabel("Gain (%)", labelpad=1.0)
+        ax_g.set_xlabel("Training samples", labelpad=0.8)
+        ax_g.text(11.0, 22.5, "QRC better", ha="left", va="top", fontsize=6.9, color="#0B6E4F")
+        ax_g.text(11.0, 0.65, "ESN better", ha="left", va="bottom", fontsize=6.9, color="#8F1D1D")
+        panel_label(ax_g, "b", x=-0.110, y=1.018, fontsize=10.0)
+
+        xticks = [10, 20, 50, 100, 200, 400, 800, 1200]
+        ax_g.set_xticks(xticks)
+        ax_g.set_xticklabels([str(t) for t in xticks])
+        ax_g.tick_params(axis="both", which="major", pad=1.2)
+        ax_n.tick_params(axis="both", which="major", pad=1.2)
+
+        name = "fig-exp2-realistic-k-matched-esn"
+        _save_all(fig, name, tight=True, pad=0.006)
+        plt.close(fig)
+    print("wrote fig-exp2-realistic-k-matched-esn")
 
 
 def load_exp3_data() -> dict[str, object]:
@@ -1798,7 +2401,7 @@ def plot_exp3_lorenz96_k10_composite() -> None:
         ax_b.set_xticks([1, 5, 10, 15, 20, 25, 30])
         ax_b.set_xlabel("horizon", labelpad=1.0)
         ax_b.set_ylabel("max gain (%)", labelpad=1.0)
-        ax_b.yaxis.set_label_coords(-0.255, 0.5)
+        ax_b.yaxis.set_label_coords(-0.195, 0.5)
         ax_b.grid(True, color=grid_color, linestyle="--", linewidth=0.55, alpha=0.82)
         _boxed_axes(ax_b, grid=False)
 
@@ -1896,13 +2499,18 @@ def main() -> None:
     plot_exp1_single_factor_vs_full_b()
     plot_exp1_k6_ehor_distributions()
     plot_exp1_aligned_composite()
+    plot_exp1_realistic_k_composite()
+    plot_exp1_realistic_k()
     plot_exp2_lowdata_vs_best_esn()
+    plot_exp2_realistic_k_capacity_control()
     plot_exp2_lowdata_gain_curves_b()
     plot_exp2_gain_overview_with_detail()
     plot_exp2_gain_overview_with_detail(layout="stacked")
+    plot_exp2_realistic_k_matched_esn()
     plot_heatmap_cards_2x2()
     plot_exp3_lorenz96_k10_composite()
     plot_exp4_static_timeseries_copies()
+    plot_exp5_realistic_k()
     print(f"\nAll publication figures saved to: {OUT_DIR}")
 
 

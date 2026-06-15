@@ -1,0 +1,10 @@
+dataset_key,dataset,K,noise_condition,train_size,model,mean_nrmse,std_nrmse,n,feature_dim,readout_params
+KuramotoSivashinsky_K12,Kuramoto-Sivashinsky,12,exact,100,aligned_observable_assignment_qrc,0.019223881129682784,0.0015684631511380684,20,61,61
+KuramotoSivashinsky_K12,Kuramoto-Sivashinsky,12,exact,100,cyclic_shifted_observable_assignment_qrc,0.019073666467341065,0.0015317800334232576,20,61,61
+KuramotoSivashinsky_K12,Kuramoto-Sivashinsky,12,exact,100,scrambled_observable_assignment_qrc,0.0193338591619916,0.0003332848834482556,100,61,61
+KuramotoSivashinsky_K12,Kuramoto-Sivashinsky,12,exact,200,aligned_observable_assignment_qrc,0.01936119542303075,0.0014607396267358153,20,61,61
+KuramotoSivashinsky_K12,Kuramoto-Sivashinsky,12,exact,200,cyclic_shifted_observable_assignment_qrc,0.018637226910273492,0.001269756496573048,20,61,61
+KuramotoSivashinsky_K12,Kuramoto-Sivashinsky,12,exact,200,scrambled_observable_assignment_qrc,0.01941940339495768,0.000420913214400337,100,61,61
+KuramotoSivashinsky_K12,Kuramoto-Sivashinsky,12,exact,400,aligned_observable_assignment_qrc,0.017428329801292962,0.0015920602957894064,20,61,61
+KuramotoSivashinsky_K12,Kuramoto-Sivashinsky,12,exact,400,cyclic_shifted_observable_assignment_qrc,0.01723082770009837,0.0012601208852479548,20,61,61
+KuramotoSivashinsky_K12,Kuramoto-Sivashinsky,12,exact,400,scrambled_observable_assignment_qrc,0.01945562787768877,0.0006484333316571826,100,61,61

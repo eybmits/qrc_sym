@@ -1,46 +1,314 @@
-\subsection{Cyclic dynamical systems}
-The main benchmark is Lorenz-96, a canonical chaotic model for spatially extended dynamics. For $K$ variables and forcing $F$, it is given by
-\begin{equation}
-    \frac{d x_i}{dt} = (x_{i+1}-x_{i-2})x_{i-1} - x_i + F,
-    \label{eq:l96}
-\end{equation}
-with periodic boundary conditions $x_{i+K}=x_i$. We use $F=8$, a standard chaotic regime. The system is equivariant under cyclic shifts. Let $g\in \ZK$ act as
-\begin{equation}
-    [g x]_i = x_{i-g \bmod K}.
-\end{equation}
-Then the vector field satisfies
-\begin{equation}
-    f(gx)=g f(x).
-\end{equation}
-A one-step forecasting model should ideally satisfy the same relation,
-\begin{equation}
-    \hat f(gx)=g\hat f(x),
-    \label{eq:equivariance}
-\end{equation}
-so that shifting the input state shifts the forecast in the same way. The same symmetry principle applies to other periodic lattice systems: coupled map lattices, periodic advection or Burgers equations sampled at equidistant sensors, and periodic Kuramoto--Sivashinsky dynamics. In contrast, a delay vector formed from a univariate Mackey--Glass signal does not have a natural cyclic site symmetry because its coordinates represent different temporal lags rather than interchangeable spatial sites.
 
-\subsection{Quantum reservoir feature maps}
-A QRC maps an input state $x_t$ to quantum measurement features. In a stateful QRC, the quantum state carries memory. In recurrence-free QRC or quantum feature-reservoir settings, the current input or a finite window drives a fixed circuit and expectation values are used as nonlinear features \cite{ahmed2024prediction}. We use this recurrence-free setting to isolate the architectural role of symmetry in the quantum feature generator. The task is one-step residual forecasting:
-\begin{equation}
-    r_t=x_{t+1}-x_t, \qquad \hat x_{t+1}=x_t+\hat r_t.
-\end{equation}
-Let $\Phi(x_t)\in\mathbb{R}^D$ denote the vector of expectation values after applying a fixed quantum map $U(x_t)$ to an initial state $\rho_0$:
-\begin{equation}
-    \Phi_j(x_t)=\mathrm{Tr}\left[O_j U(x_t)\rho_0 U(x_t)^\dagger\right].
-\end{equation}
-A ridge readout predicts $\hat r_t=W\Phi(x_t)$. For finite-shot experiments, an expectation value $z\in[-1,1]$ measured with $S$ shots is perturbed by Gaussian noise with variance $(1-z^2)/S$, retaining the leading shot-noise dependence of Pauli measurements.
 
-\subsection{Four symmetry-placement levels}
-A cyclic group action can be imposed at four different stages of a QRC pipeline:
-\begin{enumerate}
-    \item \emph{Readout-level symmetry}: arbitrary features are followed by a shared readout across sites. This is the QRC analogue of convolutional weight sharing or cyclic data pooling.
-    \item \emph{Observable-level symmetry}: measured Pauli strings are organized into group orbits, so each site receives the same relative measurement stencil.
-    \item \emph{Encoding-level symmetry}: every site uses the same local input-encoding rule, shifted around the ring.
-    \item \emph{Hamiltonian-level symmetry}: the quantum dynamics itself commutes with the cyclic action, for example through translationally invariant ring couplings.
-\end{enumerate}
-If the encoding, Hamiltonian, and observable family are all compatible with the group representation, the measured feature map becomes equivariant:
+\subsection{QRC as a measured feature map}
+\label{sec:qrc-measured-feature-map}
+
+Reservoir computing separates feature generation from training. A fixed
+dynamical system maps an input to a nonlinear feature vector, and only a
+simple classical readout is trained afterwards~\cite{lukosevicius2009reservoir,gauthier2021next}.
+Quantum reservoir computing (QRC) follows the same idea with a quantum
+system as the feature generator. For an input $x\in\mathbb R^K$, the
+reservoir prepares
 \begin{equation}
-    \Phi(gx) = g \Phi(x).
+    \rho(x)=U(x)\rho_0U(x)^\dagger ,
+    \label{eq:qrc-state}
+\end{equation}
+where $U(x)$ contains the fixed input encoding and reservoir dynamics.
+A set of measured observables
+$\mathcal M=\{O_a:a=1,\ldots,D\}$ produces the classical feature vector
+\begin{equation}
+    \Phi(x)=\big(\Phi_1(x),\ldots,\Phi_D(x)\big),
+    \qquad
+    \Phi_a(x)=\operatorname{Tr}[O_a\rho(x)] .
+    \label{eq:qrc-features}
+\end{equation}
+Thus, the classical learner never receives the full quantum state. It
+only receives expectation values of the observables that were actually
+measured.
+
+For a linear readout, this restriction can be written as
+\begin{align}
+    f_w(x)
+    &=
+    \sum_{a=1}^D w_a\operatorname{Tr}[O_a\rho(x)]
+    =
+    \operatorname{Tr}[A_w\rho(x)],
+    \label{eq:effective-observable}\\
+    A_w
+    &=
+    \sum_{a=1}^D w_aO_a
+    \in
+    \mathcal S_{\mathcal M},
+    \qquad
+    \mathcal S_{\mathcal M}
+    =
+    \operatorname{span}\{O_1,\ldots,O_D\}.
+    \label{eq:measured-span}
+\end{align}
+Training the readout is therefore equivalent to choosing one effective
+observable $A_w$ inside the measured operator span
+$\mathcal S_{\mathcal M}$. The readout can recombine measured operators,
+but it cannot access operator directions outside this span. This is the
+basic bottleneck of QRC: a symmetry of the quantum dynamics is useful to
+the learner only if it is visible through the measured features.
+
+\subsection{Cyclic forecasting and qubit shifts}
+\label{sec:cyclic-forecasting}
+
+We consider forecasting tasks on a ring of $K$ sites. A cyclic shift by
+$s$ sites acts on the input as
+\begin{equation}
+    [S_sx]_i=x_{i-s \bmod K},
+    \qquad
+    s\in\{0,\ldots,K-1\}.
+    \label{eq:data-shift}
+\end{equation}
+A forecasting rule is cyclically equivariant if shifting the input shifts
+the prediction in the same way:
+\begin{equation}
+    f(S_sx)=S_sf(x).
+    \label{eq:equivariant-forecast}
+\end{equation}
+This is the relevant symmetry for periodic dynamical systems such as
+Lorenz--96, periodic advection, and Kuramoto--Sivashinsky samples, where
+the same local rule is repeated at every site~\cite{lorenz1996predictability,pathak2018model,takamoto2022pdebench}.
+
+We assign one qubit to each site. The cyclic shift of the data then
+induces a unitary permutation of the qubit register. Let $T_s$ denote the
+unitary that shifts the qubits by $s$ sites:
+\begin{equation}
+    T_s|q_0q_1\cdots q_{K-1}\rangle
+    =
+    |q_{-s}q_{1-s}\cdots q_{K-1-s}\rangle ,
+    \label{eq:qubit-shift}
+\end{equation}
+where all indices are understood modulo $K$. The same unitary shifts
+local Pauli operators:
+\begin{equation}
+    T_sP_iT_s^\dagger=P_{i+s}.
+    \label{eq:pauli-shift}
+\end{equation}
+For example,
+\begin{equation}
+    T_s(Z_iZ_{i+1})T_s^\dagger
+    =
+    Z_{i+s}Z_{i+s+1}.
+    \label{eq:pauli-string-shift}
+\end{equation}
+Thus, cyclic structure in the data induces a concrete representation on
+the Hilbert space of the reservoir. The question addressed below is how
+this representation must act on the measured operator span so that the
+symmetry reaches the classical readout.
+
+In the experiments, we use recurrence-free one-step residual prediction.
+Given a state $x_t$, the model predicts
+\begin{equation}
+    r_t=x_{t+1}-x_t,
+    \qquad
+    \hat x_{t+1}=x_t+\hat r_t .
+    \label{eq:residual-prediction}
+\end{equation}
+This isolates the fixed feature map and avoids mixing the symmetry
+question with stateful memory effects.
+
+
+\section{Measurement-Visible Symmetry}
+\label{sec:measurement-visible-symmetry}
+
+\subsection{Introductory example}
+\label{sec:measurement-visible-example}
+
+Consider a three-qubit ring and a local cyclic target of the form
+\begin{equation}
+    r_i \approx x_ix_{i+1},
+    \qquad i\in\{0,1,2\}.
+    \label{eq:toy-target}
+\end{equation}
+A natural Pauli probe for the local relation at site $0$ is $Z_0Z_1$.
+If this is the only measured pair operator, the readout receives the
+feature
+\begin{equation}
+    \operatorname{Tr}[Z_0Z_1\rho(x)] .
+    \label{eq:single-probe}
+\end{equation}
+This may be useful for the pair $(0,1)$, but it gives no analogous
+measured channels for the pairs $(1,2)$ and $(2,0)$. Even if the
+Hamiltonian treats all sites symmetrically, the readout cannot use
+operator directions that were never measured.
+
+The cyclic construction is to measure the whole orbit of the probe:
+\begin{equation}
+    \{Z_0Z_1,\;Z_1Z_2,\;Z_2Z_0\}.
+    \label{eq:toy-orbit}
+\end{equation}
+Now every site has the same kind of local measurement channel. A shift of
+the input shifts the measured channels in the same way. This is the
+central idea of measurement-visible symmetry: Hamiltonian symmetry may
+organize the reservoir dynamics, but observable orbits determine which
+parts of this structure are visible to the classical learner.
+
+\subsection{Observable-orbit completion}
+\label{sec:observable-orbit-completion}
+
+In variational quantum models, one can impose symmetry by restricting or
+symmetrizing the trainable gates~\cite{meyer2022exploiting}. In QRC, the
+trainable object is not the quantum circuit but the classical readout
+over measured expectation values. The corresponding object to organize
+is therefore the measured operator span.
+
+A measured operator space is compatible with the cyclic symmetry if it is
+closed under the qubit-shift action:
+\begin{equation}
+    T_s\mathcal S_{\mathcal M}T_s^\dagger
+    =
+    \mathcal S_{\mathcal M}
+    \qquad
+    \text{for all }s.
+    \label{eq:measurement-space-closure}
+\end{equation}
+Starting from a seed set of observables $\mathcal B$, we enforce this
+closure by replacing each isolated observable with its cyclic orbit,
+\begin{equation}
+    \mathcal M_{\mathrm{orb}}
+    =
+    \{T_sOT_s^\dagger:O\in\mathcal B,\;s=0,\ldots,K-1\}.
+    \label{eq:orbit-completion}
+\end{equation}
+This orbit completion is the measurement-level analogue of gateset
+symmetrization: it turns a local measurement choice into a
+symmetry-compatible measured feature space.
+
+For site-wise prediction, we keep the orbit elements separate rather
+than averaging them. Let $O_{0,a}$ be a seed observable centered at a
+reference site and define
+\begin{equation}
+    O_{i,a}=T_iO_{0,a}T_i^\dagger .
+    \label{eq:site-observables}
+\end{equation}
+The feature vector associated with site $i$ is
+\begin{equation}
+    \phi_i(x)
+    =
+    \big(
+    \operatorname{Tr}[O_{i,1}\rho(x)],\ldots,
+    \operatorname{Tr}[O_{i,m}\rho(x)]
+    \big).
+    \label{eq:site-features}
+\end{equation}
+Assume that the reservoir state transforms compatibly with the data
+shift,
+\begin{equation}
+    \rho(S_sx)=T_s\rho(x)T_s^\dagger .
+    \label{eq:state-equivariance}
+\end{equation}
+Then the orbit features transform site-wise:
+\begin{align}
+    \operatorname{Tr}[O_{i,a}\rho(S_sx)]
+    &=
+    \operatorname{Tr}[O_{i,a}T_s\rho(x)T_s^\dagger] \\
+    &=
+    \operatorname{Tr}[T_s^\dagger O_{i,a}T_s\rho(x)] \\
+    &=
+    \operatorname{Tr}[O_{i-s,a}\rho(x)] .
+    \label{eq:feature-equivariance-proof}
+\end{align}
+Equivalently,
+\begin{equation}
+    \phi_i(S_sx)=\phi_{i-s}(x).
     \label{eq:feature-equivariance}
 \end{equation}
-A shared readout then preserves equivariance by construction. If only the readout is shared, the predictor may be equivariant for independently generated local features, but the quantum reservoir is not a global equivariant many-body feature generator. If only the measured observables are grouped into orbits while the encoding or Hamiltonian breaks the group action, \cref{eq:feature-equivariance} need not hold. The experiments below separate these possibilities.
+
+This is different from twirling an observable into an invariant average,
+\begin{equation}
+    \bar O
+    =
+    \frac{1}{K}\sum_{s=0}^{K-1}T_sOT_s^\dagger .
+    \label{eq:orbit-average}
+\end{equation}
+The averaged operator is invariant, but it loses the site label. Such
+features can provide global context, but they cannot by themselves
+support a site-wise equivariant residual predictor. For forecasting, we
+need covariant orbit channels, not only invariant summaries.
+
+\subsection{Hamiltonian-compatible orbit dressing}
+\label{sec:hamiltonian-orbit-dressing}
+
+The state transformation in Eq.~\eqref{eq:state-equivariance} is obtained
+when the encoding and the reservoir dynamics respect the same cyclic
+action. For the encoding this means
+\begin{equation}
+    U_{\mathrm{enc}}(S_sx)
+    =
+    T_sU_{\mathrm{enc}}(x)T_s^\dagger .
+    \label{eq:encoding-equivariance}
+\end{equation}
+For the Hamiltonian evolution $U_H=\exp(-i\tau H)$, the corresponding
+condition is
+\begin{equation}
+    [H,T_s]=0
+    \qquad
+    \text{for all }s.
+    \label{eq:hamiltonian-equivariance}
+\end{equation}
+
+The role of the Hamiltonian is clearest in the Heisenberg picture.
+Measuring $O$ after the reservoir evolution is equivalent to measuring
+the dressed operator $U_H^\dagger OU_H$ before the evolution:
+\begin{equation}
+    \operatorname{Tr}[OU_H\rho U_H^\dagger]
+    =
+    \operatorname{Tr}[U_H^\dagger OU_H\rho].
+    \label{eq:heisenberg-picture}
+\end{equation}
+If the Hamiltonian is cyclic, then this dressing preserves observable
+orbits:
+\begin{align}
+    U_H^\dagger(T_sOT_s^\dagger)U_H
+    &=
+    T_s(U_H^\dagger OU_H)T_s^\dagger .
+    \label{eq:orbit-dressing}
+\end{align}
+Thus, shifting an observable and then dressing it gives the same result
+as dressing it and then shifting it. Hamiltonian symmetry and
+observable-orbit measurements are therefore complementary. The
+Hamiltonian creates symmetric nonlinear dynamics; the measurement layer
+decides whether the resulting operator structure is exposed to the
+readout.
+
+This also explains why Hamiltonian symmetry alone is not sufficient. A
+cyclic Hamiltonian may organize the quantum dynamics correctly, but if
+the measured observables are not closed under the cyclic action, the
+readout may never see the relevant symmetry channels.
+
+\subsection{Shared readout and equivariant predictions}
+\label{sec:shared-readout-equivariance}
+
+Once the measured features transform site-wise, a shared readout turns
+them into an equivariant predictor. Let
+\begin{equation}
+    \hat r_i(x)=w^\top\phi_i(x),
+    \label{eq:shared-readout}
+\end{equation}
+where the same weight vector $w$ is used at every site. Using
+Eq.~\eqref{eq:feature-equivariance}, we obtain
+\begin{equation}
+    \hat r_i(S_sx)
+    =
+    w^\top\phi_i(S_sx)
+    =
+    w^\top\phi_{i-s}(x)
+    =
+    \hat r_{i-s}(x).
+    \label{eq:readout-equivariance}
+\end{equation}
+Hence, shifting the input shifts the predicted residuals in the same
+way. Readout sharing is therefore a useful classical inductive bias, but
+it relies on the upstream measured features already transforming
+consistently. Sharing weights over non-equivariant features does not by
+itself make the QRC feature map equivariant.
+
+The resulting design principle is simple: for cyclic QRC, the measured
+operator span should be orbit-complete. Encoding and Hamiltonian tying
+make the reservoir state compatible with the ring action; observable
+orbits make this structure visible; and the shared readout converts the
+site-wise covariant features into equivariant predictions.

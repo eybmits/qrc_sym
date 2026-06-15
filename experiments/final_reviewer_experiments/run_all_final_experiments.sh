@@ -75,6 +75,7 @@ HORIZONS=(
   --noise_conditions exact shot1024 shot4096 \
   --n_scrambles 5
 
+"$PYTHON" "$ROOT/run_exp5_dissipative_spin_ring_validation.py"
 "$PYTHON" "$ROOT/refresh_final_docs.py"
 "$PYTHON" "$ROOT/plot_publication_figures.py"
 "$PYTHON" "$ROOT/plot_prediction_traces.py"

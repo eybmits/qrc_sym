@@ -1,7 +1,37 @@
-\subsection{Datasets}
-The main benchmark is Lorenz-96 at $K=6$ with forcing $F=8$. We integrate with RK4 step size $dt=0.01$, sampling stride 5, and burn-in 1500. The main robust sweep uses 20 reservoir seeds, training sizes $25,50,100,200,400$, validation length 220, and test length 420. To test scaling, we also evaluate Lorenz-96 at $K=8$, $K=10$, and $K=12$. The reviewer-strengthening scaling sweep uses 20 paired reservoir seeds for each of these larger $K$ values, training sizes $100,200,400$, and the same validation/test lengths.
+\subsection{Evaluation chain}
+The paper uses the longer conceptual and methodological structure of the
+full manuscript, but the main empirical story is the reviewer-final
+realistic-$K$ chain in Table~\ref{tab:evaluation-chain}. The compact
+$K=6$ artifacts remain as diagnostics and reproducibility checks; the
+main evidence uses non-coarse cyclic state sizes and a fixed train-400
+reporting point whenever a single point is reported.
 
-For cross-dataset validation we use additional cyclic systems. The coupled map lattice (CML) is a periodic diffusively coupled logistic lattice, a standard model of spatiotemporal chaos \cite{kaneko1989spatiotemporal,kaneko1992overview}. Periodic advection and periodic Burgers are one-dimensional periodic PDE-style sensor tasks related to common scientific-ML benchmarks such as PDEBench \cite{takamoto2022pdebench}. Kuramoto--Sivashinsky sensors provide a spatiotemporal-chaos transfer task with translation symmetry \cite{pathak2018model}. Finally, we use a Mackey--Glass delay embedding as a wrong-cyclic negative control: the delay coordinates have temporal order and are not interchangeable cyclic sites \cite{mackey1977oscillation}.
+\begin{table}[t]
+\caption{Reviewer-final evaluation chain used by the main figures.}
+\label{tab:evaluation-chain}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{0.92}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.25\columnwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.25\columnwidth}@{}}
+\toprule
+Block & Scope & Role \\
+\midrule
+Equivariance diagnostic & compact $K=6$ ring & implementation check \\
+Digital placement & L96/Adv./KS $K=8,10,12$ & main QRC symmetry-placement result \\
+ESN controls & KS $K=8$ matched ESN; L96 $K=8$ capacity stress & sample-efficiency boundary \\
+Matched RF control & Lorenz--96 $K=10$ cyclic random features & classical equivariant boundary \\
+Dissipative spin ring & five digital-matched settings plus spin-only $K=16$ rows; train 400; dephasing/noise audit & second QRC implementation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Datasets and reporting protocol}
+The paper-facing reviewer-strengthening protocol uses realistic non-coarse cyclic state sizes. For the digital statevector QRC sweep, the full $2^K$ feature simulation makes $K=12$ the practical upper boundary for a full E/H/O/R factorial study. We therefore evaluate Lorenz-96 at $K=8,10,12$, periodic advection at $K=8,10,12$, and Kuramoto--Sivashinsky at $K=8,10,12$. Lorenz-96 uses forcing $F=8$ and RK4 integration with step size $dt=0.01$, sampling stride 5, and burn-in 1500. The PDE-style sensor tasks use periodic sensors, so the cyclic shift acts by rotating the sensor index.
+
+The digital sweep uses 20 paired reservoir seeds, train sizes $100,200,400$, validation length 220, and test length 420. The main paper view reports the fixed train size 400, while the CSV artifacts retain the train-size-resolved audit. Compact $K=6$ runs remain useful for equivariance diagnostics and historical stress tests, but they are not the main visual evidence.
+
+To test whether the same symmetry mechanism survives in another QRC implementation, we also use a reset-based dissipative spin-ring reservoir. The paper-facing spin-ring comparison contains a core matched subset: Lorenz-96 $K=8,10,12$, advection $K=8$, and Kuramoto--Sivashinsky $K=8$. It also reports spin-only $K=16$ audit rows for Lorenz-96, advection, and Kuramoto--Sivashinsky, where the mean-field runner avoids the digital statevector cost. The spin-ring protocol uses 20 seeds, train sizes $50,100,200,400$, dephasing rates $0,0.03,0.08$, exact and 1024/4096-shot feature noise, and five fixed non-cyclic scrambled observable assignments.
 
 \subsection{Training, validation, and statistics}
 All states are standardized using the training prefix. Ridge regularization is selected on validation data from a logarithmic grid in $[10^{-8},10^4]$. We report test NRMSE,
@@ -12,28 +42,18 @@ where the denominator is computed on the corresponding target coordinates. For p
 \begin{equation}
     \mathrm{gain}(m,b)=\frac{\nrmse_b-\nrmse_m}{\nrmse_b}.
 \end{equation}
-Confidence intervals are nonparametric bootstrap intervals over paired reservoir seeds. We also compute paired Wilcoxon signed-rank tests and Holm-corrected $p$-values for the main Lorenz-96 sweep. Win rate is the fraction of paired seeds for which the evaluated model has lower NRMSE than the baseline.
+Confidence intervals are nonparametric bootstrap intervals over paired reservoir seeds or paired seed/noise cells, depending on the experiment. We also compute paired Wilcoxon signed-rank tests and Holm-corrected $p$-values. Win rate is the fraction of paired comparisons for which the evaluated model has lower NRMSE than the baseline.
 
-For the low-data classical-reservoir comparison, we add echo-state network (ESN) baselines on the same Lorenz-96 $K=6$ split. The feature-matched ESN uses 54 recurrent states, so bias plus the six current inputs plus recurrent states gives 61 readout features, matching \HamRich{}. We also run larger non-matched ESN stress tests. ESN hyperparameters are selected on the same validation interval from a small grid over spectral radius, input scale, leak rate, and sparsity; the reported test set is never used for model selection.
+\subsection{Baselines and controls}
+The digital symmetry-placement sweep compares all 16 combinations of encoding tying, Hamiltonian tying, observable-orbit tying, and readout sharing against the all-untied QRC baseline. The paper-facing result focuses on the full E+H+O+R model because it is the only configuration that aligns the whole feature pipeline with the cyclic group action.
 
-To test whether the effect is specifically quantum or instead a consequence of equivariant feature engineering, we add a stronger classical random-feature control. It uses the same cyclic local patches, the same shared readout, the same ridge grid, the same train/validation/test split, and the same 61 readout features as \HamRich{}. The features consist of 48 site-local nonlinear random features plus 12 invariant context features obtained by orbit-averaging shared local random features. We test tanh random features, random Fourier features, and random polynomial features, selecting family, scale, and random repetition only on the validation interval.
+The matched classical feature-map control uses cyclic/equivariant random features with the same 61 readout features, the same local cyclic patches, the same shared readout, the same ridge grid, and the same train/validation/test split as \HamRich{}. It is included as a claim boundary: if a matched equivariant classical feature map solves the same task better, the result should be interpreted as a symmetry-placement result rather than a quantum-specific advantage.
 
-\subsection{Finite-shot and budget-fair measurements}
-The main sweep evaluates exact expectations, 64 shots, and 256 shots per observable. A stronger shot sweep evaluates 16, 32, 64, 128, 256, 512, and exact expectations. The reviewer-strengthening sweep additionally includes a gate-level effective noise model with single- and two-qubit depolarizing factors, amplitude/phase damping surrogates for $T_1/T_2$ effects, readout confusion, and optional nearest-neighbor crosstalk. We also perform a budget-fair measurement comparison. Instead of giving every observable the same number of shots, we fix the total shot budget per site and divide it across non-bias features. This is stricter for \HamRich{} because it measures more observables than \Shared{}.
-
-\subsection{Measurement grouping and resource estimates}
-For the reviewer-strengthening analysis, each observable orbit is expanded into Pauli strings and greedily grouped into compatible tensor-product measurement bases. We report the number of distinct measurement groups, shots per group, native ring-$R_{ZZ}$ depth, CNOT-decomposed depth, one-qubit gate count, two-qubit native gate count, decomposed CNOT count, and readout count for $K=6,8,10,12$. These estimates are not hardware calibration claims; they make the measurement and circuit-resource assumptions explicit for comparing observable variants.
-
-\subsection{Equivariance and rollout diagnostics}
-To verify that a feature map implements the intended cyclic action, we compute
-\begin{equation}
-    E_\Phi=\frac{\|\Phi(gx)-g\Phi(x)\|_2}{\|\Phi(x)\|_2},
-\end{equation}
-averaged over held-out states and shifts. Cyclic Hamiltonian models should have $E_\Phi$ near machine precision. We additionally evaluate short autonomous rollouts by feeding model predictions back into the one-step residual predictor. We report valid prediction time (VPT) and rollout NRMSE at fixed horizons. These diagnostics test whether one-step residual improvements transfer to closed-loop stability.
+For the dissipative spin-ring support experiment, the baseline is not another reservoir family but the same spin-ring feature tensor with the observable-to-site assignment scrambled before the shared readout. This isolates whether respecting the cyclic observable assignment matters when the reservoir implementation changes.
 
 \begin{table}[t]
 \centering
-\caption{Main model complexity for $K=6$. Quantum evaluations are counted per time step in the simulator.}
+\caption{Representative digital model complexity for $K=6$. Quantum evaluations are counted per time step in the simulator; larger $K$ keeps the same conceptual feature families while statevector cost grows as $2^K$.}
 \label{tab:complexity}
 \begin{tabular}{lccc}
 \toprule

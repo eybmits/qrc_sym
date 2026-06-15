@@ -1,0 +1,241 @@
+dataset_key,dataset,K,train_size,#,E,H,O,R,EHOR,configuration,mean_nrmse,gain_vs_baseline,gain_vs_baseline_pct,win_rate_vs_baseline,seeds
+Lorenz96_K8,Lorenz-96,8,100,1,0,0,0,0,0000,Baseline (all untied),0.2605,baseline,baseline,-,20
+Lorenz96_K8,Lorenz-96,8,100,2,1,0,0,0,1000,encoding tied only,0.2605,-0.02%,-0.02%,25%,20
+Lorenz96_K8,Lorenz-96,8,100,3,0,1,0,0,0100,Hamiltonian tied only,0.2605,-0.01%,-0.01%,55%,20
+Lorenz96_K8,Lorenz-96,8,100,4,0,0,1,0,0010,observable orbits only,0.2513,+3.53%,+3.53%,100%,20
+Lorenz96_K8,Lorenz-96,8,100,5,0,0,0,1,0001,readout shared only,0.2620,-0.61%,-0.61%,15%,20
+Lorenz96_K8,Lorenz-96,8,100,6,1,1,0,0,1100,E+H,0.2589,+0.58%,+0.58%,65%,20
+Lorenz96_K8,Lorenz-96,8,100,7,1,0,1,0,1010,E+O,0.2501,+3.97%,+3.97%,100%,20
+Lorenz96_K8,Lorenz-96,8,100,8,1,0,0,1,1001,E+R,0.2607,-0.08%,-0.08%,35%,20
+Lorenz96_K8,Lorenz-96,8,100,9,0,1,1,0,0110,H+O,0.2522,+3.18%,+3.18%,95%,20
+Lorenz96_K8,Lorenz-96,8,100,10,0,1,0,1,0101,H+R,0.2621,-0.63%,-0.63%,25%,20
+Lorenz96_K8,Lorenz-96,8,100,11,0,0,1,1,0011,O+R,0.2610,-0.23%,-0.23%,35%,20
+Lorenz96_K8,Lorenz-96,8,100,12,1,1,1,0,1110,E+H+O,0.2531,+2.83%,+2.83%,80%,20
+Lorenz96_K8,Lorenz-96,8,100,13,1,1,0,1,1101,E+H+R,0.2583,+0.83%,+0.83%,65%,20
+Lorenz96_K8,Lorenz-96,8,100,14,1,0,1,1,1011,E+O+R,0.2538,+2.54%,+2.54%,90%,20
+Lorenz96_K8,Lorenz-96,8,100,15,0,1,1,1,0111,H+O+R,0.2612,-0.27%,-0.27%,30%,20
+Lorenz96_K8,Lorenz-96,8,100,16,1,1,1,1,1111,Full symmetry,0.2517,+3.35%,+3.35%,70%,20
+Lorenz96_K8,Lorenz-96,8,200,1,0,0,0,0,0000,Baseline (all untied),0.2599,baseline,baseline,-,20
+Lorenz96_K8,Lorenz-96,8,200,2,1,0,0,0,1000,encoding tied only,0.2594,+0.17%,+0.17%,45%,20
+Lorenz96_K8,Lorenz-96,8,200,3,0,1,0,0,0100,Hamiltonian tied only,0.2597,+0.06%,+0.06%,50%,20
+Lorenz96_K8,Lorenz-96,8,200,4,0,0,1,0,0010,observable orbits only,0.2496,+3.93%,+3.93%,90%,20
+Lorenz96_K8,Lorenz-96,8,200,5,0,0,0,1,0001,readout shared only,0.2619,-0.78%,-0.78%,15%,20
+Lorenz96_K8,Lorenz-96,8,200,6,1,1,0,0,1100,E+H,0.2571,+1.05%,+1.05%,70%,20
+Lorenz96_K8,Lorenz-96,8,200,7,1,0,1,0,1010,E+O,0.2481,+4.51%,+4.51%,95%,20
+Lorenz96_K8,Lorenz-96,8,200,8,1,0,0,1,1001,E+R,0.2608,-0.37%,-0.37%,30%,20
+Lorenz96_K8,Lorenz-96,8,200,9,0,1,1,0,0110,H+O,0.2509,+3.46%,+3.46%,90%,20
+Lorenz96_K8,Lorenz-96,8,200,10,0,1,0,1,0101,H+R,0.2620,-0.83%,-0.83%,30%,20
+Lorenz96_K8,Lorenz-96,8,200,11,0,0,1,1,0011,O+R,0.2608,-0.38%,-0.38%,45%,20
+Lorenz96_K8,Lorenz-96,8,200,12,1,1,1,0,1110,E+H+O,0.2518,+3.09%,+3.09%,75%,20
+Lorenz96_K8,Lorenz-96,8,200,13,1,1,0,1,1101,E+H+R,0.2581,+0.69%,+0.69%,70%,20
+Lorenz96_K8,Lorenz-96,8,200,14,1,0,1,1,1011,E+O+R,0.2528,+2.73%,+2.73%,95%,20
+Lorenz96_K8,Lorenz-96,8,200,15,0,1,1,1,0111,H+O+R,0.2609,-0.42%,-0.42%,45%,20
+Lorenz96_K8,Lorenz-96,8,200,16,1,1,1,1,1111,Full symmetry,0.2483,+4.46%,+4.46%,75%,20
+Lorenz96_K8,Lorenz-96,8,400,1,0,0,0,0,0000,Baseline (all untied),0.2584,baseline,baseline,-,20
+Lorenz96_K8,Lorenz-96,8,400,2,1,0,0,0,1000,encoding tied only,0.2587,-0.14%,-0.14%,30%,20
+Lorenz96_K8,Lorenz-96,8,400,3,0,1,0,0,0100,Hamiltonian tied only,0.2586,-0.10%,-0.10%,40%,20
+Lorenz96_K8,Lorenz-96,8,400,4,0,0,1,0,0010,observable orbits only,0.2431,+5.91%,+5.91%,100%,20
+Lorenz96_K8,Lorenz-96,8,400,5,0,0,0,1,0001,readout shared only,0.2617,-1.28%,-1.28%,0%,20
+Lorenz96_K8,Lorenz-96,8,400,6,1,1,0,0,1100,E+H,0.2559,+0.94%,+0.94%,60%,20
+Lorenz96_K8,Lorenz-96,8,400,7,1,0,1,0,1010,E+O,0.2416,+6.48%,+6.48%,95%,20
+Lorenz96_K8,Lorenz-96,8,400,8,1,0,0,1,1001,E+R,0.2598,-0.55%,-0.55%,25%,20
+Lorenz96_K8,Lorenz-96,8,400,9,0,1,1,0,0110,H+O,0.2439,+5.61%,+5.61%,95%,20
+Lorenz96_K8,Lorenz-96,8,400,10,0,1,0,1,0101,H+R,0.2619,-1.38%,-1.38%,20%,20
+Lorenz96_K8,Lorenz-96,8,400,11,0,0,1,1,0011,O+R,0.2597,-0.54%,-0.54%,35%,20
+Lorenz96_K8,Lorenz-96,8,400,12,1,1,1,0,1110,E+H+O,0.2444,+5.39%,+5.39%,85%,20
+Lorenz96_K8,Lorenz-96,8,400,13,1,1,0,1,1101,E+H+R,0.2549,+1.34%,+1.34%,65%,20
+Lorenz96_K8,Lorenz-96,8,400,14,1,0,1,1,1011,E+O+R,0.2478,+4.09%,+4.09%,90%,20
+Lorenz96_K8,Lorenz-96,8,400,15,0,1,1,1,0111,H+O+R,0.2608,-0.94%,-0.94%,20%,20
+Lorenz96_K8,Lorenz-96,8,400,16,1,1,1,1,1111,Full symmetry,0.2376,+8.03%,+8.03%,85%,20
+Lorenz96_K10,Lorenz-96,10,100,1,0,0,0,0,0000,Baseline (all untied),0.2414,baseline,baseline,-,20
+Lorenz96_K10,Lorenz-96,10,100,2,1,0,0,0,1000,encoding tied only,0.2387,+1.11%,+1.11%,55%,20
+Lorenz96_K10,Lorenz-96,10,100,3,0,1,0,0,0100,Hamiltonian tied only,0.2414,-0.05%,-0.05%,45%,20
+Lorenz96_K10,Lorenz-96,10,100,4,0,0,1,0,0010,observable orbits only,0.2267,+6.05%,+6.05%,100%,20
+Lorenz96_K10,Lorenz-96,10,100,5,0,0,0,1,0001,readout shared only,0.2459,-1.90%,-1.90%,5%,20
+Lorenz96_K10,Lorenz-96,10,100,6,1,1,0,0,1100,E+H,0.2344,+2.86%,+2.86%,65%,20
+Lorenz96_K10,Lorenz-96,10,100,7,1,0,1,0,1010,E+O,0.2219,+8.05%,+8.05%,100%,20
+Lorenz96_K10,Lorenz-96,10,100,8,1,0,0,1,1001,E+R,0.2381,+1.32%,+1.32%,40%,20
+Lorenz96_K10,Lorenz-96,10,100,9,0,1,1,0,0110,H+O,0.2271,+5.91%,+5.91%,100%,20
+Lorenz96_K10,Lorenz-96,10,100,10,0,1,0,1,0101,H+R,0.2454,-1.70%,-1.70%,15%,20
+Lorenz96_K10,Lorenz-96,10,100,11,0,0,1,1,0011,O+R,0.2427,-0.58%,-0.58%,40%,20
+Lorenz96_K10,Lorenz-96,10,100,12,1,1,1,0,1110,E+H+O,0.2252,+6.70%,+6.70%,85%,20
+Lorenz96_K10,Lorenz-96,10,100,13,1,1,0,1,1101,E+H+R,0.2293,+4.94%,+4.94%,80%,20
+Lorenz96_K10,Lorenz-96,10,100,14,1,0,1,1,1011,E+O+R,0.2148,+11.01%,+11.01%,100%,20
+Lorenz96_K10,Lorenz-96,10,100,15,0,1,1,1,0111,H+O+R,0.2439,-1.06%,-1.06%,30%,20
+Lorenz96_K10,Lorenz-96,10,100,16,1,1,1,1,1111,Full symmetry,0.2007,+16.83%,+16.83%,100%,20
+Lorenz96_K10,Lorenz-96,10,200,1,0,0,0,0,0000,Baseline (all untied),0.2391,baseline,baseline,-,20
+Lorenz96_K10,Lorenz-96,10,200,2,1,0,0,0,1000,encoding tied only,0.2366,+1.06%,+1.06%,60%,20
+Lorenz96_K10,Lorenz-96,10,200,3,0,1,0,0,0100,Hamiltonian tied only,0.2388,+0.12%,+0.12%,60%,20
+Lorenz96_K10,Lorenz-96,10,200,4,0,0,1,0,0010,observable orbits only,0.2172,+9.16%,+9.16%,100%,20
+Lorenz96_K10,Lorenz-96,10,200,5,0,0,0,1,0001,readout shared only,0.2459,-2.83%,-2.83%,0%,20
+Lorenz96_K10,Lorenz-96,10,200,6,1,1,0,0,1100,E+H,0.2320,+2.93%,+2.93%,70%,20
+Lorenz96_K10,Lorenz-96,10,200,7,1,0,1,0,1010,E+O,0.2116,+11.51%,+11.51%,100%,20
+Lorenz96_K10,Lorenz-96,10,200,8,1,0,0,1,1001,E+R,0.2379,+0.51%,+0.51%,40%,20
+Lorenz96_K10,Lorenz-96,10,200,9,0,1,1,0,0110,H+O,0.2160,+9.66%,+9.66%,100%,20
+Lorenz96_K10,Lorenz-96,10,200,10,0,1,0,1,0101,H+R,0.2454,-2.62%,-2.62%,0%,20
+Lorenz96_K10,Lorenz-96,10,200,11,0,0,1,1,0011,O+R,0.2415,-1.01%,-1.01%,20%,20
+Lorenz96_K10,Lorenz-96,10,200,12,1,1,1,0,1110,E+H+O,0.2167,+9.36%,+9.36%,90%,20
+Lorenz96_K10,Lorenz-96,10,200,13,1,1,0,1,1101,E+H+R,0.2289,+4.25%,+4.25%,80%,20
+Lorenz96_K10,Lorenz-96,10,200,14,1,0,1,1,1011,E+O+R,0.2111,+11.71%,+11.71%,100%,20
+Lorenz96_K10,Lorenz-96,10,200,15,0,1,1,1,0111,H+O+R,0.2425,-1.43%,-1.43%,20%,20
+Lorenz96_K10,Lorenz-96,10,200,16,1,1,1,1,1111,Full symmetry,0.1955,+18.23%,+18.23%,100%,20
+Lorenz96_K10,Lorenz-96,10,400,1,0,0,0,0,0000,Baseline (all untied),0.2376,baseline,baseline,-,20
+Lorenz96_K10,Lorenz-96,10,400,2,1,0,0,0,1000,encoding tied only,0.2354,+0.92%,+0.92%,60%,20
+Lorenz96_K10,Lorenz-96,10,400,3,0,1,0,0,0100,Hamiltonian tied only,0.2371,+0.20%,+0.20%,60%,20
+Lorenz96_K10,Lorenz-96,10,400,4,0,0,1,0,0010,observable orbits only,0.2078,+12.51%,+12.51%,100%,20
+Lorenz96_K10,Lorenz-96,10,400,5,0,0,0,1,0001,readout shared only,0.2458,-3.45%,-3.45%,0%,20
+Lorenz96_K10,Lorenz-96,10,400,6,1,1,0,0,1100,E+H,0.2308,+2.83%,+2.83%,65%,20
+Lorenz96_K10,Lorenz-96,10,400,7,1,0,1,0,1010,E+O,0.2018,+15.06%,+15.06%,100%,20
+Lorenz96_K10,Lorenz-96,10,400,8,1,0,0,1,1001,E+R,0.2376,-0.03%,-0.03%,30%,20
+Lorenz96_K10,Lorenz-96,10,400,9,0,1,1,0,0110,H+O,0.2057,+13.43%,+13.43%,100%,20
+Lorenz96_K10,Lorenz-96,10,400,10,0,1,0,1,0101,H+R,0.2453,-3.28%,-3.28%,0%,20
+Lorenz96_K10,Lorenz-96,10,400,11,0,0,1,1,0011,O+R,0.2400,-1.04%,-1.04%,30%,20
+Lorenz96_K10,Lorenz-96,10,400,12,1,1,1,0,1110,E+H+O,0.2084,+12.28%,+12.28%,100%,20
+Lorenz96_K10,Lorenz-96,10,400,13,1,1,0,1,1101,E+H+R,0.2281,+3.94%,+3.94%,70%,20
+Lorenz96_K10,Lorenz-96,10,400,14,1,0,1,1,1011,E+O+R,0.2100,+11.60%,+11.60%,100%,20
+Lorenz96_K10,Lorenz-96,10,400,15,0,1,1,1,0111,H+O+R,0.2410,-1.44%,-1.44%,20%,20
+Lorenz96_K10,Lorenz-96,10,400,16,1,1,1,1,1111,Full symmetry,0.1908,+19.67%,+19.67%,100%,20
+Lorenz96_K12,Lorenz-96,12,100,1,0,0,0,0,0000,Baseline (all untied),0.2545,baseline,baseline,-,20
+Lorenz96_K12,Lorenz-96,12,100,2,1,0,0,0,1000,encoding tied only,0.2525,+0.77%,+0.77%,50%,20
+Lorenz96_K12,Lorenz-96,12,100,3,0,1,0,0,0100,Hamiltonian tied only,0.2536,+0.34%,+0.34%,70%,20
+Lorenz96_K12,Lorenz-96,12,100,4,0,0,1,0,0010,observable orbits only,0.2433,+4.39%,+4.39%,100%,20
+Lorenz96_K12,Lorenz-96,12,100,5,0,0,0,1,0001,readout shared only,0.2563,-0.69%,-0.69%,5%,20
+Lorenz96_K12,Lorenz-96,12,100,6,1,1,0,0,1100,E+H,0.2501,+1.75%,+1.75%,60%,20
+Lorenz96_K12,Lorenz-96,12,100,7,1,0,1,0,1010,E+O,0.2423,+4.82%,+4.82%,95%,20
+Lorenz96_K12,Lorenz-96,12,100,8,1,0,0,1,1001,E+R,0.2497,+1.87%,+1.87%,55%,20
+Lorenz96_K12,Lorenz-96,12,100,9,0,1,1,0,0110,H+O,0.2428,+4.60%,+4.60%,100%,20
+Lorenz96_K12,Lorenz-96,12,100,10,0,1,0,1,0101,H+R,0.2560,-0.59%,-0.59%,15%,20
+Lorenz96_K12,Lorenz-96,12,100,11,0,0,1,1,0011,O+R,0.2551,-0.22%,-0.22%,25%,20
+Lorenz96_K12,Lorenz-96,12,100,12,1,1,1,0,1110,E+H+O,0.2431,+4.46%,+4.46%,85%,20
+Lorenz96_K12,Lorenz-96,12,100,13,1,1,0,1,1101,E+H+R,0.2430,+4.54%,+4.54%,100%,20
+Lorenz96_K12,Lorenz-96,12,100,14,1,0,1,1,1011,E+O+R,0.2334,+8.30%,+8.30%,100%,20
+Lorenz96_K12,Lorenz-96,12,100,15,0,1,1,1,0111,H+O+R,0.2553,-0.30%,-0.30%,35%,20
+Lorenz96_K12,Lorenz-96,12,100,16,1,1,1,1,1111,Full symmetry,0.2140,+15.89%,+15.89%,100%,20
+Lorenz96_K12,Lorenz-96,12,200,1,0,0,0,0,0000,Baseline (all untied),0.2523,baseline,baseline,-,20
+Lorenz96_K12,Lorenz-96,12,200,2,1,0,0,0,1000,encoding tied only,0.2494,+1.11%,+1.11%,55%,20
+Lorenz96_K12,Lorenz-96,12,200,3,0,1,0,0,0100,Hamiltonian tied only,0.2509,+0.52%,+0.52%,70%,20
+Lorenz96_K12,Lorenz-96,12,200,4,0,0,1,0,0010,observable orbits only,0.2362,+6.36%,+6.36%,100%,20
+Lorenz96_K12,Lorenz-96,12,200,5,0,0,0,1,0001,readout shared only,0.2562,-1.56%,-1.56%,0%,20
+Lorenz96_K12,Lorenz-96,12,200,6,1,1,0,0,1100,E+H,0.2468,+2.15%,+2.15%,70%,20
+Lorenz96_K12,Lorenz-96,12,200,7,1,0,1,0,1010,E+O,0.2337,+7.34%,+7.34%,100%,20
+Lorenz96_K12,Lorenz-96,12,200,8,1,0,0,1,1001,E+R,0.2497,+1.03%,+1.03%,50%,20
+Lorenz96_K12,Lorenz-96,12,200,9,0,1,1,0,0110,H+O,0.2357,+6.55%,+6.55%,100%,20
+Lorenz96_K12,Lorenz-96,12,200,10,0,1,0,1,0101,H+R,0.2559,-1.45%,-1.45%,5%,20
+Lorenz96_K12,Lorenz-96,12,200,11,0,0,1,1,0011,O+R,0.2541,-0.73%,-0.73%,15%,20
+Lorenz96_K12,Lorenz-96,12,200,12,1,1,1,0,1110,E+H+O,0.2355,+6.63%,+6.63%,85%,20
+Lorenz96_K12,Lorenz-96,12,200,13,1,1,0,1,1101,E+H+R,0.2429,+3.73%,+3.73%,90%,20
+Lorenz96_K12,Lorenz-96,12,200,14,1,0,1,1,1011,E+O+R,0.2317,+8.16%,+8.16%,100%,20
+Lorenz96_K12,Lorenz-96,12,200,15,0,1,1,1,0111,H+O+R,0.2545,-0.88%,-0.88%,5%,20
+Lorenz96_K12,Lorenz-96,12,200,16,1,1,1,1,1111,Full symmetry,0.2126,+15.70%,+15.70%,100%,20
+Lorenz96_K12,Lorenz-96,12,400,1,0,0,0,0,0000,Baseline (all untied),0.2498,baseline,baseline,-,20
+Lorenz96_K12,Lorenz-96,12,400,2,1,0,0,0,1000,encoding tied only,0.2475,+0.94%,+0.94%,55%,20
+Lorenz96_K12,Lorenz-96,12,400,3,0,1,0,0,0100,Hamiltonian tied only,0.2487,+0.45%,+0.45%,65%,20
+Lorenz96_K12,Lorenz-96,12,400,4,0,0,1,0,0010,observable orbits only,0.2253,+9.82%,+9.82%,100%,20
+Lorenz96_K12,Lorenz-96,12,400,5,0,0,0,1,0001,readout shared only,0.2560,-2.47%,-2.47%,0%,20
+Lorenz96_K12,Lorenz-96,12,400,6,1,1,0,0,1100,E+H,0.2444,+2.17%,+2.17%,70%,20
+Lorenz96_K12,Lorenz-96,12,400,7,1,0,1,0,1010,E+O,0.2224,+10.97%,+10.97%,100%,20
+Lorenz96_K12,Lorenz-96,12,400,8,1,0,0,1,1001,E+R,0.2494,+0.18%,+0.18%,45%,20
+Lorenz96_K12,Lorenz-96,12,400,9,0,1,1,0,0110,H+O,0.2257,+9.67%,+9.67%,100%,20
+Lorenz96_K12,Lorenz-96,12,400,10,0,1,0,1,0101,H+R,0.2557,-2.37%,-2.37%,0%,20
+Lorenz96_K12,Lorenz-96,12,400,11,0,0,1,1,0011,O+R,0.2525,-1.06%,-1.06%,25%,20
+Lorenz96_K12,Lorenz-96,12,400,12,1,1,1,0,1110,E+H+O,0.2260,+9.54%,+9.54%,90%,20
+Lorenz96_K12,Lorenz-96,12,400,13,1,1,0,1,1101,E+H+R,0.2425,+2.93%,+2.93%,80%,20
+Lorenz96_K12,Lorenz-96,12,400,14,1,0,1,1,1011,E+O+R,0.2282,+8.66%,+8.66%,100%,20
+Lorenz96_K12,Lorenz-96,12,400,15,0,1,1,1,0111,H+O+R,0.2530,-1.28%,-1.28%,5%,20
+Lorenz96_K12,Lorenz-96,12,400,16,1,1,1,1,1111,Full symmetry,0.2076,+16.91%,+16.91%,100%,20
+Advection_K8,Advection,8,100,1,0,0,0,0,0000,Baseline (all untied),0.0762,baseline,baseline,-,20
+Advection_K8,Advection,8,100,2,1,0,0,0,1000,encoding tied only,0.0748,+1.73%,+1.73%,55%,20
+Advection_K8,Advection,8,100,3,0,1,0,0,0100,Hamiltonian tied only,0.0761,+0.10%,+0.10%,50%,20
+Advection_K8,Advection,8,100,4,0,0,1,0,0010,observable orbits only,0.0571,+24.95%,+24.95%,100%,20
+Advection_K8,Advection,8,100,5,0,0,0,1,0001,readout shared only,0.0775,-1.81%,-1.81%,25%,20
+Advection_K8,Advection,8,100,6,1,1,0,0,1100,E+H,0.0759,+0.26%,+0.26%,35%,20
+Advection_K8,Advection,8,100,7,1,0,1,0,1010,E+O,0.0567,+25.58%,+25.58%,100%,20
+Advection_K8,Advection,8,100,8,1,0,0,1,1001,E+R,0.0735,+3.44%,+3.44%,75%,20
+Advection_K8,Advection,8,100,9,0,1,1,0,0110,H+O,0.0569,+25.28%,+25.28%,100%,20
+Advection_K8,Advection,8,100,10,0,1,0,1,0101,H+R,0.0776,-1.91%,-1.91%,30%,20
+Advection_K8,Advection,8,100,11,0,0,1,1,0011,O+R,0.0704,+7.51%,+7.51%,95%,20
+Advection_K8,Advection,8,100,12,1,1,1,0,1110,E+H+O,0.0570,+25.07%,+25.07%,100%,20
+Advection_K8,Advection,8,100,13,1,1,0,1,1101,E+H+R,0.0713,+6.38%,+6.38%,80%,20
+Advection_K8,Advection,8,100,14,1,0,1,1,1011,E+O+R,0.0525,+31.15%,+31.15%,100%,20
+Advection_K8,Advection,8,100,15,0,1,1,1,0111,H+O+R,0.0706,+7.20%,+7.20%,95%,20
+Advection_K8,Advection,8,100,16,1,1,1,1,1111,Full symmetry,0.0019,+97.49%,+97.49%,100%,20
+Advection_K8,Advection,8,200,1,0,0,0,0,0000,Baseline (all untied),0.0720,baseline,baseline,-,20
+Advection_K8,Advection,8,200,2,1,0,0,0,1000,encoding tied only,0.0708,+1.56%,+1.56%,55%,20
+Advection_K8,Advection,8,200,3,0,1,0,0,0100,Hamiltonian tied only,0.0719,-0.01%,-0.01%,60%,20
+Advection_K8,Advection,8,200,4,0,0,1,0,0010,observable orbits only,0.0013,+98.25%,+98.25%,100%,20
+Advection_K8,Advection,8,200,5,0,0,0,1,0001,readout shared only,0.0773,-7.46%,-7.46%,0%,20
+Advection_K8,Advection,8,200,6,1,1,0,0,1100,E+H,0.0718,+0.26%,+0.26%,50%,20
+Advection_K8,Advection,8,200,7,1,0,1,0,1010,E+O,0.0012,+98.40%,+98.40%,100%,20
+Advection_K8,Advection,8,200,8,1,0,0,1,1001,E+R,0.0734,-2.09%,-2.09%,40%,20
+Advection_K8,Advection,8,200,9,0,1,1,0,0110,H+O,0.0012,+98.38%,+98.38%,100%,20
+Advection_K8,Advection,8,200,10,0,1,0,1,0101,H+R,0.0775,-7.78%,-7.78%,0%,20
+Advection_K8,Advection,8,200,11,0,0,1,1,0011,O+R,0.0641,+10.83%,+10.83%,100%,20
+Advection_K8,Advection,8,200,12,1,1,1,0,1110,E+H+O,0.0019,+97.31%,+97.31%,100%,20
+Advection_K8,Advection,8,200,13,1,1,0,1,1101,E+H+R,0.0713,+0.92%,+0.92%,50%,20
+Advection_K8,Advection,8,200,14,1,0,1,1,1011,E+O+R,0.0479,+33.44%,+33.44%,100%,20
+Advection_K8,Advection,8,200,15,0,1,1,1,0111,H+O+R,0.0648,+9.89%,+9.89%,100%,20
+Advection_K8,Advection,8,200,16,1,1,1,1,1111,Full symmetry,0.0019,+97.34%,+97.34%,100%,20
+Advection_K8,Advection,8,400,1,0,0,0,0,0000,Baseline (all untied),0.0714,baseline,baseline,-,20
+Advection_K8,Advection,8,400,2,1,0,0,0,1000,encoding tied only,0.0703,+1.54%,+1.54%,55%,20
+Advection_K8,Advection,8,400,3,0,1,0,0,0100,Hamiltonian tied only,0.0713,+0.06%,+0.06%,50%,20
+Advection_K8,Advection,8,400,4,0,0,1,0,0010,observable orbits only,0.0012,+98.27%,+98.27%,100%,20
+Advection_K8,Advection,8,400,5,0,0,0,1,0001,readout shared only,0.0773,-8.25%,-8.25%,0%,20
+Advection_K8,Advection,8,400,6,1,1,0,0,1100,E+H,0.0712,+0.24%,+0.24%,45%,20
+Advection_K8,Advection,8,400,7,1,0,1,0,1010,E+O,0.0011,+98.42%,+98.42%,100%,20
+Advection_K8,Advection,8,400,8,1,0,0,1,1001,E+R,0.0734,-2.85%,-2.85%,35%,20
+Advection_K8,Advection,8,400,9,0,1,1,0,0110,H+O,0.0012,+98.39%,+98.39%,100%,20
+Advection_K8,Advection,8,400,10,0,1,0,1,0101,H+R,0.0774,-8.52%,-8.52%,0%,20
+Advection_K8,Advection,8,400,11,0,0,1,1,0011,O+R,0.0635,+10.97%,+10.97%,100%,20
+Advection_K8,Advection,8,400,12,1,1,1,0,1110,E+H+O,0.0019,+97.33%,+97.33%,100%,20
+Advection_K8,Advection,8,400,13,1,1,0,1,1101,E+H+R,0.0713,+0.14%,+0.14%,45%,20
+Advection_K8,Advection,8,400,14,1,0,1,1,1011,E+O+R,0.0475,+33.43%,+33.43%,100%,20
+Advection_K8,Advection,8,400,15,0,1,1,1,0111,H+O+R,0.0642,+10.04%,+10.04%,100%,20
+Advection_K8,Advection,8,400,16,1,1,1,1,1111,Full symmetry,0.0019,+97.32%,+97.32%,100%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,100,1,0,0,0,0,0000,Baseline (all untied),0.0285,baseline,baseline,-,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,100,2,1,0,0,0,1000,encoding tied only,0.0280,+1.82%,+1.82%,65%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,100,3,0,1,0,0,0100,Hamiltonian tied only,0.0278,+2.39%,+2.39%,60%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,100,4,0,0,1,0,0010,observable orbits only,0.0285,+0.06%,+0.06%,50%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,100,5,0,0,0,1,0001,readout shared only,0.0219,+22.95%,+22.95%,100%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,100,6,1,1,0,0,1100,E+H,0.0279,+1.93%,+1.93%,75%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,100,7,1,0,1,0,1010,E+O,0.0286,-0.36%,-0.36%,50%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,100,8,1,0,0,1,1001,E+R,0.0217,+23.74%,+23.74%,100%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,100,9,0,1,1,0,0110,H+O,0.0286,-0.47%,-0.47%,55%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,100,10,0,1,0,1,0101,H+R,0.0218,+23.64%,+23.64%,100%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,100,11,0,0,1,1,0011,O+R,0.0219,+23.24%,+23.24%,100%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,100,12,1,1,1,0,1110,E+H+O,0.0285,+0.08%,+0.08%,50%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,100,13,1,1,0,1,1101,E+H+R,0.0215,+24.53%,+24.53%,100%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,100,14,1,0,1,1,1011,E+O+R,0.0217,+23.70%,+23.70%,100%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,100,15,0,1,1,1,0111,H+O+R,0.0217,+23.82%,+23.82%,100%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,100,16,1,1,1,1,1111,Full symmetry,0.0212,+25.42%,+25.42%,100%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,200,1,0,0,0,0,0000,Baseline (all untied),0.0226,baseline,baseline,-,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,200,2,1,0,0,0,1000,encoding tied only,0.0226,-0.21%,-0.21%,55%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,200,3,0,1,0,0,0100,Hamiltonian tied only,0.0227,-0.49%,-0.49%,50%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,200,4,0,0,1,0,0010,observable orbits only,0.0226,-0.32%,-0.32%,50%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,200,5,0,0,0,1,0001,readout shared only,0.0219,+3.03%,+3.03%,90%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,200,6,1,1,0,0,1100,E+H,0.0227,-0.45%,-0.45%,50%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,200,7,1,0,1,0,1010,E+O,0.0229,-1.34%,-1.34%,40%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,200,8,1,0,0,1,1001,E+R,0.0216,+4.10%,+4.10%,100%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,200,9,0,1,1,0,0110,H+O,0.0228,-1.24%,-1.24%,40%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,200,10,0,1,0,1,0101,H+R,0.0219,+3.18%,+3.18%,95%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,200,11,0,0,1,1,0011,O+R,0.0218,+3.18%,+3.18%,85%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,200,12,1,1,1,0,1110,E+H+O,0.0228,-0.97%,-0.97%,35%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,200,13,1,1,0,1,1101,E+H+R,0.0214,+5.13%,+5.13%,100%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,200,14,1,0,1,1,1011,E+O+R,0.0214,+5.34%,+5.34%,100%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,200,15,0,1,1,1,0111,H+O+R,0.0218,+3.28%,+3.28%,85%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,200,16,1,1,1,1,1111,Full symmetry,0.0209,+7.30%,+7.30%,100%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,400,1,0,0,0,0,0000,Baseline (all untied),0.0219,baseline,baseline,-,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,400,2,1,0,0,0,1000,encoding tied only,0.0219,+0.18%,+0.18%,60%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,400,3,0,1,0,0,0100,Hamiltonian tied only,0.0218,+0.38%,+0.38%,65%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,400,4,0,0,1,0,0010,observable orbits only,0.0220,-0.53%,-0.53%,45%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,400,5,0,0,0,1,0001,readout shared only,0.0218,+0.68%,+0.68%,80%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,400,6,1,1,0,0,1100,E+H,0.0219,+0.15%,+0.15%,60%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,400,7,1,0,1,0,1010,E+O,0.0227,-3.68%,-3.68%,45%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,400,8,1,0,0,1,1001,E+R,0.0215,+1.82%,+1.82%,90%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,400,9,0,1,1,0,0110,H+O,0.0222,-1.51%,-1.51%,50%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,400,10,0,1,0,1,0101,H+R,0.0218,+0.75%,+0.75%,90%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,400,11,0,0,1,1,0011,O+R,0.0218,+0.58%,+0.58%,75%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,400,12,1,1,1,0,1110,E+H+O,0.0221,-0.83%,-0.83%,35%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,400,13,1,1,0,1,1101,E+H+R,0.0213,+2.74%,+2.74%,100%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,400,14,1,0,1,1,1011,E+O+R,0.0215,+1.99%,+1.99%,85%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,400,15,0,1,1,1,0111,H+O+R,0.0217,+0.80%,+0.80%,90%,20
+KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,400,16,1,1,1,1,1111,Full symmetry,0.0195,+11.21%,+11.21%,100%,20

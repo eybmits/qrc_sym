@@ -1,0 +1,71 @@
+\section{Reviewer-Final Artifact Tables}
+\label{app:reviewer-final-tables}
+
+\begin{table}[H]
+\centering
+\caption{Reviewer-final artifact coverage used by the paper-facing figures.}
+\label{tab:artifact-coverage}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Artifact & Trials & Robust cells & Figure \\
+\midrule
+Digital E/H/O/R & 11520 & 9/9 non-$K=6$ & Fig.~\ref{fig:exp1-realistic-k} \\
+Matched ESN & 1440 & 17/18 & text \\
+Matched RF & 194400 & L96 $K=10$ view & Fig.~\ref{fig:exp3-matched-rf} \\
+Spin ring & 46080 & 8/8 full; 5 matched + 3 $K=16$ audit & Fig.~\ref{fig:exp5-spin-realistic-k} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Train-400 reporting rows. Digital gains compare full E+H+O+R with the all-untied digital QRC baseline where the matched statevector sweep exists. Spin-ring gains compare aligned observable assignment with the mean of five non-cyclic scrambled assignments; $K=16$ rows are spin-only audit rows.}
+\label{tab:matched-train400-summary}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{0.95}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Dataset & Digital baseline & Digital full & Digital gain & Spin scrambled & Spin aligned & Spin gain \\
+\midrule
+Lorenz--96 $K=8$ & 0.2584 & \textbf{0.2376} & +8.03\% & 0.2522 & \textbf{0.2178} & +13.62\% \\
+Lorenz--96 $K=10$ & 0.2376 & \textbf{0.1908} & +19.67\% & 0.2390 & \textbf{0.1769} & +25.97\% \\
+Lorenz--96 $K=12$ & 0.2498 & \textbf{0.2076} & +16.91\% & 0.2547 & \textbf{0.1981} & +22.24\% \\
+Advection $K=8$ & 0.0714 & \textbf{0.0019} & +97.32\% & 0.0743 & \textbf{0.0522} & +29.74\% \\
+Advection $K=10$ & 0.0721 & \textbf{0.0166} & +76.93\% & -- & -- & -- \\
+Advection $K=12$ & 0.0709 & \textbf{0.0143} & +79.83\% & -- & -- & -- \\
+KS $K=8$ & 0.0219 & \textbf{0.0195} & +11.21\% & 0.0251 & \textbf{0.0230} & +8.20\% \\
+KS $K=10$ & 0.0190 & \textbf{0.0179} & +5.38\% & -- & -- & -- \\
+KS $K=12$ & 0.0195 & \textbf{0.0174} & +10.41\% & -- & -- & -- \\
+Lorenz--96 $K=16$ & -- & -- & -- & 0.2512 & \textbf{0.1839} & +26.79\% \\
+Advection $K=16$ & -- & -- & -- & 0.0759 & \textbf{0.0336} & +55.74\% \\
+KS $K=16$ & -- & -- & -- & 0.0231 & \textbf{0.0208} & +10.00\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Publication figures selected into the paper graphics directory. Legacy imported ZIP figures remain on disk only for audit unless referenced by name in the source.}
+\label{tab:selected-paper-figures}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.92}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Figure & Role \\
+\midrule
+Trace & prediction diagnostic \\
+Exp.~1 & digital realistic-$K$ main result \\
+Exp.~2 matched & matched ESN audit artifact \\
+Exp.~3 & matched cyclic RF control \\
+Exp.~5 & spin-ring support \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage

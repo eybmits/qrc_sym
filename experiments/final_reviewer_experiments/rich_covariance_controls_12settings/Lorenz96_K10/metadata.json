@@ -1,0 +1,28 @@
+{
+  "dataset_key": "Lorenz96_K10",
+  "dataset": "Lorenz-96",
+  "K": 10,
+  "n_seeds": 20,
+  "train_sizes": [
+    100,
+    200,
+    400
+  ],
+  "n_val": 220,
+  "n_test": 420,
+  "batch_size": 180,
+  "noise_conditions": [
+    "exact"
+  ],
+  "n_scrambles": 5,
+  "cyclic_shift": 1,
+  "scramble_seed": 20260514,
+  "qrc_seed_offset": 11100,
+  "noise_seed_offset": 20260514,
+  "feature_dim": 61,
+  "readout_params": 61,
+  "generator": "Lorenz-96 F=8, RK4, cyclic Zn symmetry",
+  "normalization_mean": 2.1538877939314554,
+  "normalization_std": 3.596156424814548,
+  "elapsed_sec": 121.46156287193298
+}

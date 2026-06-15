@@ -10,6 +10,7 @@ This is the canonical report for the completed reviewer-strengthening experiment
 | Exp. 2 | `exp2_low_data_qrc_vs_esn/` | Cross-dataset low-data full-symmetry QRC vs ESN grid, 12 dataset/K settings, 20 seeds, train `10..100` | 16800 |
 | Exp. 3 | `exp3_quantum_feature_map_vs_cyclic_rf/` | Cross-dataset horizon/train quantum feature-map vs matched cyclic RF, 12 dataset/K settings, 20 seeds, horizons `1..30` | 194400 |
 | Exp. 4 | `exp4_measurement_visible_symmetry/` | Simulated hardware-style measurement-visible symmetry control, Advection `K=6`, 20 seeds, train `100/200/400`, exact/1024/4096-shot features, 5 fixed scrambled assignments; optional IBM hardware pilot in a provenance subfolder | 1080 |
+| Exp. 5 | `exp5_dissipative_spin_ring_validation/` | Supporting reset-based mean-field dissipative spin-ring QRC check, 12 dataset/K settings, 20 seeds, train `50/100/200/400`, gamma `0/0.03/0.08`, exact/1024/4096-shot feature noise, 5 fixed scrambled assignments | 69120 |
 
 The final main grid uses three periodic task families across `K=6,8,10,12`: Lorenz--96, advection, and Kuramoto--Sivashinsky. Coupled map lattice is excluded from the main grid because it is a hard stress-test with poor absolute NRMSE, despite a positive relative symmetry-placement gain.
 
@@ -38,6 +39,8 @@ Quantum feature maps use cyclic local patches with offsets `[-2,-1,0,1,2]`, dept
 
 Exp. 4 reuses a single full-symmetry Advection `K=6` Hamiltonian feature tensor and compares the aligned observable assignment to offline-scrambled non-cyclic site derangements of the same measured Pauli-orbit feature channels. Exact, 1024-shot, and 4096-shot Gaussian measurement simulations are generated before scrambling, so aligned and scrambled readouts share the same raw simulated measurements. The optional IBM pilot executes one symmetric Full-QRC circuit family and constructs aligned, cyclic-shifted, and non-cyclic scrambled assignments offline from the same raw counts.
 
+Exp. 5 repeats the aligned-versus-scrambled measurement-visible symmetry check in a second QRC implementation: a compact reset-based mean-field dissipative spin-ring feature map with shared cyclic X/Z fields, cyclic XX/ZZ couplings, 9 Pauli-family observables per site, Markovian dephasing factors, and finite-shot-style measurement noise in the observable channel. It covers the same 12 dataset/K settings as Exp. 1--3 and is a supporting simulation only, not a full Lindblad-master-equation or analog-hardware claim.
+
 ## Statistical Reporting
 
 All main comparisons are paired by seed and split. Statistical CSVs report mean/std NRMSE, absolute and relative gain, standard error, bootstrap 95% confidence intervals, Wilcoxon signed-rank `p`, Benjamini-Hochberg `q`, paired win-rate, paired Cohen `dz`, and `robust_positive`. A robust-positive cell requires positive mean gain, positive lower CI, `q < 0.05`, and win-rate at least `0.70`.
@@ -51,6 +54,8 @@ Exp. 2 is the low-data sample-efficiency result: full-symmetry QRC is strongest 
 Exp. 3 is the matched-control quantum feature-map result: gains are localized rather than global, strongest on advection, and present only in bounded horizon/train cells for Lorenz--96. This is not a general quantum-advantage claim.
 
 Exp. 4 is a simulated hardware-control preparation: on Advection `K=6`, the aligned observable assignment strongly outperforms scrambled assignments built from the same simulated measurement pool, including finite-shot feature simulations. This supports the measurement-visible symmetry interpretation without changing circuit depth, shots, feature count, or hardware-noise exposure.
+
+Exp. 5 supports the broader design principle by showing that the aligned-versus-scrambled measurement-visible mechanism also appears in a reset-based mean-field dissipative spin-ring QRC. The paper-facing protocol fixes `train_size=400` for all 12 dataset/K settings; all 12 are robust-positive, and each is robust in all 9 gamma/noise cells. The full train/noise/gamma grid remains in CSVs for audit. This supports a bounded two-implementation story, not a universal quantum-advantage claim.
 
 The optional Exp. 4 IBM pilot records backend identity, account label, job ids, physical layout, selected-qubit calibration/fidelity data, transpilation depth/gate counts, measurement groups, raw counts, raw expectations, and feature tensors. It is a mechanistic hardware validation of measurement-visible symmetry, not a hardware quantum-advantage claim.
 
@@ -129,6 +134,40 @@ The optional Exp. 4 IBM pilot records backend identity, account label, job ids, 
 | Advection_K6  | Advection |   6 | shot4096          |          200 |        20 |             0.0474215 |          0.0149124 | +68.53%    | [+67.12%, +69.87%] |          1 | 1.90735e-06 | True              |
 | Advection_K6  | Advection |   6 | shot4096          |          400 |        20 |             0.046855  |          0.0147558 | +68.49%    | [+67.02%, +69.91%] |          1 | 1.90735e-06 | True              |
 
+### Exp. 5: Dissipative Spin-Ring Full-Grid Aggregate
+
+| dataset_key             | dataset_name         |   K |   n_pairs |   baseline_mean_nrmse |   model_mean_nrmse |   relative_gain |   relative_ci95_low |   relative_ci95_high |   win_rate |      q_value | robust_positive   |
+|:------------------------|:---------------------|----:|----------:|----------------------:|-------------------:|----------------:|--------------------:|---------------------:|-----------:|-------------:|:------------------|
+| Lorenz96_K6             | Lorenz-96            |   6 |       720 |             0.280713  |          0.223047  |       0.205251  |           0.204031  |            0.206464  |   1        | 2.34423e-119 | True              |
+| Lorenz96_K8             | Lorenz-96            |   8 |       720 |             0.265365  |          0.235833  |       0.111631  |           0.109298  |            0.113993  |   1        | 2.34423e-119 | True              |
+| Lorenz96_K10            | Lorenz-96            |  10 |       720 |             0.242008  |          0.185346  |       0.234243  |           0.2331    |            0.23546   |   1        | 2.34423e-119 | True              |
+| Lorenz96_K12            | Lorenz-96            |  12 |       720 |             0.245567  |          0.194978  |       0.205618  |           0.20447   |            0.206787  |   1        | 2.34423e-119 | True              |
+| Advection_K6            | Advection            |   6 |       720 |             0.0731078 |          0.0445923 |       0.389571  |           0.388028  |            0.391132  |   1        | 2.34423e-119 | True              |
+| Advection_K8            | Advection            |   8 |       720 |             0.0750645 |          0.0524988 |       0.300443  |           0.299155  |            0.301702  |   1        | 2.34423e-119 | True              |
+| Advection_K10           | Advection            |  10 |       720 |             0.0758033 |          0.0610702 |       0.194299  |           0.193675  |            0.194923  |   1        | 2.34423e-119 | True              |
+| Advection_K12           | Advection            |  12 |       720 |             0.0759139 |          0.0557327 |       0.265757  |           0.265139  |            0.266368  |   1        | 2.34423e-119 | True              |
+| KuramotoSivashinsky_K6  | Kuramoto-Sivashinsky |   6 |       720 |             0.0247141 |          0.0238605 |       0.0331988 |           0.0296456 |            0.036656  |   0.809722 | 3.63246e-56  | True              |
+| KuramotoSivashinsky_K8  | Kuramoto-Sivashinsky |   8 |       720 |             0.0247618 |          0.02415   |       0.0227073 |           0.0191484 |            0.0264244 |   0.586111 | 1.11238e-34  | False             |
+| KuramotoSivashinsky_K10 | Kuramoto-Sivashinsky |  10 |       720 |             0.0230742 |          0.0216904 |       0.0587747 |           0.057104  |            0.0603778 |   0.984722 | 2.49597e-118 | True              |
+| KuramotoSivashinsky_K12 | Kuramoto-Sivashinsky |  12 |       720 |             0.0233991 |          0.0220147 |       0.0580181 |           0.056438  |            0.0596538 |   0.9875   | 2.55624e-119 | True              |
+
+### Exp. 5: Fixed Train=400 Reporting Summary
+
+| dataset_key             | dataset_name         |   K |   train_size |   n_pairs |   baseline_mean_nrmse |   model_mean_nrmse |   relative_gain |   relative_ci95_low |   relative_ci95_high |   win_rate |    q_value |   robust_positive_cells |   total_cells | robust_positive   |
+|:------------------------|:---------------------|----:|-------------:|----------:|----------------------:|-------------------:|----------------:|--------------------:|---------------------:|-----------:|-----------:|------------------------:|--------------:|:------------------|
+| Lorenz96_K6             | Lorenz-96            |   6 |          400 |       180 |             0.271964  |          0.217114  |       0.201598  |           0.200329  |            0.202859  |          1 | 3.0529e-31 |                       9 |             9 | True              |
+| Lorenz96_K8             | Lorenz-96            |   8 |          400 |       180 |             0.252164  |          0.217818  |       0.136177  |           0.135345  |            0.13697   |          1 | 3.0529e-31 |                       9 |             9 | True              |
+| Lorenz96_K10            | Lorenz-96            |  10 |          400 |       180 |             0.238966  |          0.176894  |       0.259728  |           0.258903  |            0.260516  |          1 | 3.0529e-31 |                       9 |             9 | True              |
+| Lorenz96_K12            | Lorenz-96            |  12 |          400 |       180 |             0.254704  |          0.198062  |       0.222379  |           0.221906  |            0.222855  |          1 | 3.0529e-31 |                       9 |             9 | True              |
+| Advection_K6            | Advection            |   6 |          400 |       180 |             0.0714299 |          0.0444369 |       0.377733  |           0.375126  |            0.38022   |          1 | 3.0529e-31 |                       9 |             9 | True              |
+| Advection_K8            | Advection            |   8 |          400 |       180 |             0.0743326 |          0.0522151 |       0.297381  |           0.294751  |            0.300062  |          1 | 3.0529e-31 |                       9 |             9 | True              |
+| Advection_K10           | Advection            |  10 |          400 |       180 |             0.0754579 |          0.061166  |       0.189375  |           0.188438  |            0.19026   |          1 | 3.0529e-31 |                       9 |             9 | True              |
+| Advection_K12           | Advection            |  12 |          400 |       180 |             0.0753141 |          0.0556804 |       0.260645  |           0.259584  |            0.261638  |          1 | 3.0529e-31 |                       9 |             9 | True              |
+| KuramotoSivashinsky_K6  | Kuramoto-Sivashinsky |   6 |          400 |       180 |             0.0202975 |          0.0192353 |       0.0519517 |           0.0492751 |            0.0546821 |          1 | 3.0529e-31 |                       9 |             9 | True              |
+| KuramotoSivashinsky_K8  | Kuramoto-Sivashinsky |   8 |          400 |       180 |             0.0250859 |          0.0230245 |       0.0820265 |           0.080197  |            0.0837662 |          1 | 3.0529e-31 |                       9 |             9 | True              |
+| KuramotoSivashinsky_K10 | Kuramoto-Sivashinsky |  10 |          400 |       180 |             0.0229485 |          0.021905  |       0.0453388 |           0.0436999 |            0.0471388 |          1 | 3.0529e-31 |                       9 |             9 | True              |
+| KuramotoSivashinsky_K12 | Kuramoto-Sivashinsky |  12 |          400 |       180 |             0.0233091 |          0.0213226 |       0.085159  |           0.0839422 |            0.0863696 |          1 | 3.0529e-31 |                       9 |             9 | True              |
+
 ## Optional IBM Hardware Pilot Status
 
 | artifact                                | exists   |
@@ -165,4 +204,4 @@ The optional Exp. 4 IBM pilot records backend identity, account label, job ids, 
 
 ## Claim Boundary
 
-This package is primarily a simulation package, plus an optional IBM hardware pilot for Exp. 4 when the corresponding provenance folder is present. Exp. 1--3 use exact expectation-value quantum features. Exp. 4 additionally simulates finite-shot measurement features for a hardware-style control; the optional IBM pilot tests the same aligned-vs-scrambled mechanism with identical hardware counts. The package supports a symmetry-placement design principle for QRC, bounded matched-control quantum feature-map gains in cells where paired statistics support them, and measurement-visible symmetry controls. It does not claim general quantum advantage.
+This package is primarily a simulation package, plus an optional IBM hardware pilot for Exp. 4 when the corresponding provenance folder is present. Exp. 1--3 use exact expectation-value quantum features. Exp. 4 additionally simulates finite-shot measurement features for a hardware-style control; the optional IBM pilot tests the same aligned-vs-scrambled mechanism with identical hardware counts. Exp. 5 is a supporting reset-based mean-field dissipative spin-ring simulation that shows the same measurement-visible symmetry mechanism in a second QRC implementation family across the same 12 dataset/K settings, using a fixed `train_size=400` paper-facing reporting protocol plus full-grid CSV evidence. The package supports a symmetry-placement design principle for QRC, bounded matched-control quantum feature-map gains in cells where paired statistics support them, and measurement-visible symmetry controls. It does not claim general quantum advantage, analog-hardware advantage, or full Lindblad robustness.

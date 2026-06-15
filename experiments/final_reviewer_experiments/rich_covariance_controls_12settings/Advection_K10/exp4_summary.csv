@@ -1,0 +1,10 @@
+dataset_key,dataset,K,noise_condition,train_size,model,mean_nrmse,std_nrmse,n,feature_dim,readout_params
+Advection_K10,Advection,10,exact,100,aligned_observable_assignment_qrc,0.016758707679688886,0.0024136707834856983,20,61,61
+Advection_K10,Advection,10,exact,100,cyclic_shifted_observable_assignment_qrc,0.016374233957757896,0.0020474931387394714,20,61,61
+Advection_K10,Advection,10,exact,100,scrambled_observable_assignment_qrc,0.06930082421830486,0.0025132175024117106,100,61,61
+Advection_K10,Advection,10,exact,200,aligned_observable_assignment_qrc,0.016691320575029294,0.002390613692708868,20,61,61
+Advection_K10,Advection,10,exact,200,cyclic_shifted_observable_assignment_qrc,0.016301654741665075,0.002035792090606595,20,61,61
+Advection_K10,Advection,10,exact,200,scrambled_observable_assignment_qrc,0.06557604592104321,0.0026148885174726837,100,61,61
+Advection_K10,Advection,10,exact,400,aligned_observable_assignment_qrc,0.01663215281581832,0.00239428857595115,20,61,61
+Advection_K10,Advection,10,exact,400,cyclic_shifted_observable_assignment_qrc,0.01624051878657587,0.0020363005177323067,20,61,61
+Advection_K10,Advection,10,exact,400,scrambled_observable_assignment_qrc,0.06509161360873991,0.0025993228613851007,100,61,61

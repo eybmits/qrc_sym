@@ -1,0 +1,75 @@
+\section{Implementation and Reproducibility Details}
+\label{app:implementation-details}
+
+\paragraph{Artifact directory.}
+The source of truth for the final reviewer package is
+\begin{center}
+\footnotesize\path{experiments/final_reviewer_experiments/}.
+\end{center}
+It contains the experiment runners, final CSV outputs, publication figure
+renderer, figure synchronizer, and validation script. The no-argument
+publication renderer regenerates the paper-facing figure set from the
+validated CSV artifacts, and the synchronizer copies only the selected
+PDFs into \path{paper/v3_final/symqrc_paper_v3/gfx/}.
+
+\paragraph{Digital realistic-$K$ protocol.}
+The digital symmetry-placement experiment uses Lorenz--96 with
+$K=8,10,12$, periodic advection with $K=8,10,12$, and
+Kuramoto--Sivashinsky with $K=8,10,12$. The experiment evaluates all
+$2^4$ E/H/O/R configurations for 20 paired reservoir seeds and train
+sizes $100,200,400$. The main text reports the fixed train-400 view;
+the CSV artifacts retain all train sizes. The all-untied 0000 model is
+the baseline, and the fully aligned 1111 model ties encoding,
+Hamiltonian dynamics, observable orbits, and readout sharing.
+
+\paragraph{Datasets and splits.}
+Lorenz--96 uses forcing $F=8$, fourth-order Runge--Kutta integration,
+step size $dt=0.01$, sampling stride 5, burn-in 1500, and data seed
+123. The PDE-style advection and Kuramoto--Sivashinsky tasks use
+periodic sensors, so the cyclic shift acts by rotating the sensor index.
+Inputs and targets are standardized using the training prefix only.
+Validation and test windows are fixed at 220 and 420 samples for the
+main digital sweep.
+
+\paragraph{Quantum reservoir feature map.}
+The QRC uses one qubit per cyclic site. Each site receives a local
+periodic patch with offsets $(-2,-1,0,1,2)$. The state is initialized as
+$|0\rangle^{\otimes K}$, followed by local rotations and fixed
+nearest- and next-nearest-neighbor $R_{ZZ}$ couplings on the periodic
+ring. With observable-orbit measurements active, each site has a
+61-dimensional feature vector containing local Pauli-orbit features,
+invariant context features, and a bias. All QRC parameters are sampled
+once per reservoir seed and kept fixed; only the linear readout is
+trained.
+
+\paragraph{Readout training and statistics.}
+All QRC, ESN, and random-feature models use residual prediction. Ridge
+regularization is selected on the validation window from logarithmically
+spaced candidates between $10^{-8}$ and $10^{4}$. Comparisons are paired
+by seed and split. A cell is treated as robust-positive only when the
+mean relative gain is positive, the lower confidence bound is positive,
+the multiple-comparison-corrected test is significant, and the paired
+win rate clears the artifact threshold used by the validation scripts.
+
+\paragraph{Matched classical controls.}
+The matched ESN rerun uses Kuramoto--Sivashinsky $K=8$, 40 paired seeds,
+18 train sizes from 10 to 1200, and a feature-matched ESN with the same
+61-feature budget as the full-symmetry QRC.
+The matched random-feature control uses cyclic local patches, 61
+features, shared readout, the same ridge grid, the same train/validation
+/test protocol, and a validation-selected classical equivariant
+random-feature baseline.
+
+\paragraph{Dissipative spin-ring support.}
+The spin-ring support experiment is a second QRC implementation rather
+than a gate-statevector rerun. It uses a reset-based dissipative ring
+feature tensor and compares the aligned observable-to-site assignment
+against five fixed non-cyclic scrambled assignments before the shared
+readout. The direct matched comparison uses the five dataset/$K$
+settings shared with the digital sweep at train 400, with 20 seeds, dephasing
+rates $0,0.03,0.08$, and exact/1024/4096-shot feature-noise conditions.
+The paper-facing spin figure and table also include spin-only $K=16$
+audit rows for Lorenz--96, advection, and Kuramoto--Sivashinsky. These
+larger-ring rows document the same aligned-assignment mechanism in the
+spin implementation, but they are not claimed as a matched digital
+factorial comparison.

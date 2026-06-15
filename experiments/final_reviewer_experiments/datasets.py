@@ -165,16 +165,19 @@ DATASETS: Dict[str, Tuple[str, int, Callable[[int], Tuple[np.ndarray, np.ndarray
     "Lorenz96_K8": ("Lorenz-96", 8, lambda need: make_l96(8, need)),
     "Lorenz96_K10": ("Lorenz-96", 10, lambda need: make_l96(10, need)),
     "Lorenz96_K12": ("Lorenz-96", 12, lambda need: make_l96(12, need)),
+    "Lorenz96_K16": ("Lorenz-96", 16, lambda need: make_l96(16, need)),
     "CoupledMapLattice_K6": ("Coupled Map Lattice", 6, lambda need: make_cml(6, need)),
     "Advection_K6": ("Advection", 6, lambda need: make_advection(6, need)),
     "Advection_K8": ("Advection", 8, lambda need: make_advection(8, need)),
     "Advection_K10": ("Advection", 10, lambda need: make_advection(10, need)),
     "Advection_K12": ("Advection", 12, lambda need: make_advection(12, need)),
+    "Advection_K16": ("Advection", 16, lambda need: make_advection(16, need)),
     "Burgers_K6": ("Burgers", 6, lambda need: make_burgers(6, need)),
     "KuramotoSivashinsky_K6": ("Kuramoto-Sivashinsky", 6, lambda need: make_ks(6, need)),
     "KuramotoSivashinsky_K8": ("Kuramoto-Sivashinsky", 8, lambda need: make_ks(8, need)),
     "KuramotoSivashinsky_K10": ("Kuramoto-Sivashinsky", 10, lambda need: make_ks(10, need)),
     "KuramotoSivashinsky_K12": ("Kuramoto-Sivashinsky", 12, lambda need: make_ks(12, need)),
+    "KuramotoSivashinsky_K16": ("Kuramoto-Sivashinsky", 16, lambda need: make_ks(16, need)),
     "MackeyGlass_wrongCyclic_K8": ("Mackey-Glass wrong cyclic", 8, lambda need: make_mackey_glass_delay(8, need)),
 }
 
@@ -192,6 +195,27 @@ MAIN_DATASETS = [
     "KuramotoSivashinsky_K8",
     "KuramotoSivashinsky_K10",
     "KuramotoSivashinsky_K12",
+]
+
+
+DIGITAL_REALISTIC_DATASETS = [
+    "Lorenz96_K8",
+    "Lorenz96_K10",
+    "Lorenz96_K12",
+    "Advection_K8",
+    "KuramotoSivashinsky_K8",
+]
+
+
+SPIN_REALISTIC_DATASETS = [
+    "Lorenz96_K8",
+    "Lorenz96_K10",
+    "Lorenz96_K12",
+    "Lorenz96_K16",
+    "Advection_K8",
+    "Advection_K16",
+    "KuramotoSivashinsky_K8",
+    "KuramotoSivashinsky_K16",
 ]
 
 

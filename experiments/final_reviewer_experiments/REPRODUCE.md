@@ -5,7 +5,7 @@ re-running the final reviewer-strengthening experiments.
 
 ## What Is Final
 
-The final package consists of four experiment lines:
+The final package consists of five experiment lines:
 
 | Experiment | Folder | Scope |
 |---|---|---|
@@ -13,6 +13,7 @@ The final package consists of four experiment lines:
 | Exp. 2 | `exp2_low_data_qrc_vs_esn/` | Cross-dataset low-data full-symmetry QRC versus ESN grid. |
 | Exp. 3 | `exp3_quantum_feature_map_vs_cyclic_rf/` | Cross-dataset horizon/train quantum feature-map versus matched cyclic RF. |
 | Exp. 4 | `exp4_measurement_visible_symmetry/` | Simulated hardware-style aligned observable assignment versus offline-scrambled observable assignment; optional IBM hardware pilot in a provenance subfolder. |
+| Exp. 5 | `exp5_dissipative_spin_ring_validation/` | Supporting reset-based mean-field dissipative spin-ring QRC aligned-versus-scrambled check. |
 
 Superseded Lorenz-only folders and pilot/scout artifacts were removed from the
 final package. New paper claims should use only the final folders above.
@@ -24,6 +25,7 @@ annotated, and plot-backed.
 
 ```bash
 python3 experiments/final_reviewer_experiments/plot_publication_figures.py
+python3 experiments/final_reviewer_experiments/sync_paper_figures.py
 python3 experiments/final_reviewer_experiments/plot_prediction_traces.py
 python3 experiments/final_reviewer_experiments/validate_package.py
 ```
@@ -40,12 +42,14 @@ The validator checks:
 - Exp. 2 has `16800` trials: `12 datasets x 20 seeds x 10 train sizes x 7 models`
 - Exp. 3 has `194400` trials: `12 datasets x 20 seeds x 30 horizons x 9 train sizes x 3 models`
 - Exp. 4 has `1080` trials: `1 dataset x 20 seeds x 3 train sizes x 3 noise conditions x (1 aligned + 5 scrambled assignments)`
+- Exp. 5 has `69120` trials: `12 dataset/K settings x 20 seeds x 4 train sizes x 3 dephasing rates x 3 noise conditions x (aligned + cyclic shift + 5 scrambled assignments + scrambled mean)`
 - if the optional Exp. 4 IBM hardware folder exists, its measurement plan,
   backend/layout/calibration metadata, job manifest, and collected analysis
   artifacts are checked according to the stage reached
 - paired statistical CSVs exist and include CI, standard error, Wilcoxon `p`,
   BH `q`, win-rate, Cohen `dz`, and `robust_positive`
 - Exp. 1/2/3/4 plots exist
+- Exp. 5 supporting CSVs and PDF/PNG figure exist
 - publication-ready PDF/PNG/PGF figures exist in `publication_figures/`
 - prediction-trace variants are regenerated from the real final data/model
   pipeline rather than illustrative redrawn curves
@@ -73,6 +77,7 @@ When the run finishes, validate:
 
 ```bash
 python3 experiments/final_reviewer_experiments/plot_publication_figures.py
+python3 experiments/final_reviewer_experiments/sync_paper_figures.py
 python3 experiments/final_reviewer_experiments/plot_prediction_traces.py
 python3 experiments/final_reviewer_experiments/validate_package.py
 ```
@@ -145,6 +150,21 @@ python3 experiments/final_reviewer_experiments/run_exp4_measurement_visible_symm
   --n_scrambles 5
 ```
 
+### Exp. 5
+
+```bash
+python3 experiments/final_reviewer_experiments/run_exp5_dissipative_spin_ring_validation.py
+```
+
+This supporting run covers the same 12 dataset/K settings as Exp. 1--3 with
+20 reservoir seeds, train `50/100/200/400`, validation `160`, test `320`,
+dephasing rates `0/0.03/0.08`, exact/1024/4096-shot feature noise, and five
+fixed non-cyclic scrambled observable assignments. It is a reset-based
+mean-field dissipative spin-ring simulation, not a full Lindblad-master-
+equation or analog-hardware claim. The paper-facing figure and report use the
+fixed `train_size=400` summary for a consistent protocol; the full
+train/noise/gamma grid remains in the CSVs.
+
 ### Optional Exp. 4 IBM Hardware Pilot
 
 This is not part of the long simulation run because it consumes IBM Open Plan
@@ -199,7 +219,9 @@ Use `ARTIFACT_MANIFEST.csv` for machine-readable artifact lookup. It lists the
 purpose, existence, CSV row count, and plot count for every final result file.
 
 Use `publication_figures/` for paper-ready PDF/PNG figures. PGF files are also
-generated when a local LaTeX installation is available.
+generated when a local LaTeX installation is available. Use
+`sync_paper_figures.py` to copy the selected paper-facing PDFs into the paper
+`gfx/` directory without touching the older audit PNGs under `gfx/results/`.
 
 The paper-facing interpretation lives in `FINAL_REPORT.md`.
 
@@ -207,7 +229,9 @@ The paper-facing interpretation lives in `FINAL_REPORT.md`.
 
 This package is primarily a simulation package. Exp. 1--3 use exact
 expectation-value quantum features; Exp. 4 additionally simulates finite-shot
-measurement features for the aligned-vs-scrambled hardware control. The
+measurement features for the aligned-vs-scrambled hardware control. Exp. 5
+adds a reset-based mean-field dissipative spin-ring QRC implementation as supporting
+evidence for the same measurement-visible symmetry mechanism. The
 optional IBM pilot, when collected, is a mechanistic hardware validation with
 full backend/layout/calibration/job/counts provenance. It supports:
 
@@ -217,5 +241,10 @@ full backend/layout/calibration/job/counts provenance. It supports:
 3. a measurement-visible symmetry control where aligned observable assignment
    is tested against offline-scrambled assignment using the same measured
    feature tensor, simulated by default and optionally from IBM hardware counts.
+4. a bounded two-implementation symmetry story: the aligned-vs-scrambled
+   mechanism appears in the main gate-reservoir QRC and in the supporting
+   reset-based mean-field dissipative spin-ring QRC, with the paper-facing
+   report fixed at `train_size=400` and audited by the full grid.
 
-It does not claim general quantum advantage.
+It does not claim general quantum advantage, analog-hardware advantage, or full
+Lindblad robustness.
