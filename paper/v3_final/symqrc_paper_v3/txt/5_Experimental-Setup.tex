@@ -1,70 +1,24 @@
-\subsection{Evaluation chain}
-The paper uses the longer conceptual and methodological structure of the
-full manuscript, but the main empirical story is the reviewer-final
-realistic-$K$ chain in Table~\ref{tab:evaluation-chain}. The compact
-$K=6$ artifacts remain as diagnostics and reproducibility checks; the
-main evidence uses non-coarse cyclic state sizes and a fixed train-400
-reporting point whenever a single point is reported.
+\subsection{Reviewer-final chain}
+The main paper uses the reviewer-final realistic-$K$ chain. Compact $K=6$ runs remain in the artifact package as implementation diagnostics, but the main digital evidence uses non-coarse cyclic sizes and reports the fixed train-400 point when a single point is needed.
 
-\begin{table}[t]
-\caption{Reviewer-final evaluation chain used by the main figures.}
-\label{tab:evaluation-chain}
-\centering
-\scriptsize
-\setlength{\tabcolsep}{2.5pt}
-\renewcommand{\arraystretch}{0.92}
-\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.25\columnwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.25\columnwidth}@{}}
-\toprule
-Block & Scope & Role \\
-\midrule
-Equivariance diagnostic & compact $K=6$ ring & implementation check \\
-Digital placement & L96/Adv./KS $K=8,10,12$ & main QRC symmetry-placement result \\
-ESN controls & KS $K=8$ matched ESN; L96 $K=8$ capacity stress & sample-efficiency boundary \\
-Matched RF control & Lorenz--96 $K=10$ cyclic random features & classical equivariant boundary \\
-Dissipative spin ring & five digital-matched settings plus spin-only $K=16$ rows; train 400; dephasing/noise audit & second QRC implementation \\
-\bottomrule
-\end{tabularx}
-\end{table}
+The digital statevector sweep evaluates Lorenz--96, periodic advection, and Kuramoto--Sivashinsky at $K=8,10,12$. Each setting uses all 16 E/H/O/R configurations, 20 paired reservoir seeds, train sizes $100,200,400$, validation length 220, and test length 420. Lorenz--96 uses forcing $F=8$ with RK4 integration; the advection and Kuramoto--Sivashinsky tasks use periodic sensors, so the cyclic shift is a sensor rotation.
 
-\subsection{Datasets and reporting protocol}
-The paper-facing reviewer-strengthening protocol uses realistic non-coarse cyclic state sizes. For the digital statevector QRC sweep, the full $2^K$ feature simulation makes $K=12$ the practical upper boundary for a full E/H/O/R factorial study. We therefore evaluate Lorenz-96 at $K=8,10,12$, periodic advection at $K=8,10,12$, and Kuramoto--Sivashinsky at $K=8,10,12$. Lorenz-96 uses forcing $F=8$ and RK4 integration with step size $dt=0.01$, sampling stride 5, and burn-in 1500. The PDE-style sensor tasks use periodic sensors, so the cyclic shift acts by rotating the sensor index.
+This selection keeps the main paper away from the visually easy compact $K=6$ cases while staying within the statevector budget needed for the full factorial E/H/O/R grid. The same train/validation/test split is used for all configurations inside a dataset, $K$, train-size, and seed cell. Paired comparisons are therefore driven by the feature-map intervention rather than by different trajectories or different reservoir initializations.
 
-The digital sweep uses 20 paired reservoir seeds, train sizes $100,200,400$, validation length 220, and test length 420. The main paper view reports the fixed train size 400, while the CSV artifacts retain the train-size-resolved audit. Compact $K=6$ runs remain useful for equivariance diagnostics and historical stress tests, but they are not the main visual evidence.
-
-To test whether the same symmetry mechanism survives in another QRC implementation, we also use a reset-based dissipative spin-ring reservoir. The paper-facing spin-ring comparison contains a core matched subset: Lorenz-96 $K=8,10,12$, advection $K=8$, and Kuramoto--Sivashinsky $K=8$. It also reports spin-only $K=16$ audit rows for Lorenz-96, advection, and Kuramoto--Sivashinsky, where the mean-field runner avoids the digital statevector cost. The spin-ring protocol uses 20 seeds, train sizes $50,100,200,400$, dephasing rates $0,0.03,0.08$, exact and 1024/4096-shot feature noise, and five fixed non-cyclic scrambled observable assignments.
-
-\subsection{Training, validation, and statistics}
-All states are standardized using the training prefix. Ridge regularization is selected on validation data from a logarithmic grid in $[10^{-8},10^4]$. We report test NRMSE,
-\begin{equation}
-    \nrmse(\hat y,y)=\frac{\sqrt{\frac{1}{N}\sum_n \|\hat y_n-y_n\|_2^2}}{\mathrm{std}(y)},
-\end{equation}
-where the denominator is computed on the corresponding target coordinates. For paired comparisons against baseline $b$, we report relative gain
+\subsection{Statistics and controls}
+Inputs and targets are standardized from the training prefix. Ridge regularization is selected on validation data from a logarithmic grid in $[10^{-8},10^4]$. We report test NRMSE and paired relative gain,
 \begin{equation}
     \mathrm{gain}(m,b)=\frac{\nrmse_b-\nrmse_m}{\nrmse_b}.
 \end{equation}
-Confidence intervals are nonparametric bootstrap intervals over paired reservoir seeds or paired seed/noise cells, depending on the experiment. We also compute paired Wilcoxon signed-rank tests and Holm-corrected $p$-values. Win rate is the fraction of paired comparisons for which the evaluated model has lower NRMSE than the baseline.
+Confidence intervals use paired nonparametric bootstrap resampling, and robustness follows the artifact rule: positive mean gain, positive lower confidence bound, corrected significance, and sufficient paired win rate.
 
-\subsection{Baselines and controls}
-The digital symmetry-placement sweep compares all 16 combinations of encoding tying, Hamiltonian tying, observable-orbit tying, and readout sharing against the all-untied QRC baseline. The paper-facing result focuses on the full E+H+O+R model because it is the only configuration that aligns the whole feature pipeline with the cyclic group action.
+The ESN support comparison uses Kuramoto--Sivashinsky $K=8$ with 40 paired seeds and a 61-feature budget matched to the full-symmetry QRC. The cyclic random-feature control matches the local patches, feature count, shared readout, ridge protocol, seeds, splits, and validation budget. The dissipative spin-ring support repeats the aligned-versus-scrambled observable-assignment test in a reset-based reservoir, with dephasing and exact/1024/4096-shot feature-noise audits; the main table reports train 400.
 
-The matched classical feature-map control uses cyclic/equivariant random features with the same 61 readout features, the same local cyclic patches, the same shared readout, the same ridge grid, and the same train/validation/test split as \HamRich{}. It is included as a claim boundary: if a matched equivariant classical feature map solves the same task better, the result should be interpreted as a symmetry-placement result rather than a quantum-specific advantage.
+We use NRMSE rather than raw squared error because the three tasks have different natural scales and because site-wise standardization makes paired gains comparable across datasets. The reporting hierarchy is intentionally conservative. Figures show the qualitative pattern, Appendix~A gives the compact train-400 rows, and the artifact package retains the train-size-resolved CSVs, bootstrap intervals, Wilcoxon tests, and robustness flags.
 
-For the dissipative spin-ring support experiment, the baseline is not another reservoir family but the same spin-ring feature tensor with the observable-to-site assignment scrambled before the shared readout. This isolates whether respecting the cyclic observable assignment matters when the reservoir implementation changes.
-
-\begin{table}[t]
-\centering
-\caption{Representative digital model complexity for $K=6$. Quantum evaluations are counted per time step in the simulator; larger $K$ keeps the same conceptual feature families while statevector cost grows as $2^K$.}
-\label{tab:complexity}
-\begin{tabular}{lccc}
-\toprule
-Model & Feat./site & Readout params & Q evals \\
-\midrule
-\Local{} & 25 & 150 & 6 \\
-\Shared{} & 25 & 25 & 6 \\
-\HamOne{} & 4 & 4 & 1 \\
-\HamPair{} & 16 & 16 & 1 \\
-\HamRich{} & 61 & 61 & 1 \\
-\Dense{} & 361 global & 2166 & 1 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{fig-timeseries.pdf}
+    \caption{Representative 600-step one-step forecast traces from the final prediction pipeline. NRMSE values are computed on the unshifted test trajectories.}
+    \label{fig:prediction-traces}
+\end{figure}

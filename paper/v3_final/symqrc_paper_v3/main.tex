@@ -15,21 +15,19 @@
 \usepackage{hyperref}
 \usepackage{orcidlink}
 \usepackage[caption=false,font=footnotesize]{subfig}
-\usepackage[linesnumbered,algoruled,boxed,lined]{algorithm2e}
 \usepackage{tikz}
-\usetikzlibrary{quantikz2,arrows.meta}
+\usetikzlibrary{arrows.meta}
 \usepackage{cleveref}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % To unify figure/table references for \autoref{}
 \renewcommand{\tableautorefname}{Tab.}
 \renewcommand{\figureautorefname}{Fig.}
-\renewcommand{\algorithmautorefname}{Alg.}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Custom imports and commands
-\graphicspath{{gfx/}{gfx/results/}}
+\graphicspath{{gfx/}}
 \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
 \setlength{\floatsep}{7pt plus 2pt minus 2pt}
 \setlength{\intextsep}{7pt plus 2pt minus 2pt}
@@ -106,7 +104,6 @@ and Jonas Stein\IEEEauthorrefmark{1}\orcid{0000-0001-5727-9151}}
 \label{sec:evaluation}
 \label{sec:experiments}
 \input{txt/6_Evaluation}
-\clearpage
 
 \section{Discussion}
 \label{sec:discussion}
@@ -116,15 +113,12 @@ and Jonas Stein\IEEEauthorrefmark{1}\orcid{0000-0001-5727-9151}}
 \label{sec:conclusion}
 \input{txt/8_Conclusion}
 
-\section*{Artifact Availability}
-The associated artifact package contains the final CSVs for the realistic-$K$ digital symmetry-placement rerun, the matched ESN and matched cyclic random-feature controls, the dissipative spin-ring support experiment, the publication-figure renderer, and validation scripts. All numerical claims in the main figures and tables are derived from these files. The digital gate results are exact statevector expectation-value simulations; the spin-ring support is a reset-based dissipative reservoir simulation with dephasing and finite-shot feature-noise audits, including the spin-only $K=16$ audit rows reported in the main spin-ring support table. No hardware quantum-advantage claim is made.
-
 \clearpage
 \appendices
 \input{txt/8_Appendix_Tables}
-\input{txt/9_Implementation_Details}
+\clearpage
 
-\bibliographystyle{IEEEtran}
+\bibliographystyle{IEEEtranDoi}
 \sloppy
 \bibliography{references}
 \end{document}

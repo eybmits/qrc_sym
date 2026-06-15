@@ -1,71 +1,85 @@
-\section{Reviewer-Final Artifact Tables}
-\label{app:reviewer-final-tables}
+\section{Artifact and Reporting Summary}
+\label{app:artifact-summary}
+
+The artifact package under experiments/final\_reviewer\_experiments/ contains the final CSVs, figure renderer, validation script, and reproducibility notes. The digital results are exact statevector expectation-value simulations. The spin-ring rows are reset-based dissipative reservoir simulations with dephasing and finite-shot feature-noise audits. No hardware quantum-advantage claim is made.
 
 \begin{table}[H]
 \centering
-\caption{Reviewer-final artifact coverage used by the paper-facing figures.}
-\label{tab:artifact-coverage}
-\scriptsize
-\setlength{\tabcolsep}{2.5pt}
-\renewcommand{\arraystretch}{0.95}
-\begin{tabular}{@{}lccc@{}}
-\toprule
-Artifact & Trials & Robust cells & Figure \\
-\midrule
-Digital E/H/O/R & 11520 & 9/9 non-$K=6$ & Fig.~\ref{fig:exp1-realistic-k} \\
-Matched ESN & 1440 & 17/18 & text \\
-Matched RF & 194400 & L96 $K=10$ view & Fig.~\ref{fig:exp3-matched-rf} \\
-Spin ring & 46080 & 8/8 full; 5 matched + 3 $K=16$ audit & Fig.~\ref{fig:exp5-spin-realistic-k} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[H]
-\centering
-\caption{Train-400 reporting rows. Digital gains compare full E+H+O+R with the all-untied digital QRC baseline where the matched statevector sweep exists. Spin-ring gains compare aligned observable assignment with the mean of five non-cyclic scrambled assignments; $K=16$ rows are spin-only audit rows.}
-\label{tab:matched-train400-summary}
-\scriptsize
-\setlength{\tabcolsep}{2pt}
-\renewcommand{\arraystretch}{0.95}
+\caption{Train-400 reporting rows. Digital gains compare full E+H+O+R with the all-untied digital QRC baseline where the matched statevector sweep exists. Spin gains compare aligned observable assignment with five non-cyclic scrambled assignments; $K=16$ rows are spin-only audits.}
+\label{tab:appendix-reporting}
+\tiny
+\setlength{\tabcolsep}{1.7pt}
+\renewcommand{\arraystretch}{0.92}
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}lcccccc@{}}
+\begin{tabular}{lrrrrrr}
 \toprule
-Dataset & Digital baseline & Digital full & Digital gain & Spin scrambled & Spin aligned & Spin gain \\
+Dataset & Dig. base & Dig. full & Dig. gain & Spin scr. & Spin align & Spin gain \\
 \midrule
-Lorenz--96 $K=8$ & 0.2584 & \textbf{0.2376} & +8.03\% & 0.2522 & \textbf{0.2178} & +13.62\% \\
-Lorenz--96 $K=10$ & 0.2376 & \textbf{0.1908} & +19.67\% & 0.2390 & \textbf{0.1769} & +25.97\% \\
-Lorenz--96 $K=12$ & 0.2498 & \textbf{0.2076} & +16.91\% & 0.2547 & \textbf{0.1981} & +22.24\% \\
-Advection $K=8$ & 0.0714 & \textbf{0.0019} & +97.32\% & 0.0743 & \textbf{0.0522} & +29.74\% \\
-Advection $K=10$ & 0.0721 & \textbf{0.0166} & +76.93\% & -- & -- & -- \\
-Advection $K=12$ & 0.0709 & \textbf{0.0143} & +79.83\% & -- & -- & -- \\
-KS $K=8$ & 0.0219 & \textbf{0.0195} & +11.21\% & 0.0251 & \textbf{0.0230} & +8.20\% \\
-KS $K=10$ & 0.0190 & \textbf{0.0179} & +5.38\% & -- & -- & -- \\
-KS $K=12$ & 0.0195 & \textbf{0.0174} & +10.41\% & -- & -- & -- \\
-Lorenz--96 $K=16$ & -- & -- & -- & 0.2512 & \textbf{0.1839} & +26.79\% \\
-Advection $K=16$ & -- & -- & -- & 0.0759 & \textbf{0.0336} & +55.74\% \\
-KS $K=16$ & -- & -- & -- & 0.0231 & \textbf{0.0208} & +10.00\% \\
+L96 $K=8$ & 0.2584 & 0.2376 & +8.03 & 0.2522 & 0.2178 & +13.62 \\
+L96 $K=10$ & 0.2376 & 0.1908 & +19.67 & 0.2390 & 0.1769 & +25.97 \\
+L96 $K=12$ & 0.2498 & 0.2076 & +16.91 & 0.2547 & 0.1981 & +22.24 \\
+Adv. $K=8$ & 0.0714 & 0.0019 & +97.32 & 0.0743 & 0.0522 & +29.74 \\
+Adv. $K=10$ & 0.0721 & 0.0166 & +76.93 & -- & -- & -- \\
+Adv. $K=12$ & 0.0709 & 0.0143 & +79.83 & -- & -- & -- \\
+KS $K=8$ & 0.0219 & 0.0195 & +11.21 & 0.0251 & 0.0230 & +8.20 \\
+KS $K=10$ & 0.0190 & 0.0179 & +5.38 & -- & -- & -- \\
+KS $K=12$ & 0.0195 & 0.0174 & +10.41 & -- & -- & -- \\
+L96 $K=16$ & -- & -- & -- & 0.2512 & 0.1839 & +26.79 \\
+Adv. $K=16$ & -- & -- & -- & 0.0759 & 0.0336 & +55.74 \\
+KS $K=16$ & -- & -- & -- & 0.0231 & 0.0208 & +10.00 \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
+The validation contract checks the row counts, statistical columns, robust-positive flags, and required paper-facing figures. The no-argument package validator is expected to end with ``final reviewer package validation passed''.
+
+\section{Reproducibility and Claim Boundary}
+\label{app:reproducibility-claim-boundary}
+
+The artifact separates three layers that should not be conflated. The data layer contains the periodic dynamical systems and fixed train/validation/test splits. Lorenz--96 is used as the canonical finite-dimensional chaotic ring, while the Kuramoto--Sivashinsky rows use the standard stiff periodic PDE setting associated with the original KS literature and exponential time-differencing practice~\cite{chattopadhyay2019data,kuramoto1978diffusion,sivashinsky1977nonlinear,kassam2005fourth}. The feature layer contains fixed QRC features or matched classical features. The statistical layer applies the same ridge selection, paired gain calculation, confidence intervals, and robustness filters to all compared feature maps.
+
 \begin{table}[H]
 \centering
-\caption{Publication figures selected into the paper graphics directory. Legacy imported ZIP figures remain on disk only for audit unless referenced by name in the source.}
-\label{tab:selected-paper-figures}
+\caption{Artifact-level interpretation of the main comparisons. The table records what each block is allowed to support.}
+\label{tab:appendix-claim-boundary}
 \scriptsize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{0.92}
-\begin{tabular}{@{}ll@{}}
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{0.98}
+\begin{tabularx}{\columnwidth}{@{}p{0.25\columnwidth}p{0.34\columnwidth}X@{}}
 \toprule
-Figure & Role \\
+Block & Controlled contrast & Supported statement \\
 \midrule
-Trace & prediction diagnostic \\
-Exp.~1 & digital realistic-$K$ main result \\
-Exp.~2 matched & matched ESN audit artifact \\
-Exp.~3 & matched cyclic RF control \\
-Exp.~5 & spin-ring support \\
+E/H/O/R sweep & full 1111 versus all-untied 0000 under paired seeds & cyclic structure helps when the QRC pipeline is aligned end-to-end \\
+Matched ESN & same KS task and 61-feature budget & the low-data KS setting is not solved away by a standard matched ESN \\
+Matched RF & same patches, 61 features, shared readout, splits, and ridge grid & QRC gains are bounded against a strong equivariant classical feature map \\
+Spin ring & aligned versus scrambled observable assignment under dephasing/noise cells & measurement-visible symmetry survives a second QRC implementation \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
-\clearpage
+The matched random-feature control uses the same role as random Fourier and structured random-feature baselines in kernel approximations: it tests whether the reported improvement is only a consequence of giving the learner local cyclic features and a shared readout~\cite{rahimi2007random,tancik2020fourier,choromanski2017unreasonable,rudi2017generalization}. The control is therefore intentionally strong. A QRC advantage over the all-untied QRC baseline is not enough by itself; the paper treats matched equivariant classical features as the relevant boundary.
+
+All readouts use ridge regression, and every paired comparison uses the same split and seed cells where the comparison is defined~\cite{hoerl1970ridge}. The statistical audit keeps the signed-rank and multiple-testing machinery in the artifact package rather than in the main text, but the reported robust-positive flags require positive mean gain, positive lower confidence bound, corrected significance, and sufficient paired win rate~\cite{wilcoxon1945individual,benjamini1995controlling}. This is stricter than reporting a positive mean alone and is why the paper avoids claiming a universal quantum advantage.
+
+\begin{table}[H]
+\centering
+\caption{Files needed to reproduce the paper-facing package checks. Generated figures are not hand-edited.}
+\label{tab:appendix-artifact-files}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{0.98}
+\begin{tabularx}{\columnwidth}{@{}p{0.38\columnwidth}X@{}}
+\toprule
+Artifact item & Role \\
+\midrule
+final reviewer CSVs & source tables for digital, ESN, random-feature, and spin-ring summaries \\
+publication figure renderer & regenerates the paper-facing PDFs and PNG previews from CSV inputs \\
+paper gfx directory & synchronized figure PDFs included by the LaTeX manuscript \\
+validation script & checks required rows, columns, robust flags, and figure availability \\
+reproducibility notes & document runner commands, package assumptions, and audit scope \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textit{Reproducibility.}
+The project repository~\cite{symqrc_repository} contains the code, checked result tables, figure-generation scripts, and manuscript sources needed to reproduce the reported results, plots, and short paper. This makes the full workflow, from experiment outputs to the final PDF, directly auditable and reproducible.

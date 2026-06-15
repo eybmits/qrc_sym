@@ -1,12 +1,12 @@
 The advent of near-term quantum devices has sparked a broad search for hybrid quantum--classical algorithms that can exploit quantum dynamics without requiring fully fault-tolerant quantum computation~\cite{preskill2018quantum,cerezo2021variational}. Quantum machine learning is one of the most actively studied directions in this program, as quantum systems naturally generate high-dimensional nonlinear feature maps through unitary evolution, measurement, and many-body correlations~\cite{biamonte2017quantum}. The central difficulty is not only whether such feature maps are expressive, but whether they encode an inductive bias relevant to the learning task.
 
 
-\begin{figure*}[t]
+\begin{figure}[!t]
     \centering
-    \resizebox{\textwidth}{!}{\input{tikz/main_symmetry_pipeline.tex}}
-    \caption{Symmetry-placement pipeline for quantum reservoir computing. The all-untied baseline lets encoding rules, reservoir couplings, measured probes, and readout weights vary independently across cyclic sites. The fully aligned model applies the same cyclic group action across encoding, Hamiltonian dynamics, Pauli-observable orbits, and the shared readout, making the symmetry visible to the trained learner.}
+    \includegraphics[width=\columnwidth]{gfx/main.pdf}
+    \caption{Compact symmetry-placement pipeline for QRC. The all-untied baseline varies encoding, coupling, probes, and readout weights independently; the aligned model keeps the same cyclic action through the reservoir, measurements, and shared readout.}
     \label{fig:measurement-intuition}
-\end{figure*}
+\end{figure}
 
 
 Quantum reservoir computing (QRC) follows this hybrid philosophy in an especially direct way: a fixed quantum system is driven by classical input data, expectation values of selected observables are collected as features, and only a classical readout is trained~\cite{fujii2017harnessing,ghosh2019quantum,nakajima2019boosting}. Because the reservoir is fixed, training cannot repair a feature map that hides the degrees of freedom needed by the target. The central difficulty therefore shifts from training to design.

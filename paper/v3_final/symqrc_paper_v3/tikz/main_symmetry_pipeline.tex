@@ -1,120 +1,150 @@
-% Main conceptual graphic for Fig. 1.
-% Edit this file when changing the paper's main symmetry-placement graphic.
-\begingroup
-\definecolor{blueFill}{HTML}{E6F1FB}\definecolor{blueLine}{HTML}{185FA5}
-\definecolor{blueText}{HTML}{0C447C}\definecolor{blueMid}{HTML}{378ADD}
-\definecolor{blueNode}{HTML}{85B7EB}
-\definecolor{coralFill}{HTML}{FAECE7}\definecolor{coralLine}{HTML}{993C1D}
-\definecolor{coralText}{HTML}{712B13}\definecolor{coralMid}{HTML}{D85A30}
-\definecolor{coralNode}{HTML}{F0997B}
-\definecolor{greenFill}{HTML}{EAF3DE}\definecolor{greenLine}{HTML}{3B6D11}
-\definecolor{greenText}{HTML}{27500A}\definecolor{greenMid}{HTML}{639922}
-\definecolor{greenNode}{HTML}{97C459}
-\definecolor{brownNode}{HTML}{B07B5E}\definecolor{brownLine}{HTML}{6E4632}
-\definecolor{grayMid}{HTML}{9C9A92}\definecolor{grayDark}{HTML}{5F5E5A}
+% Compact QRC symmetry-placement pipeline.
+% Standalone preview: compile with pdflatex. The generated PDF is meant to be
+% included as a one-column figure with width=\columnwidth.
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
 
-\tikzset{
-  stage/.style={rounded corners=7pt, draw, line width=0.8pt,
-    minimum width=3.8cm, minimum height=1.5cm, align=center, font=\sffamily},
-  card/.style={rounded corners=7pt, draw=black!14, line width=0.5pt,
-    fill=black!3, minimum width=3.8cm, minimum height=2.1cm},
-  caplbl/.style={font=\sffamily, text=black},
-  rowlab/.style={font=\sffamily\bfseries\large},
-  flow/.style={-{Stealth[length=6pt]}, gray, line width=1pt},
+% Palette: aligned model in emerald, baseline in coral, neutral structure.
+\definecolor{grnMid}{HTML}{1E9E78}\definecolor{grnLine}{HTML}{0E6B50}
+\definecolor{grnText}{HTML}{0B4D39}
+\definecolor{redMid}{HTML}{DE5B52}\definecolor{redLine}{HTML}{A1392F}
+\definecolor{redText}{HTML}{7E2A22}
+\definecolor{slateFill}{HTML}{F7F8F7}\definecolor{slateLine}{HTML}{C8D0CC}
+\definecolor{slateText}{HTML}{283230}\definecolor{bondCol}{HTML}{9A9A93}
+
+% Atom with a visible black spin axis.
+% #1 x  #2 y  #3 radius  #4 ball colour  #5 spin angle(deg)
+\newcommand{\atom}[5]{%
+  \pgfmathsetmacro{\bang}{#5+180}%
+  \pgfmathsetmacro{\bpt}{#3+0.055}%
+  \pgfmathsetmacro{\fpt}{#3+0.12}%
+  \draw[line width=0.7pt, black, line cap=round]
+    ($(#1,#2)+(\bang:#3)$) -- ($(#1,#2)+(\bang:\bpt)$);
+  \shade[ball color=#4] (#1,#2) circle (#3);
+  \draw[line width=0.25pt, black!22] (#1,#2) circle (#3);
+  \draw[line width=0.7pt, black, -{Stealth[length=2.5pt]}, line cap=round]
+    ($(#1,#2)+(#5:#3)$) -- ($(#1,#2)+(#5:\fpt)$);%
 }
 
-\begin{tikzpicture}
+% Compact Bloch sphere. #1 x  #2 y  #3 vector angle(deg)  #4 colour
+\newcommand{\bloch}[4]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[line width=0.48pt, black] (0,0) circle (0.285);
+    \draw[line width=0.3pt, black!60, dash pattern=on 1.1pt off 1.0pt]
+      (0,0) ellipse (0.285 and 0.092);
+    \draw[-{Stealth[length=2.35pt]}, line width=0.30pt, black!65] (0,0) -- (0,0.440);
+    \draw[-{Stealth[length=2.35pt]}, line width=0.30pt, black!65] (0,0) -- (212:0.395);
+    \draw[-{Stealth[length=2.35pt]}, line width=0.30pt, black!65] (0,0) -- (-4:0.440);
+    \draw[-{Stealth[length=2.7pt]}, line width=1.05pt, #4, line cap=round]
+      (0,0) -- (#3:0.285);
+    \fill[#4] (#3:0.285) circle (0.019);
+  \end{scope}%
+}
 
-% Stage headers
-\node[stage, fill=blueFill, draw=blueLine, text=blueText] (enc) at (0,9.7)
-  {{\large\textbf{Encoding}}\\[2pt]{\textcolor{blueLine}{data into qubits}}};
-\node[stage, fill=blueFill, draw=blueLine, text=blueText] (ham) at (4.2,9.7)
-  {{\large\textbf{Hamiltonian}}\\[2pt]{\textcolor{blueLine}{evolution}}};
-\node[stage, fill=coralFill, draw=coralLine, text=coralText] (mea) at (8.4,9.7)
-  {{\large\textbf{Measurement}}\\[2pt]{\textcolor{coralLine}{Pauli orbits}}};
-\node[stage, fill=greenFill, draw=greenLine, text=greenText] (rea) at (12.6,9.7)
-  {{\large\textbf{Readout}}\\[2pt]{\textcolor{greenLine}{trained}}};
+\tikzset{
+  card/.style={rounded corners=4pt, draw=slateLine, line width=0.45pt,
+    fill=white, minimum width=2.52cm, minimum height=1.14cm},
+  rowlab/.style={font=\rmfamily\fontsize{7.1}{7.7}\selectfont, text=slateText,
+    align=right},
+  collab/.style={font=\rmfamily\fontsize{7.1}{7.7}\selectfont, align=center},
+  caplbl/.style={font=\rmfamily\fontsize{5.7}{6.2}\selectfont, text=black!76},
+  flow/.style={-{Stealth[length=3.2pt]}, black!35, line width=0.55pt},
+  bond/.style={bondCol, line width=0.65pt, line cap=round},
+}
 
-\draw[flow] (enc.east) -- (ham.west);
-\draw[flow] (ham.east) -- (mea.west);
-\draw[flow] (mea.east) -- (rea.west);
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
 
-% Row 1: all-untied baseline
-\node[rowlab] at (6.3,8.25) {All-untied baseline};
-\node[card] at (0,6.7){};   \node[card] at (4.2,6.7){};
-\node[card] at (8.4,6.7){}; \node[card] at (12.6,6.7){};
+\coordinate (bEnc) at (3.00,5.05);
+\coordinate (aEnc) at (6.05,5.05);
+\coordinate (bHam) at (3.00,3.80);
+\coordinate (aHam) at (6.05,3.80);
+\coordinate (bMea) at (3.00,2.55);
+\coordinate (aMea) at (6.05,2.55);
+\coordinate (bRea) at (3.00,1.30);
+\coordinate (aRea) at (6.05,1.30);
 
-% Encoding: site-dependent rotations.
-\foreach \x in {-1.05,0,1.05}{ \draw[coralMid, line width=1.0pt] (\x,6.90) circle (0.32); }
-\draw[coralLine, line width=2.0pt, line cap=round] (-1.05,6.90) -- (-0.925,7.1165);
-\draw[coralLine, line width=2.0pt, line cap=round] (0,6.90) -- (0.2165,6.775);
-\draw[coralLine, line width=2.0pt, line cap=round] (1.05,6.90) -- (0.8151,6.8145);
-\node[caplbl] at (0,5.95) {site-dependent};
+% Column labels.
+\node[collab, text=redText] at (3.00,6.03) {All-untied\\baseline};
+\node[collab, text=grnText] at (6.05,6.03) {Fully aligned\\model};
+\draw[redMid, line width=0.7pt] (2.08,5.55) -- (3.92,5.55);
+\draw[grnMid, line width=0.7pt] (5.13,5.55) -- (6.97,5.55);
 
-% Hamiltonian: irregular coupling.
-\draw[grayMid, line width=2.4pt, line cap=round] (4.2,7.32) -- (3.68,6.62);
-\draw[grayMid, line width=1.0pt, line cap=round] (3.68,6.62) -- (4.72,6.62);
-\draw[grayDark, line width=1.7pt, line cap=round] (4.72,6.62) -- (4.2,7.32);
-\filldraw[fill=blueNode, draw=blueLine, line width=0.7pt] (4.2,7.32) circle (0.20);
-\filldraw[fill=brownNode, draw=brownLine, line width=0.7pt] (3.68,6.62) circle (0.20);
-\filldraw[fill=blueNode, draw=blueLine, line width=0.7pt] (4.72,6.62) circle (0.20);
-\node[caplbl] at (4.2,5.95) {irregular coupling};
+% Row labels and cards.
+\foreach \name/\y in {Encoding/5.05,Hamiltonian/3.80,Measurement/2.55,Readout/1.30} {
+  \node[rowlab, anchor=east] at (1.70,\y) {\name};
+  \node[card] at (3.00,\y) {};
+  \node[card] at (6.05,\y) {};
+}
 
-% Measurement: single probe.
-\draw[grayMid, line width=1.0pt, dash pattern=on 3pt off 3pt] (7.88,6.62) -- (8.92,6.62);
-\draw[grayMid, line width=1.0pt, dash pattern=on 3pt off 3pt] (8.92,6.62) -- (8.4,7.32);
-\draw[coralMid, line width=2.4pt, line cap=round] (8.4,7.32) -- (7.88,6.62);
-\foreach \p in {(8.4,7.32),(7.88,6.62),(8.92,6.62)}{
-  \filldraw[fill=blueNode, draw=blueLine, line width=0.7pt] \p circle (0.20); }
-\node[caplbl] at (8.4,5.95) {single probe};
+% Encoding: untied vs shared rule.
+\foreach \dx/\ang in {-0.79/72,0/128,0.79/40} {
+  \bloch{3.00+\dx}{5.12}{\ang}{redMid}
+}
+\node[caplbl] at (3.00,4.67) {site-specific};
 
-% Readout: separate weights.
-\draw[coralMid, line width=2.0pt] (12.18,7.20) -- (12.6,6.60);
-\draw[coralMid, line width=0.9pt] (12.6,7.20) -- (12.6,6.60);
-\draw[coralMid, line width=2.3pt] (13.02,7.20) -- (12.6,6.60);
-\filldraw[fill=blueNode, draw=blueLine, line width=0.7pt] (12.6,6.60) circle (0.26);
-\node[text=blueText] at (12.6,6.60) {$\Sigma$};
-\foreach \x in {12.18,12.6,13.02}{
-  \filldraw[fill=blueNode, draw=blueLine, line width=0.7pt] (\x,7.20) circle (0.16); }
-\node[caplbl] at (12.6,5.95) {separate weights};
+\foreach \dx in {-0.79,0,0.79} {
+  \bloch{6.05+\dx}{5.12}{65}{grnMid}
+}
+\node[caplbl] at (6.05,4.67) {shared rule};
 
-% Row 2: fully aligned model
-\node[rowlab] at (6.3,5.05) {Fully aligned model};
-\node[card] at (0,3.5){};   \node[card] at (4.2,3.5){};
-\node[card] at (8.4,3.5){}; \node[card] at (12.6,3.5){};
+% Hamiltonian: irregular coupling vs ring coupling.
+\draw[bond] (3.00,4.08) -- (2.60,3.68);
+\draw[bond] (2.60,3.68) -- (3.43,3.67);
+\draw[bond] (3.43,3.67) -- (3.00,4.08);
+\atom{3.00}{4.08}{0.118}{redMid}{80}
+\atom{2.60}{3.68}{0.118}{redMid}{150}
+\atom{3.43}{3.67}{0.118}{redMid}{35}
+\node[caplbl] at (3.00,3.39) {irregular};
 
-% Encoding: shared rule.
-\foreach \x in {-1.05,0,1.05}{ \draw[blueMid, line width=1.0pt] (\x,3.65) circle (0.32); }
-\draw[blueMid, line width=2.0pt, line cap=round] (-1.05,3.65) -- (-0.9645,3.8849);
-\draw[blueMid, line width=2.0pt, line cap=round] (0,3.65) -- (0.0855,3.8849);
-\draw[blueMid, line width=2.0pt, line cap=round] (1.05,3.65) -- (1.1355,3.8849);
-\node[caplbl] at (0,2.7) {shared rule};
+\draw[bond] (6.05,4.08) -- (5.65,3.68);
+\draw[bond] (5.65,3.68) -- (6.48,3.68);
+\draw[bond] (6.48,3.68) -- (6.05,4.08);
+\atom{6.05}{4.08}{0.118}{grnMid}{90}
+\atom{5.65}{3.68}{0.118}{grnMid}{90}
+\atom{6.48}{3.68}{0.118}{grnMid}{90}
+\node[caplbl] at (6.05,3.39) {ring coupling};
 
-% Hamiltonian: ring coupling.
-\draw[blueMid, line width=1.8pt, line cap=round] (4.2,4.07) -- (3.68,3.37);
-\draw[blueMid, line width=1.8pt, line cap=round] (3.68,3.37) -- (4.72,3.37);
-\draw[blueMid, line width=1.8pt, line cap=round] (4.72,3.37) -- (4.2,4.07);
-\foreach \p in {(4.2,4.07),(3.68,3.37),(4.72,3.37)}{
-  \filldraw[fill=blueNode, draw=blueLine, line width=0.7pt] \p circle (0.20); }
-\node[caplbl] at (4.2,2.7) {ring coupling};
+% Measurement: single probe vs full orbit.
+\draw[black!28, line width=0.55pt, dash pattern=on 2pt off 2pt] (2.60,2.43) -- (3.43,2.43);
+\draw[black!28, line width=0.55pt, dash pattern=on 2pt off 2pt] (3.43,2.43) -- (3.00,2.84);
+\draw[redMid, line width=1.25pt, line cap=round] (3.00,2.84) -- (2.60,2.43);
+\atom{3.00}{2.84}{0.118}{redMid}{95}
+\atom{2.60}{2.43}{0.118}{redMid}{205}
+\atom{3.43}{2.43}{0.118}{redMid}{120}
+\node[caplbl] at (3.00,2.14) {single probe};
 
-% Measurement: full orbit.
-\draw[coralMid, line width=2.0pt, line cap=round] (8.4,4.07) -- (7.88,3.37);
-\draw[coralMid, line width=2.0pt, line cap=round] (7.88,3.37) -- (8.92,3.37);
-\draw[coralMid, line width=2.0pt, line cap=round] (8.92,3.37) -- (8.4,4.07);
-\foreach \p in {(8.4,4.07),(7.88,3.37),(8.92,3.37)}{
-  \filldraw[fill=coralNode, draw=coralLine, line width=0.7pt] \p circle (0.20); }
-\node[caplbl] at (8.4,2.7) {full orbit};
+\draw[grnMid, line width=1.1pt, line cap=round] (6.05,2.84) -- (5.65,2.43);
+\draw[grnMid, line width=1.1pt, line cap=round] (5.65,2.43) -- (6.48,2.43);
+\draw[grnMid, line width=1.1pt, line cap=round] (6.48,2.43) -- (6.05,2.84);
+\atom{6.05}{2.84}{0.118}{grnMid}{90}
+\atom{5.65}{2.43}{0.118}{grnMid}{90}
+\atom{6.48}{2.43}{0.118}{grnMid}{90}
+\node[caplbl] at (6.05,2.14) {full orbit};
 
-% Readout: shared readout.
-\draw[greenMid, line width=1.7pt] (12.18,3.95) -- (12.6,3.35);
-\draw[greenMid, line width=1.7pt] (12.6,3.95) -- (12.6,3.35);
-\draw[greenMid, line width=1.7pt] (13.02,3.95) -- (12.6,3.35);
-\filldraw[fill=greenNode, draw=greenLine, line width=0.7pt] (12.6,3.35) circle (0.26);
-\node[text=greenText] at (12.6,3.35) {$\Sigma$};
-\foreach \x in {12.18,12.6,13.02}{
-  \filldraw[fill=greenNode, draw=greenLine, line width=0.7pt] (\x,3.95) circle (0.16); }
-\node[caplbl] at (12.6,2.7) {shared readout};
+% Readout: untied weights vs shared readout.
+\draw[redMid, line width=1.0pt] (2.62,1.55) -- (3.00,1.12);
+\draw[redMid, line width=0.45pt] (3.00,1.55) -- (3.00,1.12);
+\draw[redMid, line width=1.25pt] (3.38,1.55) -- (3.00,1.12);
+\filldraw[fill=white, draw=redLine, line width=0.4pt] (3.00,1.12) circle (0.15);
+\node[text=redText, font=\tiny] at (3.00,1.12) {$\Sigma$};
+\atom{2.62}{1.55}{0.098}{redMid}{72}
+\atom{3.00}{1.55}{0.098}{redMid}{100}
+\atom{3.38}{1.55}{0.098}{redMid}{52}
+\node[caplbl] at (3.00,0.86) {untied weights};
+
+\foreach \x in {5.67,6.05,6.43} {
+  \draw[grnMid, line width=0.9pt] (\x,1.55) -- (6.05,1.12);
+}
+\filldraw[fill=white, draw=grnLine, line width=0.4pt] (6.05,1.12) circle (0.15);
+\node[text=grnText, font=\tiny] at (6.05,1.12) {$\Sigma$};
+\atom{5.67}{1.55}{0.098}{grnMid}{90}
+\atom{6.05}{1.55}{0.098}{grnMid}{90}
+\atom{6.43}{1.55}{0.098}{grnMid}{90}
+\node[caplbl] at (6.05,0.86) {shared readout};
 
 \end{tikzpicture}
-\endgroup
+\end{document}

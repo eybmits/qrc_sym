@@ -1,101 +1,48 @@
-The previous section gives the design principle: for cyclic QRC, symmetry
-must be visible in the measured operator span. We now turn this principle
-into an experimental design. The goal is not to compare one
-``symmetric'' model against one ``non-symmetric'' model. Instead, we
-separate the QRC pipeline into four interfaces at which cyclic structure
-can enter: encoding, Hamiltonian dynamics, measured observables, and
-readout.
-
-All models solve the same recurrence-free residual forecasting task from
-Eq.~\eqref{eq:residual-prediction}. The reservoir produces features from
-the current state $x_t$, and only a ridge-regression readout is trained.
-This isolates the fixed feature map and makes the placement of cyclic
-structure directly testable.
-
-\subsection{Symmetry-placement interventions}
-\label{sec:method-ehor}
-
-We implement cyclic structure through four binary design switches,
-denoted E/H/O/R. Each switch ties one stage of the QRC pipeline to the
-cyclic ring.
+The previous section turns cyclic symmetry into a testable design rule: the measured operator span must transform consistently with the readout. We implement this rule through four binary switches, E/H/O/R, each tying one interface of the fixed QRC feature pipeline to the cyclic ring. All variants solve the same recurrence-free residual forecasting task from Eq.~\eqref{eq:residual-prediction}; the reservoir is fixed, and only ridge readout weights are trained. This keeps the intervention focused on where cyclic structure enters the feature map rather than on optimizer dynamics.
 
 \begin{table}[t]
-\caption{Four symmetry-placement switches used throughout the study. A
-value of 1 means that the corresponding stage is tied to the cyclic ring;
-a value of 0 means that this stage is left untied.}
+\caption{Four symmetry-placement switches. A value of 1 ties the stage to the cyclic ring; 0 leaves it untied.}
 \label{tab:ehor}
 \centering
 \begin{tabular}{cll}
 \toprule
-Bit & Stage & Effect of tying \\
+Bit & Stage & Tied effect \\
 \midrule
-E & Encoding & same local input rule at every site \\
-H & Hamiltonian & ring-compatible fields and couplings \\
-O & Observables & Pauli probes measured in cyclic orbits \\
-R & Readout & one shared linear readout for all sites \\
+E & Encoding & shared local input rule \\
+H & Hamiltonian & ring-compatible fields/couplings \\
+O & Observables & Pauli probes measured in orbits \\
+R & Readout & one shared site-wise readout \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The all-untied configuration is denoted by 0000. It uses site-dependent
-choices wherever possible. The fully aligned visible-symmetry model is
-denoted by 1111. It uses cyclic encoding, ring-compatible Hamiltonian
-dynamics, orbit-complete Pauli measurements, and a shared site-wise
-readout.
+The all-untied 0000 model allows site-dependent encoding, dynamics, measurements, and readouts wherever possible. The fully aligned 1111 model uses shared local encoding, ring Hamiltonian dynamics, orbit-complete Pauli measurements, and a shared residual readout. The four switches are not interchangeable. E controls how shifted inputs enter the reservoir, H controls whether the internal dynamics commute with qubit shifts, O controls whether the measured operator span is closed under the same action, and R controls whether one local prediction rule is reused at all sites.
 
-The four switches are not interchangeable. Encoding tying controls how
-shifted inputs enter the reservoir. Hamiltonian tying controls whether
-the internal quantum dynamics commute with cyclic shifts. Observable
-tying controls whether the measured operator span is closed under the
-same action. Readout sharing controls whether the final linear predictor
-uses one local rule at all sites.
-
-\subsection{Quantum reservoir construction}
+\subsection{Reservoir and measurements}
 \label{sec:method-qrc-construction}
 
-The reservoir uses one qubit per cyclic site. For an input $x_t$, each
-site $i$ receives a local periodic patch around that site, with all
-indices interpreted modulo $K$. The encoding maps this patch into local
-single-qubit rotations. When E is active, the same patch-to-rotation rule
-is reused at every site. When E is inactive, the encoding parameters may
-depend on the site.
-
-After encoding, the reservoir applies fixed Hamiltonian-driven dynamics.
-A cyclic Hamiltonian has the form of a ring model, for example
+The digital QRC uses one qubit per cyclic site. Each input site receives a periodic local patch; E controls whether the same patch-to-rotation rule is reused at every site. H controls whether fields and couplings repeat around the ring. A cyclic Hamiltonian has the form of a repeated ring model, for example
 \begin{equation}
     H_{\mathrm{cyc}}
     =
-    \sum_{i=0}^{K-1} a Z_i
+    \sum_{i=0}^{K-1} aZ_i
     +
-    \sum_{i=0}^{K-1} b Z_iZ_{i+1}
+    \sum_{i=0}^{K-1} bZ_iZ_{i+1}
     +
-    \sum_{i=0}^{K-1} c X_i ,
+    \sum_{i=0}^{K-1} cX_i ,
     \label{eq:method-cyclic-hamiltonian}
 \end{equation}
-where all indices are periodic. The important property is that the same
-field and coupling pattern is repeated around the ring. When H is
-inactive, the corresponding parameters may depend on the site, breaking
-cyclic alignment.
-
-Equivalently, a cyclic Hamiltonian can be viewed as the group-averaged
-version of an arbitrary Hamiltonian,
+with all indices periodic. Equivalently, one may view this as the group-averaged version of an arbitrary Hamiltonian,
 \begin{equation}
     H_{\mathrm{cyc}}
     =
     \frac{1}{K}
-    \sum_{s=0}^{K-1} T_s H_0 T_s^\dagger .
+    \sum_{s=0}^{K-1}T_sH_0T_s^\dagger .
     \label{eq:method-hamiltonian-averaging}
 \end{equation}
-In the experiments we use the cheaper ring parameterization rather than
-explicitly performing this averaging.
+The implementation uses the cheaper ring parameterization rather than explicitly constructing Eq.~\eqref{eq:method-hamiltonian-averaging}.
 
-\subsection{Measurement layer}
-\label{sec:method-measurement-layer}
-
-The observable switch O implements the orbit-completion principle from
-Sec.~\ref{sec:measurement-visible-symmetry}. When O is active, each seed
-Pauli probe is replaced by its full cyclic orbit. The site-$i$ feature
-vector is
+O controls the measured operator span from Sec.~\ref{sec:measurement-visible-symmetry}. Active O replaces seed Pauli probes by cyclic orbits, adds invariant context, and yields the 61-feature \HamRich{} site vector used in the main comparisons:
 \begin{equation}
 \begin{aligned}
     \phi_i(x)=\big(&
@@ -105,105 +52,45 @@ vector is
 \end{aligned}
 \label{eq:method-site-feature-vector}
 \end{equation}
-The first entries are orbit-complete local Pauli features. The terms
-$c_1(x),\ldots,c_q(x)$ are invariant context features, and the final
-entry is the bias feature.
+The first entries are local Pauli-orbit features, the $c_j(x)$ terms are invariant context features, and the final entry is a bias. Inactive O uses smaller local probes and tests whether a symmetric Hamiltonian remains useful when the measurement layer does not expose matching orbit channels. This distinction is not a claim that more measurements automatically win; the matched random-feature control below matches the 61-feature budget.
 
-With O active, the rich measurement layer contains one-body terms,
-equal-Pauli pair terms, mixed oriented pair terms, local three-body
-stencil terms, invariant context features, and a bias feature. This gives
-61 features per site. With O inactive, the model uses a smaller local
-measurement set. Thus, O is the intervention that changes the measured
-operator span from isolated local probes to cyclic orbit channels.
-
-This distinction is not meant to claim that more measured features are
-automatically better. The later matched random-feature control explicitly
-matches feature count, local patches, shared readout, ridge protocol,
-seeds, splits, and validation budget. The purpose of O is to test
-whether orbit-complete measurement channels are needed for the cyclic
-structure to become useful to the readout.
-
-\subsection{Readout training}
-\label{sec:method-readout}
-
-All variants train only linear ridge readouts. The quantum reservoir
-parameters are sampled once and then kept fixed. The readout is trained
-on residuals, and the final state prediction is obtained by adding the
-predicted residual back to the input.
-
-The untied readout trains a separate linear model for each site:
+Readout training is linear ridge regression. Untied readout fits one ridge model per site,
 \begin{equation}
     \hat r_{t,i}=w_i^\top\phi_i(x_t),
     \qquad
-    \hat x_{t+1,i}=x_{t,i}+\hat r_{t,i}.
+    \hat x_{t+1,i}=x_{t,i}+\hat r_{t,i},
     \label{eq:method-local-readout}
 \end{equation}
-The shared readout uses one weight vector for all sites:
+whereas shared readout pools all site-feature rows and fits one vector for all sites,
 \begin{equation}
     \hat r_{t,i}=w^\top\phi_i(x_t),
     \qquad
     \hat x_{t+1,i}=x_{t,i}+\hat r_{t,i}.
     \label{eq:method-shared-readout}
 \end{equation}
-For shared readout, all site-feature rows are pooled and one ridge vector
-is fitted. This is a strong classical symmetry baseline because it is
-equivalent to cyclic data pooling over local patches. Therefore, gains
-that can be explained by R alone are not QRC-specific.
-
-For a shared readout, ridge training solves
+The shared ridge objective is
 \begin{equation}
     \min_w
     \sum_{t,i}
-    \left(
-        w^\top\phi_i(x_t)-r_{t,i}
-    \right)^2
+    \left(w^\top\phi_i(x_t)-r_{t,i}\right)^2
     +
     \lambda\|w\|_2^2 .
     \label{eq:method-ridge}
 \end{equation}
-For untied readouts, the same objective is solved separately for each
-site. Ridge regularization is selected on the validation set in all
-comparisons.
+For untied readouts the same objective is solved separately per site. The pooled readout is a strong classical symmetry baseline, so improvements explained by R alone are not treated as QRC-specific.
 
-\subsection{Model family}
-\label{sec:method-model-family}
-
-The E/H/O/R grid defines 16 QRC configurations. The all-untied 0000
-configuration is the reference model, and the fully aligned 1111
-configuration is the visible-symmetry QRC. Intermediate configurations
-isolate specific mechanisms. For example, R without O tests whether
-readout sharing helps before the measured features are orbit-complete. H
-without O tests whether a cyclic Hamiltonian helps when the measurement
-layer does not expose the corresponding orbit structure. H with O tests
-whether Hamiltonian-dressed orbit measurements provide useful nonlinear
-features.
-
-We also use named variants for readability. The \textsc{Local} variant
-computes site-wise quantum features but fits independent readouts. The
-\textsc{Shared} variant uses the same features but shares the readout
-across sites. The Hamiltonian variants use ring-compatible dynamics.
-\textsc{HamPair} measures a smaller pair-based observable set, whereas
-\textsc{HamRich} measures the full cyclic Pauli-orbit feature set with
-invariant context features. The \textsc{Dense} variant is a
-site-dependent global QRC with a flat readout.
-
-\subsection{What the factorial design tests}
+\subsection{Factorial design and controls}
 \label{sec:method-factorial-purpose}
 
-The factorial design tests where cyclic structure must be placed in
-order to help. A full 1111 model can improve for several reasons:
-encoding tying reduces site-specific encoding freedom, Hamiltonian tying
-changes the quantum dynamics, observable tying changes the measured
-operator span, and readout sharing introduces a strong classical
-parameter-sharing bias. Varying E/H/O/R independently separates these
-effects.
+The 16 E/H/O/R configurations separate where cyclic structure helps. Intermediate cells test, for example, whether readout sharing helps before measurements are orbit-complete, or whether Hamiltonian symmetry matters when the readout cannot see covariant observables. The main QRC claim concerns the full 1111 placement relative to the all-untied 0000 baseline.
 
-This is the methodological role of the ablation. We do not treat
-symmetry as a single architectural label. We decompose it into four
-interfaces and test whether useful gains appear when the measured
-features transform consistently with the shared readout. The later ESN
-and matched cyclic random-feature comparisons then ask the stricter
-question: after controlling for classical cyclic structure, feature
-count, readout sharing, ridge protocol, seeds, splits, and validation
-budget, does the Hamiltonian quantum feature map still provide
-task-dependent gains?
+We use named variants only as shorthand for these interventions. \Local{} computes site-wise quantum features but fits independent readouts. \Shared{} uses the same local features with readout sharing. \HamPair{} uses a smaller Hamiltonian reservoir with pair observables, while \HamRich{} is the Hamiltonian reservoir with the full cyclic Pauli-orbit measurement set and invariant context. \Dense{} is the site-dependent global QRC with a flat readout. These names make figures readable, but the factorial E/H/O/R switches define the experimental comparison.
+
+Two classical controls bound the interpretation. The matched ESN comparison uses the same 61-feature budget in the selected low-data setting. The matched cyclic random-feature control uses the same local patches, feature count, shared readout, ridge grid, seeds, splits, and validation budget as \HamRich{}. If such a classical equivariant feature map wins, the result is a symmetry-placement result rather than a quantum-specific advantage. This is why the paper reports the effect as a QRC design principle: the reservoir and measurement layer should respect the same group action before any quantum-specific interpretation is made.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{fig-exp1-realistic-k-composite.pdf}
+    \caption{Realistic-$K$ digital symmetry-placement ablation. Panels (a)--(c) show strongest family representatives; top bars keep measurement active and select the best one-, two-, three-, and four-active setting, with paired NRMSE distributions below. Panel (d) summarizes E, H, O, R, and full E+H+O+R gains; error bars are 95\% confidence intervals.}
+    \label{fig:exp1-realistic-k}
+\end{figure*}

@@ -1,97 +1,48 @@
-\subsection{Equivariance diagnostic}
-We keep the compact $K=6$ equivariance diagnostic as an implementation check in the reproducibility artifacts, but omit it from the main visual flow. The main evidence below uses the realistic-$K$ reviewer-strengthening protocol.
+\subsection{Digital symmetry placement}
+The realistic-$K$ digital sweep evaluates Lorenz--96, periodic advection, and Kuramoto--Sivashinsky at $K=8,10,12$. \Cref{fig:exp1-realistic-k} shows the largest-effect family representatives plus the aggregate switch effect. At train 400, the full visible-symmetry model improves over the all-untied QRC baseline in all nine digital settings; the detailed reporting rows are collected in Appendix~A.
 
-\subsection{Realistic-\texorpdfstring{$K$}{K} digital symmetry placement}
-The paper-facing digital sweep removes the coarse $K=6$ cases from the main visual evidence and evaluates natural non-coarse sensor counts: Lorenz-96 at $K=8,10,12$, periodic advection at $K=8,10,12$, and Kuramoto--Sivashinsky at $K=8,10,12$. Each setting uses 20 paired reservoir seeds, train sizes $100,200,400$, validation length 220, and test length 420. The larger $K=16$ rows are reserved for the spin-ring audit below, where the reservoir is not an exponential statevector feature map. \Cref{fig:exp1-realistic-k,tab:realistic-k-digital} reports the fixed train-400 view. Full visible symmetry improves over the all-untied digital QRC baseline in all nine digital settings, and every confidence interval remains positive.
+The largest gains occur on advection, where cyclic translation dominates the task. The smaller Lorenz--96 and Kuramoto--Sivashinsky gains are important for scope: they show that the same placement principle survives beyond the easiest transport case.
 
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=\textwidth]{fig-exp1-realistic-k-composite.pdf}
-    \caption{Realistic-$K$ digital symmetry-placement ablation. Panels (a)--(c) show representative E/H/O/R factorial landscapes and paired NRMSE distributions for Lorenz-96 $K=10$, advection $K=8$, and Kuramoto--Sivashinsky $K=8$. Top subpanels report mean NRMSE gain over the all-untied baseline for all 16 symmetry-placement configurations; dark green marks the best observed configuration. Bottom subpanels show paired baseline and full-symmetry NRMSE distributions across 20 seeds and train sizes $100,200,400$. Panel (d) summarizes the individual E, H, O, R switches and the full E+H+O+R model across all non-coarse digital settings up to $K=12$; error bars are 95\% confidence intervals.}
-    \label{fig:exp1-realistic-k}
-\end{figure*}
-
-\begin{table}[t]
-\centering
-\caption{Realistic-$K$ digital full-symmetry results at train size 400. Lower NRMSE is better; gains compare full E+H+O+R against the all-untied baseline.}
-\label{tab:realistic-k-digital}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lcccc}
-\toprule
-Dataset & Baseline & Full sym. & Gain & 95\% CI \\
-\midrule
-Lorenz-96 $K=8$ & 0.2584 & \textbf{0.2376} & +8.03\% & [4.09, 12.84] \\
-Lorenz-96 $K=10$ & 0.2376 & \textbf{0.1908} & +19.67\% & [15.22, 24.33] \\
-Lorenz-96 $K=12$ & 0.2498 & \textbf{0.2076} & +16.91\% & [12.25, 22.04] \\
-Advection $K=8$ & 0.0714 & \textbf{0.0019} & +97.32\% & [96.49, 98.08] \\
-Advection $K=10$ & 0.0721 & \textbf{0.0166} & +76.93\% & [75.49, 78.35] \\
-Advection $K=12$ & 0.0709 & \textbf{0.0143} & +79.83\% & [78.18, 81.47] \\
-KS $K=8$ & 0.0219 & \textbf{0.0195} & +11.21\% & [6.87, 15.62] \\
-KS $K=10$ & 0.0190 & \textbf{0.0179} & +5.38\% & [1.95, 9.41] \\
-KS $K=12$ & 0.0195 & \textbf{0.0174} & +10.41\% & [6.95, 14.10] \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-This result supports the central mechanism: the benefit is not obtained by adding a generic QRC, but by placing the cyclic structure consistently in encoding, Hamiltonian coupling, measured observable orbits, and readout sharing. The advection gain is the largest because the task is almost perfectly aligned with cyclic translation. The Lorenz-96 and Kuramoto--Sivashinsky rows are smaller but more informative for the paper claim because they show that the same symmetry placement remains useful away from the easiest periodic transport case.
-
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=\columnwidth]{fig-timeseries.pdf}
-    \caption{Representative one-step forecast traces from the final prediction pipeline. Panels (a) and (b) show compact diagnostic cases for periodic advection and Lorenz-96. Curves are vertically offset only for visual separation; the lower subpanel in each case shows signed prediction error relative to the target. Reported NRMSE values are computed on the unshifted test trajectories.}
-    \label{fig:prediction-traces}
-\end{figure}
+The factorial panels also show why the result is not reducible to one switch. Readout sharing is useful, but it is not the whole story: the strongest rows occur when the upstream feature map is also organized by the same cyclic action. Similarly, Hamiltonian tying without orbit-complete observables can leave useful operator channels outside the measured span. The consistent train-400 improvement across all nine realistic-$K$ digital settings is therefore interpreted as an alignment effect across the QRC pipeline.
 
 \subsection{Matched classical controls}
-We also keep the ESN comparison in the realistic-$K$ narrative. The matched-feature rerun uses Kuramoto--Sivashinsky $K=8$, 40 paired seeds, and the same 61-feature budget for the full-symmetry QRC and the matched ESN. \Cref{fig:exp2-realistic-k-matched-esn} shows that the QRC has positive confidence intervals in all 18 train-size cells, with only the train-600 win-rate criterion failing despite a positive mean gain.
+The matched-feature ESN rerun uses Kuramoto--Sivashinsky $K=8$, 40 paired seeds, and the same 61-feature budget as the full-symmetry QRC. \Cref{fig:exp2-realistic-k-matched-esn} shows positive QRC gain across train sizes, while keeping the comparison explicitly feature-budget matched.
 
 \begin{figure}[t]
     \centering
     \includegraphics[width=\columnwidth]{fig-exp2-realistic-k-matched-esn.pdf}
-    \caption{Realistic-$K$ matched-ESN support on Kuramoto--Sivashinsky $K=8$. Panel (a) compares mean NRMSE for the full-symmetry QRC and feature-matched ESN across 40 paired seeds; ribbons denote 95\% confidence intervals. Panel (b) shows paired relative QRC gain over the ESN; black dots mark robust-positive train sizes, and the open dot marks the positive train-600 cell that misses the win-rate robustness criterion.}
+    \caption{Realistic-$K$ matched-ESN support on Kuramoto--Sivashinsky $K=8$. Panel (a) compares mean NRMSE for full-symmetry QRC and the feature-matched ESN. Panel (b) shows paired relative QRC gain over the ESN; faint dots show seeds and black dots mark train-size means.}
     \label{fig:exp2-realistic-k-matched-esn}
 \end{figure}
 
-The strongest classical feature-map control remains the matched cyclic random-feature comparison. It uses the same local cyclic patches, the same 61 readout features, the same shared readout, and the same train/validation/test protocol as the Hamiltonian-level QRC feature map. \Cref{fig:exp3-matched-rf} summarizes the representative Lorenz-96 $K=10$ result. The gain is bounded and localized over forecast horizon and train size rather than universal. We therefore report the symmetry-placement effect as a robust QRC-design result, not as a quantum-specific advantage over all matched equivariant classical feature maps.
+The stricter matched cyclic random-feature control uses the same local patches, 61 readout features, shared readout, ridge protocol, seeds, splits, and validation budget as the Hamiltonian QRC feature map. \Cref{fig:exp3-matched-rf} shows a bounded Lorenz--96 $K=10$ effect rather than a universal win, so we state the result as a symmetry-placement principle rather than a blanket quantum-advantage claim.
 
-\begin{figure}[t]
+These two controls play different roles. The ESN comparison asks whether a standard recurrent classical reservoir with the same readout budget can absorb the low-data KS setting. The random-feature comparison is stricter for the symmetry claim because it gives the classical baseline the same cyclic local patches and the same shared readout. The QRC gain in Fig.~\ref{fig:exp3-matched-rf} is therefore meaningful where it appears, but its horizon- and train-size dependence is also a real boundary on the claim.
+
+\subsection{Dissipative spin-ring support}
+To test whether the mechanism is tied to the digital statevector implementation, we repeat the aligned-versus-scrambled observable-assignment test with a reset-based dissipative spin-ring reservoir. \Cref{tab:exp5-spin-realistic-k} reports the core matched subset plus spin-only $K=16$ audit rows at train 400. All displayed settings are robust-positive across the dephasing and finite-shot feature-noise cells summarized in the artifacts.
+
+\begin{table}[!t]
     \centering
-    \includegraphics[width=\columnwidth]{fig-exp3-lorenz96-k10-composite.pdf}
-    \caption{Matched cyclic random-feature control on Lorenz-96 $K=10$. Panel (a) shows horizon-by-train relative QRC gain against the matched cyclic random-feature baseline; black dots mark robust-positive cells. Panels (b)--(d) show the bounded horizon and train-size structure of the effect.}
-    \label{fig:exp3-matched-rf}
-\end{figure}
+    \caption{Matched realistic-$K$ dissipative spin-ring QRC support at train 400. Robust cells count positive dephasing/shot-noise settings.}
+    \label{tab:exp5-spin-realistic-k}
+    \setlength{\tabcolsep}{2.5pt}
+    \begin{tabular}{lcccc}
+    \toprule
+    Setting & Scr. & Align. & Gain & Robust \\
+    \midrule
+    L96 $K=8$  & .252 & .218 & +13.6\% & 9/9 \\
+    L96 $K=10$ & .239 & .177 & +26.0\% & 9/9 \\
+    L96 $K=12$ & .255 & .198 & +22.2\% & 9/9 \\
+    L96 $K=16$ & .251 & .184 & +26.8\% & 9/9 \\
+    Adv $K=8$  & .074 & .052 & +29.7\% & 9/9 \\
+    Adv $K=16$ & .076 & .034 & +55.7\% & 9/9 \\
+    KS $K=8$   & .025 & .023 & +8.2\%  & 9/9 \\
+    KS $K=16$  & .023 & .021 & +10.0\% & 9/9 \\
+    \bottomrule
+    \end{tabular}
+\end{table}
 
-\subsection{Second implementation: dissipative spin-ring QRC}
-To check that the story is not an artifact of the digital statevector circuit implementation, we repeat the aligned-versus-scrambled observable-assignment test with a reset-based dissipative spin-ring reservoir. \Cref{fig:exp5-spin-realistic-k,tab:spin-realistic-k} report a five-row core matched subset plus the available spin-only $K=16$ audit rows at the same fixed train-400 reporting point, paired over 20 seeds, three dephasing rates, and exact/1024/4096-shot feature noise. All eight displayed settings are robust-positive, and every displayed dataset has all nine gamma/noise cells robust-positive.
+Together, the digital and spin-ring results show that symmetry is most useful when encoding, dynamics, observable orbits, and readout share the same cyclic action. The classical controls define the boundary: matched equivariant classical features remain a strong comparison, so the supported claim is about QRC design rather than unconditional quantum advantage.
 
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=\columnwidth]{fig-exp5-dissipative-spin-ring-realistic-k.pdf}
-    \caption{Matched realistic-$K$ dissipative spin-ring QRC support. Bars report aligned-over-scrambled relative NRMSE gain for the core matched dataset/$K$ subset plus spin-only $K=16$ audit rows at the fixed 400-sample reporting point.}
-    \label{fig:exp5-spin-realistic-k}
-\end{figure}
-
-\begin{table*}[t]
-\centering
-\caption{Matched realistic-$K$ dissipative spin-ring support at train size 400. Gains compare aligned observable assignment with the mean of five non-cyclic scrambled assignments on the core matched settings plus spin-only $K=16$ audit rows.}
-\label{tab:spin-realistic-k}
-\begin{tabular}{lccccc}
-\toprule
-Dataset & Scrambled NRMSE & Aligned NRMSE & Gain & 95\% CI & Robust cells \\
-\midrule
-Lorenz-96 $K=8$ & 0.2522 & \textbf{0.2178} & +13.62\% & [13.53, 13.70] & 9/9 \\
-Lorenz-96 $K=10$ & 0.2390 & \textbf{0.1769} & +25.97\% & [25.89, 26.05] & 9/9 \\
-Lorenz-96 $K=12$ & 0.2547 & \textbf{0.1981} & +22.24\% & [22.19, 22.29] & 9/9 \\
-Lorenz-96 $K=16$ & 0.2512 & \textbf{0.1839} & +26.79\% & [26.74, 26.84] & 9/9 \\
-Advection $K=8$ & 0.0743 & \textbf{0.0522} & +29.74\% & [29.48, 30.01] & 9/9 \\
-Advection $K=16$ & 0.0759 & \textbf{0.0336} & +55.74\% & [55.56, 55.91] & 9/9 \\
-KS $K=8$ & 0.0251 & \textbf{0.0230} & +8.20\% & [8.02, 8.38] & 9/9 \\
-KS $K=16$ & 0.0231 & \textbf{0.0208} & +10.00\% & [9.88, 10.13] & 9/9 \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-The spin-ring experiment changes the physical reservoir implementation but keeps the symmetry question fixed: whether measured site features are aligned with the cyclic structure or scrambled before the shared readout. The matched train-400 rows give the direct comparison to the digital gate sweep, while the $K=16$ audit rows test the same mechanism at larger rings available to the spin implementation. The consistent result supports the paper's broader claim that symmetry should be treated as a reservoir-design constraint, not merely as a readout regularizer.
-
-\subsection{Claim boundary}
-The evidence supports three bounded conclusions. First, cyclic equivariance is implemented by the Hamiltonian-level construction rather than by accidental empirical fitting. Second, under the realistic-$K$ protocol, full visible symmetry improves the digital QRC over an all-untied QRC baseline. Third, the same aligned-observable mechanism survives in a dissipative spin-ring QRC implementation. The matched cyclic random-feature control remains a strong boundary: the present experiments support a symmetry-placement story for QRC, not an unconditional quantum advantage claim.
+The spin-ring result is deliberately framed as support, not as an independent replacement for the digital factorial sweep. It changes the reservoir implementation and the noise model, but keeps the tested question fixed: whether the measured site features preserve or scramble the cyclic assignment before the shared readout. The aligned-over-scrambled gains indicate that measurement-visible symmetry is not only an artifact of the digital circuit feature generator.
