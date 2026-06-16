@@ -22,18 +22,19 @@ This paper reframes symmetry-aware QRC as an operator-algebra design problem. Th
 not the Hilbert space by itself and not Hamiltonian symmetry by itself. A linear readout over measured features is equivalent to measuring one effective operator in $\mathcal{S}_\mathcal{M}$; target-relevant symmetry sectors outside $\mathcal{S}_\mathcal{M}$ remain invisible to the trained model. Observable orbits open covariant measurement channels; equivariant Hamiltonian dynamics dresses those channels in the Heisenberg picture; a shared readout can exploit them only when the upstream features transform consistently. The useful QRC-specific effect is therefore neither the mere presence of a symmetric Hamiltonian, nor simply the use of more observables. It arises from the interaction between equivariant quantum dynamics and covariant Pauli-observable orbits, making symmetry-aware QRC a joint Hamiltonian-and-measurement design problem.
 
 
-We test the measurement-visible principle in a realistic-$K$
-reviewer-strengthening protocol. The main digital statevector sweep uses
+We test the measurement-visible principle in an implementation-complete
+realistic-$K$ protocol. The main digital statevector sweep uses
 Lorenz--96 at $K=8,10,12$, periodic advection at $K=8,10,12$, and
 Kuramoto--Sivashinsky at $K=8,10,12$, with a full $2^4$ ablation over
 encoding, Hamiltonian dynamics, observables, and readout. These settings
 remove the coarse $K=6$ cases from the main visual evidence while
-retaining them as compact diagnostics. We then add matched ESN
-comparisons, a matched cyclic random-feature control with the same local
+retaining them as compact diagnostics. We then add a focused matched
+ESN-61 comparison on Kuramoto--Sivashinsky $K=8$, a matched cyclic
+random-feature control with the same local
 patches, feature count, shared readout, ridge protocol, seeds, splits,
-and validation budget, and a second reset-based dissipative spin-ring
-QRC implementation on a core matched dataset/$K$ subset plus spin-only
-$K=16$ audit rows.
+and validation budget, and a second reset-based dissipative mean-field
+spin-ring QRC implementation on a core matched dataset/$K$ subset plus
+spin-only $K=16$ audit rows.
 
 The evidence supports a bounded design claim. Cyclic structure is most
 effective when encoding, Hamiltonian dynamics, observable orbits, and

@@ -21,28 +21,22 @@ The all-untied 0000 model allows site-dependent encoding, dynamics, measurements
 \subsection{Reservoir and measurements}
 \label{sec:method-qrc-construction}
 
-The digital QRC uses one qubit per cyclic site. Each input site receives a periodic local patch; E controls whether the same patch-to-rotation rule is reused at every site. H controls whether fields and couplings repeat around the ring. A cyclic Hamiltonian has the form of a repeated ring model, for example
+The digital QRC is a two-layer statevector circuit with one qubit per cyclic site. For a standardized input $x_t\in\mathbb{R}^K$, site $i$ receives the periodic five-site patch
 \begin{equation}
-    H_{\mathrm{cyc}}
-    =
-    \sum_{i=0}^{K-1} aZ_i
-    +
-    \sum_{i=0}^{K-1} bZ_iZ_{i+1}
-    +
-    \sum_{i=0}^{K-1} cX_i ,
-    \label{eq:method-cyclic-hamiltonian}
+    p_{t,i}=\big(x_{t,i-2},x_{t,i-1},x_{t,i},x_{t,i+1},x_{t,i+2}\big),
+    \label{eq:method-five-site-patch}
 \end{equation}
-with all indices periodic. Equivalently, one may view this as the group-averaged version of an arbitrary Hamiltonian,
+with all indices periodic. The initial state is $|+\rangle^{\otimes K}$. In layer $d\in\{1,2\}$, each site receives the sequence $R_Y(\theta^Y_{d,i})$, $R_Z(\theta^Z_{d,i})$, and $R_X(\theta^X_{d,i})$, where
 \begin{equation}
-    H_{\mathrm{cyc}}
-    =
-    \frac{1}{K}
-    \sum_{s=0}^{K-1}T_sH_0T_s^\dagger .
-    \label{eq:method-hamiltonian-averaging}
+    \theta^A_{d,i}(t)=w^A_{d,\eta_E(i)}\cdot p_{t,i}+b^A_{d,\eta_E(i)},
+    \qquad A\in\{Y,Z,X\}.
+    \label{eq:method-encoding-angles}
 \end{equation}
-The implementation uses the cheaper ring parameterization rather than explicitly constructing Eq.~\eqref{eq:method-hamiltonian-averaging}.
+Here $\eta_E(i)=0$ when E is active and $\eta_E(i)=i$ otherwise. Thus E is exactly the choice between one shared patch-to-angle map and $K$ site-specific maps. After encoding, the same layer applies a transverse-field-Ising-style block: site fields $R_X(h^x_{d,\eta_H(i)})R_Y(h^y_{d,\eta_H(i)})R_Z(h^z_{d,\eta_H(i)})$, nearest-neighbor $RZZ(J^{(1)}_{d,\eta_H(i)})$ gates on $(i,i+1)$, and next-nearest $RZZ(J^{(2)}_{d,\eta_H(i)})$ gates on $(i,i+2)$. H is active when $\eta_H(i)=0$, so the same fields and couplings repeat around the ring; otherwise $\eta_H(i)=i$.
 
-O controls the measured operator span from Sec.~\ref{sec:measurement-visible-symmetry}. Active O replaces seed Pauli probes by cyclic orbits, adds invariant context, and yields the 61-feature \HamRich{} site vector used in the main comparisons:
+For every reservoir seed, the digital parameters are drawn once and then held fixed across train sizes and readout fits. The encoding weights use $W_Y,W_Z\sim\mathcal{N}(0,0.55^2)$ and $W_X\sim\mathcal{N}(0,0.22^2)$; the encoding biases use $b_Y,b_Z\in[-\pi,\pi]$ and $b_X\in[-0.45,0.45]$. The reservoir block uses $h_x\in[-0.50,0.50]$, $h_y,h_z\in[-0.35,0.35]$, $J^{(1)}\in[-0.95,0.95]$, and $J^{(2)}\in[-0.55,0.55]$. These ranges define the fixed feature generator; the trainable part remains only the ridge readout.
+
+O controls the measured operator span from Sec.~\ref{sec:measurement-visible-symmetry}. When O is inactive, the site vector is only a bias plus local $Z_i$, $X_i$, and $Y_i$ probes. When O is active, the main \HamRich{} map uses 61 features per site:
 \begin{equation}
 \begin{aligned}
     \phi_i(x)=\big(&
@@ -52,7 +46,7 @@ O controls the measured operator span from Sec.~\ref{sec:measurement-visible-sym
 \end{aligned}
 \label{eq:method-site-feature-vector}
 \end{equation}
-The first entries are local Pauli-orbit features, the $c_j(x)$ terms are invariant context features, and the final entry is a bias. Inactive O uses smaller local probes and tests whether a symmetric Hamiltonian remains useful when the measurement layer does not expose matching orbit channels. This distinction is not a claim that more measurements automatically win; the matched random-feature control below matches the 61-feature budget.
+The 51 local probes consist of one-body $Z/X/Y$ measurements on offsets $0,\pm1,\pm2$; same-Pauli pairs on offsets $\pm1,\pm2$; mixed $ZX/XZ/ZY/YZ$ pairs on the same offsets; and eight three-body local stencils. The 9 context features are cyclic orbit averages of one-body $Z/X/Y$ and same-Pauli pair probes at ranges 1 and 2. The final feature is a bias. The digital main results use exact statevector expectation values of these Pauli strings; finite-shot and gate-noise checks are supporting audits, not the source of the headline digital ablation. This distinction is not a claim that more measurements automatically win; the matched random-feature control below matches the 61-feature budget.
 
 Readout training is linear ridge regression. Untied readout fits one ridge model per site,
 \begin{equation}
@@ -86,11 +80,4 @@ The 16 E/H/O/R configurations separate where cyclic structure helps. Intermediat
 
 We use named variants only as shorthand for these interventions. \Local{} computes site-wise quantum features but fits independent readouts. \Shared{} uses the same local features with readout sharing. \HamPair{} uses a smaller Hamiltonian reservoir with pair observables, while \HamRich{} is the Hamiltonian reservoir with the full cyclic Pauli-orbit measurement set and invariant context. \Dense{} is the site-dependent global QRC with a flat readout. These names make figures readable, but the factorial E/H/O/R switches define the experimental comparison.
 
-Two classical controls bound the interpretation. The matched ESN comparison uses the same 61-feature budget in the selected low-data setting. The matched cyclic random-feature control uses the same local patches, feature count, shared readout, ridge grid, seeds, splits, and validation budget as \HamRich{}. If such a classical equivariant feature map wins, the result is a symmetry-placement result rather than a quantum-specific advantage. This is why the paper reports the effect as a QRC design principle: the reservoir and measurement layer should respect the same group action before any quantum-specific interpretation is made.
-
-\begin{figure*}[!t]
-    \centering
-    \includegraphics[width=\textwidth]{fig-exp1-realistic-k-composite.pdf}
-    \caption{Realistic-$K$ digital symmetry-placement ablation. Panels (a)--(c) show strongest family representatives; top bars keep measurement active and select the best one-, two-, three-, and four-active setting, with paired NRMSE distributions below. Panel (d) summarizes E, H, O, R, and full E+H+O+R gains; error bars are 95\% confidence intervals.}
-    \label{fig:exp1-realistic-k}
-\end{figure*}
+Two classical controls bound the interpretation. The matched ESN comparison uses Kuramoto--Sivashinsky $K=8$ as a focused support case with the same 61-feature budget as the full-symmetry QRC. The matched cyclic random-feature control uses the same local patches, feature count, shared readout, ridge grid, seeds, splits, and validation budget as \HamRich{}. If such a classical equivariant feature map wins, the result is a symmetry-placement result rather than a quantum-specific advantage. This is why the paper reports the effect as a QRC design principle: the reservoir and measurement layer should respect the same group action before any quantum-specific interpretation is made.

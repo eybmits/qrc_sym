@@ -6,7 +6,7 @@ The largest gains occur on advection, where cyclic translation dominates the tas
 The factorial panels also show why the result is not reducible to one switch. Readout sharing is useful, but it is not the whole story: the strongest rows occur when the upstream feature map is also organized by the same cyclic action. Similarly, Hamiltonian tying without orbit-complete observables can leave useful operator channels outside the measured span. The consistent train-400 improvement across all nine realistic-$K$ digital settings is therefore interpreted as an alignment effect across the QRC pipeline.
 
 \subsection{Matched classical controls}
-The matched-feature ESN rerun uses Kuramoto--Sivashinsky $K=8$, 40 paired seeds, and the same 61-feature budget as the full-symmetry QRC. \Cref{fig:exp2-realistic-k-matched-esn} shows positive QRC gain across train sizes, while keeping the comparison explicitly feature-budget matched.
+The matched-feature ESN rerun uses Kuramoto--Sivashinsky $K=8$, 40 paired seeds, and the same 61-feature budget as the full-symmetry QRC. \Cref{fig:exp2-realistic-k-matched-esn} shows positive QRC gain across train sizes. We keep this comparison scoped to the selected KS setting.
 
 \begin{figure}[t]
     \centering
@@ -17,16 +17,18 @@ The matched-feature ESN rerun uses Kuramoto--Sivashinsky $K=8$, 40 paired seeds,
 
 The stricter matched cyclic random-feature control uses the same local patches, 61 readout features, shared readout, ridge protocol, seeds, splits, and validation budget as the Hamiltonian QRC feature map. \Cref{fig:exp3-matched-rf} shows a bounded Lorenz--96 $K=10$ effect rather than a universal win, so we state the result as a symmetry-placement principle rather than a blanket quantum-advantage claim.
 
-These two controls play different roles. The ESN comparison asks whether a standard recurrent classical reservoir with the same readout budget can absorb the low-data KS setting. The random-feature comparison is stricter for the symmetry claim because it gives the classical baseline the same cyclic local patches and the same shared readout. The QRC gain in Fig.~\ref{fig:exp3-matched-rf} is therefore meaningful where it appears, but its horizon- and train-size dependence is also a real boundary on the claim.
+These two controls play different roles. The ESN comparison asks whether a standard recurrent classical reservoir with the same 61-feature budget can absorb the selected low-data KS setting. The random-feature comparison is stricter for the symmetry claim because it gives the classical baseline the same cyclic local patches and the same shared readout. The QRC gain in Fig.~\ref{fig:exp3-matched-rf} is therefore meaningful where it appears, but its horizon- and train-size dependence is also a real boundary on the claim.
 
 \subsection{Dissipative spin-ring support}
-To test whether the mechanism is tied to the digital statevector implementation, we repeat the aligned-versus-scrambled observable-assignment test with a reset-based dissipative spin-ring reservoir. \Cref{tab:exp5-spin-realistic-k} reports the core matched subset plus spin-only $K=16$ audit rows at train 400. All displayed settings are robust-positive across the dephasing and finite-shot feature-noise cells summarized in the artifacts.
+To test whether the mechanism is tied to the digital statevector implementation, we repeat the aligned-versus-scrambled observable-assignment test with the reset-based dissipative spin-ring reservoir from Sec.~\ref{sec:spin-ring-protocol}. \Cref{tab:exp5-spin-realistic-k} reports the same nine train-400 dataset/$K$ settings used for the digital sweep, plus spin-only $K=16$ audit rows. All displayed settings use the same 20 seed labels and are robust-positive across the dephasing and finite-shot feature-noise cells.
 
 \begin{table}[!t]
     \centering
-    \caption{Matched realistic-$K$ dissipative spin-ring QRC support at train 400. Robust cells count positive dephasing/shot-noise settings.}
+    \caption{Matched realistic-$K$ dissipative spin-ring QRC support at train 400. The first block matches the nine digital reporting settings; $K=16$ rows are spin-only audits. Robust cells count positive dephasing/shot-noise settings.}
     \label{tab:exp5-spin-realistic-k}
-    \setlength{\tabcolsep}{2.5pt}
+    \scriptsize
+    \setlength{\tabcolsep}{2.3pt}
+    \renewcommand{\arraystretch}{0.94}
     \begin{tabular}{lcccc}
     \toprule
     Setting & Scr. & Align. & Gain & Robust \\
@@ -34,10 +36,15 @@ To test whether the mechanism is tied to the digital statevector implementation,
     L96 $K=8$  & .252 & .218 & +13.6\% & 9/9 \\
     L96 $K=10$ & .239 & .177 & +26.0\% & 9/9 \\
     L96 $K=12$ & .255 & .198 & +22.2\% & 9/9 \\
-    L96 $K=16$ & .251 & .184 & +26.8\% & 9/9 \\
     Adv $K=8$  & .074 & .052 & +29.7\% & 9/9 \\
-    Adv $K=16$ & .076 & .034 & +55.7\% & 9/9 \\
+    Adv $K=10$ & .075 & .061 & +18.9\% & 9/9 \\
+    Adv $K=12$ & .075 & .056 & +26.1\% & 9/9 \\
     KS $K=8$   & .025 & .023 & +8.2\%  & 9/9 \\
+    KS $K=10$  & .023 & .022 & +4.5\%  & 9/9 \\
+    KS $K=12$  & .023 & .021 & +8.5\%  & 9/9 \\
+    \midrule
+    L96 $K=16$ & .251 & .184 & +26.8\% & 9/9 \\
+    Adv $K=16$ & .076 & .034 & +55.7\% & 9/9 \\
     KS $K=16$  & .023 & .021 & +10.0\% & 9/9 \\
     \bottomrule
     \end{tabular}
@@ -45,4 +52,4 @@ To test whether the mechanism is tied to the digital statevector implementation,
 
 Together, the digital and spin-ring results show that symmetry is most useful when encoding, dynamics, observable orbits, and readout share the same cyclic action. The classical controls define the boundary: matched equivariant classical features remain a strong comparison, so the supported claim is about QRC design rather than unconditional quantum advantage.
 
-The spin-ring result is deliberately framed as support, not as an independent replacement for the digital factorial sweep. It changes the reservoir implementation and the noise model, but keeps the tested question fixed: whether the measured site features preserve or scramble the cyclic assignment before the shared readout. The aligned-over-scrambled gains indicate that measurement-visible symmetry is not only an artifact of the digital circuit feature generator.
+The spin-ring result is deliberately framed as support, not as an independent replacement for the digital factorial sweep. It changes the reservoir implementation and the noise model, but keeps the tested question fixed: whether the measured site features preserve or scramble the cyclic assignment before the shared readout. The aligned-over-scrambled gains indicate that measurement-visible symmetry is not merely a by-product of the digital circuit feature generator.
