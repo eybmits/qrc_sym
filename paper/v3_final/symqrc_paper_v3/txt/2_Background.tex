@@ -77,13 +77,15 @@ Thus the data symmetry induces a concrete representation on the Hilbert space. T
     \label{fig:exp1-realistic-k}
 \end{figure*}
 
-\section{Measurement-Visible Symmetry}
+\section{A Measured-Span Principle for Symmetric QRC}
 \label{sec:measurement-visible-symmetry}
 
-\subsection{Orbit-complete observables}
+\subsection{The measured-span principle}
 \label{sec:observable-orbit-completion}
 
-Consider a three-qubit ring and a local cyclic target
+A QRC readout cannot use symmetries of the quantum state or Hamiltonian directly. It can only use symmetries that survive projection onto the measured expectation values. Therefore, a symmetric Hamiltonian is insufficient unless the measured observable span is closed under the same group action.
+
+The readout does not see the quantum state. It sees only a finite list of expectation values. Thus the learning-relevant symmetry lives not primarily in Hilbert space, but in the measured operator space. A three-qubit ring makes the obstruction concrete. For a local cyclic target
 \begin{equation}
     r_i \approx x_ix_{i+1},
     \qquad i\in\{0,1,2\}.
@@ -100,6 +102,9 @@ gives no analogous measured channel for the pairs $(1,2)$ and $(2,0)$. Even if t
     \label{eq:toy-orbit}
 \end{equation}
 This example is the core mechanism of measurement-visible symmetry: Hamiltonian symmetry can organize dynamics, but observable orbits determine what the learner sees.
+
+\subsection{Measurement-visible equivariance}
+\label{sec:measurement-visible-equivariance}
 
 More generally, a measured operator space is compatible with the cyclic action if it is closed under qubit shifts,
 \begin{equation}
@@ -126,27 +131,41 @@ site $i$ receives features
     \big(\Tr[O_{i,1}\rho(x)],\ldots,\Tr[O_{i,m}\rho(x)]\big).
     \label{eq:site-features}
 \end{equation}
-If the reservoir state is shift-compatible,
+
+\begin{theorem}[Measurement-visible equivariance]
+\label{thm:measurement-visible-equivariance}
+Consider a cyclic QRC with input shift $S_s$ and qubit shift $T_s$. Assume that the reservoir state is shift-compatible,
 \begin{equation}
-    \rho(S_sx)=T_s\rho(x)T_s^\dagger ,
+    \rho(S_sx)=T_s\rho(x)T_s^\dagger .
     \label{eq:state-equivariance}
 \end{equation}
-then orbit features transform covariantly:
-\begin{align}
-    \Tr[O_{i,a}\rho(S_sx)]
-    &=
-    \Tr[O_{i,a}T_s\rho(x)T_s^\dagger] \notag\\
-    &=
-    \Tr[T_s^\dagger O_{i,a}T_s\rho(x)]
-    =
-    \Tr[O_{i-s,a}\rho(x)] .
-    \label{eq:feature-equivariance-proof}
-\end{align}
-Equivalently,
+Let a local seed observable $O_{0,a}$ generate the measured orbit $O_{i,a}=T_iO_{0,a}T_i^\dagger$, $i=0,\ldots,K-1$, and define the site feature vector by Eq.~\eqref{eq:site-features}. Then the measured features transform covariantly,
 \begin{equation}
     \phi_i(S_sx)=\phi_{i-s}(x).
     \label{eq:feature-equivariance}
 \end{equation}
+Consequently, any shared linear readout $\hat r_i(x)=w^\top\phi_i(x)$ is cyclic equivariant:
+\begin{equation}
+    \hat r_i(S_sx)=\hat r_{i-s}(x).
+    \label{eq:readout-equivariance}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For each measured orbit element,
+\begin{align}
+\Tr[O_{i,a}\rho(S_sx)]
+&=
+\Tr[O_{i,a}T_s\rho(x)T_s^\dagger] \notag\\
+&=
+\Tr[T_s^\dagger O_{i,a}T_s\rho(x)]
+=
+\Tr[O_{i-s,a}\rho(x)] .
+\label{eq:feature-equivariance-proof}
+\end{align}
+Thus $\phi_i(S_sx)=\phi_{i-s}(x)$. A shared readout gives $\hat r_i(S_sx)=w^\top\phi_i(S_sx)=w^\top\phi_{i-s}(x)=\hat r_{i-s}(x)$.
+\end{proof}
+
 This is stronger than invariant averaging,
 \begin{equation}
     \bar O=\frac{1}{K}\sum_{s=0}^{K-1}T_sOT_s^\dagger .
@@ -154,7 +173,14 @@ This is stronger than invariant averaging,
 \end{equation}
 Invariant summaries can provide global context, but site-wise forecasting needs covariant orbit channels that retain the site label.
 
-\subsection{Hamiltonian and readout alignment}
+\begin{corollary}[Measured-span obstruction]
+\label{cor:measured-span-obstruction}
+A linear QRC readout can only form effective observables inside the measured span $\SM=\Span\{O_1,\ldots,O_D\}$. Therefore, if a symmetry-related observable channel is absent from $\SM$, and its expectation value is not a linear combination of the measured expectation values on the encoded data family, no amount of readout training can recover that channel.
+\end{corollary}
+
+In particular, measuring $Z_0Z_1$ on a three-site ring does not give the readout access to the channels $Z_1Z_2$ and $Z_2Z_0$. A symmetric Hamiltonian may transform these operators consistently in the Heisenberg picture, but if the corresponding observables are not measured, their expectation values are invisible to the classical learner.
+
+\subsection{Hamiltonian dressing and readout alignment}
 \label{sec:hamiltonian-readout-alignment}
 
 Encoding and Hamiltonian dynamics make the state transformation possible. The encoding must satisfy
@@ -169,30 +195,28 @@ and the reservoir Hamiltonian must commute with the shift,
     \text{for all }s.
     \label{eq:hamiltonian-equivariance}
 \end{equation}
-In the Heisenberg picture, measuring $O$ after reservoir evolution is equivalent to measuring the dressed operator $U_H^\dagger OU_H$ before evolution:
+
+\begin{proposition}[The relevant span is Heisenberg-dressed]
+\label{prop:heisenberg-dressed-span}
+Let $U_H$ be the reservoir evolution after encoding. Measuring $O$ after the reservoir is equivalent to measuring the dressed observable $U_H^\dagger OU_H$ before the reservoir:
 \begin{equation}
     \Tr[OU_H\rho U_H^\dagger]
     =
     \Tr[U_H^\dagger OU_H\rho].
     \label{eq:heisenberg-picture}
 \end{equation}
-A cyclic Hamiltonian dresses all orbit elements consistently:
+Thus the readout-visible operator space is not only $\SM$, but the Heisenberg-dressed measured span
+\begin{equation}
+    \widetilde{\SM}=U_H^\dagger \SM U_H .
+    \label{eq:dressed-measured-span}
+\end{equation}
+If $U_H$ commutes with the cyclic shift, then orbit-complete measurements remain orbit-complete after dressing:
 \begin{equation}
     U_H^\dagger(T_sOT_s^\dagger)U_H
     =
     T_s(U_H^\dagger OU_H)T_s^\dagger .
     \label{eq:orbit-dressing}
 \end{equation}
-Hamiltonian symmetry and observable orbits are therefore complementary: the Hamiltonian creates equivariant nonlinear dynamics, while the measurement layer decides whether those directions are visible to the readout.
+\end{proposition}
 
-Once $\phi_i$ transforms covariantly, a shared readout
-\begin{equation}
-    \hat r_i(x)=w^\top\phi_i(x)
-    \label{eq:shared-readout}
-\end{equation}
-is equivariant:
-\begin{equation}
-    \hat r_i(S_sx)=w^\top\phi_{i-s}(x)=\hat r_{i-s}(x).
-    \label{eq:readout-equivariance}
-\end{equation}
-Thus readout sharing is a strong classical baseline, but it cannot repair non-covariant upstream features. The design principle tested below is that cyclic QRC should align encoding, Hamiltonian dynamics, measured observable orbits, and readout sharing with the same group action.
+Therefore Hamiltonian symmetry and measurement symmetry are complementary: the Hamiltonian dresses the measured channels, while the measurement layer decides which dressed channels are visible. The theorem explains the four-switch design tested below. E makes shifted inputs prepare shifted reservoir states. H keeps the Heisenberg-dressed observable channels aligned with the same shift action. O makes the measured span closed under the cyclic group by measuring full Pauli orbits. R then reuses one linear rule across sites. If any upstream stage breaks this chain, the shared readout either loses equivariance or must learn around missing measured channels.
