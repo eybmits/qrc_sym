@@ -546,7 +546,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--equiv_n", type=int, default=64)
     parser.add_argument(
         "--paper_gfx_dir",
-        default=str(root.parents[1] / "paper" / "v3_final" / "symqrc_paper_v3" / "gfx" / "results"),
+        default=str(root.parents[1] / "paper" / "qai2026" / "gfx" / "results"),
     )
     return parser.parse_args()
 

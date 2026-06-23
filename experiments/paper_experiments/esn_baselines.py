@@ -514,8 +514,7 @@ def parse_args() -> argparse.Namespace:
         default=str(
             Path(__file__).resolve().parents[2]
             / "paper"
-            / "v3_final"
-            / "symqrc_paper_v3"
+            / "qai2026"
             / "gfx"
             / "results"
         ),

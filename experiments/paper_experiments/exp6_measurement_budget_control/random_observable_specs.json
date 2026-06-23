@@ -1,0 +1,7755 @@
+{
+  "protocol": "category-matched per-site random channel ordering plus random context-like averages",
+  "feature_dim": 61,
+  "feature_count_includes_bias": true,
+  "site_feature_counts": {
+    "one": 15,
+    "pair": 12,
+    "mixed": 16,
+    "three": 8,
+    "context": 9,
+    "bias": 1
+  },
+  "examples": {
+    "Lorenz96_K8": [
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 1,
+        "name": "rand_one_00_Z-1_site0",
+        "paulis": {
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 2,
+        "name": "rand_one_01_X-1_site0",
+        "paulis": {
+          "7": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 3,
+        "name": "rand_one_02_X+0_site0",
+        "paulis": {
+          "0": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 4,
+        "name": "rand_one_03_Z-2_site0",
+        "paulis": {
+          "6": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 5,
+        "name": "rand_one_04_Y+0_site0",
+        "paulis": {
+          "0": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 6,
+        "name": "rand_one_05_Z+2_site0",
+        "paulis": {
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 7,
+        "name": "rand_one_06_Z+1_site0",
+        "paulis": {
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 8,
+        "name": "rand_one_07_Y+2_site0",
+        "paulis": {
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 9,
+        "name": "rand_one_08_Y-2_site0",
+        "paulis": {
+          "6": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 10,
+        "name": "rand_one_09_Y-1_site0",
+        "paulis": {
+          "7": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 11,
+        "name": "rand_one_10_X+2_site0",
+        "paulis": {
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 12,
+        "name": "rand_one_11_X-2_site0",
+        "paulis": {
+          "6": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 13,
+        "name": "rand_one_12_X+1_site0",
+        "paulis": {
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 14,
+        "name": "rand_one_13_Y+1_site0",
+        "paulis": {
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 15,
+        "name": "rand_one_14_Z+0_site0",
+        "paulis": {
+          "0": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 16,
+        "name": "rand_pair_00_Z0Z-1_site0",
+        "paulis": {
+          "0": "Z",
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 17,
+        "name": "rand_pair_01_X0X+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 18,
+        "name": "rand_pair_02_Y0Y-2_site0",
+        "paulis": {
+          "0": "Y",
+          "6": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 19,
+        "name": "rand_pair_03_Z0Z+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 20,
+        "name": "rand_pair_04_Z0Z-2_site0",
+        "paulis": {
+          "0": "Z",
+          "6": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 21,
+        "name": "rand_pair_05_X0X-2_site0",
+        "paulis": {
+          "0": "X",
+          "6": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 22,
+        "name": "rand_pair_06_Y0Y-1_site0",
+        "paulis": {
+          "0": "Y",
+          "7": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 23,
+        "name": "rand_pair_07_X0X-1_site0",
+        "paulis": {
+          "0": "X",
+          "7": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 24,
+        "name": "rand_pair_08_Z0Z+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 25,
+        "name": "rand_pair_09_Y0Y+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 26,
+        "name": "rand_pair_10_X0X+2_site0",
+        "paulis": {
+          "0": "X",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 27,
+        "name": "rand_pair_11_Y0Y+2_site0",
+        "paulis": {
+          "0": "Y",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 28,
+        "name": "rand_mixed_00_Z0X+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 29,
+        "name": "rand_mixed_01_Z0X-1_site0",
+        "paulis": {
+          "0": "Z",
+          "7": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 30,
+        "name": "rand_mixed_02_Z0Y-2_site0",
+        "paulis": {
+          "0": "Z",
+          "6": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 31,
+        "name": "rand_mixed_03_Z0Y+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 32,
+        "name": "rand_mixed_04_Z0X-2_site0",
+        "paulis": {
+          "0": "Z",
+          "6": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 33,
+        "name": "rand_mixed_05_Z0Y-1_site0",
+        "paulis": {
+          "0": "Z",
+          "7": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 34,
+        "name": "rand_mixed_06_X0Z+2_site0",
+        "paulis": {
+          "0": "X",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 35,
+        "name": "rand_mixed_07_Y0Z-2_site0",
+        "paulis": {
+          "0": "Y",
+          "6": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 36,
+        "name": "rand_mixed_08_Y0Z-1_site0",
+        "paulis": {
+          "0": "Y",
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 37,
+        "name": "rand_mixed_09_X0Z-1_site0",
+        "paulis": {
+          "0": "X",
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 38,
+        "name": "rand_mixed_10_Z0Y+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 39,
+        "name": "rand_mixed_11_Y0Z+2_site0",
+        "paulis": {
+          "0": "Y",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 40,
+        "name": "rand_mixed_12_Z0X+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 41,
+        "name": "rand_mixed_13_Y0Z+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 42,
+        "name": "rand_mixed_14_X0Z-2_site0",
+        "paulis": {
+          "0": "X",
+          "6": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 43,
+        "name": "rand_mixed_15_X0Z+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 44,
+        "name": "rand_three_00_Z-2Y-1Z+0_site0",
+        "paulis": {
+          "0": "Z",
+          "6": "Z",
+          "7": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 45,
+        "name": "rand_three_01_Z-1Z+0Z+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z",
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 46,
+        "name": "rand_three_02_Z-1X+0Z+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z",
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 47,
+        "name": "rand_three_03_Z+0Z+1Z+2_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 48,
+        "name": "rand_three_04_X-1X+0X+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "X",
+          "7": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 49,
+        "name": "rand_three_05_Y-1Y+0Y+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Y",
+          "7": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 50,
+        "name": "rand_three_06_X+0Z+1X+2_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 51,
+        "name": "rand_three_07_Z-2Z-1Z+0_site0",
+        "paulis": {
+          "0": "Z",
+          "6": "Z",
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 1,
+        "name": "rand_one_00_Z-1_site1",
+        "paulis": {
+          "0": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 2,
+        "name": "rand_one_01_Y+0_site1",
+        "paulis": {
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 3,
+        "name": "rand_one_02_Z+1_site1",
+        "paulis": {
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 4,
+        "name": "rand_one_03_X+0_site1",
+        "paulis": {
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 5,
+        "name": "rand_one_04_Y+2_site1",
+        "paulis": {
+          "3": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 6,
+        "name": "rand_one_05_X+1_site1",
+        "paulis": {
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 7,
+        "name": "rand_one_06_Z-2_site1",
+        "paulis": {
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 8,
+        "name": "rand_one_07_X+2_site1",
+        "paulis": {
+          "3": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 9,
+        "name": "rand_one_08_Y+1_site1",
+        "paulis": {
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 10,
+        "name": "rand_one_09_Z+2_site1",
+        "paulis": {
+          "3": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 11,
+        "name": "rand_one_10_X-1_site1",
+        "paulis": {
+          "0": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 12,
+        "name": "rand_one_11_Z+0_site1",
+        "paulis": {
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 13,
+        "name": "rand_one_12_Y-1_site1",
+        "paulis": {
+          "0": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 14,
+        "name": "rand_one_13_X-2_site1",
+        "paulis": {
+          "7": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 15,
+        "name": "rand_one_14_Y-2_site1",
+        "paulis": {
+          "7": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 16,
+        "name": "rand_pair_00_X0X-2_site1",
+        "paulis": {
+          "1": "X",
+          "7": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 17,
+        "name": "rand_pair_01_X0X+1_site1",
+        "paulis": {
+          "1": "X",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 18,
+        "name": "rand_pair_02_Y0Y-1_site1",
+        "paulis": {
+          "0": "Y",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 19,
+        "name": "rand_pair_03_Z0Z-2_site1",
+        "paulis": {
+          "1": "Z",
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 20,
+        "name": "rand_pair_04_X0X-1_site1",
+        "paulis": {
+          "0": "X",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 21,
+        "name": "rand_pair_05_Z0Z+2_site1",
+        "paulis": {
+          "1": "Z",
+          "3": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 22,
+        "name": "rand_pair_06_Z0Z+1_site1",
+        "paulis": {
+          "1": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 23,
+        "name": "rand_pair_07_Y0Y-2_site1",
+        "paulis": {
+          "1": "Y",
+          "7": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 24,
+        "name": "rand_pair_08_Z0Z-1_site1",
+        "paulis": {
+          "0": "Z",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 25,
+        "name": "rand_pair_09_X0X+2_site1",
+        "paulis": {
+          "1": "X",
+          "3": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 26,
+        "name": "rand_pair_10_Y0Y+2_site1",
+        "paulis": {
+          "1": "Y",
+          "3": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 27,
+        "name": "rand_pair_11_Y0Y+1_site1",
+        "paulis": {
+          "1": "Y",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "mixed",
+        "channel_position": 28,
+        "name": "rand_mixed_00_Y0Z-1_site1",
+        "paulis": {
+          "0": "Z",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "mixed",
+        "channel_position": 29,
+        "name": "rand_mixed_01_Z0X+1_site1",
+        "paulis": {
+          "1": "Z",
+          "2": "X"
+        }
+      }
+    ],
+    "Lorenz96_K10": [
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 1,
+        "name": "rand_one_00_Y+2_site0",
+        "paulis": {
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 2,
+        "name": "rand_one_01_Y-1_site0",
+        "paulis": {
+          "9": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 3,
+        "name": "rand_one_02_X+0_site0",
+        "paulis": {
+          "0": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 4,
+        "name": "rand_one_03_X+1_site0",
+        "paulis": {
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 5,
+        "name": "rand_one_04_Z+1_site0",
+        "paulis": {
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 6,
+        "name": "rand_one_05_Z-1_site0",
+        "paulis": {
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 7,
+        "name": "rand_one_06_Y+0_site0",
+        "paulis": {
+          "0": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 8,
+        "name": "rand_one_07_Z+2_site0",
+        "paulis": {
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 9,
+        "name": "rand_one_08_X-2_site0",
+        "paulis": {
+          "8": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 10,
+        "name": "rand_one_09_Z-2_site0",
+        "paulis": {
+          "8": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 11,
+        "name": "rand_one_10_Y+1_site0",
+        "paulis": {
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 12,
+        "name": "rand_one_11_X+2_site0",
+        "paulis": {
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 13,
+        "name": "rand_one_12_X-1_site0",
+        "paulis": {
+          "9": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 14,
+        "name": "rand_one_13_Y-2_site0",
+        "paulis": {
+          "8": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 15,
+        "name": "rand_one_14_Z+0_site0",
+        "paulis": {
+          "0": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 16,
+        "name": "rand_pair_00_X0X+2_site0",
+        "paulis": {
+          "0": "X",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 17,
+        "name": "rand_pair_01_X0X-2_site0",
+        "paulis": {
+          "0": "X",
+          "8": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 18,
+        "name": "rand_pair_02_Y0Y+2_site0",
+        "paulis": {
+          "0": "Y",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 19,
+        "name": "rand_pair_03_Y0Y-1_site0",
+        "paulis": {
+          "0": "Y",
+          "9": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 20,
+        "name": "rand_pair_04_Z0Z+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 21,
+        "name": "rand_pair_05_X0X+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 22,
+        "name": "rand_pair_06_Z0Z-1_site0",
+        "paulis": {
+          "0": "Z",
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 23,
+        "name": "rand_pair_07_Z0Z-2_site0",
+        "paulis": {
+          "0": "Z",
+          "8": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 24,
+        "name": "rand_pair_08_X0X-1_site0",
+        "paulis": {
+          "0": "X",
+          "9": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 25,
+        "name": "rand_pair_09_Z0Z+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 26,
+        "name": "rand_pair_10_Y0Y-2_site0",
+        "paulis": {
+          "0": "Y",
+          "8": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 27,
+        "name": "rand_pair_11_Y0Y+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 28,
+        "name": "rand_mixed_00_Z0Y+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 29,
+        "name": "rand_mixed_01_Z0X+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 30,
+        "name": "rand_mixed_02_Z0X-1_site0",
+        "paulis": {
+          "0": "Z",
+          "9": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 31,
+        "name": "rand_mixed_03_Z0Y-1_site0",
+        "paulis": {
+          "0": "Z",
+          "9": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 32,
+        "name": "rand_mixed_04_Y0Z+2_site0",
+        "paulis": {
+          "0": "Y",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 33,
+        "name": "rand_mixed_05_Y0Z-2_site0",
+        "paulis": {
+          "0": "Y",
+          "8": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 34,
+        "name": "rand_mixed_06_X0Z+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 35,
+        "name": "rand_mixed_07_Y0Z+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 36,
+        "name": "rand_mixed_08_Z0Y+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 37,
+        "name": "rand_mixed_09_Z0Y-2_site0",
+        "paulis": {
+          "0": "Z",
+          "8": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 38,
+        "name": "rand_mixed_10_X0Z-2_site0",
+        "paulis": {
+          "0": "X",
+          "8": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 39,
+        "name": "rand_mixed_11_Z0X+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 40,
+        "name": "rand_mixed_12_Y0Z-1_site0",
+        "paulis": {
+          "0": "Y",
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 41,
+        "name": "rand_mixed_13_Z0X-2_site0",
+        "paulis": {
+          "0": "Z",
+          "8": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 42,
+        "name": "rand_mixed_14_X0Z-1_site0",
+        "paulis": {
+          "0": "X",
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 43,
+        "name": "rand_mixed_15_X0Z+2_site0",
+        "paulis": {
+          "0": "X",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 44,
+        "name": "rand_three_00_X+0Z+1X+2_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 45,
+        "name": "rand_three_01_Z-2Y-1Z+0_site0",
+        "paulis": {
+          "0": "Z",
+          "8": "Z",
+          "9": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 46,
+        "name": "rand_three_02_Z-1X+0Z+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z",
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 47,
+        "name": "rand_three_03_Z-2Z-1Z+0_site0",
+        "paulis": {
+          "0": "Z",
+          "8": "Z",
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 48,
+        "name": "rand_three_04_Y-1Y+0Y+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Y",
+          "9": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 49,
+        "name": "rand_three_05_Z-1Z+0Z+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z",
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 50,
+        "name": "rand_three_06_Z+0Z+1Z+2_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 51,
+        "name": "rand_three_07_X-1X+0X+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "X",
+          "9": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 1,
+        "name": "rand_one_00_X+0_site1",
+        "paulis": {
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 2,
+        "name": "rand_one_01_Y-2_site1",
+        "paulis": {
+          "9": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 3,
+        "name": "rand_one_02_Y+0_site1",
+        "paulis": {
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 4,
+        "name": "rand_one_03_Z+0_site1",
+        "paulis": {
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 5,
+        "name": "rand_one_04_Z+2_site1",
+        "paulis": {
+          "3": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 6,
+        "name": "rand_one_05_Y-1_site1",
+        "paulis": {
+          "0": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 7,
+        "name": "rand_one_06_Y+2_site1",
+        "paulis": {
+          "3": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 8,
+        "name": "rand_one_07_X+1_site1",
+        "paulis": {
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 9,
+        "name": "rand_one_08_Y+1_site1",
+        "paulis": {
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 10,
+        "name": "rand_one_09_X-1_site1",
+        "paulis": {
+          "0": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 11,
+        "name": "rand_one_10_Z+1_site1",
+        "paulis": {
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 12,
+        "name": "rand_one_11_X-2_site1",
+        "paulis": {
+          "9": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 13,
+        "name": "rand_one_12_Z-2_site1",
+        "paulis": {
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 14,
+        "name": "rand_one_13_X+2_site1",
+        "paulis": {
+          "3": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 15,
+        "name": "rand_one_14_Z-1_site1",
+        "paulis": {
+          "0": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 16,
+        "name": "rand_pair_00_Y0Y-2_site1",
+        "paulis": {
+          "1": "Y",
+          "9": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 17,
+        "name": "rand_pair_01_X0X-2_site1",
+        "paulis": {
+          "1": "X",
+          "9": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 18,
+        "name": "rand_pair_02_X0X+2_site1",
+        "paulis": {
+          "1": "X",
+          "3": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 19,
+        "name": "rand_pair_03_Y0Y+1_site1",
+        "paulis": {
+          "1": "Y",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 20,
+        "name": "rand_pair_04_X0X+1_site1",
+        "paulis": {
+          "1": "X",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 21,
+        "name": "rand_pair_05_X0X-1_site1",
+        "paulis": {
+          "0": "X",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 22,
+        "name": "rand_pair_06_Y0Y+2_site1",
+        "paulis": {
+          "1": "Y",
+          "3": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 23,
+        "name": "rand_pair_07_Z0Z+1_site1",
+        "paulis": {
+          "1": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 24,
+        "name": "rand_pair_08_Z0Z-2_site1",
+        "paulis": {
+          "1": "Z",
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 25,
+        "name": "rand_pair_09_Z0Z+2_site1",
+        "paulis": {
+          "1": "Z",
+          "3": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 26,
+        "name": "rand_pair_10_Y0Y-1_site1",
+        "paulis": {
+          "0": "Y",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 27,
+        "name": "rand_pair_11_Z0Z-1_site1",
+        "paulis": {
+          "0": "Z",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "mixed",
+        "channel_position": 28,
+        "name": "rand_mixed_00_X0Z+2_site1",
+        "paulis": {
+          "1": "X",
+          "3": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "mixed",
+        "channel_position": 29,
+        "name": "rand_mixed_01_Z0X-1_site1",
+        "paulis": {
+          "0": "X",
+          "1": "Z"
+        }
+      }
+    ],
+    "Lorenz96_K12": [
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 1,
+        "name": "rand_one_00_Y+2_site0",
+        "paulis": {
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 2,
+        "name": "rand_one_01_Y-2_site0",
+        "paulis": {
+          "10": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 3,
+        "name": "rand_one_02_X-1_site0",
+        "paulis": {
+          "11": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 4,
+        "name": "rand_one_03_Z-1_site0",
+        "paulis": {
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 5,
+        "name": "rand_one_04_X+0_site0",
+        "paulis": {
+          "0": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 6,
+        "name": "rand_one_05_Z+1_site0",
+        "paulis": {
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 7,
+        "name": "rand_one_06_X+1_site0",
+        "paulis": {
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 8,
+        "name": "rand_one_07_Y+0_site0",
+        "paulis": {
+          "0": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 9,
+        "name": "rand_one_08_X-2_site0",
+        "paulis": {
+          "10": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 10,
+        "name": "rand_one_09_Y-1_site0",
+        "paulis": {
+          "11": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 11,
+        "name": "rand_one_10_Z-2_site0",
+        "paulis": {
+          "10": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 12,
+        "name": "rand_one_11_Y+1_site0",
+        "paulis": {
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 13,
+        "name": "rand_one_12_X+2_site0",
+        "paulis": {
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 14,
+        "name": "rand_one_13_Z+0_site0",
+        "paulis": {
+          "0": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 15,
+        "name": "rand_one_14_Z+2_site0",
+        "paulis": {
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 16,
+        "name": "rand_pair_00_Y0Y-1_site0",
+        "paulis": {
+          "0": "Y",
+          "11": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 17,
+        "name": "rand_pair_01_Y0Y+2_site0",
+        "paulis": {
+          "0": "Y",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 18,
+        "name": "rand_pair_02_Z0Z+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 19,
+        "name": "rand_pair_03_X0X+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 20,
+        "name": "rand_pair_04_Z0Z+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 21,
+        "name": "rand_pair_05_X0X-2_site0",
+        "paulis": {
+          "0": "X",
+          "10": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 22,
+        "name": "rand_pair_06_X0X+2_site0",
+        "paulis": {
+          "0": "X",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 23,
+        "name": "rand_pair_07_Z0Z-1_site0",
+        "paulis": {
+          "0": "Z",
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 24,
+        "name": "rand_pair_08_X0X-1_site0",
+        "paulis": {
+          "0": "X",
+          "11": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 25,
+        "name": "rand_pair_09_Y0Y-2_site0",
+        "paulis": {
+          "0": "Y",
+          "10": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 26,
+        "name": "rand_pair_10_Y0Y+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 27,
+        "name": "rand_pair_11_Z0Z-2_site0",
+        "paulis": {
+          "0": "Z",
+          "10": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 28,
+        "name": "rand_mixed_00_X0Z-2_site0",
+        "paulis": {
+          "0": "X",
+          "10": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 29,
+        "name": "rand_mixed_01_X0Z+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 30,
+        "name": "rand_mixed_02_X0Z-1_site0",
+        "paulis": {
+          "0": "X",
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 31,
+        "name": "rand_mixed_03_Y0Z-1_site0",
+        "paulis": {
+          "0": "Y",
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 32,
+        "name": "rand_mixed_04_Z0Y+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 33,
+        "name": "rand_mixed_05_Y0Z+2_site0",
+        "paulis": {
+          "0": "Y",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 34,
+        "name": "rand_mixed_06_Y0Z+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 35,
+        "name": "rand_mixed_07_Z0Y+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 36,
+        "name": "rand_mixed_08_Z0Y-1_site0",
+        "paulis": {
+          "0": "Z",
+          "11": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 37,
+        "name": "rand_mixed_09_Z0X+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 38,
+        "name": "rand_mixed_10_Z0X-1_site0",
+        "paulis": {
+          "0": "Z",
+          "11": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 39,
+        "name": "rand_mixed_11_Z0X-2_site0",
+        "paulis": {
+          "0": "Z",
+          "10": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 40,
+        "name": "rand_mixed_12_Y0Z-2_site0",
+        "paulis": {
+          "0": "Y",
+          "10": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 41,
+        "name": "rand_mixed_13_Z0Y-2_site0",
+        "paulis": {
+          "0": "Z",
+          "10": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 42,
+        "name": "rand_mixed_14_Z0X+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 43,
+        "name": "rand_mixed_15_X0Z+2_site0",
+        "paulis": {
+          "0": "X",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 44,
+        "name": "rand_three_00_Z-2Z-1Z+0_site0",
+        "paulis": {
+          "0": "Z",
+          "10": "Z",
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 45,
+        "name": "rand_three_01_X+0Z+1X+2_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 46,
+        "name": "rand_three_02_Z-1X+0Z+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z",
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 47,
+        "name": "rand_three_03_Z-2Y-1Z+0_site0",
+        "paulis": {
+          "0": "Z",
+          "10": "Z",
+          "11": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 48,
+        "name": "rand_three_04_X-1X+0X+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "X",
+          "11": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 49,
+        "name": "rand_three_05_Z-1Z+0Z+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z",
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 50,
+        "name": "rand_three_06_Z+0Z+1Z+2_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 51,
+        "name": "rand_three_07_Y-1Y+0Y+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Y",
+          "11": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 1,
+        "name": "rand_one_00_Z-2_site1",
+        "paulis": {
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 2,
+        "name": "rand_one_01_X-2_site1",
+        "paulis": {
+          "11": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 3,
+        "name": "rand_one_02_Z+0_site1",
+        "paulis": {
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 4,
+        "name": "rand_one_03_Z+1_site1",
+        "paulis": {
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 5,
+        "name": "rand_one_04_Y+0_site1",
+        "paulis": {
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 6,
+        "name": "rand_one_05_Y+2_site1",
+        "paulis": {
+          "3": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 7,
+        "name": "rand_one_06_X+2_site1",
+        "paulis": {
+          "3": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 8,
+        "name": "rand_one_07_Y-1_site1",
+        "paulis": {
+          "0": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 9,
+        "name": "rand_one_08_Z+2_site1",
+        "paulis": {
+          "3": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 10,
+        "name": "rand_one_09_Y-2_site1",
+        "paulis": {
+          "11": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 11,
+        "name": "rand_one_10_Y+1_site1",
+        "paulis": {
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 12,
+        "name": "rand_one_11_X+1_site1",
+        "paulis": {
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 13,
+        "name": "rand_one_12_X-1_site1",
+        "paulis": {
+          "0": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 14,
+        "name": "rand_one_13_Z-1_site1",
+        "paulis": {
+          "0": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 15,
+        "name": "rand_one_14_X+0_site1",
+        "paulis": {
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 16,
+        "name": "rand_pair_00_X0X+1_site1",
+        "paulis": {
+          "1": "X",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 17,
+        "name": "rand_pair_01_X0X+2_site1",
+        "paulis": {
+          "1": "X",
+          "3": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 18,
+        "name": "rand_pair_02_X0X-2_site1",
+        "paulis": {
+          "1": "X",
+          "11": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 19,
+        "name": "rand_pair_03_Z0Z-2_site1",
+        "paulis": {
+          "1": "Z",
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 20,
+        "name": "rand_pair_04_Y0Y-1_site1",
+        "paulis": {
+          "0": "Y",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 21,
+        "name": "rand_pair_05_Z0Z+2_site1",
+        "paulis": {
+          "1": "Z",
+          "3": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 22,
+        "name": "rand_pair_06_Z0Z-1_site1",
+        "paulis": {
+          "0": "Z",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 23,
+        "name": "rand_pair_07_Z0Z+1_site1",
+        "paulis": {
+          "1": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 24,
+        "name": "rand_pair_08_X0X-1_site1",
+        "paulis": {
+          "0": "X",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 25,
+        "name": "rand_pair_09_Y0Y+1_site1",
+        "paulis": {
+          "1": "Y",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 26,
+        "name": "rand_pair_10_Y0Y+2_site1",
+        "paulis": {
+          "1": "Y",
+          "3": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 27,
+        "name": "rand_pair_11_Y0Y-2_site1",
+        "paulis": {
+          "1": "Y",
+          "11": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "mixed",
+        "channel_position": 28,
+        "name": "rand_mixed_00_Z0Y+1_site1",
+        "paulis": {
+          "1": "Z",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "mixed",
+        "channel_position": 29,
+        "name": "rand_mixed_01_Z0X+2_site1",
+        "paulis": {
+          "1": "Z",
+          "3": "X"
+        }
+      }
+    ],
+    "Advection_K8": [
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 1,
+        "name": "rand_one_00_Z-1_site0",
+        "paulis": {
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 2,
+        "name": "rand_one_01_X-1_site0",
+        "paulis": {
+          "7": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 3,
+        "name": "rand_one_02_X+0_site0",
+        "paulis": {
+          "0": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 4,
+        "name": "rand_one_03_Z-2_site0",
+        "paulis": {
+          "6": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 5,
+        "name": "rand_one_04_Y+0_site0",
+        "paulis": {
+          "0": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 6,
+        "name": "rand_one_05_Z+2_site0",
+        "paulis": {
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 7,
+        "name": "rand_one_06_Z+1_site0",
+        "paulis": {
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 8,
+        "name": "rand_one_07_Y+2_site0",
+        "paulis": {
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 9,
+        "name": "rand_one_08_Y-2_site0",
+        "paulis": {
+          "6": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 10,
+        "name": "rand_one_09_Y-1_site0",
+        "paulis": {
+          "7": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 11,
+        "name": "rand_one_10_X+2_site0",
+        "paulis": {
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 12,
+        "name": "rand_one_11_X-2_site0",
+        "paulis": {
+          "6": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 13,
+        "name": "rand_one_12_X+1_site0",
+        "paulis": {
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 14,
+        "name": "rand_one_13_Y+1_site0",
+        "paulis": {
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 15,
+        "name": "rand_one_14_Z+0_site0",
+        "paulis": {
+          "0": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 16,
+        "name": "rand_pair_00_Z0Z-1_site0",
+        "paulis": {
+          "0": "Z",
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 17,
+        "name": "rand_pair_01_X0X+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 18,
+        "name": "rand_pair_02_Y0Y-2_site0",
+        "paulis": {
+          "0": "Y",
+          "6": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 19,
+        "name": "rand_pair_03_Z0Z+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 20,
+        "name": "rand_pair_04_Z0Z-2_site0",
+        "paulis": {
+          "0": "Z",
+          "6": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 21,
+        "name": "rand_pair_05_X0X-2_site0",
+        "paulis": {
+          "0": "X",
+          "6": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 22,
+        "name": "rand_pair_06_Y0Y-1_site0",
+        "paulis": {
+          "0": "Y",
+          "7": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 23,
+        "name": "rand_pair_07_X0X-1_site0",
+        "paulis": {
+          "0": "X",
+          "7": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 24,
+        "name": "rand_pair_08_Z0Z+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 25,
+        "name": "rand_pair_09_Y0Y+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 26,
+        "name": "rand_pair_10_X0X+2_site0",
+        "paulis": {
+          "0": "X",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 27,
+        "name": "rand_pair_11_Y0Y+2_site0",
+        "paulis": {
+          "0": "Y",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 28,
+        "name": "rand_mixed_00_Z0X+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 29,
+        "name": "rand_mixed_01_Z0X-1_site0",
+        "paulis": {
+          "0": "Z",
+          "7": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 30,
+        "name": "rand_mixed_02_Z0Y-2_site0",
+        "paulis": {
+          "0": "Z",
+          "6": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 31,
+        "name": "rand_mixed_03_Z0Y+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 32,
+        "name": "rand_mixed_04_Z0X-2_site0",
+        "paulis": {
+          "0": "Z",
+          "6": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 33,
+        "name": "rand_mixed_05_Z0Y-1_site0",
+        "paulis": {
+          "0": "Z",
+          "7": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 34,
+        "name": "rand_mixed_06_X0Z+2_site0",
+        "paulis": {
+          "0": "X",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 35,
+        "name": "rand_mixed_07_Y0Z-2_site0",
+        "paulis": {
+          "0": "Y",
+          "6": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 36,
+        "name": "rand_mixed_08_Y0Z-1_site0",
+        "paulis": {
+          "0": "Y",
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 37,
+        "name": "rand_mixed_09_X0Z-1_site0",
+        "paulis": {
+          "0": "X",
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 38,
+        "name": "rand_mixed_10_Z0Y+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 39,
+        "name": "rand_mixed_11_Y0Z+2_site0",
+        "paulis": {
+          "0": "Y",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 40,
+        "name": "rand_mixed_12_Z0X+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 41,
+        "name": "rand_mixed_13_Y0Z+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 42,
+        "name": "rand_mixed_14_X0Z-2_site0",
+        "paulis": {
+          "0": "X",
+          "6": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 43,
+        "name": "rand_mixed_15_X0Z+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 44,
+        "name": "rand_three_00_Z-2Y-1Z+0_site0",
+        "paulis": {
+          "0": "Z",
+          "6": "Z",
+          "7": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 45,
+        "name": "rand_three_01_Z-1Z+0Z+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z",
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 46,
+        "name": "rand_three_02_Z-1X+0Z+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z",
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 47,
+        "name": "rand_three_03_Z+0Z+1Z+2_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 48,
+        "name": "rand_three_04_X-1X+0X+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "X",
+          "7": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 49,
+        "name": "rand_three_05_Y-1Y+0Y+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Y",
+          "7": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 50,
+        "name": "rand_three_06_X+0Z+1X+2_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 51,
+        "name": "rand_three_07_Z-2Z-1Z+0_site0",
+        "paulis": {
+          "0": "Z",
+          "6": "Z",
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 1,
+        "name": "rand_one_00_Z-1_site1",
+        "paulis": {
+          "0": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 2,
+        "name": "rand_one_01_Y+0_site1",
+        "paulis": {
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 3,
+        "name": "rand_one_02_Z+1_site1",
+        "paulis": {
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 4,
+        "name": "rand_one_03_X+0_site1",
+        "paulis": {
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 5,
+        "name": "rand_one_04_Y+2_site1",
+        "paulis": {
+          "3": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 6,
+        "name": "rand_one_05_X+1_site1",
+        "paulis": {
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 7,
+        "name": "rand_one_06_Z-2_site1",
+        "paulis": {
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 8,
+        "name": "rand_one_07_X+2_site1",
+        "paulis": {
+          "3": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 9,
+        "name": "rand_one_08_Y+1_site1",
+        "paulis": {
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 10,
+        "name": "rand_one_09_Z+2_site1",
+        "paulis": {
+          "3": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 11,
+        "name": "rand_one_10_X-1_site1",
+        "paulis": {
+          "0": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 12,
+        "name": "rand_one_11_Z+0_site1",
+        "paulis": {
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 13,
+        "name": "rand_one_12_Y-1_site1",
+        "paulis": {
+          "0": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 14,
+        "name": "rand_one_13_X-2_site1",
+        "paulis": {
+          "7": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 15,
+        "name": "rand_one_14_Y-2_site1",
+        "paulis": {
+          "7": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 16,
+        "name": "rand_pair_00_X0X-2_site1",
+        "paulis": {
+          "1": "X",
+          "7": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 17,
+        "name": "rand_pair_01_X0X+1_site1",
+        "paulis": {
+          "1": "X",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 18,
+        "name": "rand_pair_02_Y0Y-1_site1",
+        "paulis": {
+          "0": "Y",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 19,
+        "name": "rand_pair_03_Z0Z-2_site1",
+        "paulis": {
+          "1": "Z",
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 20,
+        "name": "rand_pair_04_X0X-1_site1",
+        "paulis": {
+          "0": "X",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 21,
+        "name": "rand_pair_05_Z0Z+2_site1",
+        "paulis": {
+          "1": "Z",
+          "3": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 22,
+        "name": "rand_pair_06_Z0Z+1_site1",
+        "paulis": {
+          "1": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 23,
+        "name": "rand_pair_07_Y0Y-2_site1",
+        "paulis": {
+          "1": "Y",
+          "7": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 24,
+        "name": "rand_pair_08_Z0Z-1_site1",
+        "paulis": {
+          "0": "Z",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 25,
+        "name": "rand_pair_09_X0X+2_site1",
+        "paulis": {
+          "1": "X",
+          "3": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 26,
+        "name": "rand_pair_10_Y0Y+2_site1",
+        "paulis": {
+          "1": "Y",
+          "3": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 27,
+        "name": "rand_pair_11_Y0Y+1_site1",
+        "paulis": {
+          "1": "Y",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "mixed",
+        "channel_position": 28,
+        "name": "rand_mixed_00_Y0Z-1_site1",
+        "paulis": {
+          "0": "Z",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "mixed",
+        "channel_position": 29,
+        "name": "rand_mixed_01_Z0X+1_site1",
+        "paulis": {
+          "1": "Z",
+          "2": "X"
+        }
+      }
+    ],
+    "Advection_K10": [
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 1,
+        "name": "rand_one_00_Y+2_site0",
+        "paulis": {
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 2,
+        "name": "rand_one_01_Y-1_site0",
+        "paulis": {
+          "9": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 3,
+        "name": "rand_one_02_X+0_site0",
+        "paulis": {
+          "0": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 4,
+        "name": "rand_one_03_X+1_site0",
+        "paulis": {
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 5,
+        "name": "rand_one_04_Z+1_site0",
+        "paulis": {
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 6,
+        "name": "rand_one_05_Z-1_site0",
+        "paulis": {
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 7,
+        "name": "rand_one_06_Y+0_site0",
+        "paulis": {
+          "0": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 8,
+        "name": "rand_one_07_Z+2_site0",
+        "paulis": {
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 9,
+        "name": "rand_one_08_X-2_site0",
+        "paulis": {
+          "8": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 10,
+        "name": "rand_one_09_Z-2_site0",
+        "paulis": {
+          "8": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 11,
+        "name": "rand_one_10_Y+1_site0",
+        "paulis": {
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 12,
+        "name": "rand_one_11_X+2_site0",
+        "paulis": {
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 13,
+        "name": "rand_one_12_X-1_site0",
+        "paulis": {
+          "9": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 14,
+        "name": "rand_one_13_Y-2_site0",
+        "paulis": {
+          "8": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 15,
+        "name": "rand_one_14_Z+0_site0",
+        "paulis": {
+          "0": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 16,
+        "name": "rand_pair_00_X0X+2_site0",
+        "paulis": {
+          "0": "X",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 17,
+        "name": "rand_pair_01_X0X-2_site0",
+        "paulis": {
+          "0": "X",
+          "8": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 18,
+        "name": "rand_pair_02_Y0Y+2_site0",
+        "paulis": {
+          "0": "Y",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 19,
+        "name": "rand_pair_03_Y0Y-1_site0",
+        "paulis": {
+          "0": "Y",
+          "9": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 20,
+        "name": "rand_pair_04_Z0Z+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 21,
+        "name": "rand_pair_05_X0X+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 22,
+        "name": "rand_pair_06_Z0Z-1_site0",
+        "paulis": {
+          "0": "Z",
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 23,
+        "name": "rand_pair_07_Z0Z-2_site0",
+        "paulis": {
+          "0": "Z",
+          "8": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 24,
+        "name": "rand_pair_08_X0X-1_site0",
+        "paulis": {
+          "0": "X",
+          "9": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 25,
+        "name": "rand_pair_09_Z0Z+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 26,
+        "name": "rand_pair_10_Y0Y-2_site0",
+        "paulis": {
+          "0": "Y",
+          "8": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 27,
+        "name": "rand_pair_11_Y0Y+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 28,
+        "name": "rand_mixed_00_Z0Y+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 29,
+        "name": "rand_mixed_01_Z0X+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 30,
+        "name": "rand_mixed_02_Z0X-1_site0",
+        "paulis": {
+          "0": "Z",
+          "9": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 31,
+        "name": "rand_mixed_03_Z0Y-1_site0",
+        "paulis": {
+          "0": "Z",
+          "9": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 32,
+        "name": "rand_mixed_04_Y0Z+2_site0",
+        "paulis": {
+          "0": "Y",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 33,
+        "name": "rand_mixed_05_Y0Z-2_site0",
+        "paulis": {
+          "0": "Y",
+          "8": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 34,
+        "name": "rand_mixed_06_X0Z+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 35,
+        "name": "rand_mixed_07_Y0Z+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 36,
+        "name": "rand_mixed_08_Z0Y+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 37,
+        "name": "rand_mixed_09_Z0Y-2_site0",
+        "paulis": {
+          "0": "Z",
+          "8": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 38,
+        "name": "rand_mixed_10_X0Z-2_site0",
+        "paulis": {
+          "0": "X",
+          "8": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 39,
+        "name": "rand_mixed_11_Z0X+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 40,
+        "name": "rand_mixed_12_Y0Z-1_site0",
+        "paulis": {
+          "0": "Y",
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 41,
+        "name": "rand_mixed_13_Z0X-2_site0",
+        "paulis": {
+          "0": "Z",
+          "8": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 42,
+        "name": "rand_mixed_14_X0Z-1_site0",
+        "paulis": {
+          "0": "X",
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 43,
+        "name": "rand_mixed_15_X0Z+2_site0",
+        "paulis": {
+          "0": "X",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 44,
+        "name": "rand_three_00_X+0Z+1X+2_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 45,
+        "name": "rand_three_01_Z-2Y-1Z+0_site0",
+        "paulis": {
+          "0": "Z",
+          "8": "Z",
+          "9": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 46,
+        "name": "rand_three_02_Z-1X+0Z+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z",
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 47,
+        "name": "rand_three_03_Z-2Z-1Z+0_site0",
+        "paulis": {
+          "0": "Z",
+          "8": "Z",
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 48,
+        "name": "rand_three_04_Y-1Y+0Y+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Y",
+          "9": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 49,
+        "name": "rand_three_05_Z-1Z+0Z+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z",
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 50,
+        "name": "rand_three_06_Z+0Z+1Z+2_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 51,
+        "name": "rand_three_07_X-1X+0X+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "X",
+          "9": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 1,
+        "name": "rand_one_00_X+0_site1",
+        "paulis": {
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 2,
+        "name": "rand_one_01_Y-2_site1",
+        "paulis": {
+          "9": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 3,
+        "name": "rand_one_02_Y+0_site1",
+        "paulis": {
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 4,
+        "name": "rand_one_03_Z+0_site1",
+        "paulis": {
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 5,
+        "name": "rand_one_04_Z+2_site1",
+        "paulis": {
+          "3": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 6,
+        "name": "rand_one_05_Y-1_site1",
+        "paulis": {
+          "0": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 7,
+        "name": "rand_one_06_Y+2_site1",
+        "paulis": {
+          "3": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 8,
+        "name": "rand_one_07_X+1_site1",
+        "paulis": {
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 9,
+        "name": "rand_one_08_Y+1_site1",
+        "paulis": {
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 10,
+        "name": "rand_one_09_X-1_site1",
+        "paulis": {
+          "0": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 11,
+        "name": "rand_one_10_Z+1_site1",
+        "paulis": {
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 12,
+        "name": "rand_one_11_X-2_site1",
+        "paulis": {
+          "9": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 13,
+        "name": "rand_one_12_Z-2_site1",
+        "paulis": {
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 14,
+        "name": "rand_one_13_X+2_site1",
+        "paulis": {
+          "3": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 15,
+        "name": "rand_one_14_Z-1_site1",
+        "paulis": {
+          "0": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 16,
+        "name": "rand_pair_00_Y0Y-2_site1",
+        "paulis": {
+          "1": "Y",
+          "9": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 17,
+        "name": "rand_pair_01_X0X-2_site1",
+        "paulis": {
+          "1": "X",
+          "9": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 18,
+        "name": "rand_pair_02_X0X+2_site1",
+        "paulis": {
+          "1": "X",
+          "3": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 19,
+        "name": "rand_pair_03_Y0Y+1_site1",
+        "paulis": {
+          "1": "Y",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 20,
+        "name": "rand_pair_04_X0X+1_site1",
+        "paulis": {
+          "1": "X",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 21,
+        "name": "rand_pair_05_X0X-1_site1",
+        "paulis": {
+          "0": "X",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 22,
+        "name": "rand_pair_06_Y0Y+2_site1",
+        "paulis": {
+          "1": "Y",
+          "3": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 23,
+        "name": "rand_pair_07_Z0Z+1_site1",
+        "paulis": {
+          "1": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 24,
+        "name": "rand_pair_08_Z0Z-2_site1",
+        "paulis": {
+          "1": "Z",
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 25,
+        "name": "rand_pair_09_Z0Z+2_site1",
+        "paulis": {
+          "1": "Z",
+          "3": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 26,
+        "name": "rand_pair_10_Y0Y-1_site1",
+        "paulis": {
+          "0": "Y",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 27,
+        "name": "rand_pair_11_Z0Z-1_site1",
+        "paulis": {
+          "0": "Z",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "mixed",
+        "channel_position": 28,
+        "name": "rand_mixed_00_X0Z+2_site1",
+        "paulis": {
+          "1": "X",
+          "3": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "mixed",
+        "channel_position": 29,
+        "name": "rand_mixed_01_Z0X-1_site1",
+        "paulis": {
+          "0": "X",
+          "1": "Z"
+        }
+      }
+    ],
+    "Advection_K12": [
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 1,
+        "name": "rand_one_00_Y+2_site0",
+        "paulis": {
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 2,
+        "name": "rand_one_01_Y-2_site0",
+        "paulis": {
+          "10": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 3,
+        "name": "rand_one_02_X-1_site0",
+        "paulis": {
+          "11": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 4,
+        "name": "rand_one_03_Z-1_site0",
+        "paulis": {
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 5,
+        "name": "rand_one_04_X+0_site0",
+        "paulis": {
+          "0": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 6,
+        "name": "rand_one_05_Z+1_site0",
+        "paulis": {
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 7,
+        "name": "rand_one_06_X+1_site0",
+        "paulis": {
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 8,
+        "name": "rand_one_07_Y+0_site0",
+        "paulis": {
+          "0": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 9,
+        "name": "rand_one_08_X-2_site0",
+        "paulis": {
+          "10": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 10,
+        "name": "rand_one_09_Y-1_site0",
+        "paulis": {
+          "11": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 11,
+        "name": "rand_one_10_Z-2_site0",
+        "paulis": {
+          "10": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 12,
+        "name": "rand_one_11_Y+1_site0",
+        "paulis": {
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 13,
+        "name": "rand_one_12_X+2_site0",
+        "paulis": {
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 14,
+        "name": "rand_one_13_Z+0_site0",
+        "paulis": {
+          "0": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 15,
+        "name": "rand_one_14_Z+2_site0",
+        "paulis": {
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 16,
+        "name": "rand_pair_00_Y0Y-1_site0",
+        "paulis": {
+          "0": "Y",
+          "11": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 17,
+        "name": "rand_pair_01_Y0Y+2_site0",
+        "paulis": {
+          "0": "Y",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 18,
+        "name": "rand_pair_02_Z0Z+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 19,
+        "name": "rand_pair_03_X0X+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 20,
+        "name": "rand_pair_04_Z0Z+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 21,
+        "name": "rand_pair_05_X0X-2_site0",
+        "paulis": {
+          "0": "X",
+          "10": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 22,
+        "name": "rand_pair_06_X0X+2_site0",
+        "paulis": {
+          "0": "X",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 23,
+        "name": "rand_pair_07_Z0Z-1_site0",
+        "paulis": {
+          "0": "Z",
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 24,
+        "name": "rand_pair_08_X0X-1_site0",
+        "paulis": {
+          "0": "X",
+          "11": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 25,
+        "name": "rand_pair_09_Y0Y-2_site0",
+        "paulis": {
+          "0": "Y",
+          "10": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 26,
+        "name": "rand_pair_10_Y0Y+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 27,
+        "name": "rand_pair_11_Z0Z-2_site0",
+        "paulis": {
+          "0": "Z",
+          "10": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 28,
+        "name": "rand_mixed_00_X0Z-2_site0",
+        "paulis": {
+          "0": "X",
+          "10": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 29,
+        "name": "rand_mixed_01_X0Z+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 30,
+        "name": "rand_mixed_02_X0Z-1_site0",
+        "paulis": {
+          "0": "X",
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 31,
+        "name": "rand_mixed_03_Y0Z-1_site0",
+        "paulis": {
+          "0": "Y",
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 32,
+        "name": "rand_mixed_04_Z0Y+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 33,
+        "name": "rand_mixed_05_Y0Z+2_site0",
+        "paulis": {
+          "0": "Y",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 34,
+        "name": "rand_mixed_06_Y0Z+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 35,
+        "name": "rand_mixed_07_Z0Y+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 36,
+        "name": "rand_mixed_08_Z0Y-1_site0",
+        "paulis": {
+          "0": "Z",
+          "11": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 37,
+        "name": "rand_mixed_09_Z0X+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 38,
+        "name": "rand_mixed_10_Z0X-1_site0",
+        "paulis": {
+          "0": "Z",
+          "11": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 39,
+        "name": "rand_mixed_11_Z0X-2_site0",
+        "paulis": {
+          "0": "Z",
+          "10": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 40,
+        "name": "rand_mixed_12_Y0Z-2_site0",
+        "paulis": {
+          "0": "Y",
+          "10": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 41,
+        "name": "rand_mixed_13_Z0Y-2_site0",
+        "paulis": {
+          "0": "Z",
+          "10": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 42,
+        "name": "rand_mixed_14_Z0X+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 43,
+        "name": "rand_mixed_15_X0Z+2_site0",
+        "paulis": {
+          "0": "X",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 44,
+        "name": "rand_three_00_Z-2Z-1Z+0_site0",
+        "paulis": {
+          "0": "Z",
+          "10": "Z",
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 45,
+        "name": "rand_three_01_X+0Z+1X+2_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 46,
+        "name": "rand_three_02_Z-1X+0Z+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z",
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 47,
+        "name": "rand_three_03_Z-2Y-1Z+0_site0",
+        "paulis": {
+          "0": "Z",
+          "10": "Z",
+          "11": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 48,
+        "name": "rand_three_04_X-1X+0X+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "X",
+          "11": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 49,
+        "name": "rand_three_05_Z-1Z+0Z+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z",
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 50,
+        "name": "rand_three_06_Z+0Z+1Z+2_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 51,
+        "name": "rand_three_07_Y-1Y+0Y+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Y",
+          "11": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 1,
+        "name": "rand_one_00_Z-2_site1",
+        "paulis": {
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 2,
+        "name": "rand_one_01_X-2_site1",
+        "paulis": {
+          "11": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 3,
+        "name": "rand_one_02_Z+0_site1",
+        "paulis": {
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 4,
+        "name": "rand_one_03_Z+1_site1",
+        "paulis": {
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 5,
+        "name": "rand_one_04_Y+0_site1",
+        "paulis": {
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 6,
+        "name": "rand_one_05_Y+2_site1",
+        "paulis": {
+          "3": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 7,
+        "name": "rand_one_06_X+2_site1",
+        "paulis": {
+          "3": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 8,
+        "name": "rand_one_07_Y-1_site1",
+        "paulis": {
+          "0": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 9,
+        "name": "rand_one_08_Z+2_site1",
+        "paulis": {
+          "3": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 10,
+        "name": "rand_one_09_Y-2_site1",
+        "paulis": {
+          "11": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 11,
+        "name": "rand_one_10_Y+1_site1",
+        "paulis": {
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 12,
+        "name": "rand_one_11_X+1_site1",
+        "paulis": {
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 13,
+        "name": "rand_one_12_X-1_site1",
+        "paulis": {
+          "0": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 14,
+        "name": "rand_one_13_Z-1_site1",
+        "paulis": {
+          "0": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 15,
+        "name": "rand_one_14_X+0_site1",
+        "paulis": {
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 16,
+        "name": "rand_pair_00_X0X+1_site1",
+        "paulis": {
+          "1": "X",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 17,
+        "name": "rand_pair_01_X0X+2_site1",
+        "paulis": {
+          "1": "X",
+          "3": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 18,
+        "name": "rand_pair_02_X0X-2_site1",
+        "paulis": {
+          "1": "X",
+          "11": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 19,
+        "name": "rand_pair_03_Z0Z-2_site1",
+        "paulis": {
+          "1": "Z",
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 20,
+        "name": "rand_pair_04_Y0Y-1_site1",
+        "paulis": {
+          "0": "Y",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 21,
+        "name": "rand_pair_05_Z0Z+2_site1",
+        "paulis": {
+          "1": "Z",
+          "3": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 22,
+        "name": "rand_pair_06_Z0Z-1_site1",
+        "paulis": {
+          "0": "Z",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 23,
+        "name": "rand_pair_07_Z0Z+1_site1",
+        "paulis": {
+          "1": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 24,
+        "name": "rand_pair_08_X0X-1_site1",
+        "paulis": {
+          "0": "X",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 25,
+        "name": "rand_pair_09_Y0Y+1_site1",
+        "paulis": {
+          "1": "Y",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 26,
+        "name": "rand_pair_10_Y0Y+2_site1",
+        "paulis": {
+          "1": "Y",
+          "3": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 27,
+        "name": "rand_pair_11_Y0Y-2_site1",
+        "paulis": {
+          "1": "Y",
+          "11": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "mixed",
+        "channel_position": 28,
+        "name": "rand_mixed_00_Z0Y+1_site1",
+        "paulis": {
+          "1": "Z",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "mixed",
+        "channel_position": 29,
+        "name": "rand_mixed_01_Z0X+2_site1",
+        "paulis": {
+          "1": "Z",
+          "3": "X"
+        }
+      }
+    ],
+    "KuramotoSivashinsky_K8": [
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 1,
+        "name": "rand_one_00_Z-1_site0",
+        "paulis": {
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 2,
+        "name": "rand_one_01_X-1_site0",
+        "paulis": {
+          "7": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 3,
+        "name": "rand_one_02_X+0_site0",
+        "paulis": {
+          "0": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 4,
+        "name": "rand_one_03_Z-2_site0",
+        "paulis": {
+          "6": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 5,
+        "name": "rand_one_04_Y+0_site0",
+        "paulis": {
+          "0": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 6,
+        "name": "rand_one_05_Z+2_site0",
+        "paulis": {
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 7,
+        "name": "rand_one_06_Z+1_site0",
+        "paulis": {
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 8,
+        "name": "rand_one_07_Y+2_site0",
+        "paulis": {
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 9,
+        "name": "rand_one_08_Y-2_site0",
+        "paulis": {
+          "6": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 10,
+        "name": "rand_one_09_Y-1_site0",
+        "paulis": {
+          "7": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 11,
+        "name": "rand_one_10_X+2_site0",
+        "paulis": {
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 12,
+        "name": "rand_one_11_X-2_site0",
+        "paulis": {
+          "6": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 13,
+        "name": "rand_one_12_X+1_site0",
+        "paulis": {
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 14,
+        "name": "rand_one_13_Y+1_site0",
+        "paulis": {
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 15,
+        "name": "rand_one_14_Z+0_site0",
+        "paulis": {
+          "0": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 16,
+        "name": "rand_pair_00_Z0Z-1_site0",
+        "paulis": {
+          "0": "Z",
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 17,
+        "name": "rand_pair_01_X0X+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 18,
+        "name": "rand_pair_02_Y0Y-2_site0",
+        "paulis": {
+          "0": "Y",
+          "6": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 19,
+        "name": "rand_pair_03_Z0Z+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 20,
+        "name": "rand_pair_04_Z0Z-2_site0",
+        "paulis": {
+          "0": "Z",
+          "6": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 21,
+        "name": "rand_pair_05_X0X-2_site0",
+        "paulis": {
+          "0": "X",
+          "6": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 22,
+        "name": "rand_pair_06_Y0Y-1_site0",
+        "paulis": {
+          "0": "Y",
+          "7": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 23,
+        "name": "rand_pair_07_X0X-1_site0",
+        "paulis": {
+          "0": "X",
+          "7": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 24,
+        "name": "rand_pair_08_Z0Z+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 25,
+        "name": "rand_pair_09_Y0Y+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 26,
+        "name": "rand_pair_10_X0X+2_site0",
+        "paulis": {
+          "0": "X",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 27,
+        "name": "rand_pair_11_Y0Y+2_site0",
+        "paulis": {
+          "0": "Y",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 28,
+        "name": "rand_mixed_00_Z0X+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 29,
+        "name": "rand_mixed_01_Z0X-1_site0",
+        "paulis": {
+          "0": "Z",
+          "7": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 30,
+        "name": "rand_mixed_02_Z0Y-2_site0",
+        "paulis": {
+          "0": "Z",
+          "6": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 31,
+        "name": "rand_mixed_03_Z0Y+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 32,
+        "name": "rand_mixed_04_Z0X-2_site0",
+        "paulis": {
+          "0": "Z",
+          "6": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 33,
+        "name": "rand_mixed_05_Z0Y-1_site0",
+        "paulis": {
+          "0": "Z",
+          "7": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 34,
+        "name": "rand_mixed_06_X0Z+2_site0",
+        "paulis": {
+          "0": "X",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 35,
+        "name": "rand_mixed_07_Y0Z-2_site0",
+        "paulis": {
+          "0": "Y",
+          "6": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 36,
+        "name": "rand_mixed_08_Y0Z-1_site0",
+        "paulis": {
+          "0": "Y",
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 37,
+        "name": "rand_mixed_09_X0Z-1_site0",
+        "paulis": {
+          "0": "X",
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 38,
+        "name": "rand_mixed_10_Z0Y+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 39,
+        "name": "rand_mixed_11_Y0Z+2_site0",
+        "paulis": {
+          "0": "Y",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 40,
+        "name": "rand_mixed_12_Z0X+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 41,
+        "name": "rand_mixed_13_Y0Z+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 42,
+        "name": "rand_mixed_14_X0Z-2_site0",
+        "paulis": {
+          "0": "X",
+          "6": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 43,
+        "name": "rand_mixed_15_X0Z+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 44,
+        "name": "rand_three_00_Z-2Y-1Z+0_site0",
+        "paulis": {
+          "0": "Z",
+          "6": "Z",
+          "7": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 45,
+        "name": "rand_three_01_Z-1Z+0Z+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z",
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 46,
+        "name": "rand_three_02_Z-1X+0Z+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z",
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 47,
+        "name": "rand_three_03_Z+0Z+1Z+2_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 48,
+        "name": "rand_three_04_X-1X+0X+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "X",
+          "7": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 49,
+        "name": "rand_three_05_Y-1Y+0Y+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Y",
+          "7": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 50,
+        "name": "rand_three_06_X+0Z+1X+2_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 51,
+        "name": "rand_three_07_Z-2Z-1Z+0_site0",
+        "paulis": {
+          "0": "Z",
+          "6": "Z",
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 1,
+        "name": "rand_one_00_Z-1_site1",
+        "paulis": {
+          "0": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 2,
+        "name": "rand_one_01_Y+0_site1",
+        "paulis": {
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 3,
+        "name": "rand_one_02_Z+1_site1",
+        "paulis": {
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 4,
+        "name": "rand_one_03_X+0_site1",
+        "paulis": {
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 5,
+        "name": "rand_one_04_Y+2_site1",
+        "paulis": {
+          "3": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 6,
+        "name": "rand_one_05_X+1_site1",
+        "paulis": {
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 7,
+        "name": "rand_one_06_Z-2_site1",
+        "paulis": {
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 8,
+        "name": "rand_one_07_X+2_site1",
+        "paulis": {
+          "3": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 9,
+        "name": "rand_one_08_Y+1_site1",
+        "paulis": {
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 10,
+        "name": "rand_one_09_Z+2_site1",
+        "paulis": {
+          "3": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 11,
+        "name": "rand_one_10_X-1_site1",
+        "paulis": {
+          "0": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 12,
+        "name": "rand_one_11_Z+0_site1",
+        "paulis": {
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 13,
+        "name": "rand_one_12_Y-1_site1",
+        "paulis": {
+          "0": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 14,
+        "name": "rand_one_13_X-2_site1",
+        "paulis": {
+          "7": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 15,
+        "name": "rand_one_14_Y-2_site1",
+        "paulis": {
+          "7": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 16,
+        "name": "rand_pair_00_X0X-2_site1",
+        "paulis": {
+          "1": "X",
+          "7": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 17,
+        "name": "rand_pair_01_X0X+1_site1",
+        "paulis": {
+          "1": "X",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 18,
+        "name": "rand_pair_02_Y0Y-1_site1",
+        "paulis": {
+          "0": "Y",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 19,
+        "name": "rand_pair_03_Z0Z-2_site1",
+        "paulis": {
+          "1": "Z",
+          "7": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 20,
+        "name": "rand_pair_04_X0X-1_site1",
+        "paulis": {
+          "0": "X",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 21,
+        "name": "rand_pair_05_Z0Z+2_site1",
+        "paulis": {
+          "1": "Z",
+          "3": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 22,
+        "name": "rand_pair_06_Z0Z+1_site1",
+        "paulis": {
+          "1": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 23,
+        "name": "rand_pair_07_Y0Y-2_site1",
+        "paulis": {
+          "1": "Y",
+          "7": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 24,
+        "name": "rand_pair_08_Z0Z-1_site1",
+        "paulis": {
+          "0": "Z",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 25,
+        "name": "rand_pair_09_X0X+2_site1",
+        "paulis": {
+          "1": "X",
+          "3": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 26,
+        "name": "rand_pair_10_Y0Y+2_site1",
+        "paulis": {
+          "1": "Y",
+          "3": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 27,
+        "name": "rand_pair_11_Y0Y+1_site1",
+        "paulis": {
+          "1": "Y",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "mixed",
+        "channel_position": 28,
+        "name": "rand_mixed_00_Y0Z-1_site1",
+        "paulis": {
+          "0": "Z",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "mixed",
+        "channel_position": 29,
+        "name": "rand_mixed_01_Z0X+1_site1",
+        "paulis": {
+          "1": "Z",
+          "2": "X"
+        }
+      }
+    ],
+    "KuramotoSivashinsky_K10": [
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 1,
+        "name": "rand_one_00_Y+2_site0",
+        "paulis": {
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 2,
+        "name": "rand_one_01_Y-1_site0",
+        "paulis": {
+          "9": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 3,
+        "name": "rand_one_02_X+0_site0",
+        "paulis": {
+          "0": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 4,
+        "name": "rand_one_03_X+1_site0",
+        "paulis": {
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 5,
+        "name": "rand_one_04_Z+1_site0",
+        "paulis": {
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 6,
+        "name": "rand_one_05_Z-1_site0",
+        "paulis": {
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 7,
+        "name": "rand_one_06_Y+0_site0",
+        "paulis": {
+          "0": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 8,
+        "name": "rand_one_07_Z+2_site0",
+        "paulis": {
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 9,
+        "name": "rand_one_08_X-2_site0",
+        "paulis": {
+          "8": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 10,
+        "name": "rand_one_09_Z-2_site0",
+        "paulis": {
+          "8": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 11,
+        "name": "rand_one_10_Y+1_site0",
+        "paulis": {
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 12,
+        "name": "rand_one_11_X+2_site0",
+        "paulis": {
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 13,
+        "name": "rand_one_12_X-1_site0",
+        "paulis": {
+          "9": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 14,
+        "name": "rand_one_13_Y-2_site0",
+        "paulis": {
+          "8": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 15,
+        "name": "rand_one_14_Z+0_site0",
+        "paulis": {
+          "0": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 16,
+        "name": "rand_pair_00_X0X+2_site0",
+        "paulis": {
+          "0": "X",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 17,
+        "name": "rand_pair_01_X0X-2_site0",
+        "paulis": {
+          "0": "X",
+          "8": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 18,
+        "name": "rand_pair_02_Y0Y+2_site0",
+        "paulis": {
+          "0": "Y",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 19,
+        "name": "rand_pair_03_Y0Y-1_site0",
+        "paulis": {
+          "0": "Y",
+          "9": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 20,
+        "name": "rand_pair_04_Z0Z+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 21,
+        "name": "rand_pair_05_X0X+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 22,
+        "name": "rand_pair_06_Z0Z-1_site0",
+        "paulis": {
+          "0": "Z",
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 23,
+        "name": "rand_pair_07_Z0Z-2_site0",
+        "paulis": {
+          "0": "Z",
+          "8": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 24,
+        "name": "rand_pair_08_X0X-1_site0",
+        "paulis": {
+          "0": "X",
+          "9": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 25,
+        "name": "rand_pair_09_Z0Z+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 26,
+        "name": "rand_pair_10_Y0Y-2_site0",
+        "paulis": {
+          "0": "Y",
+          "8": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 27,
+        "name": "rand_pair_11_Y0Y+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 28,
+        "name": "rand_mixed_00_Z0Y+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 29,
+        "name": "rand_mixed_01_Z0X+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 30,
+        "name": "rand_mixed_02_Z0X-1_site0",
+        "paulis": {
+          "0": "Z",
+          "9": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 31,
+        "name": "rand_mixed_03_Z0Y-1_site0",
+        "paulis": {
+          "0": "Z",
+          "9": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 32,
+        "name": "rand_mixed_04_Y0Z+2_site0",
+        "paulis": {
+          "0": "Y",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 33,
+        "name": "rand_mixed_05_Y0Z-2_site0",
+        "paulis": {
+          "0": "Y",
+          "8": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 34,
+        "name": "rand_mixed_06_X0Z+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 35,
+        "name": "rand_mixed_07_Y0Z+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 36,
+        "name": "rand_mixed_08_Z0Y+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 37,
+        "name": "rand_mixed_09_Z0Y-2_site0",
+        "paulis": {
+          "0": "Z",
+          "8": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 38,
+        "name": "rand_mixed_10_X0Z-2_site0",
+        "paulis": {
+          "0": "X",
+          "8": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 39,
+        "name": "rand_mixed_11_Z0X+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 40,
+        "name": "rand_mixed_12_Y0Z-1_site0",
+        "paulis": {
+          "0": "Y",
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 41,
+        "name": "rand_mixed_13_Z0X-2_site0",
+        "paulis": {
+          "0": "Z",
+          "8": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 42,
+        "name": "rand_mixed_14_X0Z-1_site0",
+        "paulis": {
+          "0": "X",
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 43,
+        "name": "rand_mixed_15_X0Z+2_site0",
+        "paulis": {
+          "0": "X",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 44,
+        "name": "rand_three_00_X+0Z+1X+2_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 45,
+        "name": "rand_three_01_Z-2Y-1Z+0_site0",
+        "paulis": {
+          "0": "Z",
+          "8": "Z",
+          "9": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 46,
+        "name": "rand_three_02_Z-1X+0Z+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z",
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 47,
+        "name": "rand_three_03_Z-2Z-1Z+0_site0",
+        "paulis": {
+          "0": "Z",
+          "8": "Z",
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 48,
+        "name": "rand_three_04_Y-1Y+0Y+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Y",
+          "9": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 49,
+        "name": "rand_three_05_Z-1Z+0Z+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z",
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 50,
+        "name": "rand_three_06_Z+0Z+1Z+2_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 51,
+        "name": "rand_three_07_X-1X+0X+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "X",
+          "9": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 1,
+        "name": "rand_one_00_X+0_site1",
+        "paulis": {
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 2,
+        "name": "rand_one_01_Y-2_site1",
+        "paulis": {
+          "9": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 3,
+        "name": "rand_one_02_Y+0_site1",
+        "paulis": {
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 4,
+        "name": "rand_one_03_Z+0_site1",
+        "paulis": {
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 5,
+        "name": "rand_one_04_Z+2_site1",
+        "paulis": {
+          "3": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 6,
+        "name": "rand_one_05_Y-1_site1",
+        "paulis": {
+          "0": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 7,
+        "name": "rand_one_06_Y+2_site1",
+        "paulis": {
+          "3": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 8,
+        "name": "rand_one_07_X+1_site1",
+        "paulis": {
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 9,
+        "name": "rand_one_08_Y+1_site1",
+        "paulis": {
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 10,
+        "name": "rand_one_09_X-1_site1",
+        "paulis": {
+          "0": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 11,
+        "name": "rand_one_10_Z+1_site1",
+        "paulis": {
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 12,
+        "name": "rand_one_11_X-2_site1",
+        "paulis": {
+          "9": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 13,
+        "name": "rand_one_12_Z-2_site1",
+        "paulis": {
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 14,
+        "name": "rand_one_13_X+2_site1",
+        "paulis": {
+          "3": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 15,
+        "name": "rand_one_14_Z-1_site1",
+        "paulis": {
+          "0": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 16,
+        "name": "rand_pair_00_Y0Y-2_site1",
+        "paulis": {
+          "1": "Y",
+          "9": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 17,
+        "name": "rand_pair_01_X0X-2_site1",
+        "paulis": {
+          "1": "X",
+          "9": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 18,
+        "name": "rand_pair_02_X0X+2_site1",
+        "paulis": {
+          "1": "X",
+          "3": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 19,
+        "name": "rand_pair_03_Y0Y+1_site1",
+        "paulis": {
+          "1": "Y",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 20,
+        "name": "rand_pair_04_X0X+1_site1",
+        "paulis": {
+          "1": "X",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 21,
+        "name": "rand_pair_05_X0X-1_site1",
+        "paulis": {
+          "0": "X",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 22,
+        "name": "rand_pair_06_Y0Y+2_site1",
+        "paulis": {
+          "1": "Y",
+          "3": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 23,
+        "name": "rand_pair_07_Z0Z+1_site1",
+        "paulis": {
+          "1": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 24,
+        "name": "rand_pair_08_Z0Z-2_site1",
+        "paulis": {
+          "1": "Z",
+          "9": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 25,
+        "name": "rand_pair_09_Z0Z+2_site1",
+        "paulis": {
+          "1": "Z",
+          "3": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 26,
+        "name": "rand_pair_10_Y0Y-1_site1",
+        "paulis": {
+          "0": "Y",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 27,
+        "name": "rand_pair_11_Z0Z-1_site1",
+        "paulis": {
+          "0": "Z",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "mixed",
+        "channel_position": 28,
+        "name": "rand_mixed_00_X0Z+2_site1",
+        "paulis": {
+          "1": "X",
+          "3": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "mixed",
+        "channel_position": 29,
+        "name": "rand_mixed_01_Z0X-1_site1",
+        "paulis": {
+          "0": "X",
+          "1": "Z"
+        }
+      }
+    ],
+    "KuramotoSivashinsky_K12": [
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 1,
+        "name": "rand_one_00_Y+2_site0",
+        "paulis": {
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 2,
+        "name": "rand_one_01_Y-2_site0",
+        "paulis": {
+          "10": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 3,
+        "name": "rand_one_02_X-1_site0",
+        "paulis": {
+          "11": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 4,
+        "name": "rand_one_03_Z-1_site0",
+        "paulis": {
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 5,
+        "name": "rand_one_04_X+0_site0",
+        "paulis": {
+          "0": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 6,
+        "name": "rand_one_05_Z+1_site0",
+        "paulis": {
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 7,
+        "name": "rand_one_06_X+1_site0",
+        "paulis": {
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 8,
+        "name": "rand_one_07_Y+0_site0",
+        "paulis": {
+          "0": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 9,
+        "name": "rand_one_08_X-2_site0",
+        "paulis": {
+          "10": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 10,
+        "name": "rand_one_09_Y-1_site0",
+        "paulis": {
+          "11": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 11,
+        "name": "rand_one_10_Z-2_site0",
+        "paulis": {
+          "10": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 12,
+        "name": "rand_one_11_Y+1_site0",
+        "paulis": {
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 13,
+        "name": "rand_one_12_X+2_site0",
+        "paulis": {
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 14,
+        "name": "rand_one_13_Z+0_site0",
+        "paulis": {
+          "0": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "one",
+        "channel_position": 15,
+        "name": "rand_one_14_Z+2_site0",
+        "paulis": {
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 16,
+        "name": "rand_pair_00_Y0Y-1_site0",
+        "paulis": {
+          "0": "Y",
+          "11": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 17,
+        "name": "rand_pair_01_Y0Y+2_site0",
+        "paulis": {
+          "0": "Y",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 18,
+        "name": "rand_pair_02_Z0Z+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 19,
+        "name": "rand_pair_03_X0X+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 20,
+        "name": "rand_pair_04_Z0Z+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 21,
+        "name": "rand_pair_05_X0X-2_site0",
+        "paulis": {
+          "0": "X",
+          "10": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 22,
+        "name": "rand_pair_06_X0X+2_site0",
+        "paulis": {
+          "0": "X",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 23,
+        "name": "rand_pair_07_Z0Z-1_site0",
+        "paulis": {
+          "0": "Z",
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 24,
+        "name": "rand_pair_08_X0X-1_site0",
+        "paulis": {
+          "0": "X",
+          "11": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 25,
+        "name": "rand_pair_09_Y0Y-2_site0",
+        "paulis": {
+          "0": "Y",
+          "10": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 26,
+        "name": "rand_pair_10_Y0Y+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "pair",
+        "channel_position": 27,
+        "name": "rand_pair_11_Z0Z-2_site0",
+        "paulis": {
+          "0": "Z",
+          "10": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 28,
+        "name": "rand_mixed_00_X0Z-2_site0",
+        "paulis": {
+          "0": "X",
+          "10": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 29,
+        "name": "rand_mixed_01_X0Z+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 30,
+        "name": "rand_mixed_02_X0Z-1_site0",
+        "paulis": {
+          "0": "X",
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 31,
+        "name": "rand_mixed_03_Y0Z-1_site0",
+        "paulis": {
+          "0": "Y",
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 32,
+        "name": "rand_mixed_04_Z0Y+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 33,
+        "name": "rand_mixed_05_Y0Z+2_site0",
+        "paulis": {
+          "0": "Y",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 34,
+        "name": "rand_mixed_06_Y0Z+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 35,
+        "name": "rand_mixed_07_Z0Y+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 36,
+        "name": "rand_mixed_08_Z0Y-1_site0",
+        "paulis": {
+          "0": "Z",
+          "11": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 37,
+        "name": "rand_mixed_09_Z0X+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 38,
+        "name": "rand_mixed_10_Z0X-1_site0",
+        "paulis": {
+          "0": "Z",
+          "11": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 39,
+        "name": "rand_mixed_11_Z0X-2_site0",
+        "paulis": {
+          "0": "Z",
+          "10": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 40,
+        "name": "rand_mixed_12_Y0Z-2_site0",
+        "paulis": {
+          "0": "Y",
+          "10": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 41,
+        "name": "rand_mixed_13_Z0Y-2_site0",
+        "paulis": {
+          "0": "Z",
+          "10": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 42,
+        "name": "rand_mixed_14_Z0X+2_site0",
+        "paulis": {
+          "0": "Z",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "mixed",
+        "channel_position": 43,
+        "name": "rand_mixed_15_X0Z+2_site0",
+        "paulis": {
+          "0": "X",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 44,
+        "name": "rand_three_00_Z-2Z-1Z+0_site0",
+        "paulis": {
+          "0": "Z",
+          "10": "Z",
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 45,
+        "name": "rand_three_01_X+0Z+1X+2_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 46,
+        "name": "rand_three_02_Z-1X+0Z+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "Z",
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 47,
+        "name": "rand_three_03_Z-2Y-1Z+0_site0",
+        "paulis": {
+          "0": "Z",
+          "10": "Z",
+          "11": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 48,
+        "name": "rand_three_04_X-1X+0X+1_site0",
+        "paulis": {
+          "0": "X",
+          "1": "X",
+          "11": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 49,
+        "name": "rand_three_05_Z-1Z+0Z+1_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z",
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 50,
+        "name": "rand_three_06_Z+0Z+1Z+2_site0",
+        "paulis": {
+          "0": "Z",
+          "1": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 0,
+        "category": "three",
+        "channel_position": 51,
+        "name": "rand_three_07_Y-1Y+0Y+1_site0",
+        "paulis": {
+          "0": "Y",
+          "1": "Y",
+          "11": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 1,
+        "name": "rand_one_00_Z-2_site1",
+        "paulis": {
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 2,
+        "name": "rand_one_01_X-2_site1",
+        "paulis": {
+          "11": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 3,
+        "name": "rand_one_02_Z+0_site1",
+        "paulis": {
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 4,
+        "name": "rand_one_03_Z+1_site1",
+        "paulis": {
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 5,
+        "name": "rand_one_04_Y+0_site1",
+        "paulis": {
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 6,
+        "name": "rand_one_05_Y+2_site1",
+        "paulis": {
+          "3": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 7,
+        "name": "rand_one_06_X+2_site1",
+        "paulis": {
+          "3": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 8,
+        "name": "rand_one_07_Y-1_site1",
+        "paulis": {
+          "0": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 9,
+        "name": "rand_one_08_Z+2_site1",
+        "paulis": {
+          "3": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 10,
+        "name": "rand_one_09_Y-2_site1",
+        "paulis": {
+          "11": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 11,
+        "name": "rand_one_10_Y+1_site1",
+        "paulis": {
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 12,
+        "name": "rand_one_11_X+1_site1",
+        "paulis": {
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 13,
+        "name": "rand_one_12_X-1_site1",
+        "paulis": {
+          "0": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 14,
+        "name": "rand_one_13_Z-1_site1",
+        "paulis": {
+          "0": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "one",
+        "channel_position": 15,
+        "name": "rand_one_14_X+0_site1",
+        "paulis": {
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 16,
+        "name": "rand_pair_00_X0X+1_site1",
+        "paulis": {
+          "1": "X",
+          "2": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 17,
+        "name": "rand_pair_01_X0X+2_site1",
+        "paulis": {
+          "1": "X",
+          "3": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 18,
+        "name": "rand_pair_02_X0X-2_site1",
+        "paulis": {
+          "1": "X",
+          "11": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 19,
+        "name": "rand_pair_03_Z0Z-2_site1",
+        "paulis": {
+          "1": "Z",
+          "11": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 20,
+        "name": "rand_pair_04_Y0Y-1_site1",
+        "paulis": {
+          "0": "Y",
+          "1": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 21,
+        "name": "rand_pair_05_Z0Z+2_site1",
+        "paulis": {
+          "1": "Z",
+          "3": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 22,
+        "name": "rand_pair_06_Z0Z-1_site1",
+        "paulis": {
+          "0": "Z",
+          "1": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 23,
+        "name": "rand_pair_07_Z0Z+1_site1",
+        "paulis": {
+          "1": "Z",
+          "2": "Z"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 24,
+        "name": "rand_pair_08_X0X-1_site1",
+        "paulis": {
+          "0": "X",
+          "1": "X"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 25,
+        "name": "rand_pair_09_Y0Y+1_site1",
+        "paulis": {
+          "1": "Y",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 26,
+        "name": "rand_pair_10_Y0Y+2_site1",
+        "paulis": {
+          "1": "Y",
+          "3": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "pair",
+        "channel_position": 27,
+        "name": "rand_pair_11_Y0Y-2_site1",
+        "paulis": {
+          "1": "Y",
+          "11": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "mixed",
+        "channel_position": 28,
+        "name": "rand_mixed_00_Z0Y+1_site1",
+        "paulis": {
+          "1": "Z",
+          "2": "Y"
+        }
+      },
+      {
+        "kind": "site",
+        "site": 1,
+        "category": "mixed",
+        "channel_position": 29,
+        "name": "rand_mixed_01_Z0X+2_site1",
+        "paulis": {
+          "1": "Z",
+          "3": "X"
+        }
+      }
+    ]
+  }
+}

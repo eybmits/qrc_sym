@@ -110,6 +110,7 @@ EXP2 = ROOT / "exp2_low_data_qrc_vs_esn"
 EXP2_MATCHED_KS = ROOT / "exp2_qrc_vs_matched_esn_ks_k8_longtrain"
 EXP3 = ROOT / "exp3_quantum_feature_map_vs_cyclic_rf"
 EXP4 = ROOT / "exp4_measurement_visible_symmetry"
+EXP6 = ROOT / "exp6_measurement_budget_control"
 OUT_DIR = ROOT / "publication_figures"
 OUT_DIR.mkdir(exist_ok=True)
 
@@ -897,6 +898,13 @@ def plot_exp1_aligned_composite(
         "negative": "#E24B4A",
         "full": "#085041",
     }
+
+    def mix_hex_color(start: str, end: str, weight: float) -> tuple[float, float, float]:
+        weight = float(np.clip(weight, 0.0, 1.0))
+        start_rgb = np.array(mpl.colors.to_rgb(start))
+        end_rgb = np.array(mpl.colors.to_rgb(end))
+        return tuple(start_rgb * (1.0 - weight) + end_rgb * weight)
+
     if overview_order is None:
         overview_order = [
             "Lorenz96_K6", "Lorenz96_K8", "Lorenz96_K10", "Lorenz96_K12",
@@ -1016,22 +1024,28 @@ def plot_exp1_aligned_composite(
 
         base_values = paired["baseline_nrmse"].to_numpy(dtype=float)
         full_values = paired["full_nrmse"].to_numpy(dtype=float)
+        jitter = rng.uniform(-0.17, 0.17, size=paired.shape[0])
+        x_base = jitter
+        x_full = 1.0 + jitter
+        paired_gain = (base_values - full_values) / np.maximum(np.abs(base_values), 1e-12)
+        base_med = float(np.nanmedian(base_values))
+        full_med = float(np.nanmedian(full_values))
         for xpos, values, color in [
-            (0.0, base_values, k6_colors["negative"]),
-            (1.0, full_values, k6_colors["full"]),
+            (x_base, base_values, k6_colors["negative"]),
+            (x_full, full_values, k6_colors["full"]),
         ]:
-            jitter = rng.uniform(-0.17, 0.17, size=values.size)
             ax.scatter(
-                xpos + jitter,
+                xpos,
                 values,
                 s=12.2,
                 color=color,
-                alpha=0.86,
+                alpha=0.88,
                 edgecolors="white",
                 linewidths=0.30,
                 zorder=3,
             )
-            ax.scatter([xpos], [np.median(values)], marker="_", s=150, color="#000000", linewidth=1.45, zorder=4)
+        ax.scatter([0.0], [base_med], marker="_", s=170, color="#000000", linewidth=1.55, zorder=4)
+        ax.scatter([1.0], [full_med], marker="_", s=170, color="#000000", linewidth=1.55, zorder=4)
 
         full_stats = stats[(stats["dataset_key"] == dataset_key) & (stats["ehor"] == "1111")]
         if not full_stats.empty:
@@ -1063,8 +1077,16 @@ def plot_exp1_aligned_composite(
         pad = max(0.001, 0.12 * yrange)
         if ymax < 0.05:
             pad = max(0.0006, 0.18 * yrange)
-        ax.set_ylim(max(0.0, ymin - pad), ymax + pad)
-        ax.yaxis.set_major_locator(MaxNLocator(nbins=4))
+        lower = ymin - pad
+        if ymin <= pad:
+            lower = -max(0.0008, 0.05 * yrange)
+        else:
+            lower = max(0.0, lower)
+        ax.set_ylim(lower, ymax + pad)
+        if lower < 0.0 and ymax > 0.06:
+            ax.set_yticks([0.0, 0.025, 0.050, 0.075])
+        else:
+            ax.yaxis.set_major_locator(MaxNLocator(nbins=4))
         ax.set_xticks([0, 1])
         ax.set_xticklabels(["baseline", "full sym."], fontsize=7.4, fontweight="normal")
         ax.set_xlim(-0.45, 1.45)
@@ -1871,24 +1893,37 @@ def plot_exp2_realistic_k_matched_esn() -> None:
         .agg(["mean", "std", "count"])
         .reindex(best["train_size"])
     )
+    untied = (
+        trials[trials["model"] == "all_untied_0000_qrc"]
+        .groupby("train_size")["nrmse"]
+        .agg(["mean", "std", "count"])
+        .reindex(best["train_size"])
+    )
     esn = (
         trials[trials["model"] == "esn_feature_matched"]
         .groupby("train_size")["nrmse"]
         .agg(["mean", "std", "count"])
         .reindex(best["train_size"])
     )
-    if qrc.isna().any().any() or esn.isna().any().any():
+    if qrc.isna().any().any() or untied.isna().any().any() or esn.isna().any().any():
         raise ValueError("matched ESN rerun has incomplete train-size coverage")
 
     qrc_mean = qrc["mean"].to_numpy(dtype=float)
+    untied_mean = untied["mean"].to_numpy(dtype=float)
     esn_mean = esn["mean"].to_numpy(dtype=float)
     qrc_ci = 1.96 * qrc["std"].to_numpy(dtype=float) / np.sqrt(qrc["count"].to_numpy(dtype=float))
+    untied_ci = 1.96 * untied["std"].to_numpy(dtype=float) / np.sqrt(untied["count"].to_numpy(dtype=float))
     esn_ci = 1.96 * esn["std"].to_numpy(dtype=float) / np.sqrt(esn["count"].to_numpy(dtype=float))
     gain = 100.0 * best["relative_gain"].to_numpy(dtype=float)
     gain_lo = 100.0 * best["relative_ci95_low"].to_numpy(dtype=float)
     gain_hi = 100.0 * best["relative_ci95_high"].to_numpy(dtype=float)
     qrc_seed = (
         trials[trials["model"] == "full_symmetry_1111_qrc"][["train_size", "seed", "nrmse"]]
+        .sort_values(["train_size", "seed"])
+        .copy()
+    )
+    untied_seed = (
+        trials[trials["model"] == "all_untied_0000_qrc"][["train_size", "seed", "nrmse"]]
         .sort_values(["train_size", "seed"])
         .copy()
     )
@@ -1904,6 +1939,24 @@ def plot_exp2_realistic_k_matched_esn() -> None:
         validate="one_to_one",
     )
     seed_gain["gain"] = 100.0 * (seed_gain["nrmse_esn"] - seed_gain["nrmse_qrc"]) / seed_gain["nrmse_esn"]
+    untied_seed_gain = untied_seed.merge(
+        esn_seed,
+        on=["train_size", "seed"],
+        suffixes=("_untied", "_esn"),
+        validate="one_to_one",
+    )
+    untied_seed_gain["gain"] = 100.0 * (
+        untied_seed_gain["nrmse_esn"] - untied_seed_gain["nrmse_untied"]
+    ) / untied_seed_gain["nrmse_esn"]
+    untied_gain_stats = (
+        untied_seed_gain.groupby("train_size")["gain"]
+        .agg(["mean", "std", "count"])
+        .reindex(best["train_size"])
+    )
+    untied_gain = untied_gain_stats["mean"].to_numpy(dtype=float)
+    untied_gain_ci = 1.96 * untied_gain_stats["std"].to_numpy(dtype=float) / np.sqrt(
+        untied_gain_stats["count"].to_numpy(dtype=float)
+    )
     jitter_rng = np.random.default_rng(20260615)
 
     rc = BOXED_PHYSICS_RC | {
@@ -1920,7 +1973,8 @@ def plot_exp2_realistic_k_matched_esn() -> None:
         "savefig.pad_inches": 0.0,
     }
     qrc_color = "#1D9E75"
-    esn_color = "#E24B4A"
+    untied_color = "#E24B4A"
+    esn_color = "#6A6A6A"
     with plt.rc_context(rc):
         fig = plt.figure(figsize=(3.38, 3.18), dpi=350, facecolor="white")
         gs = fig.add_gridspec(
@@ -1949,9 +2003,30 @@ def plot_exp2_realistic_k_matched_esn() -> None:
         qrc_seed_x = qrc_seed["train_size"].to_numpy(dtype=float) * np.exp(jitter_rng.uniform(-0.050, -0.008, size=len(qrc_seed)))
         esn_seed_x = esn_seed["train_size"].to_numpy(dtype=float) * np.exp(jitter_rng.uniform(0.008, 0.050, size=len(esn_seed)))
         ax_n.fill_between(train_sizes, qrc_mean - qrc_ci, qrc_mean + qrc_ci, color=qrc_color, alpha=0.14, linewidth=0, zorder=2)
+        ax_n.fill_between(
+            train_sizes,
+            untied_mean - untied_ci,
+            untied_mean + untied_ci,
+            color=untied_color,
+            alpha=0.11,
+            linewidth=0,
+            zorder=1.8,
+        )
         ax_n.fill_between(train_sizes, esn_mean - esn_ci, esn_mean + esn_ci, color=esn_color, alpha=0.13, linewidth=0, zorder=1)
-        ax_n.scatter(qrc_seed_x, qrc_seed["nrmse"].to_numpy(dtype=float), s=4.6, color=qrc_color, alpha=0.15, linewidths=0, zorder=2.5)
-        ax_n.scatter(esn_seed_x, esn_seed["nrmse"].to_numpy(dtype=float), s=4.6, color=esn_color, alpha=0.13, linewidths=0, zorder=2.4)
+        ax_n.scatter(qrc_seed_x, qrc_seed["nrmse"].to_numpy(dtype=float), s=2.8, color=qrc_color, alpha=0.075, linewidths=0, zorder=2.5)
+        untied_seed_x = untied_seed["train_size"].to_numpy(dtype=float) * np.exp(
+            jitter_rng.uniform(-0.018, 0.018, size=len(untied_seed))
+        )
+        ax_n.scatter(
+            untied_seed_x,
+            untied_seed["nrmse"].to_numpy(dtype=float),
+            s=2.6,
+            color=untied_color,
+            alpha=0.060,
+            linewidths=0,
+            zorder=2.3,
+        )
+        ax_n.scatter(esn_seed_x, esn_seed["nrmse"].to_numpy(dtype=float), s=2.8, color=esn_color, alpha=0.070, linewidths=0, zorder=2.4)
         ax_n.plot(
             train_sizes,
             qrc_mean,
@@ -1960,8 +2035,20 @@ def plot_exp2_realistic_k_matched_esn() -> None:
             markersize=3.2,
             markeredgewidth=0.50,
             markeredgecolor="white",
-            label="Sym-QRC KS K=8",
+            label="Sym-QRC",
             zorder=4,
+        )
+        ax_n.plot(
+            train_sizes,
+            untied_mean,
+            color=untied_color,
+            linestyle=(0, (3.0, 1.7)),
+            marker="o",
+            markersize=2.8,
+            markeredgewidth=0.45,
+            markeredgecolor="white",
+            label="QRC",
+            zorder=3.5,
         )
         ax_n.plot(
             train_sizes,
@@ -1992,8 +2079,29 @@ def plot_exp2_realistic_k_matched_esn() -> None:
 
         ax_g.axhline(0, color="0.10", lw=0.90, zorder=2)
         seed_gain_x = seed_gain["train_size"].to_numpy(dtype=float) * np.exp(jitter_rng.uniform(-0.034, 0.034, size=len(seed_gain)))
-        ax_g.scatter(seed_gain_x, seed_gain["gain"].to_numpy(dtype=float), s=5.0, color="#1E1E1E", alpha=0.16, linewidths=0, zorder=1.6)
+        ax_g.scatter(seed_gain_x, seed_gain["gain"].to_numpy(dtype=float), s=2.8, color="#1E1E1E", alpha=0.075, linewidths=0, zorder=1.6)
+        untied_seed_gain_x = untied_seed_gain["train_size"].to_numpy(dtype=float) * np.exp(
+            jitter_rng.uniform(-0.030, 0.030, size=len(untied_seed_gain))
+        )
+        ax_g.scatter(
+            untied_seed_gain_x,
+            untied_seed_gain["gain"].to_numpy(dtype=float),
+            s=2.6,
+            color=untied_color,
+            alpha=0.060,
+            linewidths=0,
+            zorder=1.4,
+        )
         ax_g.fill_between(train_sizes, gain_lo, gain_hi, color=qrc_color, alpha=0.15, linewidth=0, zorder=2)
+        ax_g.fill_between(
+            train_sizes,
+            untied_gain - untied_gain_ci,
+            untied_gain + untied_gain_ci,
+            color=untied_color,
+            alpha=0.10,
+            linewidth=0,
+            zorder=1.8,
+        )
         ax_g.plot(
             train_sizes,
             gain,
@@ -2004,13 +2112,44 @@ def plot_exp2_realistic_k_matched_esn() -> None:
         ax_g.scatter(
             train_sizes,
             gain,
-            s=10,
-            color="black",
+            s=34,
+            color=qrc_color,
+            alpha=0.18,
             linewidths=0,
+            zorder=4.6,
+        )
+        ax_g.scatter(
+            train_sizes,
+            gain,
+            s=13,
+            color=qrc_color,
+            edgecolors="white",
+            linewidths=0.45,
             zorder=5,
         )
-        y_min_g = min(float(np.min(gain_lo)), float(seed_gain["gain"].min()))
-        y_max_g = max(float(np.max(gain_hi)), float(seed_gain["gain"].max()))
+        ax_g.plot(
+            train_sizes,
+            untied_gain,
+            color=untied_color,
+            linestyle=(0, (3.0, 1.8)),
+            marker="o",
+            markersize=3.0,
+            markeredgewidth=0.45,
+            markeredgecolor="white",
+            zorder=3.5,
+        )
+        y_min_g = min(
+            float(np.min(gain_lo)),
+            float(seed_gain["gain"].min()),
+            float(np.min(untied_gain - untied_gain_ci)),
+            float(untied_seed_gain["gain"].min()),
+        )
+        y_max_g = max(
+            float(np.max(gain_hi)),
+            float(seed_gain["gain"].max()),
+            float(np.max(untied_gain + untied_gain_ci)),
+            float(untied_seed_gain["gain"].max()),
+        )
         y_pad_g = 0.055 * (y_max_g - y_min_g)
         ax_g.set_ylim(min(y_min_g - y_pad_g, -13.0), y_max_g + y_pad_g)
         ax_g.set_yticks([-10, 0, 20, 40])
@@ -2413,6 +2552,134 @@ def plot_exp3_lorenz96_k10_composite() -> None:
     print("wrote fig-exp3-lorenz96-k10-composite")
 
 
+def plot_exp6_measurement_budget_control() -> None:
+    summary_path = EXP6 / "exp6_train400_summary.csv"
+    budget_path = EXP6 / "exp6_budget_curve.csv"
+    if not (summary_path.exists() and budget_path.exists()):
+        print("skipped fig-exp6-measurement-budget-control (Exp. 6 artifacts missing)")
+        return
+
+    summary = pd.read_csv(summary_path)
+    budget = pd.read_csv(budget_path)
+    order = _realistic_dataset_order(set(summary["dataset_key"]), spin=False)
+    summary = summary.set_index("dataset_key").loc[order].reset_index()
+    rc = BOXED_PHYSICS_RC | {
+        "font.size": 6.2,
+        "axes.labelsize": 6.5,
+        "xtick.labelsize": 5.7,
+        "ytick.labelsize": 5.7,
+        "legend.fontsize": 4.1,
+        "lines.linewidth": 1.0,
+    }
+    green = "#1D9E75"
+    curve_order = _realistic_dataset_order(set(budget["dataset_key"]), spin=False)
+    curve_colors = {
+        "Lorenz96_K8": "#B7E7D5",
+        "Lorenz96_K10": "#9FE1CB",
+        "Lorenz96_K12": "#73CEAE",
+        "Advection_K8": "#085041",
+        "Advection_K10": "#0F6E56",
+        "Advection_K12": "#1D9E75",
+        "KuramotoSivashinsky_K8": "#5DCAA5",
+        "KuramotoSivashinsky_K10": "#22B589",
+        "KuramotoSivashinsky_K12": "#0B7F63",
+    }
+    with plt.rc_context(rc):
+        fig = plt.figure(figsize=(3.48, 1.92), facecolor="white")
+        gs = fig.add_gridspec(1, 2, width_ratios=[1.04, 1.0], wspace=0.42)
+        ax_a = fig.add_subplot(gs[0, 0])
+        ax_b = fig.add_subplot(gs[0, 1])
+
+        y = np.arange(len(summary))
+        h = 0.30
+        ax_a.barh(
+            y - h / 2,
+            100.0 * summary["aligned_gain_vs_scrambled"].to_numpy(),
+            height=h,
+            color="#9FE1CB",
+            edgecolor="0.2",
+            linewidth=0.45,
+            label="vs scrambled",
+        )
+        ax_a.barh(
+            y + h / 2,
+            100.0 * summary["aligned_gain_vs_random"].to_numpy(),
+            height=h,
+            color=green,
+            edgecolor="0.2",
+            linewidth=0.45,
+            label="vs random",
+        )
+        ax_a.axvline(0.0, color="0.1", linewidth=0.65)
+        ax_a.set_xlim(0.0, 100.0)
+        ax_a.set_xticks([0, 50, 100])
+        ax_a.set_yticks(y)
+        ax_a.set_yticklabels([_short_realistic_label(k) for k in summary["dataset_key"]])
+        ax_a.invert_yaxis()
+        ax_a.set_xlabel("gain (%)", labelpad=1.5)
+        ax_a.legend(
+            frameon=True,
+            fancybox=False,
+            edgecolor="0.75",
+            loc="lower right",
+            handlelength=0.9,
+            borderpad=0.18,
+            labelspacing=0.18,
+            borderaxespad=0.25,
+        )
+        _boxed_axes(ax_a)
+        panel_label(ax_a, "a", x=-0.18, y=1.03, fontsize=7.4)
+
+        for dataset_key in curve_order:
+            sub = budget[budget["dataset_key"] == dataset_key].sort_values("feature_budget_m")
+            if sub.empty:
+                continue
+            color = curve_colors.get(dataset_key, dataset_color(dataset_key))
+            ax_b.plot(
+                sub["feature_budget_m"],
+                100.0 * sub["relative_gain"],
+                marker="o",
+                markersize=2.15,
+                color=color,
+                label=_short_realistic_label(dataset_key),
+                linewidth=0.85,
+                alpha=0.96,
+            )
+            ax_b.fill_between(
+                sub["feature_budget_m"].to_numpy(dtype=float),
+                100.0 * sub["relative_ci95_low"].to_numpy(dtype=float),
+                100.0 * sub["relative_ci95_high"].to_numpy(dtype=float),
+                color=color,
+                alpha=0.07,
+                linewidth=0.0,
+            )
+        ax_b.axhline(0.0, color="0.15", linewidth=0.7)
+        ax_b.set_xscale("log", base=2)
+        ax_b.set_xticks([4, 8, 16, 32, 61])
+        ax_b.set_xticklabels(["4", "8", "16", "32", "61"])
+        ax_b.set_xlabel("features/site", labelpad=1.5)
+        ax_b.set_ylabel("gain vs random (%)", labelpad=1.5)
+        ax_b.legend(
+            frameon=True,
+            fancybox=False,
+            edgecolor="0.75",
+            loc="upper left",
+            ncol=3,
+            columnspacing=0.55,
+            handlelength=0.72,
+            handletextpad=0.22,
+            borderpad=0.14,
+            labelspacing=0.10,
+            borderaxespad=0.25,
+        )
+        _boxed_axes(ax_b, minor_x=True)
+        panel_label(ax_b, "b", x=-0.16, y=1.03, fontsize=7.4)
+
+        _save_all(fig, "fig-exp6-measurement-budget-control", tight=True, pad=0.014)
+        plt.close(fig)
+    print("wrote fig-exp6-measurement-budget-control")
+
+
 def plot_exp4_static_timeseries_copies() -> None:
     sources = [
         (
@@ -2462,8 +2729,7 @@ def plot_exp4_static_timeseries_copies() -> None:
 
 def main() -> None:
     plot_exp1_realistic_k_composite()
-    plot_exp2_realistic_k_matched_esn()
-    plot_exp3_lorenz96_k10_composite()
+    plot_exp6_measurement_budget_control()
     print(f"\nAll publication figures saved to: {OUT_DIR}")
 
 

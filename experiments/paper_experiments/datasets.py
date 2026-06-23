@@ -207,6 +207,19 @@ DIGITAL_REALISTIC_DATASETS = [
 ]
 
 
+PAPER_DIGITAL_DATASETS = [
+    "Lorenz96_K8",
+    "Lorenz96_K10",
+    "Lorenz96_K12",
+    "Advection_K8",
+    "Advection_K10",
+    "Advection_K12",
+    "KuramotoSivashinsky_K8",
+    "KuramotoSivashinsky_K10",
+    "KuramotoSivashinsky_K12",
+]
+
+
 SPIN_REALISTIC_DATASETS = [
     "Lorenz96_K8",
     "Lorenz96_K10",

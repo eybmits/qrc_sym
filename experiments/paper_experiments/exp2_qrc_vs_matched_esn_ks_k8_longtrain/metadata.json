@@ -33,5 +33,6 @@
   "grid": "quick",
   "washout": 0,
   "seed_offset": 20260508,
-  "elapsed_sec": 33.3449501991272
+  "include_untied_qrc": true,
+  "elapsed_sec": 0.0484919548034668
 }

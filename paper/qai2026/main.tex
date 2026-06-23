@@ -1,0 +1,174 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage[caption=false,font=footnotesize]{subfig}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{cleveref}
+
+\definecolor{PaperLinkBlue}{HTML}{0057FF}
+\definecolor{NeonRefGreen}{HTML}{39FF14}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=PaperLinkBlue,
+  urlcolor=PaperLinkBlue,
+  filecolor=PaperLinkBlue,
+  citecolor=NeonRefGreen,
+  pdfauthor={Anonymous Authors},
+  pdftitle={Exploiting Symmetry in Quantum Reservoir Computing},
+  pdfsubject={Anonymous IEEE QAI submission}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% To unify figure/table references for \autoref{}
+\renewcommand{\tableautorefname}{Tab.}
+\renewcommand{\figureautorefname}{Fig.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Custom imports and commands
+\graphicspath{{gfx/}}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\interdisplaylinepenalty=2500
+\raggedbottom
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ZK}{\mathbb{Z}_K}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Hil}{\mathcal{H}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\SM}{S_{\M}}
+\newcommand{\Eflag}{\mathrm{E}}
+\newcommand{\Hflag}{\mathrm{H}}
+\newcommand{\Oflag}{\mathrm{O}}
+\newcommand{\Rflag}{\mathrm{R}}
+\newcommand{\nrmse}{\mathrm{NRMSE}}
+\newcommand{\qrc}{\mathrm{QRC}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\enc}{\mathrm{enc}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Local}{\textsc{Local}}
+\newcommand{\Shared}{\textsc{Shared}}
+\newcommand{\HamPair}{\textsc{HamPair}}
+\newcommand{\HamRich}{\textsc{HamRich}}
+\newcommand{\HamOne}{\textsc{HamOne}}
+\newcommand{\Dense}{\textsc{Dense}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+\title{Exploiting Symmetry in Quantum Reservoir Computing}
+
+\author{\IEEEauthorblockN{Anonymous Authors}}
+\maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
+
+\begin{abstract}
+\input{txt/0_Abstract}
+\end{abstract}
+
+\begin{IEEEkeywords}
+quantum reservoir computing, symmetry, equivariance, quantum machine learning
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:introduction}
+\input{txt/1_Introduction}
+
+\section{Preliminaries}
+\label{sec:background}
+\input{txt/2_Background}
+
+\section{Related Work}
+\label{sec:relatedwork}
+\input{txt/3_Related-Work}
+
+\section{Methodology}
+\label{sec:methodology}
+\input{txt/4_Methodology}
+
+\section{Experimental Setup}
+\label{sec:setup}
+\input{txt/5_Experimental-Setup}
+
+\section{Evaluation}
+\label{sec:evaluation}
+\label{sec:experiments}
+\input{txt/6_Evaluation}
+
+\section{Discussion and Conclusion}
+\label{sec:discussion}
+\label{sec:conclusion}
+\input{txt/7_Discussion}
+\input{txt/8_Conclusion}
+
+\appendices
+\section{Reproducibility and Audit Trail}
+The public \href{https://github.com/eybmits/qrc_symmetry_placement}{qrc\_symmetry\_placement repository} is the audit trail. It contains checked CSVs, per-seed rows, renderers, validator, environment files, and checksums. The command \texttt{python3 reproduce\_all.py} regenerates Fig.~2--4, Table~III--V, the checksum ledger, validation report, and final PDF.
+
+\begin{table}[!h]
+\centering
+\caption{Artifact checklist.}
+\label{tab:artifact-checklist}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{tabularx}{\columnwidth}{@{}p{0.34\columnwidth}X@{}}
+\toprule
+Item & Location or check \\
+\midrule
+Environment & \texttt{requirements.txt} and \texttt{environment.yml} \\
+One-command rebuild & \texttt{python3 reproduce\_all.py} \\
+Manifest and checksums & \texttt{ARTIFACT\_MANIFEST.csv}, \texttt{ARTIFACT\_CHECKSUMS.sha256} \\
+Raw per-seed data & \texttt{exp*/.../*trials.csv} in the experiment package \\
+Fig.~2--4 scripts & figure renderer and trace renderer scripts \\
+Table~III--V scripts & \texttt{make\_paper\_tables.py} from checked CSVs \\
+Package validator & \texttt{validate\_package.py}; checks row counts, columns, robust flags, and synced PDFs \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!h]
+\centering
+\caption{Validated result rows used by the paper build.}
+\label{tab:artifact-row-counts}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{tabularx}{\columnwidth}{@{}Xr@{}}
+\toprule
+Artifact block & Checked rows \\
+\midrule
+Full E/H/O/R digital factorial & 11,520 \\
+Realistic-$K$ digital sweep & 4,800 \\
+Measurement-visibility control & 1,080 \\
+Spin-ring validation and realistic-$K$ audit & 115,200 \\
+Equal-budget O-layer control & 3,780 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\bibliographystyle{IEEEtranDoi}
+\sloppy
+\bibliography{references}
+\end{document}

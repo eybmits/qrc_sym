@@ -1,0 +1,16 @@
+Quantum reservoir computing (QRC) uses a fixed quantum system as a feature generator and trains only a classical readout~\cite{fujii2017harnessing,ghosh2019quantum,nakajima2019boosting}. This is attractive for near-term hybrid learning~\cite{preskill2018quantum,cerezo2021variational,biamonte2017quantum}, but it makes the measured feature map the binding constraint: the readout can only recombine the expectation values it is given.
+
+Symmetries provide a principled guide for this choice. In classical learning they motivate convolutional and equivariant architectures~\cite{lecun1998gradient,cohen2016group,bronstein2017geometric}; in quantum machine learning they motivate embeddings and circuits that represent known group actions~\cite{meyer2022exploiting,schatzki2024theoretical}. QRC has the same motivation but a different bottleneck. The trainable object is not the circuit or Hamiltonian; it is a readout over a finite list of measured expectation values.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{gfx/main.pdf}
+    \caption{Compact symmetry-placement pipeline for QRC. The all-untied baseline varies encoding, coupling, probes, and readout weights independently; the aligned model keeps the same cyclic action through the reservoir, measurements, and shared readout.}
+    \label{fig:measurement-intuition}
+\end{figure}
+
+We therefore frame symmetry-aware QRC as a practical placement question: where should the symmetry live so that the readout can actually use it? A symmetric Hamiltonian is not enough if the measurements hide the relevant channels. A large Pauli feature set is also not enough if its channels are not aligned with the data symmetry. We test a simple placement rule: align the same cyclic action at four interfaces---the input encoding, the reservoir Hamiltonian, the measured observable set, and the readout.
+
+The measured-span viewpoint gives the visibility check: a linear readout can only combine operator channels that the measurement layer exposes. We make this check operational through three contributions: a measured-span diagnostic for fixed QRC feature maps, observable-orbit completion as the constructive measurement step, and a matched E/H/O/R audit with an equal-budget 61-channel O-control and dissipative spin-reservoir support.
+
+The experiments are organized around QRC-internal failure modes. A digital statevector sweep covers Lorenz--96, periodic advection, and Kuramoto--Sivashinsky at $K=8,10,12$ with a full $2^4$ E/H/O/R ablation over encoding, Hamiltonian dynamics, observables, and readout. An equal-budget O-layer control fixes E=H=R and changes only the 61-channel measurement assignment, directly testing whether the effect is more than feature count. A reset-based dissipative spin-ring QRC repeats the aligned-versus-scrambled measurement question under dephasing and feature-noise audits.

@@ -1,0 +1,107 @@
+We audit the four-interface rule by implementing each interface as a binary switch (E/H/O/R): E ties the local input encoding, H ties ring-compatible fields and couplings, O makes Pauli probes orbit-complete, and R fits one shared site-wise readout. All variants solve the same recurrence-free residual forecasting task from Eq.~\eqref{eq:residual-prediction}; the reservoir is fixed, and only ridge readout weights are trained.
+
+The all-untied 0000 model allows site-dependent encoding, dynamics, measurements, and readouts wherever possible. The fully aligned 1111 model uses shared local encoding, ring Hamiltonian dynamics, observable-orbit completion, and a shared residual readout. The factorial is switch-isolated: within each dataset, $K$, train size, and seed cell, all E/H/O/R variants use the same split, ridge grid, statevector simulator, and reservoir initialization. Each bit is therefore a declared interface intervention under paired conditions, not a post-hoc comparison of unrelated models.
+
+\begin{table}[!t]
+\centering
+\caption{Symmetry-placement recipe used by the audit.}
+\label{tab:workflow}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{0.94}
+\begin{tabular}{lll}
+\toprule
+Stage & Switch & Symmetric rule \\
+\midrule
+Input encoding & E & one shared five-site patch map \\
+Reservoir & H & ring-tied fields and $RZZ$ couplings \\
+Measurement & O & observable-orbit completion \\
+Readout & R & one shared site-wise ridge readout \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reservoir and measurements}
+\label{sec:method-qrc-construction}
+
+The digital QRC is a two-layer statevector circuit with one qubit per cyclic site. For a standardized input $x_t\in\mathbb{R}^K$, site $i$ receives the periodic five-site patch
+\begin{equation}
+    p_{t,i}=\big(x_{t,i-2},x_{t,i-1},x_{t,i},x_{t,i+1},x_{t,i+2}\big),
+    \label{eq:method-five-site-patch}
+\end{equation}
+with all indices periodic. The initial state is $|+\rangle^{\otimes K}$. In layer $d\in\{1,2\}$, each site receives the sequence $R_Y(\theta^Y_{d,i})$, $R_Z(\theta^Z_{d,i})$, and $R_X(\theta^X_{d,i})$, where
+\begin{equation}
+    \theta^A_{d,i}(t)=w^A_{d,\eta_E(i)}\cdot p_{t,i}+b^A_{d,\eta_E(i)},
+    \qquad A\in\{Y,Z,X\}.
+    \label{eq:method-encoding-angles}
+\end{equation}
+Here $\eta_E(i)=0$ when E is active and $\eta_E(i)=i$ otherwise. Thus E is exactly the choice between one shared patch-to-angle map and $K$ site-specific maps. After encoding, the same layer applies a transverse-field-Ising-style block: site fields $R_X(h^x_{d,\eta_H(i)})R_Y(h^y_{d,\eta_H(i)})R_Z(h^z_{d,\eta_H(i)})$, nearest-neighbor $RZZ(J^{(1)}_{d,\eta_H(i)})$ gates on $(i,i+1)$, and next-nearest $RZZ(J^{(2)}_{d,\eta_H(i)})$ gates on $(i,i+2)$. H is active when $\eta_H(i)=0$, so the same fields and couplings repeat around the ring; otherwise $\eta_H(i)=i$.
+
+For every reservoir seed, the digital parameters are drawn once and then held fixed across train sizes and readout fits. The encoding weights use $W_Y,W_Z\sim\mathcal{N}(0,0.55^2)$ and $W_X\sim\mathcal{N}(0,0.22^2)$; the encoding biases use $b_Y,b_Z\in[-\pi,\pi]$ and $b_X\in[-0.45,0.45]$. The reservoir block uses $h_x\in[-0.50,0.50]$, $h_y,h_z\in[-0.35,0.35]$, $J^{(1)}\in[-0.95,0.95]$, and $J^{(2)}\in[-0.55,0.55]$. These ranges define the fixed feature generator; the trainable part remains only the ridge readout.
+
+O controls the measured operator span from Sec.~\ref{sec:measurement-visible-symmetry}. When O is inactive, the site vector is only a bias plus local $Z_i$, $X_i$, and $Y_i$ probes. When O is active, the orbit-complete map applies observable-orbit completion and uses 61 features per site:
+\begin{equation}
+\begin{aligned}
+    \phi_i(x)=\big(&
+    \Tr[O_{i,1}\rho(x)],\ldots,\Tr[O_{i,m}\rho(x)],\\
+    &c_1(x),\ldots,c_q(x),1
+    \big).
+\end{aligned}
+\label{eq:method-site-feature-vector}
+\end{equation}
+The feature groups are summarized in \Cref{tab:o-feature-groups}. The digital main results use exact statevector expectation values.
+
+\begin{table}[!t]
+\centering
+\caption{Feature groups in the orbit-complete O layer.}
+\label{tab:o-feature-groups}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{0.94}
+\begin{tabularx}{\columnwidth}{@{}lrl@{}}
+\toprule
+Group & Count/site & Purpose \\
+\midrule
+Bias & 1 & affine residual offset \\
+One-body $Z/X/Y$ & 15 & local state on offsets $0,\pm1,\pm2$ \\
+Same-Pauli pairs & 12 & local interaction channels \\
+Mixed Pauli pairs & 16 & cross-axis local couplings \\
+Three-body stencils & 8 & short local shape channels \\
+Invariant context & 9 & orbit-averaged regime context \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Since O-active is both more structured and richer than O-inactive, we add a same-budget O-layer control. E=H=R is fixed active and every compared map has 61 features per site. The aligned map uses translated seed observables $O_{i,a}=T_iO_{0,a}T_i^\dagger$. The scrambled map reuses the same computed 61-channel tensor and Pauli multiset, but applies a seed-fixed non-cyclic site/channel reassignment before the shared readout; global cyclic shifts and orbit-preserving assignments are rejected, while bias and invariant context channels are kept fixed. The random map keeps the same channel count, locality radius, body-order budget, Pauli-letter pool, shared readout, and ridge protocol, but draws non-orbit Pauli stencils from the same candidate pool and fixes them before training. Reported scrambled values average over five scrambles.
+
+By construction this layer measures many channels per site: 51 local covariant probes, up to 9 invariant context averages, and a bias term (61 per site). For $K$ sites, this is $51K$ local Pauli expectation channels and at most $9K$ additional context estimates before de-duplication, compared with $3K$ non-bias probes for the local $Z/X/Y$ baseline. Measurement count and readout size are different: the orbit-complete map uses 61 shared readout weights, whereas an untied 61-channel map would use $61K$ weights. Hardware estimation would scale with the number of distinct Pauli expectations before commuting-group and shot-allocation reductions, so we interpret the orbit-complete layer as a visibility diagnostic rather than a measurement-frugal implementation claim.
+
+Readout training is linear ridge regression~\cite{hoerl1970ridge}. Untied readout fits one ridge model per site,
+\begin{equation}
+    \hat r_{t,i}=w_i^\top\phi_i(x_t),
+    \qquad
+    \hat x_{t+1,i}=x_{t,i}+\hat r_{t,i},
+    \label{eq:method-local-readout}
+\end{equation}
+whereas shared readout pools all site-feature rows and fits one vector for all sites,
+\begin{equation}
+    \hat r_{t,i}=w^\top\phi_i(x_t),
+    \qquad
+    \hat x_{t+1,i}=x_{t,i}+\hat r_{t,i}.
+    \label{eq:method-shared-readout}
+\end{equation}
+The shared ridge objective is
+\begin{equation}
+    \min_w
+    \sum_{t,i}
+    \left(w^\top\phi_i(x_t)-r_{t,i}\right)^2
+    +
+    \lambda\|w\|_2^2 .
+    \label{eq:method-ridge}
+\end{equation}
+For untied readouts the same objective is solved separately per site. The pooled readout is a strong QRC-internal symmetry baseline, so improvements explained by R alone are not treated as evidence for the full placement rule.
+
+\subsection{Factorial design and controls}
+\label{sec:method-factorial-purpose}
+
+The two digital controls answer different questions. The 16-way E/H/O/R factorial asks which interface matters under the full proposed symmetry-placement design, so it audits all switches rather than reporting only 0000 versus 1111. It does not, by itself, claim that the O effect is independent of feature count, because the O switch changes both channel structure and per-site feature count: inactive O exposes four local channels per site, while active O applies observable-orbit completion and exposes 61 channels. The equal-budget O-control answers that narrower deconfounding question by holding E=H=R, the 61-feature budget, the shared-readout protocol, and the ridge-selection procedure fixed, while varying only the cyclic channel assignment among aligned, scrambled, and random measurement maps. The audit trail is machine-checked: the manifest, checksums, per-seed CSVs, and \texttt{reproduce\_all.py} rebuild command document every table and figure used here.

@@ -1,0 +1,85 @@
+\section{Reproducibility Summary}
+\label{app:artifact-summary}
+
+The reproducibility package is available in the public \href{https://github.com/eybmits/qrc_symmetry_placement}{qrc\_symmetry\_placement repository}; the paper-facing files live under \path{experiments/paper_experiments/}. Table~\ref{tab:appendix-reporting} lists the matched train-400 digital/spin QRC reporting rows, Table~\ref{tab:appendix-ehor-compact} exposes the 16-configuration E/H/O/R ablation over the full paper digital grid, and Table~\ref{tab:appendix-exp6-o-budget} records the equal-budget O-layer control over the same grid. The validation script checks the complete train-size-resolved QRC tables, forecast-trace, measurement-visibility, and hardware-measurement diagnostics before the manuscript is rebuilt. The train-400 rows use the same 20 seed labels for the digital and spin-ring pipelines. Digital rows are exact statevector expectation-value simulations; spin-ring rows are reset-based dissipative reservoir simulations crossed with dephasing and finite-shot feature-noise audits. No hardware quantum-advantage claim is made.
+
+\begin{table}[H]
+\centering
+\caption{Train-400 digital/spin QRC reporting rows. Digital gains compare full E+H+O+R with the all-untied digital QRC baseline. Spin gains compare aligned observable assignment with five non-cyclic scrambled assignments; the first nine rows match the digital settings, while $K=16$ rows are spin-only audits. Other controls and diagnostics are indexed by the validation manifest.}
+\label{tab:appendix-reporting}
+\tiny
+\setlength{\tabcolsep}{1.7pt}
+\renewcommand{\arraystretch}{0.92}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Dataset & Dig. base & Dig. full & Dig. gain & Spin scr. & Spin align & Spin gain \\
+\midrule
+L96 $K=8$ & 0.2584 & 0.2376 & +8.03 & 0.2522 & 0.2178 & +13.62 \\
+L96 $K=10$ & 0.2376 & 0.1908 & +19.67 & 0.2390 & 0.1769 & +25.97 \\
+L96 $K=12$ & 0.2498 & 0.2076 & +16.91 & 0.2547 & 0.1981 & +22.24 \\
+Adv. $K=8$ & 0.0714 & 0.0019 & +97.32 & 0.0743 & 0.0522 & +29.74 \\
+Adv. $K=10$ & 0.0721 & 0.0166 & +76.93 & 0.0755 & 0.0612 & +18.94 \\
+Adv. $K=12$ & 0.0709 & 0.0143 & +79.83 & 0.0753 & 0.0557 & +26.06 \\
+KS $K=8$ & 0.0219 & 0.0195 & +11.21 & 0.0251 & 0.0230 & +8.20 \\
+KS $K=10$ & 0.0190 & 0.0179 & +5.38 & 0.0229 & 0.0219 & +4.53 \\
+KS $K=12$ & 0.0195 & 0.0174 & +10.41 & 0.0233 & 0.0213 & +8.52 \\
+\midrule
+L96 $K=16$ & -- & -- & -- & 0.2512 & 0.1839 & +26.79 \\
+Adv. $K=16$ & -- & -- & -- & 0.0759 & 0.0336 & +55.74 \\
+KS $K=16$ & -- & -- & -- & 0.0231 & 0.0208 & +10.00 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The validation script checks the row counts, statistical columns, robust-positive flags, and required paper-facing figures before the manuscript is rebuilt.
+
+\input{txt/generated_exp1_ehor_summary}
+
+\input{txt/generated_exp6_o_budget}
+
+\section{Reproducibility and Claim Boundary}
+\label{app:reproducibility-claim-boundary}
+
+The reproducibility package separates three layers that should not be conflated. The data layer contains the periodic dynamical systems and fixed train/validation/test splits. Lorenz--96 is used as the canonical finite-dimensional chaotic ring, while the Kuramoto--Sivashinsky rows use the standard stiff periodic PDE setting associated with the original KS literature and exponential time-differencing practice~\cite{chattopadhyay2019data,kuramoto1978diffusion,sivashinsky1977nonlinear,kassam2005fourth}. The feature layer contains fixed QRC features under aligned or symmetry-broken interface choices. The statistical layer applies the same ridge selection, paired gain calculation, confidence intervals, and robustness filters to all compared QRC feature maps.
+
+\begin{table}[H]
+\centering
+\caption{Interpretation boundary for the main comparisons. The table records what each block is allowed to support.}
+\label{tab:appendix-claim-boundary}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{0.98}
+\begin{tabularx}{\columnwidth}{@{}p{0.25\columnwidth}p{0.34\columnwidth}X@{}}
+\toprule
+Block & Controlled contrast & Supported statement \\
+\midrule
+E/H/O/R sweep & full 1111 versus all-untied 0000 under paired seeds & cyclic structure helps when the QRC pipeline is aligned end-to-end \\
+O-budget control & E=H=R=1 with aligned, scrambled, and random 61-channel maps & the O-layer effect is not only a larger feature count; channel alignment matters \\
+Spin ring & aligned versus scrambled observable assignment under dephasing/noise cells & measurement-visible symmetry survives a second QRC implementation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Files needed to reproduce the paper-facing package checks. Generated figures are not hand-edited.}
+\label{tab:appendix-artifact-files}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{0.98}
+\begin{tabularx}{\columnwidth}{@{}p{0.38\columnwidth}X@{}}
+\toprule
+Package item & Role \\
+\midrule
+checked CSVs & source tables for digital, measurement-control, and spin-ring summaries \\
+publication figure renderer & regenerates the paper-facing PDFs and PNG previews from CSV inputs \\
+paper gfx directory & synchronized figure PDFs included by the LaTeX manuscript \\
+validation script & checks required rows, columns, robust flags, and figure availability \\
+reproducibility notes & document runner commands, package assumptions, and audit scope \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textit{Reproducibility.}
+Together, the checked result tables, figure-generation scripts, validation checks, and manuscript sources make the workflow from experiment outputs to the final PDF directly auditable and reproducible.

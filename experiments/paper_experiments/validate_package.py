@@ -65,6 +65,20 @@ def validate_manifest() -> None:
         require(path.exists(), f"manifest path does not exist: {row.path}")
 
 
+def validate_reproducibility_files() -> None:
+    required = [
+        "REPRODUCE.md",
+        "ARTIFACT_MANIFEST.csv",
+        "ARTIFACT_CHECKSUMS.sha256",
+        "write_artifact_checksums.py",
+        "../../requirements.txt",
+        "../../environment.yml",
+        "../../reproduce_all.py",
+    ]
+    for rel in required:
+        require_file(rel)
+
+
 def validate_exp1() -> None:
     trials = read_csv("exp1_symmetry_placement_factorial/exp1_trials.csv")
     require(len(trials) == N_DATASETS * 20 * 3 * 16, f"Exp. 1 row count mismatch: {len(trials)}")
@@ -89,95 +103,6 @@ def validate_exp1() -> None:
     require_columns(by_train, STAT_COLUMNS, "Exp. 1 by-train statistical tests")
     require({"relative_gain", "q_value", "win_rate", "robust_positive"}.issubset(full.columns), "Exp. 1 full stats missing columns")
     require_file("exp1_symmetry_placement_factorial/plots/exp1_full_symmetry_gain_ci.png")
-
-
-def validate_exp2() -> None:
-    trials = read_csv("exp2_low_data_qrc_vs_esn/exp2_trials.csv")
-    require(len(trials) == N_DATASETS * 20 * 10 * 7, f"Exp. 2 row count mismatch: {len(trials)}")
-    require(set(trials["dataset_key"].unique()) == EXPECTED_DATASETS, "Exp. 2 dataset set mismatch")
-    require(trials["seed"].nunique() == 20, "Exp. 2 seed count mismatch")
-    require(set(trials["train_size"].unique()) == set(range(10, 101, 10)), "Exp. 2 train sizes mismatch")
-    expected_models = {
-        "full_symmetry_1111_qrc",
-        "esn_feature_matched",
-        "esn_strong_200",
-        "esn_strong_500",
-        "esn_strong_1000",
-        "esn_strong_2000",
-        "esn_strong_5000",
-    }
-    require(set(trials["model"].unique()) == expected_models, "Exp. 2 model set mismatch")
-
-    paired = read_csv("exp2_low_data_qrc_vs_esn/exp2_paired_vs_esn.csv")
-    best = read_csv("exp2_low_data_qrc_vs_esn/exp2_best_esn.csv")
-    summary = read_csv("exp2_low_data_qrc_vs_esn/exp2_dataset_summary.csv")
-    require(len(paired) == N_DATASETS * 10 * 6, f"Exp. 2 paired row count mismatch: {len(paired)}")
-    require(len(best) == N_DATASETS * 10, f"Exp. 2 best-ESN row count mismatch: {len(best)}")
-    require(len(summary) == N_DATASETS, f"Exp. 2 dataset summary row count mismatch: {len(summary)}")
-    require_columns(paired, STAT_COLUMNS, "Exp. 2 paired tests")
-    require_columns(best, STAT_COLUMNS | {"best_esn"}, "Exp. 2 best-ESN table")
-    plot_dir = ROOT / "exp2_low_data_qrc_vs_esn" / "plots"
-    require(plot_dir.exists(), "Exp. 2 plot directory missing")
-    require(len(list(plot_dir.glob("*.png"))) == N_DATASETS, "Exp. 2 plot count mismatch")
-
-
-def validate_exp2_matched_realistic() -> None:
-    trials = read_csv("exp2_qrc_vs_matched_esn_ks_k8_longtrain/exp2_trials.csv")
-    expected_trains = {10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 150, 200, 300, 400, 600, 800, 1000, 1200}
-    expected_models = {"full_symmetry_1111_qrc", "esn_feature_matched"}
-    require(len(trials) == 40 * len(expected_trains) * len(expected_models), f"Matched Exp. 2 row count mismatch: {len(trials)}")
-    require(set(trials["dataset_key"].unique()) == {"KuramotoSivashinsky_K8"}, "Matched Exp. 2 dataset set mismatch")
-    require(trials["seed"].nunique() == 40, "Matched Exp. 2 seed count mismatch")
-    require(set(trials["train_size"].unique()) == expected_trains, "Matched Exp. 2 train sizes mismatch")
-    require(set(trials["model"].unique()) == expected_models, "Matched Exp. 2 model set mismatch")
-
-    paired = read_csv("exp2_qrc_vs_matched_esn_ks_k8_longtrain/exp2_paired_vs_esn.csv")
-    best = read_csv("exp2_qrc_vs_matched_esn_ks_k8_longtrain/exp2_best_esn.csv")
-    summary = read_csv("exp2_qrc_vs_matched_esn_ks_k8_longtrain/exp2_dataset_summary.csv")
-    require(len(paired) == len(expected_trains), f"Matched Exp. 2 paired row count mismatch: {len(paired)}")
-    require(len(best) == len(expected_trains), f"Matched Exp. 2 best row count mismatch: {len(best)}")
-    require(len(summary) == 1, f"Matched Exp. 2 summary row count mismatch: {len(summary)}")
-    require_columns(paired, STAT_COLUMNS, "Matched Exp. 2 paired tests")
-    require_columns(best, STAT_COLUMNS | {"best_esn"}, "Matched Exp. 2 best table")
-    require(bool((best["relative_ci95_low"] > 0).all()), "Matched Exp. 2 has a non-positive confidence interval")
-    require(int(best["robust_positive"].sum()) == 17, "Matched Exp. 2 robust-positive count changed")
-    non_robust = best.loc[~best["robust_positive"], "train_size"].tolist()
-    require(non_robust == [600], f"Matched Exp. 2 non-robust train sizes changed: {non_robust}")
-
-
-def validate_exp3() -> None:
-    trials = read_csv(
-        "exp3_quantum_feature_map_vs_cyclic_rf/exp3_trials.csv"
-    )
-    require(len(trials) == N_DATASETS * 20 * 30 * 9 * 3, f"Exp. 3 row count mismatch: {len(trials)}")
-    require(set(trials["dataset_key"].unique()) == EXPECTED_DATASETS, "Exp. 3 dataset set mismatch")
-    require(trials["seed"].nunique() == 20, "Exp. 3 seed count mismatch")
-    require(set(trials["horizon"].unique()) == set(range(1, 31)), "Exp. 3 horizon set mismatch")
-    require(set(trials["train_size"].unique()) == {10, 20, 50, 100, 200, 400, 800, 1000, 1200}, "Exp. 3 train sizes mismatch")
-    expected_models = {
-        "ham_cyclic_rich_context_qrc_single",
-        "ham_cyclic_rich_context_qrc_best_grid",
-        "classical_equiv_rf_best_61",
-    }
-    require(set(trials["model"].unique()) == expected_models, "Exp. 3 model set mismatch")
-
-    paired = read_csv(
-        "exp3_quantum_feature_map_vs_cyclic_rf/exp3_paired_vs_rf.csv"
-    )
-    robust = read_csv(
-        "exp3_quantum_feature_map_vs_cyclic_rf/exp3_robust_positive_cells.csv"
-    )
-    summary = read_csv(
-        "exp3_quantum_feature_map_vs_cyclic_rf/exp3_dataset_summary.csv"
-    )
-    require(len(paired) == N_DATASETS * 30 * 9, f"Exp. 3 paired row count mismatch: {len(paired)}")
-    require(len(robust) <= len(paired), f"Exp. 3 robust-positive row count impossible: {len(robust)}")
-    require(len(summary) == N_DATASETS, f"Exp. 3 dataset summary row count mismatch: {len(summary)}")
-    require_columns(paired, STAT_COLUMNS, "Exp. 3 paired tests")
-    require_columns(robust, STAT_COLUMNS, "Exp. 3 robust-positive table")
-    plot_dir = ROOT / "exp3_quantum_feature_map_vs_cyclic_rf" / "plots"
-    require(plot_dir.exists(), "Exp. 3 plot directory missing")
-    require(len(list(plot_dir.glob("*.png"))) == N_DATASETS, "Exp. 3 plot count mismatch")
 
 
 def validate_exp4() -> None:
@@ -374,12 +299,69 @@ def validate_realistic_k_followup() -> None:
     require(bool(matched_train400["robust_positive"].all()), "Realistic-K Exp. 5 matched train-400 rows have non-robust settings")
 
 
+def validate_exp6_measurement_budget_control() -> None:
+    metadata_path = ROOT / "exp6_measurement_budget_control" / "metadata.json"
+    require(metadata_path.exists(), "missing file: exp6_measurement_budget_control/metadata.json")
+    with metadata_path.open("r", encoding="utf-8") as fh:
+        metadata = json.load(fh)
+    digital = set(metadata["datasets"])
+    reps = set(metadata["budget_datasets"])
+    require(digital.issubset(set(cross.PAPER_DIGITAL_DATASETS)), "Exp. 6 dataset set is not a subset of the digital grid")
+
+    trials = read_csv("exp6_measurement_budget_control/exp6_trials.csv")
+    require(len(trials) == len(digital) * 20 * 3 * 7, f"Exp. 6 trial row count mismatch: {len(trials)}")
+    require(set(trials["dataset_key"].unique()) == digital, "Exp. 6 dataset set mismatch")
+    require(trials["seed"].nunique() == 20, "Exp. 6 seed count mismatch")
+    require(set(trials["train_size"].unique()) == {100, 200, 400}, "Exp. 6 train sizes mismatch")
+    require(set(trials["noise_condition"].unique()) == {"exact"}, "Exp. 6 noise condition mismatch")
+    require(set(trials["model"].unique()) == {"O-aligned-61", "O-scrambled-61", "O-random-61"}, "Exp. 6 model set mismatch")
+    require(set(trials["feature_dim"].unique()) == {61}, "Exp. 6 feature dimension mismatch")
+    require(set(trials["readout_params"].unique()) == {61}, "Exp. 6 readout parameter mismatch")
+    require(set(trials["E"].unique()) == {1} and set(trials["H"].unique()) == {1} and set(trials["R"].unique()) == {1}, "Exp. 6 is not fixed at E=H=R=1")
+    scrambled = trials[trials["model"] == "O-scrambled-61"]
+    require(set(scrambled["scramble_id"].unique()) == {0, 1, 2, 3, 4}, "Exp. 6 scramble ids mismatch")
+
+    mean_trials = read_csv("exp6_measurement_budget_control/exp6_scrambled_mean_trials.csv")
+    require(len(mean_trials) == len(digital) * 20 * 3 * 3, f"Exp. 6 mean-trial row count mismatch: {len(mean_trials)}")
+    require(set(mean_trials["model"].unique()) == {"O-aligned-61", "O-scrambled-61-mean", "O-random-61"}, "Exp. 6 mean-trial model set mismatch")
+
+    paired_scrambled = read_csv("exp6_measurement_budget_control/exp6_paired_aligned_vs_scrambled.csv")
+    paired_random = read_csv("exp6_measurement_budget_control/exp6_paired_aligned_vs_random.csv")
+    require(len(paired_scrambled) == len(digital) * 3, f"Exp. 6 scrambled paired row count mismatch: {len(paired_scrambled)}")
+    require(len(paired_random) == len(digital) * 3, f"Exp. 6 random paired row count mismatch: {len(paired_random)}")
+    require_columns(paired_scrambled, STAT_COLUMNS, "Exp. 6 aligned-vs-scrambled tests")
+    require_columns(paired_random, STAT_COLUMNS, "Exp. 6 aligned-vs-random tests")
+
+    budget_trials = read_csv("exp6_measurement_budget_control/exp6_budget_trials.csv")
+    require(len(budget_trials) == len(reps) * 20 * 3 * 5 * 2, f"Exp. 6 budget trial row count mismatch: {len(budget_trials)}")
+    require(set(budget_trials["dataset_key"].unique()) == reps, "Exp. 6 budget dataset set mismatch")
+    require(set(budget_trials["feature_budget_m"].unique()) == {4, 8, 16, 32, 61}, "Exp. 6 budget set mismatch")
+    require(set(budget_trials["model"].unique()) == {"aligned-m", "random-m"}, "Exp. 6 budget model set mismatch")
+    budget_curve = read_csv("exp6_measurement_budget_control/exp6_budget_curve.csv")
+    require(len(budget_curve) == len(reps) * 5, f"Exp. 6 budget curve row count mismatch: {len(budget_curve)}")
+    require_columns(budget_curve, STAT_COLUMNS, "Exp. 6 budget paired tests")
+
+    train400 = read_csv("exp6_measurement_budget_control/exp6_train400_summary.csv")
+    require(len(train400) == len(digital), f"Exp. 6 train-400 summary row count mismatch: {len(train400)}")
+    require(set(train400["dataset_key"].unique()) == digital, "Exp. 6 train-400 dataset set mismatch")
+    require({"aligned_gain_vs_scrambled", "aligned_gain_vs_random"}.issubset(train400.columns), "Exp. 6 train-400 summary missing gain columns")
+
+    equiv = read_csv("exp6_measurement_budget_control/exp6_equivariance_errors.csv")
+    require(len(equiv) == len(digital) * 20 * 7 + len(reps) * 20 * 5 * 2, f"Exp. 6 equivariance row count mismatch: {len(equiv)}")
+    require(bool((equiv["equivariance_error"] >= 0.0).all()), "Exp. 6 equivariance error has negative values")
+    require_file("exp6_measurement_budget_control/scramble_plans.json")
+    require_file("exp6_measurement_budget_control/random_observable_specs.json")
+    require_file("exp6_measurement_budget_control/metadata.json")
+    require_file("exp6_measurement_budget_control/README.md")
+    require_file("../../paper/qai2026/txt/generated_exp1_ehor_summary.tex")
+    require_file("../../paper/qai2026/txt/generated_exp6_o_budget.tex")
+
+
 def validate_publication_figures() -> None:
     names = [
         "fig-exp1-realistic-k-composite",
         "fig-timeseries",
-        "fig-exp2-realistic-k-matched-esn",
-        "fig-exp3-lorenz96-k10-composite",
+        "fig-exp6-measurement-budget-control",
     ]
     for name in names:
         require_file(f"publication_figures/{name}.pdf")
@@ -391,13 +373,12 @@ def validate_publication_figures() -> None:
 
 def main() -> None:
     validate_manifest()
+    validate_reproducibility_files()
     validate_exp1()
-    validate_exp2()
-    validate_exp2_matched_realistic()
-    validate_exp3()
     validate_exp4()
     validate_exp5()
     validate_realistic_k_followup()
+    validate_exp6_measurement_budget_control()
     validate_publication_figures()
     print("package validation passed")
 

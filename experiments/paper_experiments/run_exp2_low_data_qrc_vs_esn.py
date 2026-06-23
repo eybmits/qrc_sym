@@ -24,6 +24,7 @@ import statistics_utils as stats
 DEFAULT_DATASETS = list(cross.MAIN_DATASETS)
 
 QRC_MODEL = "full_symmetry_1111_qrc"
+UNTIED_QRC_MODEL = "all_untied_0000_qrc"
 ESN_PROFILES = [
     "feature_matched",
     "strong_200",
@@ -81,6 +82,19 @@ def qrc_fullsym_features(X: np.ndarray, K: int, cfg_args: argparse.Namespace, se
     return qfm.transform_site(X, batch_size=cfg_args.batch_size), ehor.fixed_random_param_count(qfm)
 
 
+def qrc_untied_features(X: np.ndarray, K: int, cfg_args: argparse.Namespace, seed: int) -> tuple[np.ndarray, int]:
+    qfm = ehor.DecoupledEHQFM(
+        K,
+        cfg_args.patch_offsets,
+        depth=cfg_args.ham_depth,
+        seed=seed,
+        encoding_tied=False,
+        hamiltonian_tied=False,
+        observable_orbits=False,
+    )
+    return qfm.transform_site(X, batch_size=cfg_args.batch_size), ehor.fixed_random_param_count(qfm)
+
+
 def compute_dataset_seed_rows(
     dataset_key: str,
     seed: int,
@@ -92,6 +106,7 @@ def compute_dataset_seed_rows(
     grid: str,
     washout: int,
     seed_offset: int,
+    include_untied_qrc: bool,
     skip: set[tuple[str, int, int, str]],
 ) -> list[dict[str, object]]:
     display, K, maker = cross.DATASETS[dataset_key]
@@ -126,6 +141,35 @@ def compute_dataset_seed_rows(
                     "feature_dim": int(Fq.shape[-1]),
                     "readout_params": int(Fq.shape[-1]),
                     "fixed_random_params": int(fixed_q),
+                    "candidate_count": 1,
+                    "generator": str(meta.get("generator", "")),
+                    "normalization_mean": float(norm["mean"]),
+                    "normalization_std": float(norm["std"]),
+                }
+            )
+
+    untied_needed = include_untied_qrc and any((dataset_key, seed, int(tr), UNTIED_QRC_MODEL) not in skip for tr in train_sizes)
+    if untied_needed:
+        Fu, fixed_u = qrc_untied_features(X, K, cfg_args, seed)
+        for train_size in train_sizes:
+            if (dataset_key, seed, int(train_size), UNTIED_QRC_MODEL) in skip:
+                continue
+            tr = np.arange(int(train_size))
+            pred, alpha = rev.fit_untied_prediction(Fu, X, Y, tr, val, test, alphas)
+            rows.append(
+                {
+                    "dataset_key": dataset_key,
+                    "dataset": display,
+                    "K": int(K),
+                    "seed": int(seed),
+                    "train_size": int(train_size),
+                    "noise_condition": "exact",
+                    "model": UNTIED_QRC_MODEL,
+                    "nrmse": float(rev.base.nrmse(pred, Y[test])),
+                    "alpha": float(alpha),
+                    "feature_dim": int(Fu.shape[-1]),
+                    "readout_params": int(Fu.shape[-1] * K),
+                    "fixed_random_params": int(fixed_u),
                     "candidate_count": 1,
                     "generator": str(meta.get("generator", "")),
                     "normalization_mean": float(norm["mean"]),
@@ -199,7 +243,8 @@ def paired_vs_esn(trials: pd.DataFrame) -> pd.DataFrame:
     key_cols = ["dataset_key", "dataset", "K", "seed", "train_size"]
     qrc = trials[trials["model"] == QRC_MODEL][key_cols + ["nrmse"]].rename(columns={"nrmse": "qrc_nrmse"})
     rows = []
-    for (dataset_key, dataset, K, train_size, model), group in trials[trials["model"] != QRC_MODEL].groupby(
+    esn_trials = trials[trials["model"].astype(str).str.startswith("esn_")]
+    for (dataset_key, dataset, K, train_size, model), group in esn_trials.groupby(
         ["dataset_key", "dataset", "K", "train_size", "model"]
     ):
         esn_rows = group[key_cols + ["nrmse"]].rename(columns={"nrmse": "esn_nrmse"})
@@ -297,16 +342,18 @@ def plot_best_esn(best: pd.DataFrame, out_dir: Path) -> None:
 
 def write_report(out_dir: Path, best: pd.DataFrame, summary: pd.DataFrame, args: argparse.Namespace) -> None:
     lines = [
-        "# Experiment 2: Cross-dataset low-data full-symmetry QRC versus ESNs\n\n",
-        "This experiment repeats the low-data ESN comparison for every dataset/K setting used in Experiment 1. ",
+        "# Experiment 2: full-symmetry QRC versus ESNs\n\n",
+        "This experiment compares the full-symmetry QRC with ESN controls on the selected dataset/K settings. ",
         "All comparisons are paired by seed and train split. Positive gain means full-symmetry QRC has lower NRMSE than the ESN baseline.\n\n",
         "## Protocol\n\n",
         f"- Datasets: {', '.join(args.datasets)}\n",
         f"- Seeds: {args.n_seeds}\n",
         f"- Train sizes: {', '.join(map(str, args.train_sizes))}\n",
         f"- ESN profiles: {', '.join(args.profiles)}\n",
+        f"- Additional all-untied QRC rows: {'yes' if args.include_untied_qrc else 'no'}\n",
         "- Noise condition: exact\n",
         "- Statistics: paired bootstrap 95% CI, standard error, Wilcoxon signed-rank p-value, Benjamini-Hochberg q-value, win-rate, paired Cohen dz.\n\n",
+        "The paired ESN tables compare full-symmetry QRC against ESNs only. Optional all-untied QRC rows are kept in `exp2_trials.csv` as an unsymmetrized QRC control for plots.\n\n",
         "## Dataset summary\n\n",
     ]
     lines.append(summary.to_markdown(index=False) if len(summary) else "No completed rows.")
@@ -351,10 +398,13 @@ def run(args: argparse.Namespace) -> None:
     for dataset_key in args.datasets:
         for seed in range(int(args.n_seeds)):
             skip = existing_keys(trials)
+            qrc_models = [QRC_MODEL]
+            if bool(args.include_untied_qrc):
+                qrc_models.append(UNTIED_QRC_MODEL)
             need = [
                 (dataset_key, seed, tr, model)
                 for tr in train_sizes
-                for model in [QRC_MODEL] + [f"esn_{p}" for p in args.profiles]
+                for model in qrc_models + [f"esn_{p}" for p in args.profiles]
                 if (dataset_key, seed, tr, model) not in skip
             ]
             if not need:
@@ -371,6 +421,7 @@ def run(args: argparse.Namespace) -> None:
                 str(args.grid),
                 int(args.washout),
                 int(args.seed_offset),
+                bool(args.include_untied_qrc),
                 skip,
             )
             if rows:
@@ -398,6 +449,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--grid", choices=["quick", "full"], default="quick")
     parser.add_argument("--washout", type=int, default=0)
     parser.add_argument("--seed_offset", type=int, default=20260508)
+    parser.add_argument("--include_untied_qrc", action="store_true")
     return parser.parse_args(argv)
 
 

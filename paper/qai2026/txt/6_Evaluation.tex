@@ -1,0 +1,75 @@
+\subsection{Digital symmetry placement}
+The realistic-$K$ digital sweep evaluates Lorenz--96, periodic advection, and Kuramoto--Sivashinsky at $K=8,10,12$. \Cref{fig:exp1-realistic-k} asks whether the four-interface rule helps relative to an all-untied QRC baseline. At train 400, the full visible-symmetry model improves in all nine digital settings. Panels (a)--(c) show strongest-performing family representatives; the full nine-setting mean gain is reported in \Cref{tab:ehor-full-main}.
+
+\input{txt/generated_exp1_ehor_summary}
+
+\Cref{tab:ehor-full-main} reports the full 16-cell factorial audit in the manuscript; the validation package contains the machine-readable per-seed and per-setting source tables. Because the design is switch-isolated as described in Sec.~\ref{sec:method-factorial-purpose}, each entry is a paired interface intervention. The table also shows why O needs a separate deconfounding check: O-active is the orbit-complete measurement intervention and therefore uses 61 rather than 4 features per site.
+
+The pattern is more informative than the endpoint alone. E, H, and R by themselves give only small gains, while O alone is strong because it exposes the measured channels that the readout can use. At the same time, O+R is not automatically optimal, so measurement richness and shared readout are not sufficient as isolated tricks. The largest mean gain comes from the full E+H+O+R chain, which supports the interface-complementarity view: the symmetry must be encoded, preserved, exposed, and shared consistently.
+
+\subsection{Equal-budget measurement control}
+This is the deconfounding experiment for the O layer. The full E/H/O/R factorial identifies the measurement interface as important, but its O switch changes both channel structure and feature count. To isolate cyclic channel alignment from feature count, we fix E=H=R=1 and compare only 61-channel measurement maps: aligned orbit-complete channels, non-cyclic scrambled assignments, and random non-orbit stencils drawn under the same budget. Thus \Cref{tab:exp6-main,fig:exp6-measurement-budget-control}, rather than the raw O rows in \Cref{tab:ehor-full-main}, provide the feature-count-matched test of the O-layer mechanism.
+
+\begin{table}[!t]
+\centering
+\caption{Equal-budget O-layer deconfounding control at train 400; all rows use E=H=R=1 and 61 features/site. Only the measurement assignment changes across aligned, scrambled, and random maps.}
+\label{tab:exp6-main}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{0.94}
+\begin{tabular}{lrrrrr}
+\toprule
+Setting & Scr. & Rand. & Align & Gain scr. & Gain rand. \\
+\midrule
+L96 $K=8$ & .260 & .259 & .238 & +8.7\% & +8.3\% \\
+L96 $K=10$ & .240 & .237 & .191 & +20.6\% & +19.7\% \\
+L96 $K=12$ & .254 & .250 & .208 & +18.4\% & +17.1\% \\
+Adv. $K=8$ & .058 & .059 & .002 & +96.8\% & +96.8\% \\
+Adv. $K=10$ & .065 & .063 & .017 & +74.5\% & +73.7\% \\
+Adv. $K=12$ & .066 & .061 & .014 & +78.5\% & +76.7\% \\
+KS $K=8$ & .022 & .022 & .020 & +11.4\% & +10.6\% \\
+KS $K=10$ & .019 & .019 & .018 & +4.2\% & +3.4\% \\
+KS $K=12$ & .019 & .019 & .017 & +10.3\% & +10.1\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{fig-exp6-measurement-budget-control.pdf}
+\caption{Equal-budget O-layer control. With E=H=R fixed, panel (a) shows that aligned 61-channel orbits beat scrambled/random 61-channel maps at train 400; panel (b) shows all nine aligned-over-random budget curves. This control, not the raw O rows in Table~III, is the feature-count-matched test of whether the O-layer gain comes from cyclic channel alignment rather than simply from using more measured features.}
+    \label{fig:exp6-measurement-budget-control}
+\end{figure}
+
+\subsection{Dissipative spin-ring support}
+To test whether the mechanism is tied to the digital statevector implementation, we repeat the aligned-versus-scrambled observable-assignment test with the reset-based dissipative spin-ring reservoir from Sec.~\ref{sec:spin-ring-protocol}. \Cref{tab:exp5-spin-realistic-k} reports the same nine train-400 dataset/$K$ settings used for the digital sweep, plus spin-only $K=16$ audit rows. The $K=16$ rows exceed the statevector budget of the full digital E/H/O/R sweep and check whether the alignment effect persists at a larger ring size in the spin simulator. All displayed settings use the same 20 seed labels and are robust-positive across the dephasing and finite-shot feature-noise cells.
+
+\begin{table}[!t]
+    \centering
+    \caption{Matched dissipative spin-ring QRC support at train 400. The first block matches the digital settings; $K=16$ rows are spin-only.}
+    \label{tab:exp5-spin-realistic-k}
+    \scriptsize
+    \setlength{\tabcolsep}{2.3pt}
+    \renewcommand{\arraystretch}{0.94}
+    \begin{tabular}{lcccc}
+    \toprule
+    Setting & Scr. & Align. & Gain & Robust \\
+    \midrule
+    L96 $K=8$  & .252 & .218 & +13.6\% & 9/9 \\
+    L96 $K=10$ & .239 & .177 & +26.0\% & 9/9 \\
+    L96 $K=12$ & .255 & .198 & +22.2\% & 9/9 \\
+    Adv $K=8$  & .074 & .052 & +29.7\% & 9/9 \\
+    Adv $K=10$ & .075 & .061 & +18.9\% & 9/9 \\
+    Adv $K=12$ & .075 & .056 & +26.1\% & 9/9 \\
+    KS $K=8$   & .025 & .023 & +8.2\%  & 9/9 \\
+    KS $K=10$  & .023 & .022 & +4.5\%  & 9/9 \\
+    KS $K=12$  & .023 & .021 & +8.5\%  & 9/9 \\
+    \midrule
+    L96 $K=16$ & .251 & .184 & +26.8\% & 9/9 \\
+    Adv $K=16$ & .076 & .034 & +55.7\% & 9/9 \\
+    KS $K=16$  & .023 & .021 & +10.0\% & 9/9 \\
+    \bottomrule
+    \end{tabular}
+\end{table}
+
+Together, the digital and spin-ring results support the same visibility rule across two QRC implementations. The spin-ring audit changes the reservoir and noise model, but preserves the aligned-over-scrambled measurement question.

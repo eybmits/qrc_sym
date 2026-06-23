@@ -1,26 +1,36 @@
-# Final Experiments
+# Paper Experiments
 
-This directory contains the reproducible experiment package used by the paper.
+This directory is the active, paper-facing experiment package for
+`Exploiting Symmetry in Quantum Reservoir Computing`.
 
-## Files
+It contains checked CSVs, deterministic figure/table renderers, manifests,
+checksums, and validators. The manuscript uses this package as the audit trail
+for its QRC-internal symmetry-placement claim.
 
-- `run_*.py`, `run_*.sh`: experiment entry points.
-- `*_statistics.csv`, `*_summary.csv`, `*_trials.csv`: checked result tables.
-- `plot_prediction_traces.py`, `plot_publication_figures.py`: paper figure generation.
-- `sync_paper_figures.py`: copies selected PDFs into the manuscript `gfx/` directory.
-- `validate_package.py`: validates tables, figures, and manifest paths.
-- `ARTIFACT_MANIFEST.csv`: machine-readable artifact index.
-- `REPRODUCE.md`: reproduction commands.
+## Main Entry Points
+
+- `plot_prediction_traces.py`: renders the representative forecast-trace figure.
+- `plot_publication_figures.py`: renders the digital ablation and O-budget figures.
+- `sync_paper_figures.py`: copies selected PDFs into `paper/qai2026/gfx/`.
+- `make_paper_tables.py`: generates checked LaTeX tables from CSV summaries.
+- `write_artifact_checksums.py`: writes the artifact checksum ledger.
+- `validate_package.py`: verifies row counts, required artifacts, figures, and generated tables.
+- `REPRODUCE.md`: complete rebuild and validation commands.
 
 ## Experiment Folders
 
 | Folder | Content |
 |---|---|
-| `exp1_symmetry_placement_factorial/` | E/H/O/R symmetry-placement factorial. |
-| `exp1_symmetry_placement_realistic_k/` | Realistic-K subset for the main paper figure. |
-| `exp2_low_data_qrc_vs_esn/` | Low-data QRC versus ESN tables. |
-| `exp2_qrc_vs_matched_esn_ks_k8_longtrain/` | KS K=8 matched-ESN support table and figure. |
-| `exp3_quantum_feature_map_vs_cyclic_rf/` | Quantum feature map versus cyclic random-feature control. |
-| `exp4_measurement_visible_symmetry/` | Measurement-visible symmetry control and hardware pilot artifacts. |
-| `exp5_dissipative_spin_ring_validation/` | Dissipative spin-ring support grid. |
-| `exp5_dissipative_spin_ring_realistic_k/` | Realistic-K spin-ring support table. |
+| `exp1_symmetry_placement_factorial/` | Full E/H/O/R symmetry-placement factorial. |
+| `exp1_symmetry_placement_realistic_k/` | Realistic-K digital settings used for the main ablation figure. |
+| `exp4_measurement_visible_symmetry/` | Measurement-visible symmetry control and hardware-pilot artifacts. |
+| `exp5_dissipative_spin_ring_realistic_k/` | Realistic-K dissipative spin-ring support table. |
+| `exp5_dissipative_spin_ring_validation/` | Broader spin-ring validation grid retained for audit. |
+| `exp6_measurement_budget_control/` | Equal-budget O-layer control at fixed E=H=R=1. |
+| `exp2_*`, `exp3_*` | Retained classical-control audit artifacts; not foregrounded in the current QAI manuscript. |
+
+## Active Paper Outputs
+
+The active manuscript source is `paper/qai2026/main.tex`. Paper-facing figures
+are listed in `publication_figures/FIGURE_REFERENCES.md`; generated tables are
+written to `paper/qai2026/txt/`.

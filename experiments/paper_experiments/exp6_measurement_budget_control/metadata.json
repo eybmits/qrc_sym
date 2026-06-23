@@ -1,0 +1,52 @@
+{
+  "datasets": [
+    "Lorenz96_K8",
+    "Lorenz96_K10",
+    "Lorenz96_K12",
+    "Advection_K8",
+    "Advection_K10",
+    "Advection_K12",
+    "KuramotoSivashinsky_K8",
+    "KuramotoSivashinsky_K10",
+    "KuramotoSivashinsky_K12"
+  ],
+  "budget_datasets": [
+    "Lorenz96_K8",
+    "Lorenz96_K10",
+    "Lorenz96_K12",
+    "Advection_K8",
+    "Advection_K10",
+    "Advection_K12",
+    "KuramotoSivashinsky_K8",
+    "KuramotoSivashinsky_K10",
+    "KuramotoSivashinsky_K12"
+  ],
+  "n_seeds": 20,
+  "train_sizes": [
+    100,
+    200,
+    400
+  ],
+  "feature_budgets": [
+    4,
+    8,
+    16,
+    32,
+    61
+  ],
+  "n_val": 220,
+  "n_test": 420,
+  "batch_size": 180,
+  "n_scrambles": 5,
+  "scramble_seed": 20260622,
+  "qrc_seed_offset": 11100,
+  "random_observable_seed_offset": 606100,
+  "feature_dim": 61,
+  "feature_count_includes_bias": true,
+  "E": 1,
+  "H": 1,
+  "R": 1,
+  "noise_condition": "exact",
+  "elapsed_sec": 4088.0862472057343,
+  "budget_curve_scope": "all paper digital dataset/K rows"
+}

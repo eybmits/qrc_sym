@@ -1,0 +1,10 @@
+Our work sits at the intersection of three threads.
+
+\paragraph{Classical reservoir computing and symmetry-aware variants.}
+Classical reservoir computing provides the template for QRC, where a fixed dynamical system expands inputs into features, and only a linear readout is trained~\cite{maass2002real,jaeger2004harnessing,nakajima2021reservoir}. Symmetry-aware reservoirs show that tying structure to a known group action can improve matching tasks~\cite{barbosa2021symmetry}.
+
+\paragraph{Quantum reservoir computing.}
+Recent QRC variants have focused on time-series measurement protocols, recurrence-free chaotic forecasting, and practical temporal processing under coherence constraints~\cite{mujal2023timeseries,ahmed2024prediction,hu2024coherence}. These works establish QRC as a feature-generation framework, but they do not isolate where a known data symmetry should enter the QRC pipeline.
+
+\paragraph{Geometric quantum machine learning.}
+Geometric QML designs equivariant circuits, kernels, and measurements through representation-theoretic constraints~\cite{meyer2022exploiting,nguyen2022theory,schatzki2024theoretical}. QRC is different: the trainable part is the classical readout. The analogue of gate symmetrization is therefore not a trainable equivariant gateset, but an observable set whose measured span is closed under the data symmetry. The open question we address is measurement-level: which observables should be measured, and how do encoding, Hamiltonian tying, observable orbits, and readout sharing each contribute?

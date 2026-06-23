@@ -476,7 +476,7 @@ def plot_prediction_traces_offset_ladder(start_step: int = 0, max_step: int = 60
             head_ax.text(
                 0.020,
                 0.54,
-                f"NRMSE: QRC {window_metrics['QRC']:.3f} $\\cdot$ Sym-QRC {window_metrics['Sym-QRC']:.3f}",
+                f"NRMSE: QRC {window_metrics['QRC']:.3f}; Sym-QRC {window_metrics['Sym-QRC']:.3f}",
                 transform=head_ax.transAxes,
                 ha="left",
                 va="center",
@@ -1013,7 +1013,7 @@ def _plot_prediction_traces_style03_palette(
             main_ax.text(
                 0.020,
                 1.060,
-                f"NRMSE: QRC {_window_nrmse(truth, qrc):.3f}  ·  Sym-QRC {_window_nrmse(truth, sym):.3f}",
+                f"NRMSE: QRC {_window_nrmse(truth, qrc):.3f}; Sym-QRC {_window_nrmse(truth, sym):.3f}",
                 transform=main_ax.transAxes,
                 fontsize=6.9,
                 color=palette["text"],
@@ -1247,7 +1247,7 @@ def _plot_prediction_traces_creative_style(
             main_ax.text(
                 0.020,
                 1.060,
-                f"NRMSE: QRC {_window_nrmse(truth, qrc):.3f}  ·  Sym-QRC {_window_nrmse(truth, sym):.3f}",
+                f"NRMSE: QRC {_window_nrmse(truth, qrc):.3f}; Sym-QRC {_window_nrmse(truth, sym):.3f}",
                 transform=main_ax.transAxes,
                 fontsize=6.9,
                 color=str(spec.get("truth", "#333333")),
@@ -1616,7 +1616,7 @@ def _plot_prediction_traces_radical_style(
             main_ax.text(
                 0.020,
                 1.060,
-                f"NRMSE: QRC {_window_nrmse(truth, qrc):.3f}  ·  Sym-QRC {_window_nrmse(truth, sym):.3f}",
+                f"NRMSE: QRC {_window_nrmse(truth, qrc):.3f}; Sym-QRC {_window_nrmse(truth, sym):.3f}",
                 transform=main_ax.transAxes,
                 fontsize=6.6,
                 color=text_color,

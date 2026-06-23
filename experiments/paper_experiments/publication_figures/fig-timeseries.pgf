@@ -31,8 +31,8 @@
 %%   \ifdefined\pdftexversion\else  % non-pdftex case.
 %%     \usepackage{fontspec}
 %%     \setmainfont{Times New Roman.ttf}[Path=\detokenize{/System/Library/Fonts/Supplemental/}]
-%%     \setsansfont{DejaVuSans.ttf}[Path=\detokenize{/Users/markus/anaconda3/lib/python3.11/site-packages/matplotlib/mpl-data/fonts/ttf/}]
-%%     \setmonofont{DejaVuSansMono.ttf}[Path=\detokenize{/Users/markus/anaconda3/lib/python3.11/site-packages/matplotlib/mpl-data/fonts/ttf/}]
+%%     \setsansfont{DejaVuSans.ttf}[Path=\detokenize{/Users/superposition/miniconda3/lib/python3.13/site-packages/matplotlib/mpl-data/fonts/ttf/}]
+%%     \setmonofont{DejaVuSansMono.ttf}[Path=\detokenize{/Users/superposition/miniconda3/lib/python3.13/site-packages/matplotlib/mpl-data/fonts/ttf/}]
 %%   \fi
 %%   \makeatletter\@ifpackageloaded{underscore}{}{\usepackage[strings]{underscore}}\makeatother
 %%
@@ -69,7 +69,7 @@
 \definecolor{textcolor}{rgb}{0.220000,0.220000,0.220000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
-\pgftext[x=0.427856in,y=3.358809in,left,]{\color{textcolor}{\rmfamily\fontsize{7.800000}{9.360000}\selectfont\catcode`\^=\active\def^{\ifmmode\sp\else\^{}\fi}\catcode`\%=\active\def%{\%}NRMSE: QRC 0.090 $\cdot$ Sym-QRC 0.014}}%
+\pgftext[x=0.427856in,y=3.358809in,left,]{\color{textcolor}{\rmfamily\fontsize{7.800000}{9.360000}\selectfont\catcode`\^=\active\def^{\ifmmode\sp\else\^{}\fi}\catcode`\%=\active\def%{\%}NRMSE: QRC 0.090; Sym-QRC 0.014}}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfsetbuttcap%
@@ -4525,7 +4525,7 @@
 \definecolor{textcolor}{rgb}{0.220000,0.220000,0.220000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
-\pgftext[x=0.427856in,y=1.756620in,left,]{\color{textcolor}{\rmfamily\fontsize{7.800000}{9.360000}\selectfont\catcode`\^=\active\def^{\ifmmode\sp\else\^{}\fi}\catcode`\%=\active\def%{\%}NRMSE: QRC 0.294 $\cdot$ Sym-QRC 0.257}}%
+\pgftext[x=0.427856in,y=1.756620in,left,]{\color{textcolor}{\rmfamily\fontsize{7.800000}{9.360000}\selectfont\catcode`\^=\active\def^{\ifmmode\sp\else\^{}\fi}\catcode`\%=\active\def%{\%}NRMSE: QRC 0.294; Sym-QRC 0.257}}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfsetbuttcap%

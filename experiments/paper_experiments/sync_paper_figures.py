@@ -9,13 +9,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
 PUBLICATION_FIGURES = ROOT / "publication_figures"
-PAPER_GFX = REPO / "paper" / "v3_final" / "symqrc_paper_v3" / "gfx"
+PAPER_GFX = REPO / "paper" / "qai2026" / "gfx"
 
 SELECTED_PDFS = [
     "fig-timeseries.pdf",
     "fig-exp1-realistic-k-composite.pdf",
-    "fig-exp2-realistic-k-matched-esn.pdf",
-    "fig-exp3-lorenz96-k10-composite.pdf",
+    "fig-exp6-measurement-budget-control.pdf",
 ]
 
 
