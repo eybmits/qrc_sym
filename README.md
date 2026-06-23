@@ -1,6 +1,6 @@
-# QRC Symmetry Placement
+# qrc_exploiting_symmetry
 
-Reproducibility package for the paper:
+Reproducibility package for the QRC symmetry-placement paper:
 
 `Exploiting Symmetry in Quantum Reservoir Computing`
 
