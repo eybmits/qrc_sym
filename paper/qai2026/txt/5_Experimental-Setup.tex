@@ -1,86 +1,29 @@
-\label{sec:experimental_setup}
+We instantiate the construction of Sec.~\ref{sec:methodology} on three
+periodic forecasting families and evaluate every comparison under the paired
+protocol defined there. This section fixes the datasets and splits, the
+digital reservoir and measurement budgets, the spin-ring instantiation, and
+the metrics.
 
-This section describes how we test the symmetry-visibility principle from Sec.~\ref{sec:preliminaries}. The goal of the experiments is not to show that a larger quantum feature map is always better, nor to claim quantum advantage over classical reservoirs. Instead, we ask a more specific question: when a forecasting task has a known cyclic symmetry, at which points of a QRC pipeline must this symmetry be preserved so that a linear readout can actually use it?
+\subsection{Forecasting tasks and data splits}
+\label{ssec:tasks}
 
-We therefore evaluate symmetry placement under paired conditions. The four binary switches introduced in Sec.~\ref{sec:methodology} control the input encoding ($E$), reservoir dynamics ($H$), measured observable span ($O$), and readout ($R$). The fully aligned model is denoted $E/H/O/R=1/1/1/1$; the all-untied QRC baseline is $0/0/0/0$. In every paired comparison, the data split, reservoir seed, simulator, train size, validation protocol, and ridge grid are kept fixed. Thus each switch changes one declared interface of the feature-generation pipeline rather than comparing unrelated models after the fact.
+We evaluate one-step residual forecasting on periodic systems, where the
+cyclic action is a rotation of site or sensor indices. The three task
+families are Lorenz--96, periodic advection, and
+Kuramoto--Sivashinsky~\cite{lorenz1996predictability,takamoto2022pdebench,kuramoto1978diffusion,sivashinsky1977nonlinear,kassam2005fourth}.
+Lorenz--96 is simulated with forcing $F=8$ using RK4 integration; for
+advection and Kuramoto--Sivashinsky the observed variables are periodic sensor
+values. We evaluate ring sizes $K \in \{8,10,12\}$; compact $K=6$ runs are
+retained only as implementation diagnostics and are not used as main evidence.
 
-\subsection{Cyclic forecasting tasks}
+For every task and ring size we use training prefixes of length $100$, $200$,
+and $400$, a validation trajectory of length $220$, and a test trajectory of
+length $420$. When a single operating point is shown, we report the
+train-$400$ setting. Inputs and targets are standardized using the training
+prefix only.
 
-We evaluate one-step residual forecasting on periodic systems. For a state $x_t \in \mathbb{R}^K$, the model predicts a residual $r_t=x_{t+1}-x_t$ and forms
-\[
-    \hat{x}_{t+1}=x_t+\hat{r}_t .
-\]
-The relevant symmetry is cyclic equivariance: shifting the input field by one site should shift the predicted residual by the same amount. This makes periodic forecasting a direct test of whether the QRC feature map exposes the correct site-wise channels to the readout.
-
-The main digital experiments use three task families: Lorenz--96, periodic advection, and Kuramoto--Sivashinsky~\cite{lorenz1996predictability,pathak2018model,takamoto2022pdebench,chattopadhyay2019data,kuramoto1978diffusion,sivashinsky1977nonlinear,kassam2005fourth}. For each task we evaluate ring sizes $K\in\{8,10,12\}$. Compact $K=6$ runs are retained only as implementation diagnostics and are not used as the main evidence. Lorenz--96 is simulated with forcing $F=8$ using RK4 integration. For advection and Kuramoto--Sivashinsky, the observed variables are periodic sensor values, so the cyclic group action is a rotation of sensor indices.
-
-For every task and ring size in the main digital audit, we use training prefixes of length 100, 200, and 400, followed by a validation trajectory of length 220 and a test trajectory of length 420. When a single operating point is shown in the main result tables, we report the train-400 setting. Inputs and targets are standardized using only the training prefix. Train, validation, and test splits are formed before any site pooling or symmetry-aware feature construction. We do not augment the data by cyclic shifts; the experiment therefore tests architectural alignment rather than data augmentation. Fig.~\ref{fig:prediction-traces} is separate from these aggregate audit statistics: it is a qualitative compact-$K$ trace diagnostic rendered from a 600-step held-out forecast window to visualize the final prediction pipeline.
-
-\subsection{Digital QRC reservoir}
-
-The digital reservoir is a two-layer statevector QRC circuit with one qubit per site of the ring. The initial state is $|+\rangle^{\otimes K}$. At site $i$, the input interface receives the periodic five-site patch
-\[
-    p_{t,i}=(x_{t,i-2},x_{t,i-1},x_{t,i},x_{t,i+1},x_{t,i+2}),
-\]
-with all indices taken modulo $K$. The $E$ switch determines whether the same patch-to-angle rule is reused at all sites or whether each site has its own rule. Thus active $E$ implements the same local encoding around the ring, while inactive $E$ allows site-specific encodings.
-
-After encoding, each layer applies a transverse-field-Ising-style reservoir block with local fields and nearest- and next-nearest neighbor $RZZ$ couplings. The $H$ switch determines whether these fields and couplings are tied around the ring. Active $H$ uses one cyclic reservoir rule; inactive $H$ uses site-dependent fields and couplings. For every reservoir seed, all random encoding and reservoir parameters are drawn once and then held fixed across train sizes and readout fits. The trainable part of every digital model is only the classical ridge readout.
-
-\subsection{Measured features and readout}
-
-The $O$ switch controls which operator channels are exposed to the readout. When $O$ is inactive, the measurement layer uses a small local baseline consisting of a bias and the local $X$, $Y$, and $Z$ probes. When $O$ is active, we apply observable-orbit completion: local seed observables are measured together with their cyclic translates. The resulting per-site feature vector has 61 shared channels: one bias channel, 15 one-body $X/Y/Z$ channels on offsets $0,\pm1,\pm2$, 12 same-Pauli pair channels, 16 mixed-Pauli pair channels, 8 three-body stencil channels, and 9 orbit-averaged context channels.
-
-This measurement layer is used as a visibility audit. Its purpose is to test whether cyclic channel alignment matters once the readout is given access to the relevant operator orbits. It is not presented as a measurement-minimal implementation. In particular, the orbit-complete map changes both the measured span and the number of available channels, which motivates the matched-budget control described below.
-
-The $R$ switch controls the final readout. Active $R$ fits one shared site-wise ridge model by pooling all training rows over time and sites. Inactive $R$ fits one independent ridge model per site. The shared readout turns covariant local features into an equivariant residual predictor, while the untied readout is more flexible but may learn site-specific rules that violate the homogeneous ring structure. Since readout sharing alone is a strong QRC-internal symmetry bias, we do not treat gains from $R$ alone as evidence for the full four-interface rule.
-
-\subsection{Switch-isolated digital audit}
-
-The first digital experiment evaluates all 16 $E/H/O/R$ configurations for every task, ring size, train size, and reservoir seed. Each cell uses 20 paired reservoir seeds. Within a fixed task, $K$, train size, and seed, all configurations use the same split, simulator, reservoir initialization, and ridge-selection protocol. This design asks which interfaces matter under the proposed symmetry-placement rule.
-
-The main comparison is between the all-untied baseline $0/0/0/0$ and the fully aligned model $1/1/1/1$. We also report the isolated effects of enabling $E$, $H$, $O$, or $R$, and the combined effect of enabling all four. This mirrors the conceptual claim of the paper: a symmetric reservoir Hamiltonian is not expected to be sufficient by itself; the same cyclic action must remain aligned from encoding, through dynamics and measurement, to the readout.
-
-\subsection{Equal-budget measurement control}
-
-The factorial audit answers where the symmetry is placed, but the raw $O$ switch changes both channel alignment and feature count. We therefore run a separate equal-budget control that isolates the measurement-level question. In this control, $E=H=R=1$ is fixed, the 61-channel per-site feature budget is fixed, the shared-readout protocol is fixed, and the same ridge grid is used throughout. Only the assignment of measured channels to cyclic sites is changed.
-
-We compare three measurement maps. The aligned map preserves the cyclic observable orbits. The scrambled map keeps the same raw feature budget but breaks the cyclic site assignment. The random map uses the same number of channels without enforcing the orbit structure. This control tests whether the benefit of the $O$ layer comes from cyclic channel alignment rather than merely from giving the readout more measured features.
-
-\subsection{Dissipative spin-ring support}
-\label{sec:spin-ring-protocol}
-
-To check whether the visibility mechanism is tied to the digital statevector circuit, we repeat the aligned-versus-scrambled measurement test in a reset-based dissipative spin-ring reservoir. This experiment is a mean-field simulator, not a hardware run, and it is not the same reservoir as the digital factorial sweep. Each time step resets site $i$ to a Bloch angle
-\[
-    \theta_i=\frac{\pi}{2}+0.9\,x_i ,
-\]
-then evolves the ring for six mean-field steps under shared cyclic fields and nearest-neighbor couplings. The seed-jittered parameter centers are $h_x\approx0.35$, $h_z\approx0.22$, $J_{ZZ}\approx0.55$, $J_{XX}\approx0.18$, and $\Delta t\approx0.70$.
-
-The measured spin features are $Z$, $X$, $Y$, $ZZ$, $XX$, $YY$, $ZX$, $XZ$, and $XY$ at every site. The raw spin feature tensor is kept fixed. The aligned model preserves the cyclic site order seen by the shared readout, whereas the baseline is the mean over five non-cyclic scrambled assignments. We audit robustness under dephasing rates $\gamma\in\{0,0.03,0.08\}$ and under exact, 1024-shot, and 4096-shot feature estimates. The main spin-ring table reports train-400 results for the same nine task/$K$ settings used in the digital sweep, together with larger spin-only $K=16$ audit rows.
-
-\subsection{Model selection, metrics, and reproducibility}
-
-Ridge regularization is selected on validation data from the logarithmic grid $[10^{-8},10^4]$. Validation rows are used only for model selection, and the test rows are evaluated once after the ridge parameter has been chosen. The same grid is used for all $E/H/O/R$ variants and all controls.
-
-For target values $y_{t,i}$ and predictions $\hat{y}_{t,i}$, we report
-\begin{equation}
-    \mathrm{NRMSE}
-    =
-    \sqrt{
-    \frac{\sum_{t,i}(\hat{y}_{t,i}-y_{t,i})^2}
-         {\sum_{t,i}(y_{t,i}-\bar{y})^2}
-    },
-    \label{eq:nrmse}
-\end{equation}
-where $\bar{y}$ is the corresponding test-target mean. To compare a model $m$ to a baseline $b$, we use the paired relative gain
-\[
-    \mathrm{gain}(m,b)
-    =
-    \frac{\mathrm{NRMSE}_b-\mathrm{NRMSE}_m}
-         {\mathrm{NRMSE}_b}.
-\]
-All aggregate NRMSE values reported in the result tables are computed on the original, unshifted test trajectories.
-
-Uncertainty is estimated by paired nonparametric bootstrap resampling. A setting is labelled robust-positive only when all of the following hold: the mean paired gain is positive, the lower endpoint of the 95\% paired bootstrap interval is positive, the Benjamini--Hochberg corrected significance satisfies $q<0.05$, and the pairwise win rate is at least 0.70~\cite{wilcoxon1945individual,benjamini1995controlling}. The experiment package contains the checked CSV files, per-seed rows, manifest, checksums, figure renderers, table scripts, and validator. The command \texttt{python3 reproduce\_all.py} rebuilds the paper-facing figures, tables, checksum ledger, validation report, and final PDF.
+Figure~\ref{fig:prediction-traces} gives a separate compact-$K$ qualitative
+trace diagnostic; the main audit statistics use the splits above.
 
 \begin{figure}[!t]
     \centering
@@ -88,3 +31,86 @@ Uncertainty is estimated by paired nonparametric bootstrap resampling. A setting
     \caption{Representative 600-step one-step forecast traces from a separate compact-$K$ qualitative trace diagnostic. The main audit statistics use 420-step test trajectories; these traces visualize the final prediction pipeline, and their NRMSE values are computed on the unshifted 600-step trace window.}
     \label{fig:prediction-traces}
 \end{figure}
+
+\subsection{Digital QRC reservoir}
+\label{ssec:digital}
+
+The digital reservoir is a two-layer statevector circuit with one qubit per
+site and initial state $\lvert+\rangle^{\otimes K}$. The five-site patch of
+Eq.~\eqref{eq:patch} feeds the encoding layers, with E governing whether the
+patch-to-angle rule is shared or site-specific (Sec.~\ref{ssec:eh}). Each
+layer applies a transverse-field-Ising-style block with local fields and
+nearest- and next-nearest-neighbor $R_{ZZ}$ couplings, with H governing
+whether these are tied around the ring (Sec.~\ref{ssec:eh}). For every
+reservoir seed, all random encoding and reservoir parameters are drawn once
+and held fixed across train sizes and readout fits; only the ridge readout is
+trained. The factorial audit uses $20$ paired reservoir seeds per cell.
+
+The measurement budget follows Sec.~\ref{ssec:obs}: inactive O uses four
+features per site, namely a bias and local $X$, $Y$, $Z$ probes, and active O
+uses the $61$-channel orbit-complete map whose group breakdown is given in
+Table~\ref{tab:features}. The readout follows Sec.~\ref{ssec:read}: active R
+pools site-time rows into one shared ridge fit, inactive R fits one ridge per
+site.
+
+\subsection{Equal-budget measurement control}
+\label{ssec:budget}
+
+The equal-budget control is run at train-$400$ with
+$\mathrm{E}=\mathrm{H}=\mathrm{R}=1$ fixed. All compared maps use the same
+$61$-feature per-site budget, the same shared-readout protocol, and the same
+ridge grid; only the channel assignment changes across the aligned, scrambled,
+and random maps defined in Sec.~\ref{ssec:audit}.
+
+\subsection{Dissipative spin-ring reservoir}
+\label{ssec:spinring}
+
+The support experiment uses a reset-based dissipative reservoir. Each time
+step resets site $i$ to a Bloch angle
+\begin{equation}
+\label{eq:bloch}
+\theta_i = \tfrac{\pi}{2} + 0.9\, x_i ,
+\end{equation}
+then evolves the ring for six mean-field steps under shared cyclic fields and
+nearest-neighbor couplings. The seed-jittered parameter centers are
+$h_x \approx 0.35$, $h_z \approx 0.22$, $J_{ZZ} \approx 0.55$,
+$J_{XX} \approx 0.18$, and $\Delta t \approx 0.70$. The measured spin features
+at every site are $Z$, $X$, $Y$, $ZZ$, $XX$, $YY$, $ZX$, $XZ$, and $XY$.
+
+The raw spin feature tensor is held fixed; the aligned model preserves the
+cyclic site order seen by the shared readout, while the baseline is the mean
+over five non-cyclic scrambled assignments (Sec.~\ref{ssec:audit}). We audit
+robustness under dephasing rates $\gamma \in \{0,0.03,0.08\}$ and under exact,
+$1024$-shot, and $4096$-shot feature estimates. The main spin-ring table
+reports train-$400$ results for the same nine task/$K$ settings as the digital
+sweep, together with additional spin-only $K=16$ rows.
+
+\subsection{Metrics, model selection, and robustness}
+\label{ssec:metrics}
+
+Ridge regularization is selected on validation data from the logarithmic grid
+$[10^{-8},10^{4}]$, identical for all $\mathrm{E/H/O/R}$ variants and
+controls; the test rows are scored once after the ridge parameter has been
+chosen. For target values $y_{t,i}$ and predictions $\hat{y}_{t,i}$ we report
+\begin{equation}
+\label{eq:nrmse}
+\mathrm{NRMSE} =
+\sqrt{\frac{\sum_{t,i}(\hat{y}_{t,i}-y_{t,i})^2}
+{\sum_{t,i}(y_{t,i}-\bar{y})^2}},
+\end{equation}
+with $\bar{y}$ the test-target mean, and compare a model $m$ to a baseline $b$
+by the paired relative gain
+\begin{equation}
+\label{eq:gain}
+\mathrm{gain}(m,b) = \frac{\mathrm{NRMSE}_b - \mathrm{NRMSE}_m}{\mathrm{NRMSE}_b}.
+\end{equation}
+All aggregate NRMSE values are computed on the original, unshifted test
+trajectories.
+
+Uncertainty is estimated by paired nonparametric bootstrap resampling. A
+setting is labelled robust-positive only when the mean paired gain is
+positive, the lower endpoint of the $95\%$ paired bootstrap interval is
+positive, the Benjamini--Hochberg-corrected significance satisfies $q<0.05$,
+and the pairwise win rate is at least $0.70$~\cite{benjamini1995controlling}.
+The full experiment package and one-command rebuild are described in
+Appendix~A.

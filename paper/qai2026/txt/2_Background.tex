@@ -2,10 +2,7 @@
 \label{sec:preliminaries}
 \label{sec:background}
 
-We use only the notation needed to state the symmetry-placement problem studied in this paper.
-As in symmetry-aware variational quantum learning, a data symmetry must be represented on the quantum system in a consistent way.
-The difference is that in quantum reservoir computing (QRC) the quantum dynamics are fixed and only the classical readout is trained.
-Thus the central question is not how to symmetrize a trainable ansatz, but which symmetry-related operator channels are made visible by the measurement layer.
+We fix the notation for QRC as a measured feature model, where the readout can use only those symmetry-related operator channels exposed by the measurement layer.
 
 \subsection{QRC as a measured feature model}
 
@@ -31,7 +28,7 @@ f_w(x)=\operatorname{Tr}[A_w\rho(x)],
 A_w\in \operatorname{span}(\mathcal{M}).
 \label{eq:measured_span}
 \end{equation}
-Hence training can only reweight measured operator channels. It cannot create a channel that was not exposed by the measurements. This measured-span viewpoint is the basic obstruction used throughout the paper.
+Hence training can only reweight measured operator channels. This measured-span viewpoint is the basic obstruction used throughout the paper.
 
 \subsection{Cyclic equivariance on periodic rings}
 
@@ -75,7 +72,7 @@ Together with Eq.~\eqref{eq:state_covariance}, this gives
 \phi_i(S_sx)=\phi_{i-s}(x).
 \label{eq:feature_covariance}
 \end{equation}
-Thus a shifted input produces the same local feature channels, shifted around the ring. This is the measurement-level analogue of gate symmetrization: instead of symmetrizing trainable gates, QRC must make the measured observable span closed under the data symmetry.
+Thus a shifted input produces the same local feature channels, shifted around the ring. In QRC, this is the corresponding orbit-completion requirement: the measured observable span must be closed under the data symmetry.
 
 A shared site-wise readout then gives an equivariant residual predictor,
 \begin{equation}

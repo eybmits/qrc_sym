@@ -1,4 +1,4 @@
-The purpose of the evaluation is not only to ask whether a symmetry-aware QRC model performs better than a symmetry-broken one. The sharper question, suggested by the measured-span view, is where the cyclic symmetry remains visible to the readout. We therefore evaluate the proposed design rule in three steps. First, a full E/H/O/R audit tests the four interfaces of the QRC pipeline under paired conditions. Second, a feature-budget-matched measurement control separates cyclic channel alignment from the mere use of more observables. Third, a dissipative spin-ring experiment repeats the same measurement-alignment question in a different reservoir model with dephasing and finite-shot feature noise. All comparisons in this section are QRC-internal. They are meant to test the symmetry-placement rule, not to establish a quantum advantage over classical reservoirs.
+The evaluation asks where cyclic symmetry remains visible to the readout. It tests the symmetry-placement rule with the digital E/H/O/R audit, an equal-budget measurement control, and a dissipative spin-ring support experiment; all comparisons are QRC-internal controls.
 
 \subsection{Digital symmetry placement}
 
@@ -8,15 +8,15 @@ Fig.~\ref{fig:exp1-realistic-k} and Table~\ref{tab:ehor-full-main} show the main
 
 \input{txt/generated_exp1_ehor_summary}
 
-The individual switches are informative. Activating only the encoding (E), Hamiltonian (H), or shared readout (R) gives small mean gains. This already rules out the simplest explanation that a symmetric Hamiltonian alone is sufficient. The measurement switch (O) is much stronger, with a mean gain of $26.7\%$, because observable-orbit completion exposes translated operator channels that would otherwise be hidden from the readout. However, O alone is not the whole story: O+R is not automatically optimal, and several partial configurations remain clearly below the full chain. The best performance is obtained when the cyclic structure is encoded, preserved, exposed, and shared consistently.
+The individual switches are informative. Activating only the encoding (E), Hamiltonian (H), or shared readout (R) gives small mean gains. This already rules out the simplest explanation that a symmetric Hamiltonian alone is sufficient. The measurement switch (O) is much stronger, with a mean gain of $26.7\%$, because observable-orbit completion exposes translated operator channels that would otherwise be hidden from the readout. However, O alone is not the whole story: O+R is not automatically optimal, and several partial configurations remain clearly below the full chain.
 
 This supports the interface-complementarity view rather than a single-component explanation. A reservoir can preserve cyclic structure in its state dynamics, but this does not help the predictor if the measurement layer projects the relevant translated channels away. Conversely, a rich measurement set is less useful if the preceding interfaces do not keep the same group action aligned.
 
-\subsection{Measurement visibility is not just feature count}
+\subsection{Equal-budget measurement control}
 
-The factorial audit identifies the measurement layer as the dominant interface, but the raw O switch changes two things at once: it replaces four local probes per site by a 61-channel orbit-complete feature map. We therefore use the equal-budget O-layer control as the decisive test of the measured-span mechanism.
+The factorial audit identifies the measurement layer as the dominant interface. We therefore use the equal-budget O-layer control as the decisive test of the measured-span mechanism.
 
-In this control, E, H, and R are fixed active. All compared models use 61 features per site, the same shared-readout protocol, the same ridge selection procedure, and the same train/validation/test splits. Only the measurement assignment changes. The aligned model uses translated observable orbits. The scrambled model keeps the same computed feature tensor and Pauli multiset but breaks the cyclic channel assignment. The random model keeps the same feature count, locality radius, body-order budget, and Pauli-letter pool, but draws non-orbit stencils from the same candidate pool.
+In this control (Sec.~\ref{ssec:audit}), E, H, and R are fixed active; only the measurement assignment changes.
 
 Table~\ref{tab:exp6-main} and Fig.~\ref{fig:exp6-measurement-budget-control} show that the aligned measurement map is better than both matched controls in every digital setting. Against the random 61-channel map, the aligned map gains $8.3\%$, $19.7\%$, and $17.1\%$ on Lorenz--96 for $K=8,10,12$; $96.8\%$, $73.7\%$, and $76.7\%$ on periodic advection; and $10.6\%$, $3.4\%$, and $10.1\%$ on Kuramoto--Sivashinsky. The gains over the scrambled map show the same trend. The advection task benefits most strongly, but the effect is not limited to this task: all three benchmark families show positive gains.
 
@@ -47,15 +47,13 @@ KS $K=12$ & .019 & .019 & .017 & +10.3\% & +10.1\% \\
 \begin{figure}[!t]
     \centering
     \includegraphics[width=\columnwidth]{fig-exp6-measurement-budget-control.pdf}
-    \caption{Equal-budget O-layer control. With E=H=R fixed, panel (a) shows that aligned 61-channel orbits beat scrambled/random 61-channel maps at train 400; panel (b) shows all nine aligned-over-random budget curves. This control, not the raw O rows in Table~III, is the feature-count-matched test of whether the O-layer gain comes from cyclic channel alignment rather than simply from using more measured features.}
+    \caption{Equal-budget O-layer control. With E=H=R fixed, panel (a) shows that aligned 61-channel orbits beat scrambled/random 61-channel maps at train 400; panel (b) shows all nine aligned-over-random budget curves.}
     \label{fig:exp6-measurement-budget-control}
 \end{figure}
 
-This control is the cleanest evidence for the central claim. The performance improvement is not explained by measuring more Pauli features, since the random and scrambled controls measure the same number of channels. What matters is whether the measured operator span is closed under the cyclic action in the way needed by the shared readout.
+This control is the cleanest evidence for the central claim: with the feature budget fixed, the gains track whether the measured operator span is closed under the cyclic action needed by the shared readout.
 
 \subsection{Support from a dissipative spin-ring reservoir}
-
-We next test whether the same visibility rule persists outside the digital statevector implementation. The spin-ring experiment uses a reset-based dissipative reservoir with cyclic fields and nearest-neighbor couplings. The raw spin feature tensor is kept fixed, and the contrast is again measurement-level: the aligned model preserves cyclic site order, while the baseline averages over non-cyclic scrambled assignments. Robustness is audited across dephasing rates and finite-shot feature-noise conditions.
 
 Table~\ref{tab:exp5-spin-realistic-k} reports positive gains in all displayed spin-ring settings. On the nine settings that match the digital sweep, the aligned model improves over the scrambled baseline for Lorenz--96, advection, and Kuramoto--Sivashinsky. The gains range from $4.5\%$ on Kuramoto--Sivashinsky at $K=10$ to $29.7\%$ on advection at $K=8$. The additional $K=16$ spin-only rows give the same qualitative result: the aligned model improves by $26.8\%$ on Lorenz--96, $55.7\%$ on advection, and $10.0\%$ on Kuramoto--Sivashinsky. All reported rows are robust-positive across the dephasing and shot-noise cells.
 
@@ -88,9 +86,3 @@ Table~\ref{tab:exp5-spin-realistic-k} reports positive gains in all displayed sp
 \end{table}
 
 The spin-ring results do not replace a hardware demonstration, and they do not change the scope of the claim. Their role is more specific: they show that the measurement-alignment effect is not an artifact of the digital circuit implementation used in the factorial sweep. When the reservoir and noise model are changed, preserving the cyclic measurement assignment still improves the readout.
-
-\subsection{Interpretation}
-
-Across the three experiments, the same picture emerges. Symmetry helps QRC when it is visible at the level where learning actually happens: the measured features supplied to the classical readout. A symmetric Hamiltonian alone can preserve structure inside the quantum dynamics, but a sparse or misaligned measurement layer can remove the relevant operator channels before training begins. Observable-orbit completion addresses this bottleneck by making translated local channels available at every site. The shared readout then turns these covariant channels into an equivariant residual predictor.
-
-The evaluation therefore supports the proposed design rule: cyclic symmetry should be aligned along the complete path from input encoding, through reservoir dynamics and measurement, to the readout. The result is not that every symmetric component helps in isolation. Rather, the benefit appears when the four interfaces implement the same group action and the measurement layer exposes the channels that the readout needs. This makes the contribution operational: to test whether a symmetry is usable in QRC, one should audit the interfaces, inspect the measured span, and compare aligned measurements against equal-budget scrambled or random controls.

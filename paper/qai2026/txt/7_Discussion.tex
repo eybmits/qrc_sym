@@ -1,52 +1,7 @@
-The experiments support a modest but operational conclusion:
-for fixed quantum feature models, symmetry is useful only when it
-survives the interfaces that define the training data seen by the
-readout. This shifts the design question from whether the reservoir
-itself is symmetric to whether the learned regression problem is given
-symmetry-compatible features. The E/H/O/R audit, the equal-budget
-measurement control, and the dissipative spin-ring support make this
-claim testable inside QRC rather than relying on a single aligned-versus
-untied comparison.
+The experiments support a modest but operational conclusion: for fixed quantum feature models, symmetry is useful only when it survives the interfaces that define the training data seen by the readout. This shifts the design question from whether the reservoir itself is symmetric to whether the learned regression problem is given symmetry-compatible features, and the E/H/O/R audit, the equal-budget control, and the spin-ring support make this testable inside QRC rather than relying on a single aligned-versus-untied comparison.
 
-This viewpoint has two practical implications. First, measurement
-design should be treated as part of the model architecture, not as a
-backend detail. Measuring more Pauli observables is not equivalent to
-adding a symmetry bias; the useful object is the organization of those
-observables into channels that transform consistently under the task
-group. Second, the readout and the measurement map should be designed
-together. Shared weights are beneficial only when the channels presented
-at different sites have the same meaning. If the measurement assignment
-scrambles those meanings, weight sharing imposes the right constraint
-on the wrong features.
+Two practical implications follow. First, measurement design is part of the model architecture, not a backend detail: measuring more Pauli observables is not the same as adding a symmetry bias, since the useful object is their organization into channels that transform consistently under the task group. Second, the measurement map and readout should be designed together---shared weights help only when channels at different sites carry the same meaning, and otherwise weight sharing imposes the right constraint on the wrong features.
 
-The scope of the claim is therefore deliberately narrow. We do not
-argue that symmetry always improves a reservoir, nor that the aligned
-QRC models dominate classical or task-specific non-quantum forecasters.
-Those are separate comparison questions. The claim here is conditional:
-when the data-generating process has a known cyclic equivariance and
-the QRC model trains a linear readout over measured expectation values,
-the symmetry should be implemented consistently along the pipeline and
-validated against feature-budget-matched measurement controls.
+The scope is correspondingly narrow and conditional: we do not claim that symmetry always helps, nor that aligned QRC dominates classical or task-specific forecasters. We claim that when the data has a known cyclic equivariance and a linear readout is trained over measured expectation values, the symmetry should be implemented consistently along the pipeline and validated against feature-budget-matched controls. The main limitation is that observable-orbit completion is used as a visibility test, not a measurement-minimal prescription; practical implementations will need commuting groups, hardware-native observables, or compressed orbit probes to reduce shot cost. Our experiments are simulated---exact for the digital sweep, with dephasing and shot-noise cells for the spin ring---so real devices may reshape the effective feature space through calibration, connectivity, drift, and readout error. Finally, non-cyclic groups, approximate symmetries, boundary effects, and long rollouts may require different orbit and readout constructions.
 
-Several limitations remain. Observable-orbit completion is used here as
-a visibility test, not as a measurement-minimal hardware prescription.
-Practical implementations will need commuting measurement groups,
-hardware-native observable choices, compressed orbit probes, or adaptive
-shot allocation to reduce measurement cost. The main digital experiments
-use exact expectation values, while the spin-ring study adds dephasing
-and shot-noise cells but is still simulated rather than executed on
-hardware. Real devices may change the effective measured feature space
-through calibration constraints, connectivity, drift, readout error, and
-finite sampling. Finally, we study cyclic symmetries and one-step
-residual forecasting on periodic domains. Non-cyclic groups, approximate
-symmetries, boundary effects, partial observations, and long autonomous
-rollouts may require different orbit constructions and different readout
-constraints.
-
-These caveats point to the next step: using the same audit as a
-hardware-facing protocol. One should identify the task symmetry,
-construct the smallest measurement--readout pair that preserves the
-corresponding channel semantics, and then compare it with matched
-scrambled and random alternatives. In that form, symmetry-aware QRC is
-not a single architecture but a falsifiable engineering test for whether
-a known data symmetry has actually reached the learner.
+These caveats point to the natural next step: applying the same audit as a hardware-facing protocol---identify the task symmetry, build the smallest measurement--readout pair that preserves its channel semantics, and compare against matched scrambled and random alternatives. In that form, symmetry-aware QRC is less an architecture than a falsifiable test for whether a known symmetry has actually reached the learner.

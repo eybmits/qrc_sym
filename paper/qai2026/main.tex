@@ -125,49 +125,14 @@ quantum reservoir computing, symmetry, equivariance, quantum machine learning
 
 \appendices
 \section{Reproducibility and Audit Trail}
-The \href{https://github.com/eybmits/qrc_exploiting_symmetry}{public repository} (\url{https://github.com/eybmits/qrc_exploiting_symmetry}) is the audit trail for this paper. It contains checked CSV tables, per-seed result rows, figure renderers, table builders, a package validator, environment specifications, and SHA-256 checksums. The command \texttt{python3 reproduce\_all.py} rebuilds Fig.~2--4, Table~III--V, the checksum ledger, validation report, and final PDF. The manifest, checksums, and validator enforce file presence, silent-change detection, row and column checks, robust-positive flags, and synchronization between generated outputs and the paper-facing PDF. Thus every reported figure, table, and headline number is traceable from raw source artifacts to the final manuscript objects.
+\label{app:repro}
 
-\begin{table}[!h]
-\centering
-\caption{Artifact checklist.}
-\label{tab:artifact-checklist}
-\scriptsize
-\setlength{\tabcolsep}{2.0pt}
-\renewcommand{\arraystretch}{0.90}
-\begin{tabularx}{\columnwidth}{@{}p{0.34\columnwidth}X@{}}
-\toprule
-Item & Location or audit check \\
-\midrule
-Environment & \texttt{requirements.txt} and \texttt{environment.yml} \\
-One-command rebuild & \texttt{python3 reproduce\_all.py}; regenerates figures, tables, reports, and PDF \\
-Manifest and checksums & \texttt{ARTIFACT\_MANIFEST.csv}; \texttt{ARTIFACT\_CHECKSUMS.sha256} \\
-Raw per-seed data & \texttt{exp*/.../*trials.csv}; no aggregate-only reporting \\
-Fig.~2--4 scripts & Figure and trace renderers from checked result files \\
-Table~III--V scripts & \texttt{make\_paper\_tables.py}; built from checked CSVs \\
-Package validator & \texttt{validate\_package.py}; checks row counts, columns, robust flags, and synced PDFs \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\begin{table}[!h]
-\centering
-\caption{Validated result rows used by the paper build.}
-\label{tab:artifact-row-counts}
-\scriptsize
-\setlength{\tabcolsep}{2.4pt}
-\renewcommand{\arraystretch}{0.90}
-\begin{tabularx}{\columnwidth}{@{}Xr@{}}
-\toprule
-Artifact block & Checked rows \\
-\midrule
-Full E/H/O/R digital factorial & 11,520 \\
-Realistic-$K$ digital sweep & 4,800 \\
-Measurement-visibility control & 1,080 \\
-Spin-ring validation and realistic-$K$ audit & 115,200 \\
-Equal-budget O-layer control & 3,780 \\
-\bottomrule
-\end{tabularx}
-\end{table}
+Every reported figure, table, and number is reproducible from a single
+anonymized repository.\footnote{\url{https://anonymous.4open.science/r/qrc-exploiting-symmetry}}
+It contains the per-seed result rows, derived CSVs, renderers, validator,
+environment files, and SHA-256 checksums. Running
+\texttt{python3 reproduce\_all.py} regenerates Figs.~2--4, Tables~III--V,
+the checksum ledger, validation report, and manuscript PDF end to end.
 
 \bibliographystyle{IEEEtranDoi}
 \sloppy
