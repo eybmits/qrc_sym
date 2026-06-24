@@ -63,6 +63,7 @@
 \newcommand{\qrc}{\mathrm{QRC}}
 \newcommand{\spn}{\operatorname{span}}
 \newcommand{\enc}{\mathrm{enc}}
+\newcommand{\ket}[1]{|#1\rangle}
 \newtheorem{lemma}{Lemma}
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
@@ -95,8 +96,6 @@ quantum reservoir computing, symmetry, equivariance, quantum machine learning
 \label{sec:introduction}
 \input{txt/1_Introduction}
 
-\section{Preliminaries}
-\label{sec:background}
 \input{txt/2_Background}
 
 \section{Related Work}
@@ -116,33 +115,35 @@ quantum reservoir computing, symmetry, equivariance, quantum machine learning
 \label{sec:experiments}
 \input{txt/6_Evaluation}
 
-\section{Discussion and Conclusion}
+\section{Discussion}
 \label{sec:discussion}
-\label{sec:conclusion}
 \input{txt/7_Discussion}
+
+\section{Conclusion}
+\label{sec:conclusion}
 \input{txt/8_Conclusion}
 
 \appendices
 \section{Reproducibility and Audit Trail}
-The public \href{https://github.com/eybmits/qrc_exploiting_symmetry}{qrc\_exploiting\_symmetry repository} is the audit trail. It contains checked CSVs, per-seed rows, renderers, validator, environment files, and checksums. The command \texttt{python3 reproduce\_all.py} regenerates Fig.~2--4, Table~III--V, the checksum ledger, validation report, and final PDF.
+The \href{https://github.com/eybmits/qrc_exploiting_symmetry}{public repository} (\url{https://github.com/eybmits/qrc_exploiting_symmetry}) is the audit trail for this paper. It contains checked CSV tables, per-seed result rows, figure renderers, table builders, a package validator, environment specifications, and SHA-256 checksums. The command \texttt{python3 reproduce\_all.py} rebuilds Fig.~2--4, Table~III--V, the checksum ledger, validation report, and final PDF. The manifest, checksums, and validator enforce file presence, silent-change detection, row and column checks, robust-positive flags, and synchronization between generated outputs and the paper-facing PDF. Thus every reported figure, table, and headline number is traceable from raw source artifacts to the final manuscript objects.
 
 \begin{table}[!h]
 \centering
 \caption{Artifact checklist.}
 \label{tab:artifact-checklist}
 \scriptsize
-\setlength{\tabcolsep}{2.2pt}
-\renewcommand{\arraystretch}{0.96}
+\setlength{\tabcolsep}{2.0pt}
+\renewcommand{\arraystretch}{0.90}
 \begin{tabularx}{\columnwidth}{@{}p{0.34\columnwidth}X@{}}
 \toprule
-Item & Location or check \\
+Item & Location or audit check \\
 \midrule
 Environment & \texttt{requirements.txt} and \texttt{environment.yml} \\
-One-command rebuild & \texttt{python3 reproduce\_all.py} \\
-Manifest and checksums & \texttt{ARTIFACT\_MANIFEST.csv}, \texttt{ARTIFACT\_CHECKSUMS.sha256} \\
-Raw per-seed data & \texttt{exp*/.../*trials.csv} in the experiment package \\
-Fig.~2--4 scripts & figure renderer and trace renderer scripts \\
-Table~III--V scripts & \texttt{make\_paper\_tables.py} from checked CSVs \\
+One-command rebuild & \texttt{python3 reproduce\_all.py}; regenerates figures, tables, reports, and PDF \\
+Manifest and checksums & \texttt{ARTIFACT\_MANIFEST.csv}; \texttt{ARTIFACT\_CHECKSUMS.sha256} \\
+Raw per-seed data & \texttt{exp*/.../*trials.csv}; no aggregate-only reporting \\
+Fig.~2--4 scripts & Figure and trace renderers from checked result files \\
+Table~III--V scripts & \texttt{make\_paper\_tables.py}; built from checked CSVs \\
 Package validator & \texttt{validate\_package.py}; checks row counts, columns, robust flags, and synced PDFs \\
 \bottomrule
 \end{tabularx}
@@ -153,8 +154,8 @@ Package validator & \texttt{validate\_package.py}; checks row counts, columns, r
 \caption{Validated result rows used by the paper build.}
 \label{tab:artifact-row-counts}
 \scriptsize
-\setlength{\tabcolsep}{2.6pt}
-\renewcommand{\arraystretch}{0.96}
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{0.90}
 \begin{tabularx}{\columnwidth}{@{}Xr@{}}
 \toprule
 Artifact block & Checked rows \\

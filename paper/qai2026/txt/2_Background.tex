@@ -1,172 +1,105 @@
-\subsection{QRC as measured features}
-\label{sec:qrc-measured-feature-map}
+\section{Preliminaries}
+\label{sec:preliminaries}
+\label{sec:background}
 
-Reservoir computing fixes the feature generator and trains only a simple readout~\cite{lukosevicius2009reservoir,gauthier2021next}. In QRC, the fixed generator first prepares
-\begin{equation}
-    \rho(x)=U(x)\rho_0U(x)^\dagger ,
-    \label{eq:qrc-state}
-\end{equation}
-from an input $x\in\mathbb R^K$. The learner never sees this state. It receives measured expectation values,
-\begin{equation}
-    \Phi_a(x)=\Tr[O_a\rho(x)],
-    \qquad
-    \mathcal M=\{O_a\}_{a=1}^D .
-    \label{eq:qrc-features}
-\end{equation}
-A linear readout is one effective observable built from the measured ones,
-\begin{align}
-    f_w(x)
-    &=
-    \sum_a w_a\Phi_a(x)
-    =
-    \Tr[A_w\rho(x)],
-    \label{eq:effective-observable}\\
-    A_w
-    &=
-    \sum_a w_aO_a
-    \in
-    \SM
-    =
-    \Span\{O_1,\ldots,O_D\}.
-    \label{eq:measured-span}
-\end{align}
-Conversely, every $A\in\SM$ defines a linear readout. This is the basic visibility check used below: the readout can recombine measured operators, but it cannot access directions outside the measured span.
+We use only the notation needed to state the symmetry-placement problem studied in this paper.
+As in symmetry-aware variational quantum learning, a data symmetry must be represented on the quantum system in a consistent way.
+The difference is that in quantum reservoir computing (QRC) the quantum dynamics are fixed and only the classical readout is trained.
+Thus the central question is not how to symmetrize a trainable ansatz, but which symmetry-related operator channels are made visible by the measurement layer.
 
-\subsection{Cyclic forecasting}
-\label{sec:cyclic-forecasting}
+\subsection{QRC as a measured feature model}
 
-The target tasks live on periodic rings. A shift by $s$ sites acts as
+A QRC model maps an input $x$ to a quantum state, measures a finite set of observables, and trains a classical readout on the resulting expectation values. We write
 \begin{equation}
-    [S_sx]_i=x_{i-s\bmod K},
-    \qquad
-    s\in\{0,\ldots,K-1\}.
-    \label{eq:data-shift}
+\rho(x)=\mathcal{Q}_x(\rho_0),
+\qquad
+\Phi_{\mathcal{M}}(x)
+=
+\big(\operatorname{Tr}[O_a\rho(x)]\big)_{a=1}^{D},
+\label{eq:qrc_feature_map}
 \end{equation}
-The desired one-step residual predictor is equivariant when
+where $\mathcal{Q}_x$ includes the input encoding and reservoir evolution, and
+$\mathcal{M}=\{O_1,\ldots,O_D\}$ is the measured observable set.
+A scalar linear readout is
+\[
+f_w(x)=w^\top \Phi_{\mathcal{M}}(x)+b .
+\]
+Ignoring the bias, this is equivalent to measuring one effective observable
 \begin{equation}
-    f(S_sx)=S_sf(x).
-    \label{eq:equivariant-forecast}
+f_w(x)=\operatorname{Tr}[A_w\rho(x)],
+\qquad
+A_w\in \operatorname{span}(\mathcal{M}).
+\label{eq:measured_span}
 \end{equation}
-We train recurrence-free residual models,
-\begin{equation}
-    r_t=x_{t+1}-x_t,
-    \qquad
-    \hat x_{t+1}=x_t+\hat r_t ,
-    \label{eq:residual-prediction}
-\end{equation}
-on Lorenz--96, periodic advection, and Kuramoto--Sivashinsky samples~\cite{lorenz1996predictability,pathak2018model,takamoto2022pdebench,chattopadhyay2019data,kuramoto1978diffusion,sivashinsky1977nonlinear,kassam2005fourth}. With one qubit per site, the same cyclic action is represented by a qubit permutation $T_s$:
-\begin{equation}
-    T_s|q_0q_1\cdots q_{K-1}\rangle
-    =
-    |q_{-s}q_{1-s}\cdots q_{K-1-s}\rangle ,
-    \label{eq:qubit-shift}
-\end{equation}
-where all indices are modulo $K$. Local Pauli operators transform in the same way, e.g.,
-\begin{equation}
-    T_sP_iT_s^\dagger=P_{i+s},
-    \qquad
-    T_s(Z_iZ_{i+1})T_s^\dagger=Z_{i+s}Z_{i+s+1}.
-    \label{eq:pauli-shift}
-\end{equation}
-Site-wise forecasting therefore needs covariant feature channels, not only invariant orbit averages.
+Hence training can only reweight measured operator channels. It cannot create a channel that was not exposed by the measurements. This measured-span viewpoint is the basic obstruction used throughout the paper.
 
-\begin{figure*}[!t]
-    \centering
-    \includegraphics[width=\textwidth]{fig-exp1-realistic-k-composite.pdf}
-    \caption{Realistic-$K$ digital symmetry-placement ablation. Panels (a)--(c) show strongest-performing representatives as more interfaces become active; lower panels are paired all-untied versus full-symmetry NRMSE distributions. Panel (d) summarizes isolated E, H, O, R, and full E+H+O+R gains. The full E+H+O+R gain averaged over all nine digital settings is +37.1\% (Table~III).}
-    \label{fig:exp1-realistic-k}
-\end{figure*}
+\subsection{Cyclic equivariance on periodic rings}
 
-\section{A Visibility Check for Symmetric QRC}
+The tasks considered here live on a periodic ring with $K$ sites. The relevant symmetry group is the cyclic group $C_K$. A shift by $s$ sites acts as
+\begin{equation}
+(S_s x)_i = x_{i-s \,(\mathrm{mod}\, K)} .
+\label{eq:cyclic_shift}
+\end{equation}
+For one-step residual forecasting,
+\begin{equation}
+r_t=x_{t+1}-x_t,
+\label{eq:residual-prediction}
+\end{equation}
+the target symmetry is
+\begin{equation}
+r(S_sx)=S_s r(x).
+\label{eq:target_equivariance}
+\end{equation}
+Thus shifting the input field should shift the predicted residual field by the same amount.
+
+With one qubit per site, the same cyclic action is represented on the Hilbert space by a qubit permutation $T_s$. We say that the encoding and reservoir are aligned with the cyclic symmetry when the resulting state satisfies
+\begin{equation}
+\rho(S_sx)=T_s\rho(x)T_s^\dagger .
+\label{eq:state_covariance}
+\end{equation}
+This single condition summarizes the required state-level alignment: shifted inputs must produce shifted quantum states. For Hamiltonian reservoirs, this is obtained when the encoding is shift-compatible and the reservoir dynamics preserve the same cyclic action.
+
+\subsection{Observable orbits and shared readout}
 \label{sec:measurement-visible-symmetry}
-
-\subsection{Measured-span obstruction}
 \label{sec:observable-orbit-completion}
 
-A QRC readout can use only what the measurement layer exposes. Suppose a relevant symmetry channel $C$ was not measured. On a finite dataset $x_1,\ldots,x_N$, let $\mathbf{\Phi}\in\mathbb R^{N\times D}$ contain the measured features and let $\mathbf c\in\mathbb R^N$ contain the missing channel values, $c_n=\Tr[C\rho(x_n)]$. The best possible linear reconstruction error is
+State covariance alone is not sufficient. The readout only sees the measured observables, so the measurement set must also respect the cyclic action. Starting from local seed observables $O_{0,a}$, we measure their cyclic orbits
 \begin{equation}
-    \min_w \|\mathbf{\Phi}w-\mathbf c\|_2^2
-    =
-    \|(I-\mathbf{\Phi}\mathbf{\Phi}^{+})\mathbf c\|_2^2 ,
-    \label{eq:finite-span-obstruction}
+O_{i,a}=T_i O_{0,a}T_i^\dagger,
+\qquad
+\phi_i(x)=\big(\operatorname{Tr}[O_{i,a}\rho(x)]\big)_a .
+\label{eq:orbit_features}
 \end{equation}
-where $\mathbf{\Phi}^{+}$ is the Moore--Penrose pseudoinverse. This is the measured-span obstruction: if the missing channel is outside the measured feature column space, readout training alone cannot recover it from the data.
-
-For a three-site ring, the probe $Z_0Z_1$ may match the local target $r_0\approx x_0x_1$, but it gives no measured channel for the shifted pairs $(1,2)$ and $(2,0)$. The cyclic measurement is the full orbit
+Together with Eq.~\eqref{eq:state_covariance}, this gives
 \begin{equation}
-    \{Z_0Z_1,\;Z_1Z_2,\;Z_2Z_0\}.
-    \label{eq:toy-orbit}
+\phi_i(S_sx)=\phi_{i-s}(x).
+\label{eq:feature_covariance}
 \end{equation}
-This is the obstruction in its simplest form. Hamiltonian symmetry can organize the dynamics, but the measured observable span decides what the learner sees.
+Thus a shifted input produces the same local feature channels, shifted around the ring. This is the measurement-level analogue of gate symmetrization: instead of symmetrizing trainable gates, QRC must make the measured observable span closed under the data symmetry.
 
-For the forecasting tasks used here, the O layer is built to expose local channels that a one-step residual predictor can plausibly need on a periodic ring. One-body probes track the local site state; pair probes expose nearest- and next-nearest-neighbor interactions; mixed and three-body stencils expose short local shapes; and invariant context channels summarize the global orbit without replacing covariant site features. These channels are fixed measurements, not learned hidden units, so their cyclic assignment is part of the model design.
-
-\subsection{Observable-orbit completion}
-\label{sec:measurement-visible-equivariance}
-
-The constructive fix is observable-orbit completion. It is the measurement analogue of symmetrizing a trainable gateset: start from seed observables $\mathcal B$, then measure the full cyclic orbit
+A shared site-wise readout then gives an equivariant residual predictor,
 \begin{equation}
-    \mathcal M_{\mathrm{orb}}
-    =
-    \{T_sOT_s^\dagger:O\in\mathcal B,\;s=0,\ldots,K-1\}.
-    \label{eq:orbit-completion}
+\hat r_i(x)=w^\top \phi_i(x),
+\qquad
+\hat r_i(S_sx)=\hat r_{i-s}(x).
+\label{eq:shared_readout}
 \end{equation}
-The resulting measured span is closed under the group action:
+The weights are fitted by ridge regression over training times and sites,
 \begin{equation}
-    T_h\Span(\mathcal M_{\mathrm{orb}})T_h^\dagger
-    =
-    \Span(\mathcal M_{\mathrm{orb}}).
-    \label{eq:orbit-completion-closure}
+\min_w
+\sum_{t,i}
+\big(w^\top \phi_i(x_t)-r_{t,i}\big)^2
++
+\lambda \|w\|_2^2 .
+\label{eq:ridge_readout}
 \end{equation}
-Writing $O_{i,a}=T_iO_{0,a}T_i^\dagger$, site $i$ receives covariant features
+
+The resulting failure mode is immediate. If a relevant operator channel $C$ is absent from the measured span, then its values
+$c_n=\operatorname{Tr}[C\rho(x_n)]$ cannot be recovered unless they already lie in the column span of the measured feature matrix:
 \begin{equation}
-    \phi_i(x)=
-    \big(\Tr[O_{i,1}\rho(x)],\ldots,\Tr[O_{i,m}\rho(x)]\big).
-    \label{eq:site-features}
+\min_w \|\Phi_{\mathcal{M}}w-c\|_2^2>0
+\quad \Longrightarrow \quad
+C \text{ is invisible to the readout.}
+\label{eq:span_obstruction}
 \end{equation}
-Invariant orbit averages can still provide context features, but they do not replace covariant site-wise channels when the output itself must rotate with the input.
-
-\begin{lemma}[Measurement-visible covariance]
-\label{lem:measurement-visible-covariance}
-Assume $\rho(S_sx)=T_s\rho(x)T_s^\dagger$ and $O_{i,a}=T_iO_{0,a}T_i^\dagger$. Then
-\begin{equation}
-    \phi_i(S_sx)=\phi_{i-s}(x).
-    \label{eq:feature-equivariance}
-\end{equation}
-Consequently, any shared linear readout $\hat r_i(x)=w^\top\phi_i(x)$ is cyclic equivariant:
-\begin{equation}
-    \hat r_i(S_sx)=\hat r_{i-s}(x).
-    \label{eq:readout-equivariance}
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-\begin{align}
-\Tr[O_{i,a}\rho(S_sx)]
-&=\Tr[O_{i,a}T_s\rho(x)T_s^\dagger] \nonumber\\
-&=\Tr[T_s^\dagger O_{i,a}T_s\rho(x)] \nonumber\\
-&=\Tr[O_{i-s,a}\rho(x)] .
-\end{align}
-A shared readout then preserves the same site shift.
-\end{proof}
-
-The result is elementary; its value lies in the interface decomposition it makes explicit: encoding and dynamics map shifted inputs to shifted states, orbit completion maps shifted states to shifted feature vectors, and readout sharing maps shifted features to shifted predictions.
-
-\subsection{Heisenberg-dressed measured span}
-\label{sec:hamiltonian-readout-alignment}
-
-Reservoir dynamics do not replace the measurement layer; they dress it. For a reservoir channel $\mathcal E$ after encoding,
-\begin{equation}
-    \Tr[O\,\mathcal E(\rho)]
-    =
-    \Tr[\mathcal E^\dagger(O)\rho],
-    \label{eq:heisenberg-channel}
-\end{equation}
-so the readout-visible operator space before the reservoir is the Heisenberg-dressed span
-\begin{equation}
-    \widetilde{\SM}=\mathcal E^\dagger(\SM).
-    \label{eq:dressed-measured-span}
-\end{equation}
-For unitary evolution, $\mathcal E^\dagger(O)=U_H^\dagger OU_H$. A cyclic reservoir can preserve orbit structure under this dressing. What it cannot do is create a channel that the measurement layer never exposes. Hamiltonian symmetry alone is therefore not a sufficient design rule.
-
-The four switches form a chain. Encoding maps shifted inputs to shifted reservoir states; the ring Hamiltonian carries the action through the Heisenberg-dressed span; observable-orbit completion exposes covariant channels; and a shared readout reuses one local rule across sites. If any link breaks, the readout either loses equivariance or must compensate for missing measured channels.
+Our design rule is therefore to align the same cyclic action across the input encoding, reservoir dynamics, measured observable set, and readout.
