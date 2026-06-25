@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import shutil
 from pathlib import Path
 
@@ -18,10 +19,10 @@ SELECTED_PDFS = [
 ]
 
 
-def main() -> None:
+def _copy_selected(src_root: Path, dst_root: Path, names: list[str]) -> None:
     PAPER_GFX.mkdir(parents=True, exist_ok=True)
-    for name in SELECTED_PDFS:
-        src = PUBLICATION_FIGURES / name
+    for name in names:
+        src = src_root / name
         dst = PAPER_GFX / name
         if not src.exists():
             raise FileNotFoundError(f"missing source figure: {src}")
@@ -29,6 +30,12 @@ def main() -> None:
             raise ValueError(f"empty source figure: {src}")
         shutil.copyfile(src, dst)
         print(f"copied {src.relative_to(REPO)} -> {dst.relative_to(REPO)}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Copy selected publication figures into the paper gfx directory.")
+    args = parser.parse_args()
+    _copy_selected(PUBLICATION_FIGURES, PAPER_GFX, SELECTED_PDFS)
 
 
 if __name__ == "__main__":

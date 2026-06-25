@@ -1,0 +1,182 @@
+[
+  {
+    "backend": "ibm_marrakesh",
+    "operational": true,
+    "pending_jobs": 0,
+    "num_qubits": 156,
+    "depth_min": 355,
+    "depth_mean": 357.72727272727275,
+    "depth_max": 358,
+    "cz_min": 163,
+    "cz_mean": 163.0,
+    "cz_max": 163,
+    "sx_mean": 331.09090909090907,
+    "transpile_elapsed_sec": 2.4716999530792236,
+    "first_ops": {
+      "sx": 331,
+      "rz": 262,
+      "cz": 163,
+      "measure": 8
+    },
+    "used_qubits_first": [
+      107,
+      108,
+      109,
+      110,
+      111,
+      118,
+      128,
+      129
+    ],
+    "used_edges_first": [
+      [
+        107,
+        108
+      ],
+      [
+        108,
+        109
+      ],
+      [
+        109,
+        110
+      ],
+      [
+        109,
+        118
+      ],
+      [
+        110,
+        111
+      ],
+      [
+        118,
+        129
+      ],
+      [
+        128,
+        129
+      ]
+    ]
+  },
+  {
+    "backend": "ibm_kingston",
+    "operational": true,
+    "pending_jobs": 2,
+    "num_qubits": 156,
+    "depth_min": 355,
+    "depth_mean": 357.72727272727275,
+    "depth_max": 358,
+    "cz_min": 163,
+    "cz_mean": 163.0,
+    "cz_max": 163,
+    "sx_mean": 331.09090909090907,
+    "transpile_elapsed_sec": 2.2155861854553223,
+    "first_ops": {
+      "sx": 331,
+      "rz": 262,
+      "cz": 163,
+      "measure": 8
+    },
+    "used_qubits_first": [
+      107,
+      108,
+      109,
+      110,
+      111,
+      118,
+      128,
+      129
+    ],
+    "used_edges_first": [
+      [
+        107,
+        108
+      ],
+      [
+        108,
+        109
+      ],
+      [
+        109,
+        110
+      ],
+      [
+        109,
+        118
+      ],
+      [
+        110,
+        111
+      ],
+      [
+        118,
+        129
+      ],
+      [
+        128,
+        129
+      ]
+    ]
+  },
+  {
+    "backend": "ibm_fez",
+    "operational": true,
+    "pending_jobs": 7,
+    "num_qubits": 156,
+    "depth_min": 355,
+    "depth_mean": 357.72727272727275,
+    "depth_max": 358,
+    "cz_min": 163,
+    "cz_mean": 163.0,
+    "cz_max": 163,
+    "sx_mean": 331.09090909090907,
+    "transpile_elapsed_sec": 2.184194803237915,
+    "first_ops": {
+      "sx": 331,
+      "rz": 262,
+      "cz": 163,
+      "measure": 8
+    },
+    "used_qubits_first": [
+      123,
+      136,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146
+    ],
+    "used_edges_first": [
+      [
+        123,
+        136
+      ],
+      [
+        136,
+        143
+      ],
+      [
+        141,
+        142
+      ],
+      [
+        142,
+        143
+      ],
+      [
+        143,
+        144
+      ],
+      [
+        144,
+        145
+      ],
+      [
+        145,
+        146
+      ]
+    ]
+  }
+]

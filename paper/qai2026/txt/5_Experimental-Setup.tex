@@ -1,8 +1,8 @@
 We instantiate the construction of Sec.~\ref{sec:methodology} on three
 periodic forecasting families and evaluate every comparison under the paired
 protocol defined there. This section fixes the datasets and splits, the
-digital reservoir and measurement budgets, the spin-ring instantiation, and
-the metrics.
+digital reservoir and measurement budgets, the hardware validation, the spin-ring
+instantiation, and the metrics.
 
 \subsection{Forecasting tasks and data splits}
 \label{ssec:tasks}
@@ -19,8 +19,9 @@ retained only as implementation diagnostics and are not used as main evidence.
 For every task and ring size we use training prefixes of length $100$, $200$,
 and $400$, a validation trajectory of length $220$, and a test trajectory of
 length $420$. When a single operating point is shown, we report the
-train-$400$ setting. Inputs and targets are standardized using the training
-prefix only.
+train-$400$ setting, except for the main fixed-budget E/H/O/R table, which
+reports the train-$100$ 61-feature audit stated in its caption. Inputs and
+targets are standardized using the training prefix only.
 
 Figure~\ref{fig:prediction-traces} gives a separate compact-$K$ qualitative
 trace diagnostic; the main audit statistics use the splits above.
@@ -46,12 +47,13 @@ reservoir seed, all random encoding and reservoir parameters are drawn once
 and held fixed across train sizes and readout fits; only the ridge readout is
 trained. The factorial audit uses $20$ paired reservoir seeds per cell.
 
-The measurement budget follows Sec.~\ref{ssec:obs}: inactive O uses four
-features per site, namely a bias and local $X$, $Y$, $Z$ probes, and active O
-uses the $61$-channel orbit-complete map whose group breakdown is given in
-Table~\ref{tab:features}. The readout follows Sec.~\ref{ssec:read}: active R
-pools site-time rows into one shared ridge fit, inactive R fits one ridge per
-site.
+The factorial audit uses the same 61-feature measurement budget in every row:
+the bias, one-body, pair, mixed-pair, three-body, and invariant-context groups
+listed in Table~\ref{tab:features}. O controls assignment only: inactive O
+uses a non-cyclic scrambled assignment of the same 61 channels, while active O
+uses the orbit-consistent assignment. The readout follows Sec.~\ref{ssec:read}:
+active R pools site-time rows into one shared ridge fit, inactive R fits one
+ridge per site.
 
 \subsection{Equal-budget measurement control}
 \label{ssec:budget}
@@ -59,8 +61,30 @@ site.
 The equal-budget control is run at train-$400$ with
 $\mathrm{E}=\mathrm{H}=\mathrm{R}=1$ fixed. All compared maps use the same
 $61$-feature per-site budget, the same shared-readout protocol, and the same
-ridge grid; only the channel assignment changes across the aligned, scrambled,
-and random maps defined in Sec.~\ref{ssec:audit}.
+ridge grid; only the channel assignment changes across the rich aligned,
+scrambled, and random maps defined in Sec.~\ref{ssec:audit}.
+
+\subsection{IBM hardware validation}
+\label{ssec:ibm-hardware}
+
+To check that the measurement-visible protocol can be executed as a
+finite-shot hardware experiment, we ran a compact IBM validation on periodic
+advection at $K=8$. The split is intentionally small: $12$ training samples,
+$6$ validation samples, and $12$ test samples, giving $30$ input states. We
+use the same 61-feature orbit-complete map and shared readout as in the
+measurement-assignment control, with $10$ reservoir/data seeds, five fixed
+non-cyclic scrambled assignments per seed, and $256$ shots per measurement
+circuit. For each seed, the $480$ Pauli observables are greedily grouped into
+$11$ tensor-product measurement bases, producing $330$ circuits split across
+two IBM Runtime jobs on \texttt{ibm\_marrakesh}. Across all seeds this gives
+$3300$ executed circuits and $844{,}800$ shots; the successful runs correspond
+to an estimated $4.23$ QPU minutes, with one failed submit attempt retained in
+the audit trail but excluded from the statistics. The package records raw
+counts, expectation tensors, feature tensors, job manifests, calibration
+snapshots, and transpilation metadata for every seed. This hardware validation
+is not used as a replacement for the 20-seed simulated sweeps or as a quantum
+advantage benchmark; it tests whether the same aligned-versus-scrambled
+contrast remains reproducible under real finite-shot execution.
 
 \subsection{Dissipative spin-ring reservoir}
 \label{ssec:spinring}

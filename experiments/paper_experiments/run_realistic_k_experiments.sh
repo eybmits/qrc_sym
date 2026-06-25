@@ -40,6 +40,15 @@ SPIN_DATASETS=(
   KuramotoSivashinsky_K16
 )
 
+"$PYTHON" "$ROOT/run_exp1_minimal_orbit_audit.py" \
+  --out_dir "$ROOT/exp1_minimal_orbit_full" \
+  --datasets "${PAPER_DIGITAL_DATASETS[@]}" \
+  --n_seeds 20 \
+  --train_sizes 100 200 400 \
+  --n_val 220 \
+  --n_test 420 \
+  --batch_size 180
+
 "$PYTHON" "$ROOT/run_exp1_symmetry_placement.py" \
   --out_dir "$ROOT/exp1_symmetry_placement_realistic_k" \
   --datasets "${DIGITAL_DATASETS[@]}" \

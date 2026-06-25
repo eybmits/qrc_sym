@@ -1,20 +1,20 @@
-The evaluation asks where cyclic symmetry remains visible to the readout. It tests the symmetry-placement rule with the digital E/H/O/R audit, an equal-budget measurement control, and a dissipative spin-ring support experiment; all comparisons are QRC-internal controls.
+The evaluation asks where cyclic symmetry remains visible to the readout. It tests the symmetry-placement rule with the digital E/H/O/R audit, an equal-budget measurement control, a compact IBM hardware validation, and a dissipative spin-ring support experiment; the main comparisons are QRC-internal controls.
 
 \subsection{Digital symmetry placement}
 
 We first consider the realistic-$K$ digital sweep described in Sec.~V. The tasks are Lorenz--96, periodic advection, and Kuramoto--Sivashinsky forecasting at $K=8,10,12$. The baseline is the all-untied configuration 0000: the encoding, Hamiltonian, measurement set, and readout are all allowed to break the cyclic action. This is an important comparison because the baseline is not forced to use the proposed inductive bias; it can instead fit site-specific rules. The fully aligned configuration 1111 implements the same cyclic action at all four interfaces.
 
-Fig.~\ref{fig:exp1-realistic-k} and Table~\ref{tab:ehor-full-main} show the main pattern. The full E+H+O+R model improves over the all-untied baseline in all nine digital settings and achieves the best average rank across the 16 configurations. Averaged over the train sizes and paired seeds, the full model obtains a mean gain of $37.1\%$ relative to 0000. This is the strongest result in the factorial grid.
+Fig.~\ref{fig:exp1-realistic-k} and Table~\ref{tab:ehor-full-main} show the main fixed-budget pattern. All 16 configurations use the same 61 features/site, and O changes only whether the measurement assignment is orbit-consistent or non-cyclic scrambled. The full E+H+O+R model improves over the all-untied baseline in all nine digital settings, obtains a mean gain of $40.3\%$ relative to 0000, and achieves the best average rank across the 16 configurations. This is the strongest result in the factorial grid.
 
 \input{txt/generated_exp1_ehor_summary}
 
-The individual switches are informative. Activating only the encoding (E), Hamiltonian (H), or shared readout (R) gives small mean gains. This already rules out the simplest explanation that a symmetric Hamiltonian alone is sufficient. The measurement switch (O) is much stronger, with a mean gain of $26.7\%$, because observable-orbit completion exposes translated operator channels that would otherwise be hidden from the readout. However, O alone is not the whole story: O+R is not automatically optimal, and several partial configurations remain clearly below the full chain.
+The individual switches are informative. Activating only the encoding (E), Hamiltonian (H), measurement assignment (O), or shared readout (R) gives mean gains of $0.3\%$, $0.2\%$, $0.5\%$, and $4.0\%$, respectively. This rules out the simplest explanation that a symmetric Hamiltonian, a shared readout, or the orbit assignment alone is sufficient. Partial combinations help more only when interfaces are combined, with E+O+R reaching $14.7\%$, but they remain below the full chain.
 
-This supports the interface-complementarity view rather than a single-component explanation. A reservoir can preserve cyclic structure in its state dynamics, but this does not help the predictor if the measurement layer projects the relevant translated channels away. Conversely, a rich measurement set is less useful if the preceding interfaces do not keep the same group action aligned.
+This supports the interface-complementarity view rather than a single-component explanation. A reservoir can preserve cyclic structure in its state dynamics, but this does not help the predictor if the measurement assignment and readout use incompatible channel semantics. Conversely, even a symmetry-consistent local assignment is less useful if the preceding interfaces do not keep the same group action aligned.
 
 \subsection{Equal-budget measurement control}
 
-The factorial audit identifies the measurement layer as the dominant interface. We therefore use the equal-budget O-layer control as the decisive test of the measured-span mechanism.
+The factorial audit already compares all 16 E/H/O/R settings at equal 61-feature budgets. For a second deconfounding view, we keep the 61-channel equal-budget O-layer control as a direct stress test of the measured-span mechanism with E, H, and R fixed.
 
 In this control (Sec.~\ref{ssec:audit}), E, H, and R are fixed active; only the measurement assignment changes.
 
@@ -22,7 +22,7 @@ Table~\ref{tab:exp6-main} and Fig.~\ref{fig:exp6-measurement-budget-control} sho
 
 \begin{table}[!t]
 \centering
-\caption{Equal-budget O-layer deconfounding control at train 400; all rows use E=H=R=1 and 61 features/site. Only the measurement assignment changes across aligned, scrambled, and random maps.}
+\caption{Equal-budget O-layer control at train 400.}
 \label{tab:exp6-main}
 \scriptsize
 \setlength{\tabcolsep}{2.4pt}
@@ -53,13 +53,38 @@ KS $K=12$ & .019 & .019 & .017 & +10.3\% & +10.1\% \\
 
 This control is the cleanest evidence for the central claim: with the feature budget fixed, the gains track whether the measured operator span is closed under the cyclic action needed by the shared readout.
 
+\subsection{IBM hardware validation}
+
+Table~\ref{tab:hardware-validation} reports the compact $K=8$ advection hardware validation. The statistical unit is the seed: for each of $10$ seeds, the aligned assignment is compared with the mean over five fixed non-cyclic scrambled assignments. The aligned assignment reaches mean NRMSE $.057$, while the seed-level scrambled mean is $.084$, giving a $+31.8\%$ aligned-over-scrambled gain with a $95\%$ bootstrap interval of $[+22.1,+41.9]\%$. All ten seeds have positive aligned-over-scrambled gain, and the seed-level Wilcoxon test gives $p=q=0.00195$. The cyclic-shifted assignment reaches mean NRMSE $.051$. We treat it as a symmetry-compatible sanity check rather than a negative control: on periodic advection, a global cyclic shift preserves the task symmetry and can be equivalent to a different phase origin. The hardware result is therefore used to support reproducible feasibility of the measurement-visible protocol, not as a hardware quantum-advantage claim.
+
+\begin{table}[!t]
+\centering
+\caption{IBM hardware validation on $K=8$ periodic advection.}
+\label{tab:hardware-validation}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{0.94}
+\begin{tabular}{lcc}
+\toprule
+Assignment & NRMSE & Note \\
+\midrule
+Aligned & .057 & 10 seeds \\
+Cyclic shift & .051 & symmetry-compatible \\
+Scrambled mean & .084 & 5 non-cyclic scrambles \\
+\midrule
+Aligned gain vs scrambled & \multicolumn{2}{c}{+31.8\% [22.1, 41.9]\%} \\
+Positive seeds / $p=q$ & \multicolumn{2}{c}{10/10 \quad / \quad 0.00195} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Support from a dissipative spin-ring reservoir}
 
 Table~\ref{tab:exp5-spin-realistic-k} reports positive gains in all displayed spin-ring settings. On the nine settings that match the digital sweep, the aligned model improves over the scrambled baseline for Lorenz--96, advection, and Kuramoto--Sivashinsky. The gains range from $4.5\%$ on Kuramoto--Sivashinsky at $K=10$ to $29.7\%$ on advection at $K=8$. The additional $K=16$ spin-only rows give the same qualitative result: the aligned model improves by $26.8\%$ on Lorenz--96, $55.7\%$ on advection, and $10.0\%$ on Kuramoto--Sivashinsky. All reported rows are robust-positive across the dephasing and shot-noise cells.
 
 \begin{table}[!t]
     \centering
-    \caption{Matched dissipative spin-ring QRC support at train 400. The first block matches the digital settings; $K=16$ rows are spin-only.}
+    \caption{Dissipative spin-ring support at train 400.}
     \label{tab:exp5-spin-realistic-k}
     \scriptsize
     \setlength{\tabcolsep}{2.3pt}
@@ -85,4 +110,4 @@ Table~\ref{tab:exp5-spin-realistic-k} reports positive gains in all displayed sp
     \end{tabular}
 \end{table}
 
-The spin-ring results do not replace a hardware demonstration, and they do not change the scope of the claim. Their role is more specific: they show that the measurement-alignment effect is not an artifact of the digital circuit implementation used in the factorial sweep. When the reservoir and noise model are changed, preserving the cyclic measurement assignment still improves the readout.
+The spin-ring results do not change the scope of the claim. Their role is more specific: they show that the measurement-alignment effect is not an artifact of either the digital circuit implementation used in the factorial sweep or the compact hardware validation. When the reservoir and noise model are changed, preserving the cyclic measurement assignment still improves the readout.

@@ -1,0 +1,72 @@
+{
+  "description": "Fixed-budget minimal E/H/O/R audit with orbit-complete 61-channel measurement family and scrambled control.",
+  "datasets": [
+    "Lorenz96_K8",
+    "Lorenz96_K10",
+    "Lorenz96_K12",
+    "Advection_K8",
+    "Advection_K10",
+    "Advection_K12",
+    "KuramotoSivashinsky_K8",
+    "KuramotoSivashinsky_K10",
+    "KuramotoSivashinsky_K12"
+  ],
+  "n_seeds": 20,
+  "train_sizes": [
+    100
+  ],
+  "n_val": 80,
+  "n_test": 160,
+  "feature_dim": 61,
+  "feature_count_includes_bias": true,
+  "measurement_assignment": {
+    "orbit_value": "orbit",
+    "scrambled_value": "scrambled"
+  },
+  "elapsed_sec": 4.195613861083984,
+  "Lorenz96_K8": {
+    "dataset": "Lorenz96_K8",
+    "display": "Lorenz-96",
+    "K": 8
+  },
+  "Lorenz96_K10": {
+    "dataset": "Lorenz96_K10",
+    "display": "Lorenz-96",
+    "K": 10
+  },
+  "Lorenz96_K12": {
+    "dataset": "Lorenz96_K12",
+    "display": "Lorenz-96",
+    "K": 12
+  },
+  "Advection_K8": {
+    "dataset": "Advection_K8",
+    "display": "Advection",
+    "K": 8
+  },
+  "Advection_K10": {
+    "dataset": "Advection_K10",
+    "display": "Advection",
+    "K": 10
+  },
+  "Advection_K12": {
+    "dataset": "Advection_K12",
+    "display": "Advection",
+    "K": 12
+  },
+  "KuramotoSivashinsky_K8": {
+    "dataset": "KuramotoSivashinsky_K8",
+    "display": "Kuramoto-Sivashinsky",
+    "K": 8
+  },
+  "KuramotoSivashinsky_K10": {
+    "dataset": "KuramotoSivashinsky_K10",
+    "display": "Kuramoto-Sivashinsky",
+    "K": 10
+  },
+  "KuramotoSivashinsky_K12": {
+    "dataset": "KuramotoSivashinsky_K12",
+    "display": "Kuramoto-Sivashinsky",
+    "K": 12
+  }
+}

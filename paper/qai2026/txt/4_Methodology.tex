@@ -34,7 +34,7 @@ comparison between unrelated models.
 
 \begin{table}[t]
 \centering
-\caption{Symmetry-placement switches used in the audit.}
+\caption{E/H/O/R audit switches.}
 \label{tab:switches}
 \begin{tabular}{@{}clp{0.45\columnwidth}@{}}
 \toprule
@@ -83,22 +83,26 @@ actually visible and usable at prediction time.
 \subsection{Observable-orbit completion (O)}
 \label{ssec:obs}
 
-The switch O controls the measured operator span. When O is inactive, the
-per-site feature vector contains only a bias and the local one-qubit probes
-$Z_i$, $X_i$, $Y_i$: a minimal local baseline that does not guarantee that
-symmetry-related channels are available at every site.
+The switch O controls whether measured channels are assigned consistently with
+the cyclic action. In the fixed-budget E/H/O/R audit, both O states use the
+same 61 features per site. When O is inactive, the same feature tensor and
+Pauli-channel multiset are reused under a seed-fixed non-cyclic site scramble
+per channel. When O is active, channel $a$ at site $i$ is the cyclic translate
+of the corresponding channel at the reference site. Thus O tests channel
+organization at fixed feature count, not the number of measured observables.
 
-When O is active, we apply observable-orbit completion. Let $\mathcal{B}$ be a
-set of local seed observables and $T_i$ the cyclic-shift representation on the
-qubits. For every $O \in \mathcal{B}$ we measure its full cyclic orbit
+More generally, observable-orbit completion builds a measurement map from
+orbits of seed observables. Let $\mathcal{B}$ be a set of local seed
+observables and $T_i$ the cyclic-shift representation on the qubits. For every
+$O \in \mathcal{B}$ we measure its full cyclic orbit
 \begin{equation}
 \label{eq:orbit}
 \mathcal{M}_{\mathrm{orb}} =
 \{\, T_i\, O\, T_i^{\dagger} : O \in \mathcal{B},\; i = 0,\dots,K-1 \,\}.
 \end{equation}
-The point is not that this yields more features, but that the measured span
-becomes closed under the same cyclic action as the data: a channel useful at
-one site is then exposed at every translated site.
+The point is that the measured span becomes closed under the same cyclic
+action as the data: a channel useful at one site is then exposed at every
+translated site.
 
 The per-site orbit-complete feature vector is
 \begin{equation}
@@ -113,8 +117,10 @@ where $O_{i,a}=T_i O_{0,a} T_i^{\dagger}$ are covariant local observables,
 the $c_j(x)$ are orbit-averaged invariant context features carrying global
 regime information ($q=9$ here), and the final entry is a bias. Covariant
 features are site-resolved; context features are not tied to a site. In total
-the active O layer uses $61$ features per site: $51$ covariant Pauli channels,
-$9$ context channels, and one bias (Table~\ref{tab:features}).
+this rich O layer uses $61$ features per site: $51$ covariant Pauli channels,
+$9$ context channels, and one bias (Table~\ref{tab:features}). We use the
+same 61-feature family in the main factorial audit and in the equal-budget
+measurement controls.
 
 We use this layer as a \emph{visibility diagnostic}, not as a measurement-minimal
 hardware prescription; hardware-efficient grouping, commuting-measurement
@@ -122,7 +128,7 @@ reductions, and shot allocation are deferred to Sec.~\ref{sec:discussion}.
 
 \begin{table}[t]
 \centering
-\caption{Feature groups in the orbit-complete measurement layer.}
+\caption{Rich orbit-complete feature groups.}
 \label{tab:features}
 \begin{tabular}{@{}lcl@{}}
 \toprule
@@ -173,15 +179,17 @@ audit below is designed to separate R from the measurement-level effect.
 \subsection{Audit protocol and controls}
 \label{ssec:audit}
 
-The construction is evaluated through a factorial audit and two deconfounding
-controls; concrete parameters are deferred to Sec.~\ref{sec:setup}.
+The construction is evaluated through a factorial audit, deconfounding
+controls, and a compact hardware validation; concrete parameters are deferred to
+Sec.~\ref{sec:setup}.
 
 \emph{Factorial audit.}
-Evaluating all $16$ $\mathrm{E/H/O/R}$ configurations disentangles three
-explanations that a single aligned-versus-untied comparison would conflate: a
-symmetric reservoir alone, a larger measurement set that merely adds features,
-or an aligned pipeline whose measured channels are arranged by the cyclic
-action.
+Evaluating all $16$ $\mathrm{E/H/O/R}$ configurations disentangles explanations
+that a single aligned-versus-untied comparison would conflate: a symmetric
+reservoir alone, readout sharing alone, a measurement assignment effect, or an
+aligned pipeline whose channels are arranged by the same cyclic action. In this
+audit every row uses the same 61 features per site, so the O switch does not
+change the feature budget.
 
 \emph{Pairing and leakage control.}
 Splits are formed before any site pooling and are never augmented by cyclic
@@ -190,19 +198,26 @@ Shared readouts pool only the site rows from the training-time indices,
 preventing them from seeing shifted copies of a trajectory beyond those rows.
 
 \emph{Equal-budget measurement control.}
-Activating O changes two things at once---channel alignment and feature count.
-To isolate alignment, we fix $\mathrm{E}=\mathrm{H}=\mathrm{R}=1$ and compare
-three maps at an identical per-site budget under the same shared-readout and
-ridge protocol, changing only the channel assignment. The aligned map is the
-orbit-complete map of Eq.~\eqref{eq:orbit}. The scrambled map reuses the same
-feature tensor and Pauli multiset under a seed-fixed, non-cyclic reassignment
-of site and channel indices, rejecting global shifts and orbit-preserving
-assignments and holding the bias and context channels fixed. The random map
-keeps the same channel count, locality radius, body-order budget, and
-Pauli-letter pool but draws non-orbit stencils from the same candidate
-pool.
+The factorial audit removes the feature-count confound across all 16 switch
+settings. As a second O-layer control, we fix
+$\mathrm{E}=\mathrm{H}=\mathrm{R}=1$ and compare three 61-feature maps at an
+identical per-site budget under the same shared-readout and ridge protocol,
+changing only the channel assignment. The aligned map is the orbit-complete map
+of Eq.~\eqref{eq:orbit}. The scrambled map reuses the same feature tensor and
+Pauli multiset under a seed-fixed, non-cyclic reassignment of site and channel
+indices, rejecting global shifts and orbit-preserving assignments and holding
+the bias and context channels fixed. The random map keeps the same channel
+count, locality radius, body-order budget, and Pauli-letter pool but draws
+non-orbit stencils from the same candidate pool.
 The control asks a narrow question: at equal budget, is exposing channels by
 their cyclic orbit better than an equally large but misaligned set?
+
+\emph{Hardware validation.}
+The hardware validation applies the same aligned-versus-scrambled measurement
+assignment contrast to compact periodic-advection instances on an IBM device.
+It uses the real measured counts and the same ridge readout pipeline, but it is
+not treated as a quantum-advantage benchmark or as a statistical replacement
+for the larger simulated sweeps.
 
 \emph{Dissipative spin-ring support.}
 To check that the mechanism is not tied to the digital statevector circuit, we
@@ -210,8 +225,8 @@ repeat the aligned-versus-scrambled test in a reset-based dissipative spin-ring
 reservoir with shared cyclic fields and nearest-neighbor couplings. The raw
 spin feature tensor is held fixed and only the site assignment changes: the
 aligned model preserves cyclic site order, the baseline averages over
-scrambled assignments. This is a mean-field simulator, not a hardware run and
-not the factorial-sweep reservoir; its role is to test robustness under
-dephasing and finite-shot noise. Agreement across the three experiments
-supports the interpretation that the gains come from making cyclic channels
-visible to the readout rather than from a simulator-specific detail.
+scrambled assignments. This is a mean-field simulator, not the hardware validation
+and not the factorial-sweep reservoir; its role is to test robustness under
+dephasing and finite-shot noise. Agreement across these checks supports the
+interpretation that the gains come from making cyclic channels visible to the
+readout rather than from a simulator-specific detail.

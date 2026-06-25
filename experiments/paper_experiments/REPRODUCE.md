@@ -54,12 +54,13 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 | Manuscript object | Reproduction source |
 |---|---|
 | Fig. 1 | `paper/qai2026/tikz/main_symmetry_pipeline.tex` |
-| Fig. 2 | `plot_publication_figures.py` from Exp. 1 realistic-K CSVs |
+| Fig. 2 | `plot_publication_figures.py` from `exp1_minimal_orbit_full_61/` CSVs |
 | Fig. 3 | `plot_prediction_traces.py` and trace summary CSVs |
 | Fig. 4 | `plot_publication_figures.py` from Exp. 6 O-budget CSVs |
-| Table III | `make_paper_tables.py` from Exp. 1 factorial CSVs |
+| Table III | `make_paper_tables.py` from `exp1_minimal_orbit_full_61/minimal_orbit_ehor_summary.csv` |
 | Table IV | `make_paper_tables.py` from Exp. 6 train-400 CSVs |
-| Table V | Exp. 5 realistic-K spin-ring train-400 CSV |
+| Table V | IBM hardware K=8 validation summary CSVs |
+| Table VI | Exp. 5 realistic-K spin-ring train-400 CSV |
 | Checksum ledger | `write_artifact_checksums.py` from `ARTIFACT_MANIFEST.csv` |
 
 ## Re-run Experiments
@@ -67,13 +68,16 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 The checked CSVs are committed for audit. To rerun the experiment generators:
 
 ```bash
+python3 experiments/paper_experiments/run_exp1_fixed61_ehor_pilot.py \
+  --out_dir experiments/paper_experiments/exp1_fixed61_ehor_pilot_l96_k8_seed20_t100 \
+  --dataset Lorenz96_K8 --n_seeds 20 --train_sizes 100 --n_val 80 --n_test 160
 PYTHON_BIN=python3 bash experiments/paper_experiments/run_all_final_experiments.sh
 PYTHON_BIN=python3 bash experiments/paper_experiments/run_realistic_k_experiments.sh
 python3 experiments/paper_experiments/run_exp5_dissipative_spin_ring_validation.py
 python3 experiments/paper_experiments/run_exp6_measurement_budget_control.py
 ```
 
-Optional IBM hardware pilot:
+Optional IBM hardware validation:
 
 ```bash
 python3 experiments/paper_experiments/run_exp4_ibm_measurement_visible_symmetry.py prepare
@@ -82,16 +86,24 @@ python3 experiments/paper_experiments/run_exp4_ibm_measurement_visible_symmetry.
 python3 experiments/paper_experiments/run_exp4_ibm_measurement_visible_symmetry.py analyze
 ```
 
+Recorded K=8 IBM hardware 10-seed validation:
+
+```bash
+python3 experiments/paper_experiments/run_exp4_ibm_k8_10seed_hardware.py
+```
+
 ## Checked Counts
 
 | Experiment | Rows |
 |---|---:|
-| Exp. 1 factorial | 11520 |
-| Exp. 1 realistic-K | 4800 |
+| Exp. 1 fixed-budget 61-feature | 2880 |
+| Exp. 1 legacy rich-O factorial | 11520 |
+| Exp. 1 legacy realistic-K | 4800 |
 | Exp. 2 low-data QRC/ESN | 16800 |
 | Exp. 2 matched KS K=8 | 2160 |
 | Exp. 3 quantum/RF | 194400 |
 | Exp. 4 simulated measurement control | 1080 |
+| Exp. 4 IBM hardware K=8 validation | 10 seed rows / 3300 circuits |
 | Exp. 5 spin-ring validation | 69120 |
 | Exp. 5 realistic-K | 46080 |
 | Exp. 6 O-budget trials | 3780 |

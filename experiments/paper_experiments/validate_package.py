@@ -105,6 +105,38 @@ def validate_exp1() -> None:
     require_file("exp1_symmetry_placement_factorial/plots/exp1_full_symmetry_gain_ci.png")
 
 
+def validate_exp1_minimal_orbit() -> None:
+    paper_grid = set(cross.PAPER_DIGITAL_DATASETS)
+    root = "exp1_minimal_orbit_full_61"
+    trials = read_csv(f"{root}/exp1_trials.csv")
+    require(len(trials) == len(paper_grid) * 20 * 16, f"Fixed-61 Exp. 1 row count mismatch: {len(trials)}")
+    require(set(trials["dataset_key"].unique()) == paper_grid, "Fixed-61 Exp. 1 dataset set mismatch")
+    require(trials["seed"].nunique() == 20, "Fixed-61 Exp. 1 seed count mismatch")
+    require(set(trials["train_size"].unique()) == {100}, "Fixed-61 Exp. 1 train sizes mismatch")
+    require(trials["config_id"].astype(str).str.zfill(4).nunique() == 16, "Fixed-61 Exp. 1 EHOR config count mismatch")
+    require(set(trials["feature_dim"].unique()) == {61}, "Fixed-61 Exp. 1 feature dimension is not fixed at 61")
+    require(set(trials["measurement_assignment"].unique()) == {"orbit", "scrambled"}, "Fixed-61 Exp. 1 measurement assignments mismatch")
+
+    table = read_csv(f"{root}/exp1_factorial_table.csv")
+    paired = read_csv(f"{root}/exp1_paired_statistics.csv")
+    by_train = read_csv(f"{root}/exp1_by_train_statistics.csv")
+    summary = read_csv(f"{root}/minimal_orbit_ehor_summary.csv")
+    require(len(table) == len(paper_grid) * 16, f"Fixed-61 Exp. 1 table row count mismatch: {len(table)}")
+    require(len(paired) == len(paper_grid) * 15, f"Fixed-61 Exp. 1 paired row count mismatch: {len(paired)}")
+    require(len(by_train) == len(paper_grid) * 15, f"Fixed-61 Exp. 1 by-train row count mismatch: {len(by_train)}")
+    require(len(summary) == 16, f"Fixed-61 Exp. 1 summary row count mismatch: {len(summary)}")
+    require_columns(paired, STAT_COLUMNS, "Fixed-61 Exp. 1 paired tests")
+    require_columns(by_train, STAT_COLUMNS, "Fixed-61 Exp. 1 by-train tests")
+    require(set(table["feature_dim"].unique()) == {61}, "Fixed-61 Exp. 1 table is not fixed at 61 features")
+
+    full = summary[summary["EHOR"].astype(str).str.zfill(4) == "1111"]
+    require(len(full) == 1, "Fixed-61 Exp. 1 missing full 1111 summary row")
+    require(str(full["Pos."].iloc[0]) == f"{len(paper_grid)}/{len(paper_grid)}", "Fixed-61 Exp. 1 full row is not positive in all settings")
+    require(float(full["Rank"].iloc[0]) == float(summary["Rank"].astype(float).min()), "Fixed-61 Exp. 1 full row is not best-ranked on average")
+    require_file(f"{root}/generated_minimal_orbit_ehor_summary.tex")
+    require_file("../../paper/qai2026/txt/generated_exp1_ehor_summary.tex")
+
+
 def validate_exp4() -> None:
     trials = read_csv("exp4_measurement_visible_symmetry/exp4_trials.csv")
     require(len(trials) == 20 * 3 * 3 * 6, f"Exp. 4 row count mismatch: {len(trials)}")
@@ -137,8 +169,16 @@ def validate_exp4() -> None:
     validate_exp4_hardware_optional()
 
 
-def validate_exp4_hardware_optional() -> None:
-    hw_rel = "exp4_measurement_visible_symmetry/hardware_ibm_advection_k6_train12_val6_test12_256"
+def _validate_exp4_hardware_run(
+    hw_rel: str,
+    *,
+    expected_dataset: str,
+    expected_k: int,
+    expected_observables: int,
+    expected_groups: int,
+    expected_circuits: int,
+    require_timeseries_plot: bool,
+) -> None:
     hw = ROOT / hw_rel
     if not hw.exists():
         return
@@ -157,28 +197,28 @@ def validate_exp4_hardware_optional() -> None:
         require_file(f"{hw_rel}/{name}")
 
     plan = json.loads((hw / "measurement_plan.json").read_text())
-    require(plan["K"] == 6, "Exp. 4 hardware K mismatch")
-    require(plan["dataset"] == "Advection_K6", "Exp. 4 hardware dataset mismatch")
-    require(plan["feature_dim"] == 61, "Exp. 4 hardware feature dimension mismatch")
-    require(plan["observable_count_total"] == 360, "Exp. 4 hardware observable count mismatch")
-    require(plan["measurement_group_count"] == 13, "Exp. 4 hardware measurement group count mismatch")
-    require(plan["train_size"] == 12 and plan["n_val"] == 6 and plan["n_test"] == 12, "Exp. 4 hardware split mismatch")
-    require(plan["total_samples"] == 30, "Exp. 4 hardware sample count mismatch")
-    require(plan["circuit_count"] == 390, "Exp. 4 hardware circuit count mismatch")
-    require(plan["shots"] == 256, "Exp. 4 hardware shot count mismatch")
+    require(plan["K"] == expected_k, f"{hw_rel} K mismatch")
+    require(plan["dataset"] == expected_dataset, f"{hw_rel} dataset mismatch")
+    require(plan["feature_dim"] == 61, f"{hw_rel} feature dimension mismatch")
+    require(plan["observable_count_total"] == expected_observables, f"{hw_rel} observable count mismatch")
+    require(plan["measurement_group_count"] == expected_groups, f"{hw_rel} measurement group count mismatch")
+    require(plan["train_size"] == 12 and plan["n_val"] == 6 and plan["n_test"] == 12, f"{hw_rel} split mismatch")
+    require(plan["total_samples"] == 30, f"{hw_rel} sample count mismatch")
+    require(plan["circuit_count"] == expected_circuits, f"{hw_rel} circuit count mismatch")
+    require(plan["shots"] == 256, f"{hw_rel} shot count mismatch")
 
     circuit_manifest = pd.read_csv(hw / "circuit_manifest.csv")
-    require(len(circuit_manifest) == 390, "Exp. 4 hardware circuit manifest count mismatch")
-    require(circuit_manifest["sample_index"].nunique() == 30, "Exp. 4 hardware sample count mismatch")
-    require(circuit_manifest["group_id"].nunique() == 13, "Exp. 4 hardware group count mismatch")
+    require(len(circuit_manifest) == expected_circuits, f"{hw_rel} circuit manifest count mismatch")
+    require(circuit_manifest["sample_index"].nunique() == 30, f"{hw_rel} sample count mismatch")
+    require(circuit_manifest["group_id"].nunique() == expected_groups, f"{hw_rel} group count mismatch")
 
     if (hw / "job_manifest.csv").exists():
         jobs = pd.read_csv(hw / "job_manifest.csv")
-        require(len(jobs) == 2, "Exp. 4 hardware job count mismatch")
-        require(jobs["n_circuits"].sum() == 390, "Exp. 4 hardware submitted circuit total mismatch")
-        require(set(jobs["shots"].unique()) == {256}, "Exp. 4 hardware job shots mismatch")
+        require(len(jobs) == 2, f"{hw_rel} job count mismatch")
+        require(jobs["n_circuits"].sum() == expected_circuits, f"{hw_rel} submitted circuit total mismatch")
+        require(set(jobs["shots"].unique()) == {256}, f"{hw_rel} job shots mismatch")
         if "status_final" in jobs.columns:
-            require(set(jobs["status_final"].astype(str).unique()) == {"DONE"}, "Exp. 4 hardware jobs are not all DONE")
+            require(set(jobs["status_final"].astype(str).unique()) == {"DONE"}, f"{hw_rel} jobs are not all DONE")
         require_file(f"{hw_rel}/backend_metadata.json")
         require_file(f"{hw_rel}/backend_calibration_snapshot.json")
         require_file(f"{hw_rel}/transpilation_metadata.json")
@@ -195,20 +235,43 @@ def validate_exp4_hardware_optional() -> None:
             "hardware_provenance_summary.csv",
             "plots/hardware_aligned_vs_scrambled.pdf",
             "plots/hardware_aligned_vs_scrambled.png",
-            "plots/hardware_timeseries_site2.pdf",
-            "plots/hardware_timeseries_site2.png",
         ]:
             require_file(f"{hw_rel}/{name}")
+        if require_timeseries_plot:
+            require_file(f"{hw_rel}/plots/hardware_timeseries_site2.pdf")
+            require_file(f"{hw_rel}/plots/hardware_timeseries_site2.png")
         trials = pd.read_csv(hw / "hardware_trials.csv")
         require(set(trials["model"].unique()) == {
             "hardware_aligned_observable_assignment_qrc",
             "hardware_cyclic_shifted_observable_assignment_qrc",
             "hardware_scrambled_observable_assignment_qrc",
-        }, "Exp. 4 hardware model set mismatch")
-        require(len(trials[trials["model"] == "hardware_scrambled_observable_assignment_qrc"]) == 5, "Exp. 4 hardware scramble count mismatch")
+        }, f"{hw_rel} model set mismatch")
+        require(len(trials) == 7, f"{hw_rel} trial count mismatch")
+        require(len(trials[trials["model"] == "hardware_scrambled_observable_assignment_qrc"]) == 5, f"{hw_rel} scramble count mismatch")
         paired = pd.read_csv(hw / "aligned_vs_scrambled.csv")
-        require(len(paired) == 1, "Exp. 4 hardware paired summary row count mismatch")
-        require(float(paired["relative_gain"].iloc[0]) > 0.0, "Exp. 4 hardware aligned-vs-scrambled gain is not positive")
+        require(len(paired) == 1, f"{hw_rel} paired summary row count mismatch")
+        require(float(paired["relative_gain"].iloc[0]) > 0.0, f"{hw_rel} aligned-vs-scrambled gain is not positive")
+
+
+def validate_exp4_hardware_optional() -> None:
+    _validate_exp4_hardware_run(
+        "exp4_measurement_visible_symmetry/hardware_ibm_advection_k6_train12_val6_test12_256",
+        expected_dataset="Advection_K6",
+        expected_k=6,
+        expected_observables=360,
+        expected_groups=13,
+        expected_circuits=390,
+        require_timeseries_plot=True,
+    )
+    _validate_exp4_hardware_run(
+        "exp4_measurement_visible_symmetry/hardware_ibm_advection_k8_train12_val6_test12_256",
+        expected_dataset="Advection_K8",
+        expected_k=8,
+        expected_observables=480,
+        expected_groups=11,
+        expected_circuits=330,
+        require_timeseries_plot=False,
+    )
 
 
 def validate_exp5() -> None:
@@ -375,6 +438,7 @@ def main() -> None:
     validate_manifest()
     validate_reproducibility_files()
     validate_exp1()
+    validate_exp1_minimal_orbit()
     validate_exp4()
     validate_exp5()
     validate_realistic_k_followup()

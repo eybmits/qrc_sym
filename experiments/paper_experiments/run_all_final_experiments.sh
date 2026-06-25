@@ -19,11 +19,31 @@ DATASETS=(
   KuramotoSivashinsky_K10
   KuramotoSivashinsky_K12
 )
+PAPER_DIGITAL_DATASETS=(
+  Lorenz96_K8
+  Lorenz96_K10
+  Lorenz96_K12
+  Advection_K8
+  Advection_K10
+  Advection_K12
+  KuramotoSivashinsky_K8
+  KuramotoSivashinsky_K10
+  KuramotoSivashinsky_K12
+)
 HORIZONS=(
   1 2 3 4 5 6 7 8 9 10
   11 12 13 14 15 16 17 18 19 20
   21 22 23 24 25 26 27 28 29 30
 )
+
+"$PYTHON" "$ROOT/run_exp1_minimal_orbit_audit.py" \
+  --out_dir "$ROOT/exp1_minimal_orbit_full" \
+  --datasets "${PAPER_DIGITAL_DATASETS[@]}" \
+  --n_seeds 20 \
+  --train_sizes 100 200 400 \
+  --n_val 220 \
+  --n_test 420 \
+  --batch_size 180
 
 "$PYTHON" "$ROOT/run_exp1_symmetry_placement.py" \
   --out_dir "$ROOT/exp1_symmetry_placement_factorial" \

@@ -2,7 +2,7 @@
 
 | PDF | Source |
 |---|---|
-| `fig-exp1-realistic-k-composite.pdf` | `plot_exp1_realistic_k_composite()` |
+| `fig-exp1-realistic-k-composite.pdf` | `plot_exp1_realistic_k_composite()` from `exp1_minimal_orbit_full_61/` |
 | `fig-timeseries.pdf` | `plot_prediction_traces.py` |
 | `fig-exp6-measurement-budget-control.pdf` | `plot_exp6_measurement_budget_control()` |
 

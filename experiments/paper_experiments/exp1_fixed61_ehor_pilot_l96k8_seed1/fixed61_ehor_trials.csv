@@ -1,0 +1,17 @@
+dataset_key,dataset,K,seed,train_size,noise_condition,E,H,O,R,EHOR,config_id,configuration,measurement_assignment,readout_mode,nrmse,alpha,feature_dim,readout_params,fixed_random_params
+Lorenz96_K8,Lorenz-96,8,0,100,exact,0,0,0,0,0000,0000,Baseline (all untied),scrambled,site-wise,0.28243464754757547,5.3366992312063015,61,488,368
+Lorenz96_K8,Lorenz-96,8,0,100,exact,1,0,0,0,1000,1000,encoding tied only,scrambled,site-wise,0.27072999229493067,5.3366992312063015,61,488,116
+Lorenz96_K8,Lorenz-96,8,0,100,exact,0,1,0,0,0100,0100,Hamiltonian tied only,scrambled,site-wise,0.2603625444570153,5.3366992312063015,61,488,298
+Lorenz96_K8,Lorenz-96,8,0,100,exact,0,0,1,0,0010,0010,observable orbits only,orbit,site-wise,0.2827406711663139,5.3366992312063015,61,488,368
+Lorenz96_K8,Lorenz-96,8,0,100,exact,0,0,0,1,0001,0001,readout shared only,scrambled,shared,0.28282168704355115,5.3366992312063015,61,61,368
+Lorenz96_K8,Lorenz-96,8,0,100,exact,1,1,0,0,1100,1100,E+H,scrambled,site-wise,0.27782029239731737,5.3366992312063015,61,488,46
+Lorenz96_K8,Lorenz-96,8,0,100,exact,1,0,1,0,1010,1010,E+O,orbit,site-wise,0.26279775826027096,5.3366992312063015,61,488,116
+Lorenz96_K8,Lorenz-96,8,0,100,exact,1,0,0,1,1001,1001,E+R,scrambled,shared,0.29853744348200323,5.3366992312063015,61,61,116
+Lorenz96_K8,Lorenz-96,8,0,100,exact,0,1,1,0,0110,0110,H+O,orbit,site-wise,0.24509067303510468,5.3366992312063015,61,488,298
+Lorenz96_K8,Lorenz-96,8,0,100,exact,0,1,0,1,0101,0101,H+R,scrambled,shared,0.27157823411991583,5.3366992312063015,61,61,298
+Lorenz96_K8,Lorenz-96,8,0,100,exact,0,0,1,1,0011,0011,O+R,orbit,shared,0.2851807662641993,5.3366992312063015,61,61,368
+Lorenz96_K8,Lorenz-96,8,0,100,exact,1,1,1,0,1110,1110,E+H+O,orbit,site-wise,0.25786744082730856,5.3366992312063015,61,488,46
+Lorenz96_K8,Lorenz-96,8,0,100,exact,1,1,0,1,1101,1101,E+H+R,scrambled,shared,0.26282990133124695,65.79332246575656,61,61,46
+Lorenz96_K8,Lorenz-96,8,0,100,exact,1,0,1,1,1011,1011,E+O+R,orbit,shared,0.2754015345684778,0.4328761281083053,61,61,116
+Lorenz96_K8,Lorenz-96,8,0,100,exact,0,1,1,1,0111,0111,H+O+R,orbit,shared,0.2740909718358926,5.3366992312063015,61,61,298
+Lorenz96_K8,Lorenz-96,8,0,100,exact,1,1,1,1,1111,1111,Full symmetry,orbit,shared,0.24693458876946733,5.3366992312063015,61,61,46
