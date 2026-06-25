@@ -1214,10 +1214,10 @@ def plot_exp1_aligned_composite(
         for config in config_order:
             x, y = xy[config]
             gain = float(gain_by_config[config])
-            radius = 0.235 + 0.105 * max(gain, 0.0) / max_gain
+            radius = 0.286
             face = cmap(norm(max(gain, 0.0)))
-            edge_color = "#085041" if config == "1111" else "#1D2A35"
-            edge_width = 1.25 if config == "1111" else 0.58
+            edge_color = "#1D2A35"
+            edge_width = 0.64
             ax.add_patch(
                 Circle(
                     (x, y),
@@ -1259,23 +1259,23 @@ def plot_exp1_aligned_composite(
         if cax is not None:
             sm = mpl.cm.ScalarMappable(norm=norm, cmap=cmap)
             sm.set_array([])
-            cbar = ax.figure.colorbar(sm, cax=cax)
+            cbar = ax.figure.colorbar(sm, cax=cax, orientation="horizontal")
             cbar.ax.set_title("")
             cbar.ax.text(
-                0.50,
-                1.085,
+                0.00,
+                1.42,
                 "gain (%)",
                 transform=cbar.ax.transAxes,
-                ha="center",
+                ha="left",
                 va="bottom",
                 fontsize=6.10,
                 color="0.18",
                 clip_on=False,
             )
-            cbar.ax.tick_params(labelsize=6.05, width=0.70, length=2.45, pad=0.9)
+            cbar.ax.tick_params(labelsize=6.05, width=0.70, length=2.40, pad=0.8)
             cbar.outline.set_linewidth(0.66)
-            cbar.set_ticks([0, 20, 40])
-            cbar.ax.yaxis.set_ticks_position("right")
+            cbar.set_ticks([0, 40])
+            cbar.ax.xaxis.set_ticks_position("bottom")
 
         for label, y_frac in [
             ("fully aligned", 0.922),
@@ -1330,7 +1330,7 @@ def plot_exp1_aligned_composite(
                 ax_dist.set_ylabel("NRMSE", labelpad=1.2)
 
         ax_overview = fig.add_subplot(gs[:, 3])
-        cax_overview = ax_overview.inset_axes([0.925, 0.735, 0.040, 0.270])
+        cax_overview = ax_overview.inset_axes([0.760, 0.070, 0.205, 0.030])
         draw_ehor_lattice(ax_overview, cax_overview)
         panel_label(ax_overview, "d", x=-0.030, y=1.050, fontsize=9.6)
 

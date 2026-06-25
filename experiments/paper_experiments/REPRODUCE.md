@@ -58,9 +58,8 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 | Fig. 3 | `plot_prediction_traces.py` and trace summary CSVs |
 | Fig. 4 | `plot_publication_figures.py` from Exp. 6 O-budget CSVs |
 | Table III | `make_paper_tables.py` from `exp1_minimal_orbit_full_61/minimal_orbit_ehor_summary.csv` |
-| Table IV | `make_paper_tables.py` from Exp. 6 train-400 CSVs |
-| Table V | IBM hardware K=8 validation summary CSVs |
-| Table VI | Exp. 5 realistic-K spin-ring train-400 CSV |
+| Table IV | IBM hardware K=8 validation summary CSVs |
+| Table V | Exp. 5 realistic-K spin-ring train-400 CSV |
 | Checksum ledger | `write_artifact_checksums.py` from `ARTIFACT_MANIFEST.csv` |
 
 ## Re-run Experiments

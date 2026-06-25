@@ -89,7 +89,7 @@ Figures,publication_figures,Selected paper figures,True,,22
 Figures,publication_figures/FIGURE_REFERENCES.md,Figure index,True,,
 Figures,publication_figures/fig-exp1-realistic-k-composite.pdf,Figure 2,True,,
 Figures,publication_figures/fig-timeseries.pdf,Figure 3,True,,
-Figures,publication_figures/fig-exp6-measurement-budget-control.pdf,Exp. 6 equal-budget O-control,True,,
+Figures,publication_figures/fig-exp6-measurement-budget-control.pdf,Figure 4,True,,
 Figures,publication_figures/fig_timeseries_trace_data.csv,Trace data,True,1202,
 Figures,publication_figures/fig_timeseries_summary.csv,Trace summary,True,6,
 Docs,REPRODUCE.md,Commands,True,,

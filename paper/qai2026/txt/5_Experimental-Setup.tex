@@ -23,13 +23,10 @@ train-$400$ setting, except for the main fixed-budget E/H/O/R table, which
 reports the train-$100$ 61-feature audit stated in its caption. Inputs and
 targets are standardized using the training prefix only.
 
-Figure~\ref{fig:prediction-traces} gives a separate compact-$K$ qualitative
-trace diagnostic; the main audit statistics use the splits above.
-
 \begin{figure}[!t]
     \centering
-    \includegraphics[width=\columnwidth]{fig-timeseries.pdf}
-    \caption{Representative 600-step one-step forecast traces from a separate compact-$K$ qualitative trace diagnostic. The main audit statistics use 420-step test trajectories; these traces visualize the final prediction pipeline, and their NRMSE values are computed on the unshifted 600-step trace window.}
+    \includegraphics[width=.89\columnwidth]{fig-timeseries.pdf}
+    \caption{Representative 600-step one-step forecast traces from a separate compact-$K$ diagnostic; main audit statistics use the standardized splits above.}
     \label{fig:prediction-traces}
 \end{figure}
 
@@ -67,39 +64,25 @@ scrambled, and random maps defined in Sec.~\ref{ssec:audit}.
 \subsection{IBM hardware validation}
 \label{ssec:ibm-hardware}
 
-To check that the measurement-visible protocol can be executed as a
-finite-shot hardware experiment, we ran a compact IBM validation on periodic
-advection at $K=8$. The split is intentionally small: $12$ training samples,
-$6$ validation samples, and $12$ test samples, giving $30$ input states. We
-use the same 61-feature orbit-complete map and shared readout as in the
-measurement-assignment control, with $10$ reservoir/data seeds, five fixed
-non-cyclic scrambled assignments per seed, and $256$ shots per measurement
-circuit. For each seed, the $480$ Pauli observables are greedily grouped into
-$11$ tensor-product measurement bases, producing $330$ circuits split across
-two IBM Runtime jobs on \texttt{ibm\_marrakesh}. Across all seeds this gives
-$3300$ executed circuits and $844{,}800$ shots; the successful runs correspond
-to an estimated $4.23$ QPU minutes, with one failed submit attempt retained in
-the audit trail but excluded from the statistics. The package records raw
-counts, expectation tensors, feature tensors, job manifests, calibration
-snapshots, and transpilation metadata for every seed. This hardware validation
-is not used as a replacement for the 20-seed simulated sweeps or as a quantum
-advantage benchmark; it tests whether the same aligned-versus-scrambled
-contrast remains reproducible under real finite-shot execution.
+To check finite-shot feasibility, we ran a compact IBM validation on periodic
+advection at $K=8$ with a $12/6/12$ split, the same 61-feature orbit-complete
+map, $10$ reservoir/data seeds, five fixed non-cyclic scrambles per seed, and
+$256$ shots per circuit. The $480$ Pauli observables are grouped into $11$
+tensor-product measurement bases, giving $330$ circuits per seed on
+\texttt{ibm\_marrakesh}. Across all successful runs this gives $3300$ circuits,
+$844{,}800$ shots, and an estimated $4.23$ QPU minutes. This is a finite-shot
+reproducibility validation, not a replacement for the 20-seed simulated sweeps
+or a quantum-advantage benchmark.
 
 \subsection{Dissipative spin-ring reservoir}
 \label{ssec:spinring}
 
-The support experiment uses a reset-based dissipative reservoir. Each time
-step resets site $i$ to a Bloch angle
-\begin{equation}
-\label{eq:bloch}
-\theta_i = \tfrac{\pi}{2} + 0.9\, x_i ,
-\end{equation}
-then evolves the ring for six mean-field steps under shared cyclic fields and
-nearest-neighbor couplings. The seed-jittered parameter centers are
-$h_x \approx 0.35$, $h_z \approx 0.22$, $J_{ZZ} \approx 0.55$,
-$J_{XX} \approx 0.18$, and $\Delta t \approx 0.70$. The measured spin features
-at every site are $Z$, $X$, $Y$, $ZZ$, $XX$, $YY$, $ZX$, $XZ$, and $XY$.
+The support experiment uses a reset-based dissipative spin-ring reservoir:
+each site is initialized from the local input, evolved under shared cyclic
+fields and nearest-neighbor couplings, and measured through the same local
+spin-feature stencil at every site. Its role is to test whether the
+measurement-alignment effect survives a second, dissipative QRC
+implementation rather than to optimize a hardware-minimal spin model.
 
 The raw spin feature tensor is held fixed; the aligned model preserves the
 cyclic site order seen by the shared readout, while the baseline is the mean

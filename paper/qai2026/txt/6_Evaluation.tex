@@ -18,31 +18,7 @@ The factorial audit already compares all 16 E/H/O/R settings at equal 61-feature
 
 In this control (Sec.~\ref{ssec:audit}), E, H, and R are fixed active; only the measurement assignment changes.
 
-Table~\ref{tab:exp6-main} and Fig.~\ref{fig:exp6-measurement-budget-control} show that the aligned measurement map is better than both matched controls in every digital setting. Against the random 61-channel map, the aligned map gains $8.3\%$, $19.7\%$, and $17.1\%$ on Lorenz--96 for $K=8,10,12$; $96.8\%$, $73.7\%$, and $76.7\%$ on periodic advection; and $10.6\%$, $3.4\%$, and $10.1\%$ on Kuramoto--Sivashinsky. The gains over the scrambled map show the same trend. The advection task benefits most strongly, but the effect is not limited to this task: all three benchmark families show positive gains.
-
-\begin{table}[!t]
-\centering
-\caption{Equal-budget O-layer control at train 400.}
-\label{tab:exp6-main}
-\scriptsize
-\setlength{\tabcolsep}{2.4pt}
-\renewcommand{\arraystretch}{0.94}
-\begin{tabular}{lrrrrr}
-\toprule
-Setting & Scr. & Rand. & Align & Gain scr. & Gain rand. \\
-\midrule
-L96 $K=8$ & .260 & .259 & .238 & +8.7\% & +8.3\% \\
-L96 $K=10$ & .240 & .237 & .191 & +20.6\% & +19.7\% \\
-L96 $K=12$ & .254 & .250 & .208 & +18.4\% & +17.1\% \\
-Adv. $K=8$ & .058 & .059 & .002 & +96.8\% & +96.8\% \\
-Adv. $K=10$ & .065 & .063 & .017 & +74.5\% & +73.7\% \\
-Adv. $K=12$ & .066 & .061 & .014 & +78.5\% & +76.7\% \\
-KS $K=8$ & .022 & .022 & .020 & +11.4\% & +10.6\% \\
-KS $K=10$ & .019 & .019 & .018 & +4.2\% & +3.4\% \\
-KS $K=12$ & .019 & .019 & .017 & +10.3\% & +10.1\% \\
-\bottomrule
-\end{tabular}
-\end{table}
+Fig.~\ref{fig:exp6-measurement-budget-control} shows that the aligned measurement map is better than both matched controls in every digital setting. Gains over the random 61-channel map are positive for all three task families and strongest on advection; gains over the scrambled map show the same trend.
 
 \begin{figure}[!t]
     \centering
@@ -55,7 +31,7 @@ This control is the cleanest evidence for the central claim: with the feature bu
 
 \subsection{IBM hardware validation}
 
-Table~\ref{tab:hardware-validation} reports the compact $K=8$ advection hardware validation. The statistical unit is the seed: for each of $10$ seeds, the aligned assignment is compared with the mean over five fixed non-cyclic scrambled assignments. The aligned assignment reaches mean NRMSE $.057$, while the seed-level scrambled mean is $.084$, giving a $+31.8\%$ aligned-over-scrambled gain with a $95\%$ bootstrap interval of $[+22.1,+41.9]\%$. All ten seeds have positive aligned-over-scrambled gain, and the seed-level Wilcoxon test gives $p=q=0.00195$. The cyclic-shifted assignment reaches mean NRMSE $.051$. We treat it as a symmetry-compatible sanity check rather than a negative control: on periodic advection, a global cyclic shift preserves the task symmetry and can be equivalent to a different phase origin. The hardware result is therefore used to support reproducible feasibility of the measurement-visible protocol, not as a hardware quantum-advantage claim.
+Table~\ref{tab:hardware-validation} reports the compact $K=8$ advection hardware validation. Across $10$ seeds, the aligned assignment improves over the mean of five fixed non-cyclic scrambles by $+31.8\%$ with a $95\%$ bootstrap interval of $[+22.1,+41.9]\%$; all seeds are positive and the seed-level Wilcoxon test gives $p=q=0.00195$. The cyclic-shifted assignment is a symmetry-compatible sanity check rather than a negative control. We use this result to support finite-shot feasibility of the measurement-visible protocol, not a hardware quantum-advantage claim.
 
 \begin{table}[!t]
 \centering
@@ -80,7 +56,7 @@ Positive seeds / $p=q$ & \multicolumn{2}{c}{10/10 \quad / \quad 0.00195} \\
 
 \subsection{Support from a dissipative spin-ring reservoir}
 
-Table~\ref{tab:exp5-spin-realistic-k} reports positive gains in all displayed spin-ring settings. On the nine settings that match the digital sweep, the aligned model improves over the scrambled baseline for Lorenz--96, advection, and Kuramoto--Sivashinsky. The gains range from $4.5\%$ on Kuramoto--Sivashinsky at $K=10$ to $29.7\%$ on advection at $K=8$. The additional $K=16$ spin-only rows give the same qualitative result: the aligned model improves by $26.8\%$ on Lorenz--96, $55.7\%$ on advection, and $10.0\%$ on Kuramoto--Sivashinsky. All reported rows are robust-positive across the dephasing and shot-noise cells.
+Table~\ref{tab:exp5-spin-realistic-k} reports positive aligned-over-scrambled gains for all displayed spin-ring settings. The nine digital-grid rows cover all three task families at $K=8,10,12$, and the additional $K=16$ rows show the same qualitative pattern. All reported rows are robust-positive across the dephasing and shot-noise cells.
 
 \begin{table}[!t]
     \centering
@@ -110,4 +86,4 @@ Table~\ref{tab:exp5-spin-realistic-k} reports positive gains in all displayed sp
     \end{tabular}
 \end{table}
 
-The spin-ring results do not change the scope of the claim. Their role is more specific: they show that the measurement-alignment effect is not an artifact of either the digital circuit implementation used in the factorial sweep or the compact hardware validation. When the reservoir and noise model are changed, preserving the cyclic measurement assignment still improves the readout.
+The spin-ring results do not broaden the claim; they show that the measurement-alignment effect survives a second reservoir and noise model.
