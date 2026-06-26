@@ -74,7 +74,13 @@ PYTHON_BIN=python3 bash experiments/paper_experiments/run_all_final_experiments.
 PYTHON_BIN=python3 bash experiments/paper_experiments/run_realistic_k_experiments.sh
 python3 experiments/paper_experiments/run_exp5_dissipative_spin_ring_validation.py
 python3 experiments/paper_experiments/run_exp6_measurement_budget_control.py
+python3 experiments/paper_experiments/run_weatherbench_realdata_spin61.py \
+  --prepared_nc /path/to/weatherbench2/prepared.nc \
+  --out_dir experiments/paper_experiments/exp7_weatherbench_realdata_stress
 ```
+
+The WeatherBench2 command requires an external prepared ERA5 NetCDF cache; the
+cache itself is not committed.
 
 Optional IBM hardware validation:
 
@@ -106,3 +112,4 @@ python3 experiments/paper_experiments/run_exp4_ibm_k8_10seed_hardware.py
 | Exp. 5 spin-ring validation | 69120 |
 | Exp. 5 realistic-K | 46080 |
 | Exp. 6 O-budget trials | 3780 |
+| Exp. 7 WeatherBench trials | 600 |
