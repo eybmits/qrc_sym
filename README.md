@@ -1,11 +1,11 @@
-# qrc-symmetry-artifact
+# qrc-symmetry
 
 Reproducibility package for the QRC symmetry-placement paper:
 
 `Exploiting Symmetry in Quantum Reservoir Computing`
 
 The repository contains the anonymous QAI-style manuscript, checked experiment
-artifacts, figure renderers, generated tables, checksums, and validation scripts
+outputs, figure renderers, generated tables, checksums, and validation scripts
 needed to audit the paper from saved CSVs.
 
 ## Repository Layout
@@ -31,7 +31,7 @@ package validation passed
 
 The command regenerates paper-facing figures/tables from checked CSVs, syncs
 figures into `paper/qai2026/gfx/`, rebuilds `paper/qai2026/main.pdf`, writes
-checksums, and validates the artifact manifest.
+checksums, and validates the package manifest.
 
 ## Manual Build
 
@@ -40,12 +40,12 @@ python3 experiments/paper_experiments/plot_prediction_traces.py
 python3 experiments/paper_experiments/plot_publication_figures.py
 python3 experiments/paper_experiments/sync_paper_figures.py
 python3 experiments/paper_experiments/make_paper_tables.py
-python3 experiments/paper_experiments/write_artifact_checksums.py
+python3 experiments/paper_experiments/write_package_checksums.py
 python3 experiments/paper_experiments/validate_package.py
 
 cd paper/qai2026
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-Detailed commands and artifact counts are in
+Detailed commands and package counts are in
 `experiments/paper_experiments/REPRODUCE.md`.

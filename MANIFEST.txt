@@ -2,8 +2,8 @@
 MANIFEST.txt
 README.md
 environment.yml
-experiments/paper_experiments/ARTIFACT_CHECKSUMS.sha256
-experiments/paper_experiments/ARTIFACT_MANIFEST.csv
+experiments/paper_experiments/PACKAGE_CHECKSUMS.sha256
+experiments/paper_experiments/PACKAGE_MANIFEST.csv
 experiments/paper_experiments/README.md
 experiments/paper_experiments/REPRODUCE.md
 experiments/paper_experiments/add_exp1_statistics.py
@@ -233,7 +233,7 @@ experiments/paper_experiments/statistics_utils.py
 experiments/paper_experiments/symqrc_core.py
 experiments/paper_experiments/sync_paper_figures.py
 experiments/paper_experiments/validate_package.py
-experiments/paper_experiments/write_artifact_checksums.py
+experiments/paper_experiments/write_package_checksums.py
 paper/qai2026/IEEEtran.cls
 paper/qai2026/IEEEtranDoi.bst
 paper/qai2026/gfx/fig-exp1-realistic-k-composite.pdf

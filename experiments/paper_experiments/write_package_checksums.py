@@ -7,7 +7,7 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "ARTIFACT_CHECKSUMS.sha256"
+OUT = ROOT / "PACKAGE_CHECKSUMS.sha256"
 
 
 def sha256(path: Path) -> str:
@@ -19,7 +19,7 @@ def sha256(path: Path) -> str:
 
 
 def main() -> None:
-    manifest = pd.read_csv(ROOT / "ARTIFACT_MANIFEST.csv")
+    manifest = pd.read_csv(ROOT / "PACKAGE_MANIFEST.csv")
     rows: list[tuple[str, str]] = []
     for rel in manifest["path"].astype(str):
         path = (ROOT / rel).resolve()

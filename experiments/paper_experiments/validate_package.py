@@ -57,7 +57,7 @@ def require_file(rel: str) -> None:
 
 
 def validate_manifest() -> None:
-    manifest = read_csv("ARTIFACT_MANIFEST.csv")
+    manifest = read_csv("PACKAGE_MANIFEST.csv")
     require(len(manifest) >= 32, f"manifest row count mismatch: {len(manifest)}")
     require_columns(manifest, {"experiment", "path", "purpose", "exists", "row_count", "file_count"}, "manifest")
     for row in manifest.itertuples(index=False):
@@ -68,9 +68,9 @@ def validate_manifest() -> None:
 def validate_reproducibility_files() -> None:
     required = [
         "REPRODUCE.md",
-        "ARTIFACT_MANIFEST.csv",
-        "ARTIFACT_CHECKSUMS.sha256",
-        "write_artifact_checksums.py",
+        "PACKAGE_MANIFEST.csv",
+        "PACKAGE_CHECKSUMS.sha256",
+        "write_package_checksums.py",
         "../../requirements.txt",
         "../../environment.yml",
         "../../reproduce_all.py",

@@ -1,8 +1,8 @@
-"""Candidate mechanism plots built from finalized SymQRC paper artifacts.
+"""Candidate mechanism plots built from finalized SymQRC paper outputs.
 
 These figures are intentionally not wired into the paper build. They provide
 paper-style alternatives for visual selection, using only existing CSV result
-artifacts from the 61-feature experiments.
+outputs from the 61-feature experiments.
 """
 
 from __future__ import annotations

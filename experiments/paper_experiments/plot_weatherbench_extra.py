@@ -1,7 +1,7 @@
 """Extra WeatherBench real-data stress-test visualization.
 
 This figure is intentionally not synced into the paper. It mirrors the
-Fig. 2 visual grammar for the ERA5/WeatherBench2 z500 stress-test artifacts.
+Fig. 2 visual grammar for the ERA5/WeatherBench2 z500 stress-test outputs.
 """
 
 from __future__ import annotations

@@ -2707,7 +2707,7 @@ def plot_exp6_measurement_budget_control() -> None:
     summary_path = EXP6 / "exp6_train400_summary.csv"
     budget_path = EXP6 / "exp6_budget_curve.csv"
     if not (summary_path.exists() and budget_path.exists()):
-        print("skipped fig-exp6-measurement-budget-control (Exp. 6 artifacts missing)")
+        print("skipped fig-exp6-measurement-budget-control (Exp. 6 outputs missing)")
         return
 
     summary = pd.read_csv(summary_path)

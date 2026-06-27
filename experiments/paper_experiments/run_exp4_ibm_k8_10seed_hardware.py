@@ -108,7 +108,7 @@ def load_seed_rows(seeds: Sequence[int]) -> tuple[pd.DataFrame, pd.DataFrame, pd
         provenance_path = out_dir / "hardware_provenance_summary.csv"
         for path in [paired_path, result_path, provenance_path]:
             if not path.exists():
-                raise FileNotFoundError(f"missing seed {seed} artifact: {path}")
+                raise FileNotFoundError(f"missing seed {seed} output: {path}")
         paired = pd.read_csv(paired_path)
         paired["seed"] = int(seed)
         paired["out_dir"] = str(out_dir.relative_to(ROOT))
@@ -234,7 +234,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run/aggregate the IBM K=8 Advection 10-seed hardware validation.")
     parser.add_argument("--seeds", default="0,1,2,3,4,5,6,7,8,9")
     parser.add_argument("--skip_run", action="store_true", help="Only aggregate already completed seed directories.")
-    parser.add_argument("--force", action="store_true", help="Re-run phases even when artifacts already exist.")
+    parser.add_argument("--force", action="store_true", help="Re-run phases even when outputs already exist.")
     parser.add_argument("--ibm_account", default="default-ibm-quantum-platform")
     parser.add_argument("--backend", default="ibm_marrakesh")
     parser.add_argument("--shots", type=int, default=256)

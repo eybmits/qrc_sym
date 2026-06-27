@@ -1,6 +1,6 @@
 # Exp. 4 Hardware Pilot
 
-IBM hardware artifact folder for the measurement-visible symmetry control.
+IBM hardware output folder for the measurement-visible symmetry control.
 
 ## Scope
 

@@ -52,7 +52,7 @@ def main() -> None:
         run([str(PY), str(ROOT / "experiments" / "paper_experiments" / script)])
     paper = ROOT / "paper" / "qai2026"
     run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", "main.tex"], cwd=paper)
-    run([str(PY), str(ROOT / "experiments" / "paper_experiments" / "write_artifact_checksums.py")])
+    run([str(PY), str(ROOT / "experiments" / "paper_experiments" / "write_package_checksums.py")])
     run([str(PY), str(ROOT / "experiments" / "paper_experiments" / "validate_package.py")])
 
 

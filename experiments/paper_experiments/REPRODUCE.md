@@ -27,7 +27,7 @@ python3 reproduce_all.py
 
 This regenerates paper-facing figures and tables from checked CSVs, syncs
 figures into `paper/qai2026/gfx/`, builds `paper/qai2026/main.pdf`, writes
-artifact checksums, and validates the package.
+the checksum ledger, and validates the package.
 
 Expected validator output:
 
@@ -42,7 +42,7 @@ python3 experiments/paper_experiments/plot_prediction_traces.py
 python3 experiments/paper_experiments/plot_publication_figures.py
 python3 experiments/paper_experiments/sync_paper_figures.py
 python3 experiments/paper_experiments/make_paper_tables.py
-python3 experiments/paper_experiments/write_artifact_checksums.py
+python3 experiments/paper_experiments/write_package_checksums.py
 python3 experiments/paper_experiments/validate_package.py
 
 cd paper/qai2026
@@ -60,7 +60,7 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 | Table III | `make_paper_tables.py` from `exp1_minimal_orbit_full_61/minimal_orbit_ehor_summary.csv` |
 | Table IV | IBM hardware K=8 validation summary CSVs |
 | Table V | Exp. 5 realistic-K spin-ring train-400 CSV |
-| Checksum ledger | `write_artifact_checksums.py` from `ARTIFACT_MANIFEST.csv` |
+| Checksum ledger | `write_package_checksums.py` from `PACKAGE_MANIFEST.csv` |
 
 ## Re-run Experiments
 
