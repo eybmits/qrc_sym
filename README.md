@@ -1,4 +1,4 @@
-# qrc-exploiting-symmetry
+# qrc-symmetry-artifact
 
 Reproducibility package for the QRC symmetry-placement paper:
 
