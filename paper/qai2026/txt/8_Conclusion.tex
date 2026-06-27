@@ -1,3 +1,20 @@
-The experiments turn the measured-span obstruction into an implementation-level diagnostic for QRC: given a known cyclic task symmetry, audit input encoding, reservoir dynamics, measured observables, and readout. Observable-orbit completion repairs the measurement interface when symmetry-related channels would otherwise be absent from the measured span.
+In this work, we have shown that symmetry in QRC is not a property of the
+reservoir alone, but of the full measured quantum-classical pipeline. Since QRC
+trains only a linear readout on fixed quantum dynamics, a symmetry can be
+present in the data, preserved by the reservoir, and still be useless if the
+measurement layer never exposes the operator channels that carry it. This
+measured-span obstruction is the central lesson: optimization cannot recover
+symmetry information that was never measured.
 
-Across Lorenz--96, periodic advection, and Kuramoto--Sivashinsky tasks, the diagnostic is supported by the 61-feature E/H/O/R audit, equal-budget measurement controls, 10-seed IBM validation, and dissipative spin-ring validation. The workflow is compact: check the measured span, align observable channels and readout semantics, and compare against matched scrambled or random assignments.
+Observable-orbit completion resolves this obstruction by making the measured
+feature map itself closed under the task symmetry. Together with aligned
+encoding, symmetric dynamics, and a shared readout, it turns a fixed quantum
+reservoir into a symmetry-aware predictor. The audits and controls across
+digital reservoirs, dissipative spin rings, real weather data, and hardware all
+support the same conclusion: the advantage comes from preserving one group
+action through every interface, not from any single symmetric component.
+
+The broader message is simple. A symmetric reservoir is not yet a symmetric
+model. Symmetry becomes a useful inductive bias only when it reaches the
+readout. This makes measurement design a first-class architectural principle
+for QRC and a concrete route toward principled quantum forecasting models.

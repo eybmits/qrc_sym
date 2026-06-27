@@ -1,6 +1,32 @@
-Reservoir computing replaces the training of recurrent dynamics by a fixed nonlinear feature generator with a simple readout~\cite{maass2002real,jaeger2004harnessing,lukosevicius2009reservoir,gauthier2021next,nakajima2021reservoir}, and QRC follows the same separation with a fixed quantum system producing expectation-value features~\cite{fujii2017harnessing,ghosh2019quantum,nakajima2019boosting}. Recent QRC work varies the physical reservoir, input protocol, temporal processing, and forecasting task~\cite{mujal2023timeseries,ahmed2024prediction,hu2024coherence}, typically treating the measurement layer as part of the reservoir architecture. We instead treat that layer as a possible symmetry bottleneck: even with the right data and reservoir structure, the symmetry is lost if the corresponding observable channels are not measured.
+Reservoir computing avoids training recurrent dynamics: a fixed nonlinear system
+generates features, and only a simple readout is learned
+\cite{maass2002real,jaeger2004harnessing,lukosevicius2009reservoir,gauthier2021next,nakajima2021reservoir}. QRC keeps this separation, using fixed quantum
+dynamics to produce expectation-value features for a classical readout
+\cite{fujii2017harnessing,ghosh2019quantum,nakajima2019boosting}. Recent QRC
+work has studied reservoir design, input injection, measurements, and temporal
+processing for forecasting
+\cite{mujal2023timeseries,ahmed2024prediction,hu2024coherence}. Measurements are
+usually treated as a feature-budget choice: which observables enrich the readout
+most. We instead treat measurement as an information interface. Since the readout
+can only use measured channels, a symmetry present in the data and reservoir can
+still disappear before learning.
 
-Symmetry is a central inductive bias in machine learning, underlying convolutional, group-equivariant, and geometric deep learning~\cite{lecun1998gradient,cohen2016group,bronstein2017geometric}, and has recently entered quantum machine learning through embeddings, circuits, kernels, and measurements with prescribed transformation behavior~\cite{meyer2022exploiting,schatzki2024theoretical,nguyen2022theory}. Closest in spirit, Meyer et al.~\cite{meyer2022exploiting} build invariant models by combining equivariant embeddings with gate symmetrization, constraining the trainable ansatz to respect the task symmetry. Our setting differs: the quantum feature map is fixed and only a linear readout is trained, so a symmetric Hamiltonian or encoding is not sufficient on its own---if a symmetry-related channel is outside the measured span, no readout optimization can recover it. We therefore view observable-orbit completion as the measurement-level analogue of gate symmetrization. Finally, classical symmetry-aware reservoirs improve performance when reservoir structure matches a task symmetry~\cite{barbosa2021symmetry}; we complement this by asking where a cyclic symmetry must be preserved inside a QRC pipeline, and audit the four interfaces separately.
+Symmetry is a core inductive bias in machine learning, from convolutional,
+group-equivariant, and geometric models
+\cite{lecun1998gradient,cohen2016group,bronstein2017geometric} to recent quantum
+models with equivariant embeddings, symmetric circuits, kernels, and measurements
+\cite{meyer2022exploiting,schatzki2024theoretical,nguyen2022theory}. Closest to our
+goal, Meyer et al.\ \cite{meyer2022exploiting} impose invariance through
+equivariant embeddings and gate symmetrization. QRC cannot directly use this
+route because its quantum feature map is fixed and only the readout is trained.
+Thus symmetry must be made visible in the measured feature map. Observable-orbit
+completion provides this measurement-level analogue of symmetrization.
+
+Classical symmetry-aware reservoirs show that matching reservoir structure to task
+symmetry can improve prediction \cite{barbosa2021symmetry}. Our contribution is to
+locate where this requirement enters QRC: encoding, dynamics, measurement, and
+readout must preserve the same group action, not merely one component in
+isolation.
 
 \begin{figure*}[!t]
     \centering

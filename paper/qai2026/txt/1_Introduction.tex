@@ -11,17 +11,33 @@ This work studies that visibility problem for QRC with cyclic symmetries. Such s
     \label{fig:measurement-intuition}
 \end{figure}
 
-The key mechanism is a measured-span obstruction. A linear readout can only recombine the operator channels made available by the measured observables. If a relevant symmetry-related channel lies outside this measured span, readout training cannot recover it from finite data. This shifts the design principle from ``use a symmetric reservoir'' to ``make the symmetry visible to the readout.'' In practice, this motivates observable-orbit completion: starting from local seed observables, we measure their full cyclic orbit so that shifted inputs produce shifted feature channels rather than hidden or collapsed information.
+The key mechanism is a simple bottleneck at the measurement layer. In QRC the
+only trainable part is the linear readout, and it sees only measured expectation
+values. Every prediction is therefore a weighted combination of the observables
+we chose to measure. Training adjusts those weights; it cannot recover a
+feature outside the measured span. If the operator carrying a symmetry-relevant
+channel is omitted, that information is absent from the readout inputs. We call
+this a measured-span obstruction. It can occur even when the data and reservoir
+dynamics are symmetric, because measurement sits between the reservoir and the
+learner. The design principle therefore shifts from ``use a symmetric
+reservoir'' to ``make the symmetry visible to the readout.'' This motivates
+observable-orbit completion: starting from local seed observables, we measure
+their full cyclic orbit so shifted inputs produce shifted feature channels.
 
 Our contributions are as follows:
 \begin{itemize}
     \setlength{\itemsep}{1pt}
     \setlength{\parsep}{0pt}
     \setlength{\topsep}{2pt}
-    \item \textbf{Measured-span diagnostic:} we show why symmetry can be lost at the measurement layer even when the reservoir dynamics are symmetric.
-    \item \textbf{Observable-orbit completion:} we introduce a constructive measurement-level analogue of symmetrization by making the measured observable span closed under the cyclic group action.
-    \item \textbf{Four-interface audit:} we test the resulting rule through a fixed-budget switch-isolated audit of the input encoding, reservoir Hamiltonian, measured observable assignment, and readout.
-    \item \textbf{Matched controls, spin-ring support, and hardware validation:} we test a richer equal-budget 61-channel measurement control, support the same visibility rule in a dissipative spin-ring reservoir, and record a compact 10-seed IBM validation.
+    \item \textbf{Measured-span diagnostic:} we identify why known symmetry can be lost at the measurement layer, even with symmetric dynamics, and test whether it reaches the trained readout.
+    \item \textbf{Observable-orbit completion:} we introduce a measurement-level analogue of circuit symmetrization that closes the measured observable span under the cyclic group action.
+    \item \textbf{Four-interface audit:} we isolate where symmetry must enter through a fixed-budget audit of encoding, Hamiltonian, observables, and readout, showing that alignment must be simultaneous.
+    \item \textbf{Matched, multi-platform validation:} we confirm the effect under feature-budget-matched controls and across independent reservoir implementations and hardware, including a dissipative spin-ring reservoir and a 10-seed IBM run.
 \end{itemize}
 
-Across Lorenz--96, periodic advection, and Kuramoto--Sivashinsky forecasting tasks at several ring sizes, aligned QRC improves over symmetry-broken QRC under matched conditions. The IBM validation checks that the measurement-visible contrast survives real finite-shot execution on a compact $K=8$ advection task, but it is not a hardware quantum-advantage claim or a substitute for the simulated sweeps. We position the result as a QRC design principle rather than as a claim of quantum advantage over classical reservoirs. In particular, our results show when a known symmetry can actually be made visible to, and exploited by, a quantum reservoir readout.
+Across three synthetic forecasting families and a real-world
+weather-forecasting benchmark (WeatherBench2 z500), aligned QRC consistently
+improves over symmetry-broken QRC under matched conditions. The result is a
+concrete design principle for QRC: it shows when and how a known symmetry can
+be made visible to, and exploited by, a fixed quantum reservoir's trained
+readout.

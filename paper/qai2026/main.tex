@@ -10,6 +10,7 @@
 \usepackage{textcomp}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{float}
 \usepackage{tabularx}
 \usepackage{xcolor}
 \usepackage{bm}
@@ -110,6 +111,8 @@ quantum reservoir computing, symmetry, equivariance, quantum machine learning
 \label{sec:setup}
 \input{txt/5_Experimental-Setup}
 
+\input{txt/generated_exp1_ehor_summary}
+
 \section{Evaluation}
 \label{sec:evaluation}
 \label{sec:experiments}
@@ -128,12 +131,8 @@ quantum reservoir computing, symmetry, equivariance, quantum machine learning
 \section{Reproducibility and Audit Trail}
 \label{app:repro}
 
-Every reported figure, table, and number is reproducible from a single
-anonymized repository.\footnote{\url{https://anonymous.4open.science/r/qrc-exploiting-symmetry}}
-It contains the per-seed result rows, derived CSVs, renderers, validator,
-IBM count and expectation files, environment files, and SHA-256 checksums. Running
-\texttt{python3 reproduce\_all.py} regenerates Figs.~2--4, Tables~III--VI,
-the checksum ledger, validation report, and manuscript PDF end to end.
+An anonymized repository provides the per-seed results and scripts needed to
+regenerate the reported figures and tables.\footnote{\url{https://anonymous.4open.science/r/qrc-exploiting-symmetry}}
 
 \bibliographystyle{IEEEtranDoi}
 \sloppy

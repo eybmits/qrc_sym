@@ -432,12 +432,12 @@ def plot_prediction_traces_offset_ladder(start_step: int = 0, max_step: int = 60
     }
 
     with plt.rc_context(ladder_rc):
-        fig = plt.figure(figsize=(3.38, 3.72), dpi=350, facecolor="white")
+        fig = plt.figure(figsize=(3.48, 3.72), dpi=350, facecolor="white")
         gs = fig.add_gridspec(
             6,
             1,
             height_ratios=[0.20, 1.10, 0.38, 0.20, 1.10, 0.38],
-            left=0.160,
+            left=0.155,
             right=0.992,
             top=0.956,
             bottom=0.104,
@@ -475,6 +475,18 @@ def plot_prediction_traces_offset_ladder(start_step: int = 0, max_step: int = 60
             panel_label(head_ax, chr(ord("a") + idx), x=-0.130, y=0.54, fontsize=11.0)
             head_ax.text(
                 0.020,
+                0.54,
+                case.title,
+                transform=head_ax.transAxes,
+                ha="left",
+                va="center",
+                fontsize=7.9,
+                fontweight="bold",
+                color="0.18",
+                clip_on=False,
+            )
+            head_ax.text(
+                0.405,
                 0.54,
                 f"NRMSE: QRC {window_metrics['QRC']:.3f}; Sym-QRC {window_metrics['Sym-QRC']:.3f}",
                 transform=head_ax.transAxes,
@@ -548,6 +560,161 @@ def plot_prediction_traces_offset_ladder(start_step: int = 0, max_step: int = 60
             _boxed_axes(err_ax, grid=False)
             err_ax.grid(which="major", axis="both", color="#D7D7D7", linewidth=0.78, alpha=0.82, linestyle=(0, (2.2, 2.2)), zorder=0)
             err_ax.grid(which="minor", axis="x", color="#E7E7E7", linewidth=0.54, alpha=0.60, linestyle=(0, (1.5, 2.4)), zorder=0)
+
+        _save_all(fig, output_name)
+        plt.close(fig)
+    print(f"wrote {OUT_DIR / f'{output_name}.pdf'}")
+
+
+def plot_prediction_traces_overlay_error(start_step: int = 0, max_step: int = 240, output_name: str = "fig-timeseries") -> None:
+    computed = [_compute_case(case) for case in CASES]
+    trace_data = pd.concat([item[0] for item in computed], ignore_index=True)
+    trace_data.to_csv(OUT_DIR / "fig_timeseries_trace_data.csv", index=False)
+    start_step = int(max(0, start_step))
+    max_step = int(max(start_step + 1, min(max_step, int(trace_data["test_step"].max()))))
+    x_ticks = _long_trace_ticks(start_step, max_step)
+
+    summary_rows = []
+    full_metrics_by_case: dict[str, dict[str, float]] = {}
+    for case, (_, metrics) in zip(CASES, computed):
+        full_metrics_by_case[case.dataset_key] = metrics
+        for model in ["ESN", "QRC", "Sym-QRC"]:
+            summary_rows.append(
+                {
+                    "dataset_key": case.dataset_key,
+                    "seed": case.seed,
+                    "train_size": case.train_size,
+                    "site": case.site,
+                    "model": model,
+                    "nrmse": metrics[model],
+                    "alpha": metrics[f"alpha_{model}"],
+                }
+            )
+    pd.DataFrame(summary_rows).to_csv(OUT_DIR / "fig_timeseries_summary.csv", index=False)
+
+    overlay_rc = MEDIUM_RC | {
+        "font.size": 6.8,
+        "axes.labelsize": 7.2,
+        "axes.titlesize": 7.0,
+        "xtick.labelsize": 6.0,
+        "ytick.labelsize": 6.0,
+        "legend.fontsize": 6.1,
+        "axes.linewidth": 0.86,
+        "xtick.major.width": 0.86,
+        "ytick.major.width": 0.86,
+        "xtick.major.size": 2.9,
+        "ytick.major.size": 2.9,
+        "lines.linewidth": 1.10,
+        "savefig.bbox": "tight",
+        "savefig.pad_inches": 0.002,
+    }
+
+    with plt.rc_context(overlay_rc):
+        fig = plt.figure(figsize=(3.48, 3.50), dpi=350, facecolor="white")
+        gs = fig.add_gridspec(
+            5,
+            1,
+            height_ratios=[1.18, 0.43, 0.18, 1.18, 0.43],
+            left=0.155,
+            right=0.992,
+            top=0.948,
+            bottom=0.075,
+            hspace=0.105,
+        )
+        line_styles = {
+            "truth": dict(color=MATCHED_STYLE_COLORS["truth"], lw=1.40, ls="-", alpha=0.98),
+            "QRC": dict(color=MATCHED_STYLE_COLORS["QRC"], lw=1.04, ls=(0, (4.0, 1.65)), alpha=0.94),
+            "Sym-QRC": dict(color=MATCHED_STYLE_COLORS["Sym-QRC"], lw=1.08, ls="-", alpha=0.98),
+        }
+
+        for idx, (case, (frame, _metrics)) in enumerate(zip(CASES, computed)):
+            row_offset = 0 if idx == 0 else 3
+            ax = fig.add_subplot(gs[row_offset, 0])
+            err_ax = fig.add_subplot(gs[row_offset + 1, 0], sharex=ax)
+            plot_frame = frame[(frame["test_step"] >= start_step) & (frame["test_step"] <= max_step)].copy()
+            x = plot_frame["test_step"].to_numpy()
+            truth = plot_frame["truth"].to_numpy(dtype=float)
+            qrc = plot_frame["QRC"].to_numpy(dtype=float)
+            sym = plot_frame["Sym-QRC"].to_numpy(dtype=float)
+            metrics = full_metrics_by_case[case.dataset_key]
+
+            ax.plot(x, truth, label="truth", **line_styles["truth"], zorder=4)
+            ax.plot(x, qrc, label="QRC", **line_styles["QRC"], zorder=3)
+            ax.plot(x, sym, label="Sym-QRC", **line_styles["Sym-QRC"], zorder=5)
+            ax.fill_between(x, truth, qrc, color=MATCHED_STYLE_COLORS["QRC"], alpha=0.10, lw=0, zorder=1)
+            ax.fill_between(x, truth, sym, color=MATCHED_STYLE_COLORS["Sym-QRC"], alpha=0.10, lw=0, zorder=2)
+            ax.text(
+                0.000,
+                1.030,
+                f"({chr(ord('a') + idx)})",
+                transform=ax.transAxes,
+                ha="left",
+                va="bottom",
+                fontsize=9.2,
+                fontweight="normal",
+                color="black",
+                clip_on=False,
+            )
+            ax.text(
+                0.075,
+                1.042,
+                f"{case.title}; NRMSE QRC {metrics['QRC']:.3f}, Sym-QRC {metrics['Sym-QRC']:.3f}",
+                transform=ax.transAxes,
+                ha="left",
+                va="bottom",
+                fontsize=7.1,
+                fontweight="normal",
+                color="black",
+                clip_on=False,
+            )
+            ax.set_ylabel("target", fontweight="normal", labelpad=2.0)
+            ax.set_xlim(start_step, max_step)
+            ax.set_xticks(x_ticks)
+            ax.tick_params(axis="x", labelbottom=False)
+            _boxed_axes(ax, grid=False)
+            ax.grid(which="major", axis="both", color="#DADADA", linewidth=0.55, alpha=0.72, linestyle=(0, (2.0, 2.2)), zorder=0)
+            ax.legend(
+                loc="upper right",
+                ncol=3,
+                frameon=True,
+                facecolor="white",
+                edgecolor="none",
+                framealpha=0.82,
+                handlelength=1.55,
+                borderpad=0.13,
+                columnspacing=0.55,
+                handletextpad=0.34,
+            )
+
+            abs_qrc = np.abs(qrc - truth)
+            abs_sym = np.abs(sym - truth)
+            err_ax.plot(x, abs_qrc, color=MATCHED_STYLE_COLORS["QRC"], lw=0.96, ls=(0, (4.0, 1.65)), alpha=0.94, label="|QRC err|")
+            err_ax.plot(x, abs_sym, color=MATCHED_STYLE_COLORS["Sym-QRC"], lw=1.02, ls="-", alpha=0.98, label="|Sym err|")
+            err_ax.fill_between(x, 0, abs_qrc, color=MATCHED_STYLE_COLORS["QRC"], alpha=0.12, lw=0)
+            err_ax.fill_between(x, 0, abs_sym, color=MATCHED_STYLE_COLORS["Sym-QRC"], alpha=0.18, lw=0)
+            ymax = max(float(np.nanmax(abs_qrc)), float(np.nanmax(abs_sym)), 1e-12)
+            err_ax.set_ylim(0.0, 1.22 * ymax)
+            err_ax.set_ylabel("|err|", fontweight="normal", labelpad=2.2)
+            err_ax.set_xlim(start_step, max_step)
+            err_ax.set_xticks(x_ticks)
+            if idx == len(CASES) - 1:
+                err_ax.set_xlabel("test step", fontweight="normal", labelpad=1.0)
+            else:
+                err_ax.tick_params(axis="x", labelbottom=False)
+            _boxed_axes(err_ax, grid=False)
+            err_ax.grid(which="major", axis="both", color="#DADADA", linewidth=0.55, alpha=0.72, linestyle=(0, (2.0, 2.2)), zorder=0)
+            err_ax.legend(
+                loc="upper right",
+                ncol=2,
+                frameon=True,
+                facecolor="white",
+                edgecolor="none",
+                framealpha=0.82,
+                handlelength=1.55,
+                borderpad=0.12,
+                columnspacing=0.55,
+                handletextpad=0.34,
+            )
 
         _save_all(fig, output_name)
         plt.close(fig)
@@ -1850,4 +2017,4 @@ def plot_prediction_traces_3d() -> None:
 
 
 if __name__ == "__main__":
-    plot_prediction_traces_offset_ladder(start_step=0, max_step=600, output_name="fig-timeseries")
+    plot_prediction_traces_overlay_error(start_step=0, max_step=240, output_name="fig-timeseries")

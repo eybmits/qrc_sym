@@ -1197,11 +1197,18 @@ def plot_exp1_aligned_composite(
 
         cmap = LinearSegmentedColormap.from_list(
             "ehor_lattice_gain",
-            ["#F3FAF8", "#DDEFEA", "#BFE4D9", "#86D0BE", "#35A88F", "#006B57", "#004C40"],
+            [
+                (0.00, "#FFFFFF"),
+                (0.08, "#E1F7EE"),
+                (0.22, "#9FE1CB"),
+                (0.55, "#5DCAA5"),
+                (1.00, "#085041"),
+            ],
             N=256,
         )
         max_gain = max(max(gain_by_config.values()), 1.0)
-        norm = mpl.colors.PowerNorm(gamma=0.55, vmin=0.0, vmax=max_gain)
+        norm = mpl.colors.Normalize(vmin=0.0, vmax=max_gain)
+        baseline_color = "#F7C1C1"
         ax.set_facecolor("white")
         for parent in config_order:
             for child in config_order:
@@ -1215,7 +1222,10 @@ def plot_exp1_aligned_composite(
             x, y = xy[config]
             gain = float(gain_by_config[config])
             radius = 0.286
-            face = cmap(norm(max(gain, 0.0)))
+            if config == "0000":
+                face = baseline_color
+            else:
+                face = cmap(norm(max(gain, 0.0)))
             edge_color = "#1D2A35"
             edge_width = 0.64
             ax.add_patch(
@@ -1263,18 +1273,20 @@ def plot_exp1_aligned_composite(
             cbar.ax.set_title("")
             cbar.ax.text(
                 0.00,
-                1.42,
+                1.30,
                 "gain (%)",
                 transform=cbar.ax.transAxes,
                 ha="left",
                 va="bottom",
-                fontsize=6.10,
+                fontsize=7.25,
                 color="0.18",
                 clip_on=False,
             )
-            cbar.ax.tick_params(labelsize=6.05, width=0.70, length=2.40, pad=0.8)
-            cbar.outline.set_linewidth(0.66)
-            cbar.set_ticks([0, 40])
+            cbar.ax.tick_params(labelsize=7.15, width=0.78, length=3.15, pad=1.15)
+            cbar.outline.set_linewidth(0.76)
+            legend_ticks = [0.0, min(40.0, float(max_gain))]
+            cbar.set_ticks(legend_ticks)
+            cbar.ax.set_xticklabels([f"{int(t)}" for t in legend_ticks])
             cbar.ax.xaxis.set_ticks_position("bottom")
 
         for label, y_frac in [
@@ -1330,7 +1342,7 @@ def plot_exp1_aligned_composite(
                 ax_dist.set_ylabel("NRMSE", labelpad=1.2)
 
         ax_overview = fig.add_subplot(gs[:, 3])
-        cax_overview = ax_overview.inset_axes([0.760, 0.070, 0.205, 0.030])
+        cax_overview = ax_overview.inset_axes([0.700, 0.056, 0.270, 0.048])
         draw_ehor_lattice(ax_overview, cax_overview)
         panel_label(ax_overview, "d", x=-0.030, y=1.050, fontsize=9.6)
 

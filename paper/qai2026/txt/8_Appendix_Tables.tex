@@ -1,7 +1,7 @@
 \section{Reproducibility Summary}
 \label{app:artifact-summary}
 
-The reproducibility package is available in the public \href{https://github.com/eybmits/qrc_exploiting_symmetry}{qrc\_exploiting\_symmetry repository}; the paper-facing files live under \path{experiments/paper_experiments/}. Table~\ref{tab:appendix-reporting} lists the matched train-400 digital/spin QRC reporting rows, Table~\ref{tab:ehor-full-main} exposes the 16-configuration fixed-budget E/H/O/R ablation over the full paper digital grid, and Table~\ref{tab:appendix-exp6-o-budget} records the richer equal-budget O-layer control over the same grid. The validation script checks the complete train-size-resolved QRC tables, forecast-trace, measurement-visibility, and hardware-measurement diagnostics before the manuscript is rebuilt. The train-400 rows use the same 20 seed labels for the digital and spin-ring pipelines. Digital rows are exact statevector expectation-value simulations; spin-ring rows are reset-based dissipative reservoir simulations crossed with dephasing and finite-shot feature-noise audits. The IBM rows form a separate 10-seed, finite-shot hardware validation on compact $K=8$ advection. No hardware quantum-advantage claim is made.
+The reproducibility package is available in the public \href{https://github.com/eybmits/qrc_exploiting_symmetry}{qrc\_exploiting\_symmetry repository}. Table~\ref{tab:appendix-reporting} lists the matched train-400 digital/spin QRC reporting rows, while Table~\ref{tab:appendix-exp6-o-budget} records the richer equal-budget O-layer control over the same grid. The train-400 rows use the same 20 seed labels for the digital and spin-ring pipelines. Digital rows are exact statevector expectation-value simulations; spin-ring rows are reset-based dissipative reservoir simulations crossed with dephasing and finite-shot feature-noise audits. The IBM rows form a separate 10-seed, finite-shot hardware validation on compact $K=8$ advection. No hardware quantum-advantage claim is made.
 
 \begin{table}[H]
 \centering
@@ -32,9 +32,7 @@ KS $K=16$ & -- & -- & -- & 0.0231 & 0.0208 & +10.00 \\
 \end{tabular}}
 \end{table}
 
-The validation script checks the row counts, statistical columns, robust-positive flags, and required paper-facing figures before the manuscript is rebuilt.
-
-\input{txt/generated_exp1_ehor_summary}
+\noindent Table~\ref{tab:ehor-full-main} in the main text gives the full 16-configuration E/H/O/R grid. The next table keeps the equal-budget O-layer rows separate from that main audit.
 
 \input{txt/generated_exp6_o_budget}
 
@@ -61,26 +59,3 @@ IBM hardware validation & 10-seed $K=8$ advection with aligned versus five non-c
 \bottomrule
 \end{tabularx}
 \end{table}
-
-\begin{table}[H]
-\centering
-\caption{Paper-facing reproducibility files.}
-\label{tab:appendix-artifact-files}
-\scriptsize
-\setlength{\tabcolsep}{2.6pt}
-\renewcommand{\arraystretch}{0.98}
-\begin{tabularx}{\columnwidth}{@{}p{0.38\columnwidth}X@{}}
-\toprule
-Package item & Role \\
-\midrule
-checked CSVs & source tables for digital, measurement-control, hardware-validation, and spin-ring summaries \\
-publication figure renderer & regenerates the paper-facing PDFs and PNG previews from CSV inputs \\
-paper gfx directory & synchronized figure PDFs included by the LaTeX manuscript \\
-validation script & checks required rows, columns, robust flags, and figure availability \\
-reproducibility notes & document runner commands, package assumptions, and audit scope \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\noindent\textit{Reproducibility.}
-Together, the checked result tables, figure-generation scripts, validation checks, and manuscript sources make the workflow from experiment outputs to the final PDF directly auditable and reproducible.

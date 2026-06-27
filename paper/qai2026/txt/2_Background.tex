@@ -54,34 +54,41 @@ With one qubit per site, the same cyclic action is represented on the Hilbert sp
 \rho(S_sx)=T_s\rho(x)T_s^\dagger .
 \label{eq:state_covariance}
 \end{equation}
-This single condition summarizes the required state-level alignment: shifted inputs must produce shifted quantum states. For Hamiltonian reservoirs, this is obtained when the encoding is shift-compatible and the reservoir dynamics preserve the same cyclic action.
+This is the required state-level alignment; for Hamiltonian reservoirs it follows when the encoding and dynamics preserve the same cyclic action.
 
 \subsection{Observable orbits and shared readout}
 \label{sec:measurement-visible-symmetry}
 \label{sec:observable-orbit-completion}
 
-State covariance alone is not sufficient. The readout only sees the measured observables, so the measurement set must also respect the cyclic action. Starting from local seed observables $O_{0,a}$, we measure their cyclic orbits
+Eq.~\eqref{eq:state_covariance} only guarantees that a shifted input produces a
+shifted quantum state. The readout sees only measured expectation values, so
+the measurement set must respect the cyclic action too; otherwise the shift is
+discarded before the learner sees it. Observable-orbit completion enforces this
+by measuring each local seed $O_{0,a}$ at every site,
 \begin{equation}
 O_{i,a}=T_i O_{0,a}T_i^\dagger,
 \qquad
 \phi_i(x)=\big(\operatorname{Tr}[O_{i,a}\rho(x)]\big)_a .
 \label{eq:orbit_features}
 \end{equation}
-Together with Eq.~\eqref{eq:state_covariance}, this gives
+where $\phi_i(x)$ is the feature bundle at site $i$. Because the same
+observable sits at every site, shifting the input only slides these bundles:
 \begin{equation}
 \phi_i(S_sx)=\phi_{i-s}(x).
 \label{eq:feature_covariance}
 \end{equation}
-Thus a shifted input produces the same local feature channels, shifted around the ring. In QRC, this is the corresponding orbit-completion requirement: the measured observable span must be closed under the data symmetry.
+Thus a shifted input gives the same local features, only relabeled to shifted
+sites. This is the core requirement: measured observables must be closed under
+the data's cyclic symmetry.
 
-A shared site-wise readout then gives an equivariant residual predictor,
+Then a shared site-wise readout inherits the symmetry directly:
 \begin{equation}
 \hat r_i(x)=w^\top \phi_i(x),
 \qquad
 \hat r_i(S_sx)=\hat r_{i-s}(x).
 \label{eq:shared_readout}
 \end{equation}
-The weights are fitted by ridge regression over training times and sites,
+The same weights are fit once by pooling all sites and times,
 \begin{equation}
 \min_w
 \sum_{t,i}
@@ -91,12 +98,15 @@ The weights are fitted by ridge regression over training times and sites,
 \label{eq:ridge_readout}
 \end{equation}
 
-The resulting failure mode is immediate. If a relevant operator channel $C$ is absent from the measured span, then its values
-$c_n=\operatorname{Tr}[C\rho(x_n)]$ cannot be recovered unless they already lie in the column span of the measured feature matrix:
+This matters whenever a needed operator $C$ is never measured. Its values
+$c_n=\operatorname{Tr}[C\rho(x_n)]$ can be reproduced only if they already lie
+in the measured feature span; otherwise
 \begin{equation}
 \min_w \|\Phi_{\mathcal{M}}w-c\|_2^2>0
 \quad \Longrightarrow \quad
 C \text{ is invisible to the readout.}
 \label{eq:span_obstruction}
 \end{equation}
-Our design rule is therefore to align the same cyclic action across the input encoding, reservoir dynamics, measured observable set, and readout.
+This is the measured-span obstruction in concrete form: a symmetric reservoir
+alone is not enough. The same cyclic action must stay aligned across input
+encoding, reservoir dynamics, measured observables, and readout.
