@@ -1,10 +1,10 @@
-The evaluation asks where cyclic symmetry remains visible to the readout. It tests the rule with the digital E/H/O/R audit, equal-budget measurement control, spin-ring support, ERA5/WeatherBench2 stress test, and IBM validation; the main comparisons are QRC-internal controls.
+The evaluation first isolates the effect with QRC-internal controls, using the digital E/H/O/R audit and an equal-budget measurement comparison. We then check whether the same effect persists in spin-ring, WeatherBench2, and IBM settings.
 
 \subsection{Digital symmetry placement}
 
 We first consider the realistic-$K$ digital sweep described in Sec.~V. The tasks are Lorenz--96, periodic advection, and Kuramoto--Sivashinsky forecasting at $K=8,10,12$. The baseline is the all-untied configuration 0000: the encoding, Hamiltonian, measurement set, and readout are all allowed to break the cyclic action. This is an important comparison because the baseline is not forced to use the proposed inductive bias; it can instead fit site-specific rules. The fully aligned configuration 1111 implements the same cyclic action at all four interfaces.
 
-Fig.~\ref{fig:exp1-realistic-k} and Table~\ref{tab:ehor-full-main} show the main fixed-budget pattern. All 16 configurations use the same 61 features/site, and O changes only whether the measurement assignment is orbit-consistent or non-cyclic scrambled. The full E+H+O+R model improves over the all-untied baseline in all nine digital settings, obtains a mean gain of $40.3\%$ relative to 0000, and achieves the best average rank across the 16 configurations. This is the strongest result in the factorial grid.
+Fig.~\ref{fig:exp1-realistic-k} and Table~\ref{tab:ehor-full-main} show the main fixed-budget pattern. All 16 configurations use the same 61 features/site, and O changes only whether the measurement assignment is orbit-consistent or non-cyclic scrambled. The full E+H+O+R model improves over the all-untied baseline in all nine digital settings, obtains a mean gain of $40.3\%$ relative to 0000. This is the strongest result in the factorial grid.
 
 The individual switches are informative. Activating only the encoding (E), Hamiltonian (H), measurement assignment (O), or shared readout (R) gives mean gains of $0.3\%$, $0.2\%$, $0.5\%$, and $4.0\%$, respectively. This rules out the simplest explanation that a symmetric Hamiltonian, a shared readout, or the orbit assignment alone is sufficient. Partial combinations help more only when interfaces are combined, with E+O+R reaching $14.7\%$, but they remain below the full chain.
 
@@ -21,7 +21,7 @@ Fig.~\ref{fig:exp6-measurement-budget-control} shows that the aligned measuremen
 \begin{figure}[!t]
     \centering
     \includegraphics[width=\columnwidth]{fig-exp6-measurement-budget-control.pdf}
-    \caption{Equal-budget O-layer control. With E=H=R fixed, panel (a) shows that aligned 61-channel orbits beat scrambled/random 61-channel maps at train 400; panel (b) shows all nine aligned-over-random budget curves.}
+    \caption{Fig.~4. Equal-budget measurement control. E, H, and R are fixed active, so only the measurement assignment changes. Panel (a) shows that the 61-feature orbit-aligned map outperforms scrambled and random 61-feature maps. Panel (b) varies the feature budget from 4 to 61 features per site; each curve is one task/ring-size setting, showing that orbit alignment helps already at small budgets and usually improves as more channels are measured.}
     \label{fig:exp6-measurement-budget-control}
 \end{figure}
 
@@ -51,13 +51,16 @@ Positive seeds / $p=q$ & \multicolumn{2}{c}{10/10 \quad / \quad 0.00195} \\
 \end{tabular}
 \end{table}
 
-\subsection{Support from a dissipative spin-ring reservoir}
+\subsection{D. Support from a dissipative spin-ring reservoir}
 
-Table~\ref{tab:exp5-spin-realistic-k} reports positive aligned-over-scrambled gains for all displayed spin-ring settings. The nine digital-grid rows cover all three task families at $K=8,10,12$, and the additional $K=16$ rows show the same qualitative pattern. All reported rows are robust-positive across the dephasing and shot-noise cells.
+Table~V repeats the aligned-versus-scrambled test in a reset-based dissipative
+spin-ring reservoir. The first nine rows match the digital task settings at
+$K=8,10,12$; the $K=16$ rows check a larger ring. Every displayed row is
+robust-positive across dephasing and shot-noise settings.
 
 \begin{table}[!htbp]
     \centering
-    \caption{Dissipative spin-ring support at train 400.}
+    \caption{Dissipative spin-ring support and real-weather stress test.}
     \label{tab:exp5-spin-realistic-k}
     \footnotesize
     \setlength{\tabcolsep}{2.8pt}
@@ -83,9 +86,13 @@ Table~\ref{tab:exp5-spin-realistic-k} reports positive aligned-over-scrambled ga
     \end{tabular}
 \end{table}
 
-As a compact real-data stress test, ERA5/WeatherBench2 z500 (24h, five
-$K=8$ longitude rings) gives the same qualitative signal: Ring-Spin61 1111
-improves over 0000 from .6124 to .5886 NRMSE overall ($+3.56\%$, CI
-$[+3.33,+3.81]\%$, 300/300 wins).
+As a compact real-weather check, we use the WeatherBench2 z500 task: 24-hour
+prediction of the ERA5 500-hPa geopotential-height field on five latitude
+circles. Each circle is represented by $K=8$ longitude points, so a shift along
+longitude is the same cyclic symmetry used in the synthetic tasks. With the same
+spin-ring feature construction, Ring-Spin61 1111 improves over 0000 from 0.6124
+to 0.5886 NRMSE overall (+3.56\%, CI [+3.33,+3.81]\%, 300/300 wins).
 
-The spin-ring results do not broaden the claim; they show that the measurement-alignment effect survives a second reservoir and noise model, with a smaller stress-test signal on approximate real data.
+These results do not claim broad weather-forecasting superiority. They show that
+the measurement-alignment effect survives a second dissipative QRC implementation,
+finite-shot and dephasing noise, and a small real-data cyclic forecast.

@@ -29,10 +29,10 @@ Our contributions are as follows:
     \setlength{\itemsep}{1pt}
     \setlength{\parsep}{0pt}
     \setlength{\topsep}{2pt}
-    \item \textbf{Measured-span diagnostic:} we identify why known symmetry can be lost at the measurement layer, even with symmetric dynamics, and test whether it reaches the trained readout.
-    \item \textbf{Observable-orbit completion:} we introduce a measurement-level analogue of circuit symmetrization that closes the measured observable span under the cyclic group action.
-    \item \textbf{Four-interface audit:} we isolate where symmetry must enter through a fixed-budget audit of encoding, Hamiltonian, observables, and readout, showing that alignment must be simultaneous.
-    \item \textbf{Matched, multi-platform validation:} we confirm the effect under feature-budget-matched controls and across independent reservoir implementations and hardware, including a dissipative spin-ring reservoir and a 10-seed IBM run.
+    \item \textbf{Symmetry visibility:} a known symmetry can be lost before learning if the relevant quantum observables are not measured, even when the reservoir dynamics are symmetric.
+    \item \textbf{Observable-orbit completion:} we introduce a simple method to make symmetry visible at measurement by measuring each local observable together with all of its cyclic shifts.
+    \item \textbf{Four-interface audit:} we test encoding, dynamics, measurement, and readout separately, showing that symmetry must be preserved through all four stages of the QRC pipeline.
+    \item \textbf{Matched validation:} we confirm the effect with equal-feature controls and across several implementations, including a dissipative spin-ring reservoir and a 10-seed IBM hardware run.
 \end{itemize}
 
 Across three synthetic forecasting families and a real-world

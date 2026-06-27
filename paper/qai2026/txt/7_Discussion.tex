@@ -1,31 +1,5 @@
-The experiments identify a principle for symmetry-aware QRC: symmetry must reach the
-regression problem, not only the quantum dynamics. Since QRC trains a linear
-readout on measured expectation values, the learner can exploit only the operator
-channels exposed by measurement. Measurement design is architectural. A symmetric
-reservoir can still yield a symmetry-broken learning problem if measured channels do
-not transform consistently under the task group.
+The experiments identify the central design principle for symmetry-aware QRC: symmetry must reach the measured regression problem, not only the quantum dynamics. QRC trains a linear readout on expectation values, so the learner can exploit only the operator channels exposed by measurement. Measurement is therefore an architectural interface. A symmetric reservoir, a shared readout, or a larger Pauli list can all fail if the measured channels do not transform consistently under the task group.
 
-This explains the four-interface rule. Encoding must turn shifted inputs into shifted
-quantum states, dynamics must preserve that action, observables must close the
-measured span under it, and the readout must share weights only across channels with
-the same meaning. Observable-orbit completion is the decisive measurement-level
-step: it does not merely add observables, but exposes the symmetry-carrying span in a
-form the readout can use.
+This explains the four-interface rule. Encoding must turn shifted inputs into shifted quantum states, dynamics must preserve that action, observables must close the measured span under it, and the readout must share weights only across channels with the same meaning. Observable-orbit completion is the decisive measurement-level step: it makes the symmetry-carrying span visible in a form the readout can use.
 
-The fixed-budget audit, equal-budget measurement control, dissipative spin ring,
-ERA5/WeatherBench2 stress test, and IBM validation probe this mechanism. They rule
-out a single-component explanation: neither a symmetric Hamiltonian, nor readout
-sharing, nor a large Pauli list is enough. The effect comes from preserving one
-group action through the full measured quantum-classical pipeline.
-
-The claim remains scoped. We do not argue that symmetry always helps, or that
-aligned QRC dominates classical or task-specific forecasters. We claim that for
-cyclic forecasting with fixed quantum features, symmetry must be implemented and
-tested at the measured-span level. Practical hardware will require commuting or
-native observable orbits, shot allocation, and measurement grouping; approximate or
-non-cyclic symmetries may require new orbit constructions.
-
-The broader implication is that QRC should be designed as a measured feature
-architecture. Once symmetry is made visible at measurement, fixed reservoirs become
-not just nonlinear quantum feature generators, but principled symmetry-aware
-forecasting models.
+The fixed-budget audit, equal-budget measurement control, spin-ring support, WeatherBench2 stress test, and IBM validation probe this same mechanism rather than a single aligned-versus-untied comparison. The claim remains scoped: for cyclic forecasting with fixed quantum features, symmetry should be implemented and tested at the measured-span level. Hardware-scale versions will require native or commuting observable orbits; approximate or non-cyclic symmetries may require new constructions.

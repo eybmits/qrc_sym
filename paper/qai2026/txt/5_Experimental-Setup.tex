@@ -98,8 +98,7 @@ tensor and Pauli multiset under a seed-fixed, non-cyclic reassignment of site
 and channel indices, rejecting global shifts and orbit-preserving assignments.
 The random map keeps the same channel count, locality radius, body-order
 budget, and Pauli-letter pool, but draws non-orbit stencils from the same
-candidate pool. We use the 61-channel layer as a visibility diagnostic, not as
-a measurement-minimal hardware prescription.
+candidate pool.
 
 \subsection{IBM hardware validation}
 \label{ssec:ibm-hardware}
@@ -109,8 +108,7 @@ advection at \(K=8\) with a 12/6/12 split, the same 61-feature orbit-complete
 map, 10 reservoir/data seeds, five fixed non-cyclic scrambles per seed, and
 256 shots per circuit. The 480 Pauli observables are grouped into 11
 tensor-product measurement bases, giving 330 circuits per seed on
-\texttt{ibm\_marrakesh} and 3300 circuits/844,800 shots overall
-(4.23 estimated QPU minutes). This is a finite-shot reproducibility validation,
+\texttt{ibm\_marrakesh} and 3300 circuits overall (844,800 shots). This is a finite-shot reproducibility validation,
 not a replacement for the 20-seed simulated sweeps or a quantum-advantage
 benchmark.
 
