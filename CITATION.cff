@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the accompanying paper."
+title: "Exploiting Symmetry in Quantum Reservoir Computing"
+type: software
+authors:
+  - family-names: "Baumann"
+    given-names: "Markus"
+    orcid: "https://orcid.org/0009-0007-3575-1006"
+  - family-names: "Poppel"
+    given-names: "Michael"
+    orcid: "https://orcid.org/0009-0005-1141-0974"
+  - family-names: "Zorn"
+    given-names: "Maximilian"
+    orcid: "https://orcid.org/0009-0006-2750-7495"
+  - family-names: "Linnhoff-Popien"
+    given-names: "Claudia"
+    orcid: "https://orcid.org/0000-0001-6284-9286"
+  - family-names: "Stein"
+    given-names: "Jonas"
+    orcid: "https://orcid.org/0000-0001-5727-9151"
+repository-code: "https://github.com/eybmits/qrc-symmetry"
+license: "MIT"
+date-released: "2026-06-29"
+preferred-citation:
+  type: article
+  title: "Exploiting Symmetry in Quantum Reservoir Computing"
+  authors:
+    - family-names: "Baumann"
+      given-names: "Markus"
+      orcid: "https://orcid.org/0009-0007-3575-1006"
+    - family-names: "Poppel"
+      given-names: "Michael"
+      orcid: "https://orcid.org/0009-0005-1141-0974"
+    - family-names: "Zorn"
+      given-names: "Maximilian"
+      orcid: "https://orcid.org/0009-0006-2750-7495"
+    - family-names: "Linnhoff-Popien"
+      given-names: "Claudia"
+      orcid: "https://orcid.org/0000-0001-6284-9286"
+    - family-names: "Stein"
+      given-names: "Jonas"
+      orcid: "https://orcid.org/0000-0001-5727-9151"
+  year: 2026
