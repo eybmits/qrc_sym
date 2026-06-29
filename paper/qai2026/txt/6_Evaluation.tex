@@ -1,18 +1,19 @@
-The evaluation first isolates the effect with QRC-internal controls, using the digital E/H/O/R audit and an equal-budget measurement comparison. We then check whether the same effect persists in spin-ring, WeatherBench2, and IBM settings.
+The evaluation first isolates the effect with QRC-internal controls, using the digital E/H/O/R audit and an equal-budget measurement comparison. We then check whether the same effect persists in spin-ring, WeatherBench 2, and IBM settings.
 
 \subsection{Digital symmetry placement}
+\label{ssec:digital-symmetry-placement}
 
-We first consider the realistic-$K$ digital sweep described in Sec.~V. The tasks are Lorenz--96, periodic advection, and Kuramoto--Sivashinsky forecasting at $K=8,10,12$. The baseline is the all-untied configuration 0000: the encoding, Hamiltonian, measurement set, and readout are all allowed to break the cyclic action. This is an important comparison because the baseline is not forced to use the proposed inductive bias; it can instead fit site-specific rules. The fully aligned configuration 1111 implements the same cyclic action at all four interfaces.
+We first consider the realistic-$K$ digital sweep described in Sec.~\ref{sec:setup}. The tasks are Lorenz--96, periodic advection, and Kuramoto--Sivashinsky forecasting at $K=8,10,12$. The baseline is the all-untied configuration 0000: the encoding, Hamiltonian, measurement set, and readout are all allowed to break the cyclic action. The fully aligned configuration 1111 implements the same cyclic action at all four interfaces.
 
-Fig.~\ref{fig:exp1-realistic-k} and Table~\ref{tab:ehor-full-main} show the main fixed-budget pattern. All 16 configurations use the same 61 features/site, and O changes only whether the measurement assignment is orbit-consistent or non-cyclic scrambled. The full E+H+O+R model improves over the all-untied baseline in all nine digital settings, obtains a mean gain of $40.3\%$ relative to 0000. This is the strongest result in the factorial grid.
+Fig.~\ref{fig:exp1-realistic-k} and Table~\ref{tab:ehor-full-main} show the main fixed-budget pattern. All 16 configurations use the same 61 features/site, and O changes only whether the measurement assignment is orbit-consistent or non-cyclic scrambled. The full E+H+O+R model improves over the all-untied baseline in all nine digital settings and obtains a mean gain of $40.3\%$ relative to 0000. This is the strongest result in the factorial grid.
 
-The individual switches are informative. Activating only the encoding (E), Hamiltonian (H), measurement assignment (O), or shared readout (R) gives mean gains of $0.3\%$, $0.2\%$, $0.5\%$, and $4.0\%$, respectively. This rules out the simplest explanation that a symmetric Hamiltonian, a shared readout, or the orbit assignment alone is sufficient. Partial combinations help more only when interfaces are combined, with E+O+R reaching $14.7\%$, but they remain below the full chain.
+Activating only the encoding (E), Hamiltonian (H), measurement assignment (O), or shared readout (R) gives mean gains of $0.3\%$, $0.2\%$, $0.5\%$, and $4.0\%$, respectively. This rules out the simplest explanation that a symmetric Hamiltonian, a shared readout, or the orbit assignment alone is sufficient. Partial combinations help more only when interfaces are combined, with E+O+R reaching $14.7\%$, but they remain below the full chain.
 
 This supports the interface-complementarity view rather than a single-component explanation. A reservoir can preserve cyclic structure in its state dynamics, but this does not help the predictor if the measurement assignment and readout use incompatible channel semantics. Conversely, even a symmetry-consistent local assignment is less useful if the preceding interfaces do not keep the same group action aligned.
 
 \subsection{Equal-budget measurement control}
 
-The factorial audit already compares all 16 E/H/O/R settings at equal 61-feature budgets. For a second deconfounding view, we keep the 61-channel equal-budget O-layer control as a direct stress test of the measured-span mechanism with E, H, and R fixed.
+For a second deconfounding view, we use the 61-channel equal-budget O-layer control as a direct stress test of the measured-span mechanism with E, H, and R fixed.
 
 In this control (Sec.~\ref{ssec:audit}), E, H, and R are fixed active; only the measurement assignment changes.
 
@@ -21,7 +22,7 @@ Fig.~\ref{fig:exp6-measurement-budget-control} shows that the aligned measuremen
 \begin{figure}[!t]
     \centering
     \includegraphics[width=\columnwidth]{fig-exp6-measurement-budget-control.pdf}
-    \caption{Fig.~4. Equal-budget measurement control. E, H, and R are fixed active, so only the measurement assignment changes. Panel (a) shows that the 61-feature orbit-aligned map outperforms scrambled and random 61-feature maps. Panel (b) varies the feature budget from 4 to 61 features per site; each curve is one task/ring-size setting, showing that orbit alignment helps already at small budgets and usually improves as more channels are measured.}
+    \caption{Equal-budget measurement control. E, H, and R are fixed active, so only the measurement assignment changes. Panel (a) shows that the 61-feature orbit-aligned map outperforms scrambled and random 61-feature maps. Panel (b) varies the feature budget from 4 to 61 features per site; each curve is one task/ring-size setting, showing that orbit alignment helps already at small budgets and usually improves as more channels are measured.}
     \label{fig:exp6-measurement-budget-control}
 \end{figure}
 
@@ -42,8 +43,8 @@ Table~\ref{tab:hardware-validation} reports the compact $K=8$ advection hardware
 \toprule
 Assignment & NRMSE & Note \\
 \midrule
-Aligned & .057 & 10 seeds \\
-Scrambled mean & .084 & 5 non-cyclic scrambles \\
+Aligned & 0.057 & 10 seeds \\
+Scrambled mean & 0.084 & 5 non-cyclic scrambles \\
 \midrule
 Aligned gain vs scrambled & \multicolumn{2}{c}{+31.8\% [22.1, 41.9]\%} \\
 Positive seeds / $p=q$ & \multicolumn{2}{c}{10/10 \quad / \quad 0.00195} \\
@@ -51,16 +52,14 @@ Positive seeds / $p=q$ & \multicolumn{2}{c}{10/10 \quad / \quad 0.00195} \\
 \end{tabular}
 \end{table}
 
-\subsection{D. Support from a dissipative spin-ring reservoir}
+\subsection{Dissipative spin-ring support}
 
-Table~V repeats the aligned-versus-scrambled test in a reset-based dissipative
-spin-ring reservoir. The first nine rows match the digital task settings at
-$K=8,10,12$; the $K=16$ rows check a larger ring. Every displayed row is
-robust-positive across dephasing and shot-noise settings.
+Table~\ref{tab:exp5-spin-realistic-k} reports the reset-based spin-ring check:
+the first nine rows match $K=8,10,12$, and $K=16$ tests a larger ring.
 
 \begin{table}[!htbp]
     \centering
-    \caption{Dissipative spin-ring support and real-weather stress test.}
+    \caption{Dissipative spin-ring support at train 400. Scr./Align. are mean NRMSEs over 20 seeds and 9 dephasing--noise cells. Robust is robust-positive cells/9; robust-positive means gain \(>0\), 95\% CI low \(>0\), BH \(q<0.05\), and win rate \(\ge 0.70\).}
     \label{tab:exp5-spin-realistic-k}
     \footnotesize
     \setlength{\tabcolsep}{2.8pt}
@@ -69,30 +68,36 @@ robust-positive across dephasing and shot-noise settings.
     \toprule
     Setting & Scr. & Align. & Gain & Robust \\
     \midrule
-    L96 $K=8$  & .252 & .218 & +13.6\% & 9/9 \\
-    L96 $K=10$ & .239 & .177 & +26.0\% & 9/9 \\
-    L96 $K=12$ & .255 & .198 & +22.2\% & 9/9 \\
-    Adv $K=8$  & .074 & .052 & +29.7\% & 9/9 \\
-    Adv $K=10$ & .075 & .061 & +18.9\% & 9/9 \\
-    Adv $K=12$ & .075 & .056 & +26.1\% & 9/9 \\
-    KS $K=8$   & .025 & .023 & +8.2\%  & 9/9 \\
-    KS $K=10$  & .023 & .022 & +4.5\%  & 9/9 \\
-    KS $K=12$  & .023 & .021 & +8.5\%  & 9/9 \\
+    L96 $K=8$  & 0.252 & 0.218 & +13.6\% & 9/9 \\
+    L96 $K=10$ & 0.239 & 0.177 & +26.0\% & 9/9 \\
+    L96 $K=12$ & 0.255 & 0.198 & +22.2\% & 9/9 \\
+    Adv $K=8$  & 0.074 & 0.052 & +29.7\% & 9/9 \\
+    Adv $K=10$ & 0.075 & 0.061 & +18.9\% & 9/9 \\
+    Adv $K=12$ & 0.075 & 0.056 & +26.1\% & 9/9 \\
+    KS $K=8$   & 0.025 & 0.023 & +8.2\%  & 9/9 \\
+    KS $K=10$  & 0.023 & 0.022 & +4.5\%  & 9/9 \\
+    KS $K=12$  & 0.023 & 0.021 & +8.5\%  & 9/9 \\
     \midrule
-    L96 $K=16$ & .251 & .184 & +26.8\% & 9/9 \\
-    Adv $K=16$ & .076 & .034 & +55.7\% & 9/9 \\
-    KS $K=16$  & .023 & .021 & +10.0\% & 9/9 \\
+    L96 $K=16$ & 0.251 & 0.184 & +26.8\% & 9/9 \\
+    Adv $K=16$ & 0.076 & 0.034 & +55.7\% & 9/9 \\
+    KS $K=16$  & 0.023 & 0.021 & +10.0\% & 9/9 \\
     \bottomrule
     \end{tabular}
 \end{table}
 
-As a compact real-weather check, we use the WeatherBench2 z500 task: 24-hour
-prediction of the ERA5 500-hPa geopotential-height field on five latitude
-circles. Each circle is represented by $K=8$ longitude points, so a shift along
-longitude is the same cyclic symmetry used in the synthetic tasks. With the same
-spin-ring feature construction, Ring-Spin61 1111 improves over 0000 from 0.6124
-to 0.5886 NRMSE overall (+3.56\%, CI [+3.33,+3.81]\%, 300/300 wins).
+\subsection{Real-weather stress test}
 
-These results do not claim broad weather-forecasting superiority. They show that
-the measurement-alignment effect survives a second dissipative QRC implementation,
-finite-shot and dephasing noise, and a small real-data cyclic forecast.
+Although real weather is not exactly longitude-translation equivariant, the
+WeatherBench 2 Z500 experiment provides a compact real-data stress test of
+whether the same cyclic measurement-alignment bias remains useful on periodic
+longitude rings. We predict the ERA5 500-hPa geopotential-height field 24 hours
+ahead on five latitude circles, each represented by $K=8$ longitude points.
+With the same spin-ring feature construction, Ring-Spin61 aligned improves over
+the scrambled baseline from 0.6124 to 0.5886 NRMSE overall (+3.56\%, CI
+[+3.33,+3.81]\%, 300/300 wins).
+
+These results are not intended to establish broad weather-forecasting
+superiority or exact weather equivariance. Together with the spin-ring and IBM
+checks above, they show that the measurement-alignment effect survives a second
+QRC implementation, finite-shot and dephasing noise, and a small real-data
+cyclic-bias stress test.

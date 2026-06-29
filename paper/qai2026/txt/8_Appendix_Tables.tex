@@ -39,7 +39,7 @@ KS $K=16$ & -- & -- & -- & 0.0231 & 0.0208 & +10.00 \\
 \section{Reproducibility and Claim Boundary}
 \label{app:reproducibility-claim-boundary}
 
-The reproducibility package separates three layers that should not be conflated. The data layer contains the periodic dynamical systems and fixed train/validation/test splits. Lorenz--96 is used as the canonical finite-dimensional chaotic ring, while the Kuramoto--Sivashinsky rows use the standard stiff periodic PDE setting associated with the original KS literature and exponential time-differencing practice~\cite{chattopadhyay2019data,kuramoto1978diffusion,sivashinsky1977nonlinear,kassam2005fourth}. The feature layer contains fixed QRC features under aligned or symmetry-broken interface choices. The statistical layer applies the same ridge selection, paired gain calculation, confidence intervals, and robustness filters to all compared QRC feature maps.
+The reproducibility package separates three layers that should not be conflated. The data layer contains the periodic dynamical systems and fixed train/validation/test splits. Lorenz--96 is used as the canonical finite-dimensional chaotic ring, while the Kuramoto--Sivashinsky rows use a standard periodic PDE setting associated with the original KS literature~\cite{chattopadhyay2019data,kuramoto1978diffusion,sivashinsky1977nonlinear}. The feature layer contains fixed QRC features under aligned or symmetry-broken interface choices. The statistical layer applies the same ridge selection, paired gain calculation, confidence intervals, and robustness filters to all compared QRC feature maps.
 
 \begin{table}[H]
 \centering

@@ -1,5 +1,4 @@
-Sec.~\ref{sec:preliminaries} gives the measured-span reason for aligning cyclic
-symmetry across QRC. We implement this as a four-interface audit over input
+We implement cyclic symmetry alignment as a four-interface audit over input
 encoding, reservoir dynamics, measurement, and readout: \emph{a cyclic symmetry
 is useful to the readout only if it is encoded in the input (E), preserved by
 the reservoir (H), exposed by the measurement layer (O), and shared by the
@@ -21,9 +20,6 @@ The all-untied model 0000 allows site-dependent encoding,
 site-dependent reservoir parameters, non-cyclic measurement
 assignment, and per-site readout weights; it is the baseline. The
 fully aligned model 1111 uses one cyclic action throughout.
-Intermediate configurations isolate individual interfaces and
-their combinations.
-
 \begin{table}[t]
 \caption{E/H/O/R audit switches.}
 \label{tab:switches}
@@ -84,8 +80,9 @@ The switch O controls whether measured channels are assigned consistently
 with the cyclic action. When O is active, channel \(a\) at site \(i\) is
 the cyclic translate of the corresponding channel at a reference site.
 When O is inactive, the measured channels are assigned in a non-cyclic way.
-In the fixed-budget experiments of Sec.~\ref{ssec:features}, O changes this channel
-organization at fixed feature count, not the number of measured observables.
+In the fixed-budget audit described in Secs.~\ref{ssec:features}
+and~\ref{ssec:digital-symmetry-placement}, O changes channel organization, not
+the feature budget.
 
 More generally, observable-orbit completion builds a measurement map from
 orbits of seed observables. Let \(\mathcal{B}\) be a set of local seed
@@ -147,8 +144,7 @@ the untied case solving the same objective separately per site.
 
 When E, H, and O are aligned, shifted inputs produce shifted site-feature
 vectors, and a shared R applies the same local rule at every site, turning
-covariant features into an equivariant residual predictor. This is the final
-step that converts visible symmetry into a prediction-level constraint.
+covariant features into an equivariant residual predictor.
 
 Because readout sharing is itself a strong QRC-internal symmetry bias, we
 do not read gains from R alone as evidence for the full four-interface rule;
@@ -162,12 +158,9 @@ measurement controls, compact hardware validation, and spin-ring support;
 concrete parameters are given in Sec.~\ref{sec:setup}.
 
 \emph{Factorial audit.}
-Evaluating all 16 E/H/O/R configurations disentangles explanations that a
-single aligned-versus-untied comparison would conflate: a symmetric reservoir
-alone, readout sharing alone, a measurement assignment effect, or an aligned
-pipeline whose channels are arranged by the same cyclic action. In this audit,
-every row uses the same per-site measurement budget, so the O switch does not
-change the feature count.
+The 16 E/H/O/R configurations separate single-component effects from full
+pipeline alignment. Each row uses the same per-site measurement budget, so O
+changes channel organization, not feature count.
 
 \emph{Pairing and leakage control.}
 Splits are formed before any site pooling and are never augmented by cyclic
@@ -176,11 +169,8 @@ Shared readouts pool only the site rows from the training-time indices,
 preventing them from seeing shifted copies of a trajectory beyond those rows.
 
 \emph{Equal-budget measurement control.}
-As a second O-layer control, we fix E, H, and R active and compare
-measurement maps at identical per-site budget under the same shared-readout
-and ridge protocol. Only the channel assignment changes. This control asks a
-narrow question: at equal budget, is exposing channels by their cyclic orbit
-better than an equally large but symmetry-misaligned measured span?
+With E, H, and R fixed active, the equal-budget control asks whether
+orbit-complete measurements outperform equally large symmetry-misaligned spans.
 
 \emph{Hardware and spin-ring checks.}
 The hardware validation applies the same aligned-versus-scrambled measurement

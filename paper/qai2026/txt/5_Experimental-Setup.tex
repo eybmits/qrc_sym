@@ -8,11 +8,11 @@ metrics.
 
 We evaluate one-step residual forecasting on periodic systems, where the cyclic
 action is a rotation of site or sensor indices. The main synthetic task families
-are Lorenz--96, periodic advection, and Kuramoto--Sivashinsky~\cite{lorenz1996predictability,takamoto2022pdebench,kuramoto1978diffusion,sivashinsky1977nonlinear,kassam2005fourth}. Lorenz--96 is simulated
+are Lorenz--96, periodic advection, and Kuramoto--Sivashinsky~\cite{lorenz1996predictability,takamoto2022pdebench,kuramoto1978diffusion,sivashinsky1977nonlinear}. Lorenz--96 is simulated
 with forcing \(F=8\) using RK4 integration; for advection and
 Kuramoto--Sivashinsky the observed variables are periodic sensor values. We
 evaluate ring sizes \(K\in\{8,10,12\}\); compact \(K=6\) runs are retained only
-as implementation diagnostics and are not used as main evidence.
+as implementation diagnostics (Fig.~\ref{fig:prediction-traces}).
 
 For every synthetic task and ring size, we use training prefixes of length
 100, 200, and 400, a validation trajectory of length 220, and a test trajectory
@@ -21,15 +21,13 @@ setting, except for the main fixed-budget E/H/O/R table, which reports the
 train-100 61-feature audit stated in its caption. Inputs and targets are
 standardized using the training prefix only.
 
-We also include a compact real-data stress test on ERA5/WeatherBench2 z500:
-24-hour forecasting on five \(K=8\) longitude rings. This stress test is
-reported only as an external qualitative check and is not part of the main
-digital E/H/O/R sweep.
+We also include a WeatherBench 2 Z500 stress test on five \(K=8\) longitude
+rings, where longitude equivariance is only approximate.
 
 \begin{figure}[!t]
     \centering
     \includegraphics[width=\columnwidth]{fig-timeseries.pdf}
-    \caption{Representative forecast/error zooms for advection $K=6$ (a) and Lorenz--96 $K=6$ (b); NRMSE is computed on the full diagnostic traces.}
+    \caption{Diagnostic $K=6$ forecast/error zooms, not included in the main \(K\in\{8,10,12\}\) aggregate: advection (a) and Lorenz--96 (b). NRMSE is computed on the full diagnostic traces. Sym-QRC denotes the fully aligned 1111 model; QRC denotes the all-untied 0000 baseline.}
     \label{fig:prediction-traces}
 \end{figure}
 
@@ -107,9 +105,9 @@ To check finite-shot feasibility, we ran a compact IBM validation on periodic
 advection at \(K=8\) with a 12/6/12 split, the same 61-feature orbit-complete
 map, 10 reservoir/data seeds, five fixed non-cyclic scrambles per seed, and
 256 shots per circuit. The 480 Pauli observables are grouped into 11
-tensor-product measurement bases, giving 330 circuits per seed on
-\texttt{ibm\_marrakesh} and 3300 circuits overall (844,800 shots). This is a finite-shot reproducibility validation,
-not a replacement for the 20-seed simulated sweeps or a quantum-advantage
+tensor-product measurement bases and run on \texttt{ibm\_marrakesh}; full
+circuit metadata are provided in the repository. This is a finite-shot reproducibility validation,
+not a replacement for the 20-seed simulated sweeps and not a quantum-advantage
 benchmark.
 
 \subsection{Dissipative spin-ring reservoir}
@@ -128,9 +126,8 @@ over five non-cyclic scrambled assignments (Sec.~\ref{ssec:features}). We audit 
 under dephasing rates \(\gamma\in\{0,0.03,0.08\}\) and under exact, 1024-shot,
 and 4096-shot feature estimates. The main spin-ring table reports train-400
 results for the same nine task/\(K\) settings as the digital sweep, together
-with additional spin-only \(K=16\) rows. The ERA5/WeatherBench2 z500 stress
-test uses the same spin-ring feature construction on five \(K=8\) longitude
-rings.
+with additional spin-only \(K=16\) rows. The WeatherBench 2 Z500 stress test
+uses the same spin-ring feature construction on five \(K=8\) longitude rings.
 
 \subsection{Metrics, model selection, and robustness}
 \label{ssec:metrics}
@@ -163,5 +160,4 @@ Uncertainty is estimated by paired nonparametric bootstrap resampling. A
 setting is labelled robust-positive only when the mean paired gain is positive,
 the lower endpoint of the 95\% paired bootstrap interval is positive, the
 Benjamini--Hochberg-corrected significance satisfies \(q<0.05\), and the
-pairwise win rate is at least 0.70~\cite{benjamini1995controlling}. The full experiment
-package and one-command rebuild are described in Appendix~A.
+pairwise win rate is at least 0.70~\cite{benjamini1995controlling}.

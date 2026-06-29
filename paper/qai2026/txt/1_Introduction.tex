@@ -2,12 +2,13 @@ Quantum computers are increasingly explored as components of hybrid learning sys
 
 Symmetry is one of the most reliable sources of such inductive bias. In physics, symmetries encode conserved structure; in classical machine learning, they underlie architectures such as convolutional and equivariant networks~\cite{lecun1998gradient,cohen2016group,bronstein2017geometric}; and in variational quantum machine learning, they have motivated embeddings and ans\"atze that respect known group actions~\cite{meyer2022exploiting,schatzki2024theoretical,nguyen2022theory}. For QRC, however, the question is different. The trainable object is not a parametrized quantum circuit or Hamiltonian, but a readout over a finite set of measured observables. A symmetry may therefore be present in the data and even in the reservoir dynamics while still being invisible to the learner if the measurement layer does not expose the corresponding operator channels.
 
-This work studies that visibility problem for QRC with cyclic symmetries. Such symmetries naturally arise in forecasting tasks on periodic domains, where shifting the input by one site should shift the predicted residual by the same amount. We ask where this cyclic action must enter the QRC pipeline so that the final readout can exploit it. Our central claim is that symmetry-aware QRC is not obtained by making one component symmetric in isolation. The same group action must be aligned across four interfaces: the input encoding, the reservoir Hamiltonian, the measured observable set, and the readout.
+This work studies that visibility problem for QRC with cyclic symmetries. Such symmetries naturally arise in forecasting tasks on periodic or approximately cyclic fields, such as sensors arranged around a rotationally symmetric device, where a shift of the input field is expected to induce the corresponding shift of the target. We ask where this cyclic action must enter the QRC pipeline so that the final readout can exploit it. Our central claim is that symmetry-aware QRC is not obtained by making one component symmetric in isolation. The same group action must be aligned across four interfaces: the input encoding, the reservoir Hamiltonian, the measured observable set, and the readout.
+Fig.~\ref{fig:measurement-intuition} summarizes the contrast between an all-untied QRC pipeline and the fully aligned cyclic pipeline.
 
 \begin{figure}[!t]
     \centering
     \includegraphics[width=\columnwidth]{gfx/main.pdf}
-    \caption{Compact symmetry-placement pipeline for QRC. The all-untied baseline varies encoding, coupling, probes, and readout weights independently; the aligned model keeps the same cyclic action through the reservoir, measurements, and shared readout.}
+    \caption{Compact symmetry-placement pipeline. The baseline breaks the cyclic action across encoding, coupling, measurement, and readout; the aligned model keeps it through all four interfaces.}
     \label{fig:measurement-intuition}
 \end{figure}
 
@@ -35,8 +36,8 @@ Our contributions are as follows:
     \item \textbf{Matched validation:} we confirm the effect with equal-feature controls and across several implementations, including a dissipative spin-ring reservoir and a 10-seed IBM hardware run.
 \end{itemize}
 
-Across three synthetic forecasting families and a real-world
-weather-forecasting benchmark (WeatherBench2 z500), aligned QRC consistently
+Across three synthetic forecasting families and a real-data WeatherBench 2 Z500
+stress test~\cite{rasp2024weatherbench2,hersbach2020era5}, aligned QRC consistently
 improves over symmetry-broken QRC under matched conditions. The result is a
 concrete design principle for QRC: it shows when and how a known symmetry can
 be made visible to, and exploited by, a fixed quantum reservoir's trained

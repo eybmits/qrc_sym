@@ -4,7 +4,7 @@ Reproducibility package for the QRC symmetry-placement paper:
 
 `Exploiting Symmetry in Quantum Reservoir Computing`
 
-The repository contains the anonymous QAI-style manuscript, checked experiment
+The repository contains the paper manuscript, checked experiment
 outputs, figure renderers, generated tables, checksums, and validation scripts
 needed to audit the paper from saved CSVs.
 

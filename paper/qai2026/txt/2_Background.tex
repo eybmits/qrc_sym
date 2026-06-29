@@ -77,9 +77,7 @@ observable sits at every site, shifting the input only slides these bundles:
 \phi_i(S_sx)=\phi_{i-s}(x).
 \label{eq:feature_covariance}
 \end{equation}
-Thus a shifted input gives the same local features, only relabeled to shifted
-sites. This is the core requirement: measured observables must be closed under
-the data's cyclic symmetry.
+Thus measured observables must be closed under the data's cyclic symmetry.
 
 Then a shared site-wise readout inherits the symmetry directly:
 \begin{equation}
@@ -98,15 +96,15 @@ The same weights are fit once by pooling all sites and times,
 \label{eq:ridge_readout}
 \end{equation}
 
-This matters whenever a needed operator $C$ is never measured. Its values
-$c_n=\operatorname{Tr}[C\rho(x_n)]$ can be reproduced only if they already lie
-in the measured feature span; otherwise
+If an operator $C$ is not measured, its sample values
+$c_n=\operatorname{Tr}[C\rho(x_n)]$ are reproducible only when $c$ lies in the
+measured feature span; otherwise
 \begin{equation}
-\min_w \|\Phi_{\mathcal{M}}w-c\|_2^2>0
-\quad \Longrightarrow \quad
-C \text{ is invisible to the readout.}
+\min_w \|\Phi_{\mathcal{M}}w-c\|_2^2>0 .
 \label{eq:span_obstruction}
 \end{equation}
-This is the measured-span obstruction in concrete form: a symmetric reservoir
-alone is not enough. The same cyclic action must stay aligned across input
-encoding, reservoir dynamics, measured observables, and readout.
+where \(\Phi_{\mathcal{M}}\) now denotes the sample-by-feature design matrix with
+rows \(\Phi_{\mathcal{M}}(x_n)^\top\). Thus \(C\) is not exactly recoverable from
+the measured features on these samples. This measured-span obstruction means a
+symmetric reservoir alone is not enough: the cyclic action must stay aligned
+across encoding, dynamics, measurements, and readout.

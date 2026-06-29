@@ -15,6 +15,7 @@
 \usepackage{xcolor}
 \usepackage{bm}
 \usepackage{hyperref}
+\usepackage{orcidlink}
 \usepackage[caption=false,font=footnotesize]{subfig}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
@@ -28,9 +29,9 @@
   urlcolor=PaperLinkBlue,
   filecolor=PaperLinkBlue,
   citecolor=NeonRefGreen,
-  pdfauthor={Anonymous Authors},
+  pdfauthor={Markus Baumann, Michael Poppel, Maximilian Zorn, Claudia Linnhoff-Popien, and Jonas Stein},
   pdftitle={Exploiting Symmetry in Quantum Reservoir Computing},
-  pdfsubject={Anonymous IEEE QAI submission}
+  pdfsubject={Quantum reservoir computing, symmetry placement, and reproducibility package}
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -80,7 +81,16 @@
 
 \title{Exploiting Symmetry in Quantum Reservoir Computing}
 
-\author{\IEEEauthorblockN{Anonymous Authors}}
+\author{%
+\IEEEauthorblockN{%
+Markus Baumann\IEEEauthorrefmark{1}\orcidlink{0009-0007-3575-1006}\thanks{Corresponding author: \href{mailto:markus.baumann@campus.lmu.de}{markus.baumann@campus.lmu.de}.},
+Michael Poppel\IEEEauthorrefmark{1}\orcidlink{0009-0005-1141-0974},
+Maximilian Zorn\IEEEauthorrefmark{1}\orcidlink{0009-0006-2750-7495},
+Claudia Linnhoff-Popien\IEEEauthorrefmark{1}\orcidlink{0000-0001-6284-9286},
+and Jonas Stein\IEEEauthorrefmark{1}\orcidlink{0000-0001-5727-9151}
+}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}\textit{QAR-Lab, Department of Computer Science, LMU Munich, Munich, Germany}}
+}
 \maketitle
 \thispagestyle{empty}
 \pagestyle{empty}
@@ -131,11 +141,11 @@ quantum reservoir computing, symmetry, equivariance, quantum machine learning
 \section{Reproducibility and Audit Trail}
 \label{app:repro}
 
-An anonymized repository provides the full per-seed outputs, experiment scripts,
-and exact evaluation metadata required to reproduce every reported number,
-figure, and table in the manuscript.\footnote{\url{https://anonymous.4open.science/r/qrc-exploiting-symmetry}}
+The public repository provides configurations/seeds, per-seed outputs, ridge
+choices, figure/table data, hardware metadata, channel lists, scripts,
+checksums, and evaluation metadata needed to reproduce all reported numbers,
+figures, and tables.\footnote{\url{https://github.com/eybmits/qrc-symmetry}}
 
 \bibliographystyle{IEEEtranDoi}
-\sloppy
 \bibliography{references}
 \end{document}

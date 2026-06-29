@@ -1053,7 +1053,13 @@ def plot_exp1_aligned_composite(
             rel_gain = 100.0 * float(row["relative_gain"])
             q_value = float(row["q_value"]) if "q_value" in row and pd.notna(row["q_value"]) else np.nan
             if np.isfinite(q_value):
-                q_text = "q<1e-8" if q_value < 1e-8 else (f"q={q_value:.1e}" if q_value < 1e-3 else f"q={q_value:.3f}")
+                if q_value < 1e-8:
+                    q_text = r"$q<10^{-8}$"
+                elif q_value < 1e-3:
+                    mantissa, exponent = f"{q_value:.1e}".split("e")
+                    q_text = rf"$q={float(mantissa):.1f}\times10^{{{int(exponent)}}}$"
+                else:
+                    q_text = rf"$q={q_value:.3f}$"
                 annotation = f"paired {rel_gain:+.0f}%\n{q_text}"
             else:
                 annotation = f"paired {rel_gain:+.0f}%"
@@ -1208,7 +1214,7 @@ def plot_exp1_aligned_composite(
         )
         max_gain = max(max(gain_by_config.values()), 1.0)
         norm = mpl.colors.Normalize(vmin=0.0, vmax=max_gain)
-        baseline_color = "#F7C1C1"
+        baseline_color = "#DE5B52"
         ax.set_facecolor("white")
         for parent in config_order:
             for child in config_order:
