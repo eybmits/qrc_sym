@@ -50,8 +50,8 @@
 % Small measurement glyph rendered by quantikz. #1 x  #2 y
 \newcommand{\metericon}[2]{%
   \node[inner sep=0pt, outer sep=0pt, scale=0.48, transform shape] at (#1,#2) {%
-    \begin{quantikz}[column sep=0.05cm, every path/.append style={line width=0.52pt}]
-      \qw & \meter{} & \qw
+    \begin{quantikz}[column sep=0.05cm, every path/.append style={line width=0.62pt}]
+      \qw & \meter[][1.65em][1.65em]{} & \qw
     \end{quantikz}%
   };%
 }
