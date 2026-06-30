@@ -1,0 +1,143 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage[caption=false,font=footnotesize]{subfig}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{cleveref}
+
+\definecolor{PaperLinkBlue}{HTML}{0057FF}
+\definecolor{NeonRefGreen}{HTML}{39FF14}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=PaperLinkBlue,
+  urlcolor=PaperLinkBlue,
+  filecolor=PaperLinkBlue,
+  citecolor=NeonRefGreen,
+  pdfauthor={Anonymous Authors},
+  pdftitle={Exploiting Symmetry in Quantum Reservoir Computing},
+  pdfsubject={Quantum reservoir computing, symmetry placement, and reproducibility package}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% To unify figure/table references for \autoref{}
+\renewcommand{\tableautorefname}{Tab.}
+\renewcommand{\figureautorefname}{Fig.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Custom imports and commands
+\graphicspath{{gfx/}}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\interdisplaylinepenalty=2500
+\raggedbottom
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ZK}{\mathbb{Z}_K}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Hil}{\mathcal{H}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\SM}{S_{\M}}
+\newcommand{\Eflag}{\mathrm{E}}
+\newcommand{\Hflag}{\mathrm{H}}
+\newcommand{\Oflag}{\mathrm{O}}
+\newcommand{\Rflag}{\mathrm{R}}
+\newcommand{\nrmse}{\mathrm{NRMSE}}
+\newcommand{\qrc}{\mathrm{QRC}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\enc}{\mathrm{enc}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Local}{\textsc{Local}}
+\newcommand{\Shared}{\textsc{Shared}}
+\newcommand{\HamPair}{\textsc{HamPair}}
+\newcommand{\HamRich}{\textsc{HamRich}}
+\newcommand{\HamOne}{\textsc{HamOne}}
+\newcommand{\Dense}{\textsc{Dense}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+\title{Exploiting Symmetry in Quantum Reservoir Computing}
+
+\author{%
+\IEEEauthorblockN{Anonymous Authors}
+}
+\maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
+
+\begin{abstract}
+\input{txt/0_Abstract}
+\end{abstract}
+
+\begin{IEEEkeywords}
+quantum reservoir computing, symmetry, equivariance, quantum machine learning
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:introduction}
+\input{txt/1_Introduction}
+
+\input{txt/2_Background}
+
+\section{Related Work}
+\label{sec:relatedwork}
+\input{txt/3_Related-Work}
+
+\section{Methodology}
+\label{sec:methodology}
+\input{txt/4_Methodology}
+
+\section{Experimental Setup}
+\label{sec:setup}
+\input{txt/5_Experimental-Setup}
+
+\input{txt/generated_exp1_ehor_summary}
+
+\section{Evaluation}
+\label{sec:evaluation}
+\label{sec:experiments}
+\input{txt/6_Evaluation}
+
+\section{Discussion}
+\label{sec:discussion}
+\input{txt/7_Discussion}
+
+\section{Conclusion}
+\label{sec:conclusion}
+\input{txt/8_Conclusion}
+
+\appendices
+
+\section{Reproducibility and Audit Trail}
+\label{app:repro}
+
+The anonymous peer-review repository provides configurations/seeds, per-seed outputs, ridge
+choices, figure/table data, hardware metadata, channel lists, scripts,
+checksums, and evaluation metadata needed to reproduce all reported numbers,
+figures, and tables.\footnote{\url{https://anonymous.4open.science/r/qrc-symmetry-7214/}}
+
+\bibliographystyle{IEEEtranDoi}
+\bibliography{references}
+\end{document}

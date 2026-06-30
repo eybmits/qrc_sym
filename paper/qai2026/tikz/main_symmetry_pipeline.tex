@@ -1,7 +1,7 @@
 % Compact QRC symmetry-placement pipeline.
 % Standalone preview: compile with pdflatex. The generated PDF is meant to be
 % included as a one-column figure with width=\columnwidth.
-\documentclass[border=0.6pt]{standalone}
+\documentclass[border=0.25pt]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage{mathptmx}
 \usepackage{tikz}
@@ -69,6 +69,7 @@
 
 \begin{document}
 \begin{tikzpicture}[x=1cm,y=1cm]
+\path[use as bounding box] (0.05,0.70) rectangle (6.62,5.95);
 
 \coordinate (bEnc) at (2.84,5.05);
 \coordinate (aEnc) at (5.38,5.05);
@@ -80,14 +81,14 @@
 \coordinate (aRea) at (5.38,1.30);
 
 % Column labels.
-\node[collab] at (2.84,5.83) {Baseline};
-\node[collab] at (5.38,5.83) {Aligned model};
+\node[collab] at (2.84,5.78) {Baseline};
+\node[collab] at (5.38,5.78) {Aligned model};
 \draw[redMid, line width=0.7pt] (1.95,5.48) -- (3.73,5.48);
 \draw[grnMid, line width=0.7pt] (4.49,5.48) -- (6.27,5.48);
 
 % Row labels and cards.
 \foreach \name/\y in {Encoding/5.05,Hamiltonian/3.80,Measurement/2.55,Readout/1.30} {
-  \node[rowlab, anchor=east] at (1.55,\y) {\name};
+  \node[rowlab, anchor=east] at (1.58,\y) {\name};
   \node[card] at (2.84,\y) {};
   \node[card] at (5.38,\y) {};
 }
