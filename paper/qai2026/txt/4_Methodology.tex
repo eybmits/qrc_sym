@@ -1,181 +1,106 @@
-We implement cyclic symmetry alignment as a four-interface audit over input
-encoding, reservoir dynamics, measurement, and readout: \emph{a cyclic symmetry
-is useful to the readout only if it is encoded in the input (E), preserved by
-the reservoir (H), exposed by the measurement layer (O), and shared by the
-readout (R).}
+The goal of this section is a fair comparison between two ways of building
+the same QRC forecaster: a conventional model in which every design choice
+may differ from sensor to sensor, and a symmetry-aligned model that uses one
+shared rule everywhere on the ring. We specify what the data looks like, the
+concrete model choices, where the two variants differ, and how the comparison
+is organized.
 
-\subsection{Design rule and switch framework}
-\label{ssec:rule}
+\subsection{What the model sees and predicts}
+The data is a table with one row per time step and one column per sensor
+(\(K\) in total). At time \(t\) the model receives the current row
+\(x_t \in \mathbb{R}^K\) and predicts, for every sensor, the change
+\(\hat{r}_t\) in its reading; the change is added back to the current reading,
+\(\hat{x}_{t+1}=x_t+\hat{r}_t\). As explained in Sec.~\ref{sec:background}, the
+systems are homogeneous around the ring, so a rotated input should yield the
+equally rotated prediction.
 
-We consider one-step residual forecasting on a periodic
-ring with \(K\) sites. For a standardized input \(x_t \in \mathbb{R}^K\),
-the model predicts the residual \(r_t=x_{t+1}-x_t\) and reconstructs
-\(\hat{x}_{t+1}=x_t+\hat{r}_t\). Because the systems are homogeneous
-on the ring, the target residual is cyclic equivariant: shifting the
-input by one site should shift the residual by one site (Sec.~\ref{sec:preliminaries}).
-
-We audit this symmetry through four binary switches, E/H/O/R,
-each activating the symmetry rule at one interface (Table~\ref{tab:switches}).
-The all-untied model 0000 allows site-dependent encoding,
-site-dependent reservoir parameters, non-cyclic measurement
-assignment, and per-site readout weights; it is the baseline. The
-fully aligned model 1111 uses one cyclic action throughout.
-\begin{table}[t]
-\caption{E/H/O/R audit switches.}
-\label{tab:switches}
-\centering
-\begin{tabular}{@{}clp{0.45\columnwidth}@{}}
-\toprule
-Switch & Interface & Active rule \\
-\midrule
-E & Input encoding & one shared local patch-to-angle map \\
-H & Reservoir dynamics & ring-tied fields and couplings \\
-O & Measurement & observable-orbit completion \\
-R & Readout & one shared site-wise ridge readout \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The audit is paired: within each dataset, ring size, train size, and seed cell,
-all configurations share the same split, simulator, fixed reservoir draw, and
-ridge grid. Each switch is therefore a paired intervention on one declared
-interface, not a post-hoc comparison between unrelated models.
-
-\subsection{Encoding and reservoir dynamics (E, H)}
-\label{ssec:eh}
-
-The digital feature generator uses one qubit per cyclic site. At each time
-$t$, site $i$ receives a local radius-two view of the periodic field,
+\subsection{One time step through the model}
+The concrete choices matching the four stages of Sec.~\ref{sec:background} are
+as follows. Each sensor owns one qubit, encoded from the five-number
+neighborhood patch
 \begin{equation}
     p_{t,i} =
     (x_{t,i-2}, x_{t,i-1}, x_{t,i}, x_{t,i+1}, x_{t,i+2}),
     \label{eq:patch}
 \end{equation}
-with all indices taken modulo $K$. This five-site patch is a fixed local
-receptive field: it gives each qubit nearest- and next-nearest-neighbor
-context while keeping the encoding local. The symmetry argument does not
-depend on the radius-two choice; it only requires that the local rule transform
-consistently under cyclic shifts.
+with all indices modulo \(K\); a fixed two-layer random reservoir then acts;
+61 features are recorded per sensor (Table~\ref{tab:features}); and a ridge
+regression forms the sensor-wise readout, the only trained component.
 
-The E switch controls how this local patch is encoded. When E is active, the
-same patch-to-angle map is used at every site. When E is inactive, each site
-has its own map. Thus E tests whether a shifted input produces the same
-encoded pattern shifted around the ring, rather than a site-dependent
-encoding.
-
-After encoding, each layer applies a fixed reservoir block of local fields and
-ring couplings. When H is active, the reservoir parameters are tied around the
-ring; when H is inactive, they may depend on the site. Random reservoir
-parameters are drawn once per seed and never optimized; only the classical
-ridge weights are trained.
-
-Thus E and H test state-level alignment: whether shifted inputs become shifted
-quantum states, as in Sec.~II. The O and R switches then test whether that
-shifted structure is exposed by measurement and used by the readout.
-
-\subsection{Observable-orbit completion (O)}
+\subsection{Where the baseline and the aligned model differ}
+\label{ssec:rule}
+\label{ssec:eh}
 \label{ssec:obs}
-
-The switch O controls whether measured channels are assigned consistently
-with the cyclic action. When O is active, channel \(a\) at site \(i\) is
-the cyclic translate of the corresponding channel at a reference site.
-When O is inactive, the measured channels are assigned in a non-cyclic way.
-In the fixed-budget audit described in Secs.~\ref{ssec:features}
-and~\ref{ssec:digital-symmetry-placement}, O changes channel organization, not
-the feature budget.
-
-More generally, observable-orbit completion builds a measurement map from
-orbits of seed observables. Let \(\mathcal{B}\) be a set of local seed
-observables and let \(T_i\) denote the cyclic-shift representation on the
-qubits. For every \(O\in\mathcal{B}\), we measure its full cyclic orbit
-\begin{equation}
-\mathcal{M}_{\rm orb}
-=
-\{\,T_i O T_i^\dagger : O\in\mathcal{B},\; i=0,\ldots,K-1\,\}.
-\label{eq:orbit-completion}
-\end{equation}
-The point is that the measured span becomes closed under the same cyclic
-action as the data: a channel useful at one site is then exposed at every
-translated site.
-
-The per-site orbit-complete feature vector is
-\begin{equation}
-\begin{aligned}
-\phi_i(x)=\big(&{\rm Tr}[O_{i,1}\rho(x)],\ldots,
-{\rm Tr}[O_{i,m}\rho(x)],\\
-&c_1(x),\ldots,c_q(x),1\big),
-\end{aligned}
-\label{eq:orbit-features}
-\end{equation}
-where \(O_{i,a}=T_iO_{0,a}T_i^\dagger\) are covariant local observables,
-the \(c_j(x)\) are optional orbit-averaged invariant context features,
-and the final entry is a bias. Covariant features are site-resolved;
-context features are not tied to a site. The concrete Pauli-channel family,
-feature budget, and equal-budget control maps used in the experiments are
-specified in Sec.~\ref{ssec:features}.
-
-\subsection{Shared readout (R)}
 \label{ssec:read}
+Both variants run through the same four stages and differ in a single respect
+at each: whether the rule of that stage may vary from sensor to sensor or is
+forced to be identical around the ring. Table~\ref{tab:switches} summarizes the
+four switches.
 
-The switch R fixes whether the final linear map is site-specific or shared.
-When R is inactive, an independent ridge model is fitted per site~\cite{hoerl1970ridge},
-\begin{equation}
-\hat{r}_{t,i}=w_i^\top \phi_i(x_t).
-\label{eq:site-readout}
-\end{equation}
-When R is active, all site-time rows are pooled and one shared weight vector
-is fitted,
-\begin{equation}
-\hat{r}_{t,i}=w^\top\phi_i(x_t),
-\qquad
-\hat{x}_{t+1,i}=x_{t,i}+\hat{r}_{t,i},
-\label{eq:shared-readout}
-\end{equation}
-by solving
-\begin{equation}
-\min_w
-\sum_{t,i}
-\big(w^\top\phi_i(x_t)-r_{t,i}\big)^2
-+
-\lambda\|w\|_2^2,
-\label{eq:shared-ridge}
-\end{equation}
-the untied case solving the same objective separately per site.
+\begin{table}[t]
+\caption{Four audit switches. Each switch enforces the same cyclic rule at one stage when active; the all-off model is 0000 and the fully aligned model is 1111.}
+\label{tab:switches}
+\centering
+\begin{tabular}{@{}clp{0.48\columnwidth}@{}}
+\toprule
+Switch & Stage & Active rule \\
+\midrule
+E & Encoding & one shared local patch-to-angle map \\
+H & Hamiltonian & ring-tied fields and couplings \\
+O & Observables & observable-orbit completion \\
+R & Readout & one shared sensor-wise ridge readout \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-When E, H, and O are aligned, shifted inputs produce shifted site-feature
-vectors, and a shared R applies the same local rule at every site, turning
-covariant features into an equivariant residual predictor.
+\begin{itemize}
+  \item \emph{Encoding (switch E).} The baseline gives every sensor its own
+  recipe for turning its five readings into rotation angles; the aligned model
+  uses one shared recipe everywhere.
+  \item \emph{Reservoir (switch H).} The baseline draws the random field and
+  coupling strengths separately for every position; the aligned model draws
+  them once and copies them around the ring. Both are equally random and
+  equally untrained.
+  \item \emph{Measurement (switch O).} Both variants record the same 61
+  channels per site. The baseline assigns them to sites in a fixed, scrambled
+  order; the aligned model gives every site the shifted copy of the reference
+  site's channels, the observable-orbit completion of Sec.~\ref{sec:background}.
+  For a local seed set \(\mathcal{B}\) and cyclic-shift representation \(T_i\),
+  \begin{equation}
+  \mathcal{M}_{\rm orb}
+  =
+  \{\,T_i O T_i^\dagger : O\in\mathcal{B},\; i=0,\ldots,K-1\,\}.
+  \label{eq:orbit-completion}
+  \end{equation}
+  The number of measured features is identical in both cases.
+  \item \emph{Readout (switch R).} The baseline fits one regression per sensor;
+  the aligned model fits a single pooled ridge on the rows of all sensors,
+  exactly as in Sec.~\ref{sec:background}, so the same weights apply at every
+  position.
+\end{itemize}
 
-Because readout sharing is itself a strong QRC-internal symmetry bias, we
-do not read gains from R alone as evidence for the full four-interface rule;
-the audit below is designed to separate R from the measurement-level effect.
+\subsection{The factorial audit}
+Each of the four differences is treated as an independent on/off switch (E, H,
+O, R), and we train and evaluate all \(2^4=16\) combinations. Configuration
+0000 is the conventional baseline and 1111 the fully aligned model. The
+argument of Sec.~\ref{sec:background} predicts that, because the symmetry must
+survive every stage, a single active switch should help little and the largest
+improvement should appear only when all four are active together. Testing this
+prediction, rather than comparing only the two extreme models, is the purpose
+of the audit.
 
-\subsection{Audit protocol and controls}
+\subsection{Fair comparison and additional controls}
 \label{ssec:audit}
+The audit is paired. Within one experimental cell (one task, ring size,
+training length, and random seed), all sixteen configurations share the same
+data split, random reservoir draw, and grid of ridge regularization values, so
+flipping a switch changes one design choice and nothing else. The training data
+is never augmented with rotated copies, so improvements cannot come from extra
+examples.
 
-The construction is evaluated through a factorial audit, deconfounding
-measurement controls, compact hardware validation, and spin-ring support;
-concrete parameters are given in Sec.~\ref{sec:setup}.
-
-\emph{Factorial audit.}
-The 16 E/H/O/R configurations separate single-component effects from full
-pipeline alignment. Each row uses the same per-site measurement budget, so O
-changes channel organization, not feature count.
-
-\emph{Pairing and leakage control.}
-Splits are formed before any site pooling and are never augmented by cyclic
-shifts, so the audit tests architectural alignment rather than augmentation.
-Shared readouts pool only the site rows from the training-time indices,
-preventing them from seeing shifted copies of a trajectory beyond those rows.
-
-\emph{Equal-budget measurement control.}
-With E, H, and R fixed active, the equal-budget control asks whether
-orbit-complete measurements outperform equally large symmetry-misaligned spans.
-
-\emph{Hardware and spin-ring checks.}
-The hardware validation applies the same aligned-versus-scrambled measurement
-assignment contrast to compact periodic-advection instances on an IBM device.
-The spin-ring support experiment repeats the aligned-versus-scrambled test in
-a reset-based dissipative reservoir. These checks are not quantum-advantage
-benchmarks; they test whether the same measurement-visible mechanism persists
-under finite-shot execution and under a second reservoir model.
+Because a shared readout is a strong symmetry ingredient on its own, we also
+run an equal-budget measurement control in which E, H, and R are held active
+and only the assignment of the 61 channels changes. Finally, the same
+aligned-versus-scrambled comparison is repeated on IBM hardware with a finite
+number of measurement shots, and in a second, dissipative spin-ring reservoir.
+The concrete parameters of all experiments follow in Sec.~\ref{sec:setup}.

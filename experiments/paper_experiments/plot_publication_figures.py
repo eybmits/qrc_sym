@@ -57,6 +57,13 @@ BOXED_PHYSICS_RC = {
     "axes.spines.right": True,
 }
 
+# Geometry + marker style shared verbatim with plot_weatherbench_dataefficiency.py
+# (Fig. 5) so the two side-by-side figures scale identically at \columnwidth and
+# match in tick, label, and legend sizes. Keep these two in sync.
+SHARED_FIGSIZE = (3.5, 1.46)
+SHARED_RECT = (0.140, 0.215, 0.835, 0.760)  # [left, bottom, width, height]
+SHARED_MARK = dict(ms=4.2, mew=0.7, lw=1.7, elinewidth=0.95, capsize=2.3, capthick=0.95)
+
 mpl.rcParams.update(
     {
         "pdf.fonttype": 42,
@@ -942,36 +949,36 @@ def plot_exp1_aligned_composite(
         sub = factorial[factorial["dataset_key"] == dataset_key].set_index("EHOR_norm").reindex(config_order)
         if sub["gain_pct"].isna().any():
             raise ValueError(f"missing Exp. 1 gain rows for {dataset_key}")
-        active_groups = [("0\nactive", 0), ("1\nactive", 1), ("2\nactive", 2), ("3\nactive", 3), ("4\nactive", 4)]
+        rng = np.random.default_rng(20260703)
+        active_groups = [("0", 0), ("1", 1), ("2", 2), ("3", 3), ("4", 4)]
         selected_configs: list[str] = []
         selected_labels: list[str] = []
+        best_gains: list[float] = []
         for label, active_count in active_groups:
             candidates = [config for config in config_order if config.count("1") == active_count]
             gains_for_group = sub.loc[candidates, "gain_pct"].astype(float)
             selected_configs.append(str(gains_for_group.idxmax()))
             selected_labels.append(label)
+            best_gains.append(float(gains_for_group.max()))
+            # All configurations at this level, faint, behind the summary line.
+            values = gains_for_group.to_numpy(dtype=float)
+            jitter = rng.uniform(-0.14, 0.14, size=values.size) if values.size > 1 else np.zeros(values.size)
+            dot_colors = [k6_colors["positive"] if v >= 0 else k6_colors["negative"] for v in values]
+            ax.scatter(active_count + jitter, values, s=8.5, c=dot_colors, alpha=0.50, edgecolors="none", zorder=3)
         x = np.arange(len(selected_configs), dtype=float)
-        gains = sub.loc[selected_configs, "gain_pct"].to_numpy(dtype=float)
-        bar_colors = []
-        for config, gain in zip(selected_configs, gains, strict=True):
-            if config == "1111":
-                bar_colors.append(k6_colors["full"])
-            elif config == "0000":
-                bar_colors.append(k6_colors["baseline"])
-            elif gain >= 0:
-                bar_colors.append(k6_colors["positive"])
-            else:
-                bar_colors.append(k6_colors["negative"])
-        ax.bar(x, gains, width=0.56, color=bar_colors, edgecolor="white", linewidth=0.40, zorder=3)
-        ax.axhline(0, color="#000000", lw=1.00, zorder=2)
+        gains = np.asarray(best_gains, dtype=float)
+        ax.plot(x, gains, color=k6_colors["full"], lw=1.65, solid_capstyle="round", zorder=4)
+        ax.scatter(x, gains, s=27.0, color=k6_colors["full"], edgecolors="white", linewidths=0.6, zorder=5)
         _boxed_axes(ax, grid=True, minor_x=False)
         ax.tick_params(axis="y", pad=0.8)
         ax.yaxis.set_major_locator(MaxNLocator(nbins=4, prune="upper"))
-        ymin = float(np.nanmin(gains))
-        ymax = float(np.nanmax(gains))
+        all_gains = sub["gain_pct"].astype(float).to_numpy()
+        ymin = float(np.nanmin(all_gains))
+        ymax = float(np.nanmax(all_gains))
         yrange = max(1.0, ymax - ymin)
         lower = 0.0 if ymin >= 0.0 else ymin - max(0.28, 0.045 * yrange)
-        upper = ymax + max(2.8, 0.120 * max(1.0, abs(ymax)), 0.200 * yrange)
+        # extra top headroom so the "+N" endpoint label sits clear above the line
+        upper = ymax + max(4.2, 0.150 * max(1.0, abs(ymax)), 0.240 * yrange)
         if fixed_panel_limits and dataset_key == "Advection_K8":
             upper = max(upper, 111.0)
         if fixed_panel_limits and dataset_key == "Lorenz96_K10":
@@ -979,7 +986,6 @@ def plot_exp1_aligned_composite(
         if fixed_panel_limits and dataset_key == "KuramotoSivashinsky_K8":
             upper = max(upper, 18.8)
         ax.set_ylim(lower, upper)
-        ax.spines["bottom"].set_position(("data", 0.0))
         if fixed_panel_limits and dataset_key == "Lorenz96_K10":
             ax.set_yticks([0, 8, 16])
         if fixed_panel_limits and dataset_key == "Advection_K8":
@@ -988,8 +994,10 @@ def plot_exp1_aligned_composite(
             ax.set_yticks([0, 6, 12, 18])
         ax.set_xlim(-0.55, len(selected_configs) - 0.45)
         ax.set_xticks(x)
-        ax.set_xticklabels(selected_labels, fontsize=6.3, fontweight="normal", linespacing=0.88)
+        ax.set_xticklabels(selected_labels, fontweight="normal")
         ax.tick_params(axis="x", length=0, pad=2.0)
+        # same size as the "baseline"/"full sym." tick labels in the lower panels
+        ax.set_xlabel("aligned stages", fontsize=7.4, labelpad=1.6)
         full_idx = selected_configs.index("1111")
         full_val = float(gains[full_idx])
         ax.text(
@@ -1004,7 +1012,21 @@ def plot_exp1_aligned_composite(
             bbox=dict(facecolor="white", edgecolor="none", alpha=0.74, pad=0.55),
             zorder=8,
         )
-        ax.text(full_idx, full_val, f"{full_val:+.0f}", ha="center", va="bottom", fontsize=8.4, color=k6_colors["full"], fontweight="bold", clip_on=False)
+        # endpoint label lifted a few points above the final marker so it never
+        # sits on the tracking line
+        ax.annotate(
+            f"{full_val:+.0f}",
+            xy=(full_idx, full_val),
+            xytext=(0, 3),
+            textcoords="offset points",
+            ha="center",
+            va="bottom",
+            fontsize=8.4,
+            color=k6_colors["full"],
+            fontweight="bold",
+            clip_on=False,
+            zorder=8,
+        )
 
     def draw_k6_distribution(ax: plt.Axes, dataset_key: str) -> None:
         rng = np.random.default_rng(20260515)
@@ -1170,6 +1192,79 @@ def plot_exp1_aligned_composite(
         )
         legend.get_frame().set_linewidth(0.58)
 
+    def draw_config_dotplot(ax: plt.Axes) -> None:
+        """All 16 E/H/O/R configurations ranked by mean gain across the
+        overview settings: faint per-setting dots, mean marker with capped
+        95% CI, colored by activation level."""
+        rng = np.random.default_rng(20260703)
+        shades = {0: "#E24B4A", 1: "#BFE9DA", 2: "#8FD8BE", 3: "#4DBD96", 4: "#085041"}
+        rows: list[tuple[str, np.ndarray]] = []
+        for config in config_order:
+            values = (
+                100.0
+                * stats[(stats["ehor"] == config) & (stats["dataset_key"].isin(overview_order))]["relative_gain"].astype(float).to_numpy()
+            )
+            if values.size == 0:
+                if config != "0000":
+                    raise ValueError(f"missing per-setting gains for {config}")
+                values = np.zeros(1)  # the baseline's gain vs itself
+            rows.append((config, values))
+        rows.sort(key=lambda item: float(np.mean(item[1])))
+        for i, (config, values) in enumerate(rows):
+            color = shades[config.count("1")]
+            jitter = rng.uniform(-0.17, 0.17, size=values.size)
+            ax.scatter(values, i + jitter, s=7.0, color=color, alpha=0.42, edgecolors="none", zorder=3)
+            mean = float(np.mean(values))
+            ci = 1.96 * float(np.std(values, ddof=1)) / np.sqrt(values.size) if values.size > 1 else 0.0
+            ax.errorbar(
+                mean,
+                i,
+                xerr=[[ci], [ci]],
+                fmt="o",
+                ms=4.4,
+                color=color,
+                mec="#1D2A35",
+                mew=0.55,
+                ecolor="0.15",
+                elinewidth=0.80,
+                capsize=1.9,
+                capthick=0.80,
+                zorder=5,
+            )
+        ax.axvline(0, color="0.15", lw=0.95, zorder=2)
+        ax.set_ylim(-0.7, len(rows) - 0.3)
+        ax.set_yticks(np.arange(len(rows)))
+        labels = ax.set_yticklabels([config for config, _ in rows], fontsize=6.9)
+        for label, (config, _) in zip(labels, rows, strict=True):
+            if config == "1111":
+                label.set_fontweight("bold")
+                label.set_color("#085041")
+            elif config == "0000":
+                label.set_color("#B03A33")
+        ax.set_xlabel("gain vs 0000 baseline (%)", labelpad=1.5)
+        _boxed_axes(ax, grid=True)
+        ax.tick_params(axis="y", pad=1.2, length=0)
+        ax.tick_params(axis="x", pad=1.2)
+        handles = [
+            mpl.lines.Line2D([], [], marker="o", ls="none", ms=4.4, mfc=shades[a], mec="#1D2A35", mew=0.5, label=(f"{a} active" if a else "baseline"))
+            for a in (4, 3, 2, 1, 0)
+        ]
+        legend = ax.legend(
+            handles=handles,
+            loc="lower right",
+            frameon=True,
+            fancybox=False,
+            framealpha=0.94,
+            facecolor="white",
+            edgecolor="0.70",
+            handlelength=0.7,
+            handletextpad=0.42,
+            labelspacing=0.22,
+            borderpad=0.30,
+            fontsize=6.1,
+        )
+        legend.get_frame().set_linewidth(0.58)
+
     def draw_ehor_lattice(ax: plt.Axes, cax: plt.Axes | None = None) -> None:
         summary_path = source_dir / "minimal_orbit_ehor_summary.csv"
         if summary_path.exists():
@@ -1322,14 +1417,21 @@ def plot_exp1_aligned_composite(
         ax.axis("off")
 
     with plt.rc_context(rc):
-        fig = plt.figure(figsize=(7.58, 3.42), dpi=350, facecolor="white")
+        # Natural canvas deliberately smaller than \textwidth so that, when the
+        # figure* is scaled up to \textwidth, every font/line/marker lands at the
+        # same on-page size as the single-column Figs. 4-5 (which sit near 1:1).
+        # Aspect preserved => identical on-page footprint, no page-budget change.
+        fig = plt.figure(figsize=(6.76, 2.87), dpi=350, facecolor="white")
+        # A dedicated narrow spacer column separates the a/b/c block from panel
+        # (d) without widening the gaps within a/b/c; (d) also pulled left off the
+        # right edge via a right margin.
         gs = fig.add_gridspec(
             2,
-            4,
-            width_ratios=[1.08, 1.08, 1.08, 2.22],
+            5,
+            width_ratios=[1.08, 1.08, 1.08, 0.15, 2.14],
             height_ratios=[1.0, 1.0],
             left=0.042,
-            right=0.992,
+            right=0.965,
             bottom=0.132,
             top=0.915,
             hspace=0.338,
@@ -1347,14 +1449,13 @@ def plot_exp1_aligned_composite(
                 ax_bar.set_ylabel("Gain vs baseline (%)", labelpad=1.2)
                 ax_dist.set_ylabel("NRMSE", labelpad=1.2)
 
-        ax_overview = fig.add_subplot(gs[:, 3])
-        cax_overview = ax_overview.inset_axes([0.700, 0.056, 0.270, 0.048])
-        draw_ehor_lattice(ax_overview, cax_overview)
-        panel_label(ax_overview, "d", x=-0.030, y=1.050, fontsize=9.6)
+        ax_overview = fig.add_subplot(gs[:, 4])
+        draw_config_dotplot(ax_overview)
+        panel_label(ax_overview, "d", x=-0.115, y=1.050, fontsize=9.6)
 
         name = output_name or f"fig-exp1-aligned-composite{output_suffix}"
         for ext in ("pdf", "png"):
-            fig.savefig(OUT_DIR / f"{name}.{ext}", facecolor="white", edgecolor="none", bbox_inches="tight", pad_inches=0.018, dpi=700 if ext == "png" else None)
+            fig.savefig(OUT_DIR / f"{name}.{ext}", facecolor="white", edgecolor="none", bbox_inches="tight", pad_inches=0.008, dpi=700 if ext == "png" else None)
         try:
             pgf_path = OUT_DIR / f"{name}.pgf"
             fig.savefig(pgf_path, facecolor="white", edgecolor="none", bbox_inches="tight", pad_inches=0.018)
@@ -2718,121 +2819,103 @@ def plot_exp6_measurement_budget_control() -> None:
 
     summary = pd.read_csv(summary_path)
     budget = pd.read_csv(budget_path)
-    order = _realistic_dataset_order(set(summary["dataset_key"]), spin=False)
-    summary = summary.set_index("dataset_key").loc[order].reset_index()
+    # Per-seed raw runs (train-400, the budget-curve setting) for the pale cloud.
+    trials_path = EXP6 / "exp6_budget_trials.csv"
+    seed_pts = None
+    if trials_path.exists():
+        tr = pd.read_csv(trials_path)
+        tr = tr[tr["train_size"] == 400]
+        seed_pts = tr.pivot_table(
+            index=["dataset_key", "seed", "feature_budget_m"], columns="model", values="nrmse"
+        ).reset_index()
+        seed_pts["rg"] = 100.0 * (seed_pts["random-m"] - seed_pts["aligned-m"]) / seed_pts["random-m"]
+    # Matched to fig-exp7-dataefficiency (Fig. 5) so the two share one style:
+    # same axis label/tick/legend point sizes and line weights.
     rc = BOXED_PHYSICS_RC | {
-        "font.size": 6.2,
-        "axes.labelsize": 6.5,
-        "xtick.labelsize": 5.7,
-        "ytick.labelsize": 5.7,
-        "legend.fontsize": 4.1,
-        "lines.linewidth": 1.0,
+        "font.size": 8.6,
+        "axes.labelsize": 9.0,
+        "xtick.labelsize": 8.0,
+        "ytick.labelsize": 8.0,
+        "legend.fontsize": 6.9,
+        "lines.linewidth": 1.55,
+        # save the full fixed canvas (not a tight crop) so the PDF size matches
+        # Fig. 5 exactly and both scale identically at \columnwidth.
+        "savefig.bbox": "standard",
     }
-    green = "#1D9E75"
-    curve_order = _realistic_dataset_order(set(budget["dataset_key"]), spin=False)
-    curve_colors = {
-        "Lorenz96_K8": "#B7E7D5",
-        "Lorenz96_K10": "#9FE1CB",
-        "Lorenz96_K12": "#73CEAE",
-        "Advection_K8": "#085041",
-        "Advection_K10": "#0F6E56",
-        "Advection_K12": "#1D9E75",
-        "KuramotoSivashinsky_K8": "#5DCAA5",
-        "KuramotoSivashinsky_K10": "#22B589",
-        "KuramotoSivashinsky_K12": "#0B7F63",
-    }
+    tasks = [
+        ("Advection_", "Advection", "#085041", "o"),
+        ("KuramotoSivashinsky_", "Kuramoto–Sivashinsky", "#1D9E75", "s"),
+        ("Lorenz96_", "Lorenz–96", "#7FD4B4", "D"),
+    ]
+    budgets = np.asarray(sorted(budget["feature_budget_m"].unique()), dtype=float)
+    rng_j = np.random.default_rng(6)
     with plt.rc_context(rc):
-        fig = plt.figure(figsize=(3.48, 1.92), facecolor="white")
-        gs = fig.add_gridspec(1, 2, width_ratios=[1.04, 1.0], wspace=0.42)
-        ax_a = fig.add_subplot(gs[0, 0])
-        ax_b = fig.add_subplot(gs[0, 1])
-
-        y = np.arange(len(summary))
-        h = 0.30
-        ax_a.barh(
-            y - h / 2,
-            100.0 * summary["aligned_gain_vs_scrambled"].to_numpy(),
-            height=h,
-            color="#9FE1CB",
-            edgecolor="0.2",
-            linewidth=0.45,
-            label="vs scrambled",
-        )
-        ax_a.barh(
-            y + h / 2,
-            100.0 * summary["aligned_gain_vs_random"].to_numpy(),
-            height=h,
-            color=green,
-            edgecolor="0.2",
-            linewidth=0.45,
-            label="vs random",
-        )
-        ax_a.axvline(0.0, color="0.1", linewidth=0.65)
-        ax_a.set_xlim(0.0, 100.0)
-        ax_a.set_xticks([0, 50, 100])
-        ax_a.set_yticks(y)
-        ax_a.set_yticklabels([_short_realistic_label(k) for k in summary["dataset_key"]])
-        ax_a.invert_yaxis()
-        ax_a.set_xlabel("gain (%)", labelpad=1.5)
-        ax_a.legend(
-            frameon=True,
-            fancybox=False,
-            edgecolor="0.75",
-            loc="lower right",
-            handlelength=0.9,
-            borderpad=0.18,
-            labelspacing=0.18,
-            borderaxespad=0.25,
-        )
-        _boxed_axes(ax_a)
-        panel_label(ax_a, "a", x=-0.18, y=1.03, fontsize=7.4)
-
-        for dataset_key in curve_order:
-            sub = budget[budget["dataset_key"] == dataset_key].sort_values("feature_budget_m")
-            if sub.empty:
-                continue
-            color = curve_colors.get(dataset_key, dataset_color(dataset_key))
-            ax_b.plot(
-                sub["feature_budget_m"],
-                100.0 * sub["relative_gain"],
-                marker="o",
-                markersize=2.15,
+        fig = plt.figure(figsize=SHARED_FIGSIZE, facecolor="white")
+        ax = fig.add_axes(SHARED_RECT)
+        for prefix, label, color, marker in tasks:
+            keys = sorted(k for k in budget["dataset_key"].unique() if k.startswith(prefix))
+            per_setting = []
+            for key in keys:
+                sub = budget[budget["dataset_key"] == key].sort_values("feature_budget_m")
+                y = 100.0 * sub["relative_gain"].to_numpy(dtype=float)
+                per_setting.append(y)
+            # faint raw cloud: every individual seed x ring-size run for this task
+            if seed_pts is not None:
+                sp = seed_pts[seed_pts["dataset_key"].str.startswith(prefix)]
+                jit = np.exp(rng_j.uniform(-0.030, 0.030, size=len(sp)))
+                ax.scatter(sp["feature_budget_m"].to_numpy(dtype=float) * jit, sp["rg"].to_numpy(),
+                           s=3.0, c=color, alpha=0.12, edgecolors="none", zorder=2)
+            per_setting_arr = np.vstack(per_setting)
+            mean = per_setting_arr.mean(axis=0)
+            yerr = np.vstack([mean - per_setting_arr.min(axis=0), per_setting_arr.max(axis=0) - mean])
+            ax.errorbar(
+                budgets,
+                mean,
+                yerr=yerr,
+                fmt=f"{marker}-",
                 color=color,
-                label=_short_realistic_label(dataset_key),
-                linewidth=0.85,
-                alpha=0.96,
+                mec="white",
+                ecolor=color,
+                label=label,
+                zorder=4,
+                **SHARED_MARK,
             )
-            ax_b.fill_between(
-                sub["feature_budget_m"].to_numpy(dtype=float),
-                100.0 * sub["relative_ci95_low"].to_numpy(dtype=float),
-                100.0 * sub["relative_ci95_high"].to_numpy(dtype=float),
-                color=color,
-                alpha=0.07,
-                linewidth=0.0,
-            )
-        ax_b.axhline(0.0, color="0.15", linewidth=0.7)
-        ax_b.set_xscale("log", base=2)
-        ax_b.set_xticks([4, 8, 16, 32, 61])
-        ax_b.set_xticklabels(["4", "8", "16", "32", "61"])
-        ax_b.set_xlabel("features/site", labelpad=1.5)
-        ax_b.set_ylabel("gain vs random (%)", labelpad=1.5)
-        ax_b.legend(
-            frameon=True,
-            fancybox=False,
-            edgecolor="0.75",
+            # Control check at the full budget: open marker = gain vs the
+            # category-scrambled control (nearly identical to vs random).
+            scr = 100.0 * summary[summary["dataset_key"].str.startswith(prefix)]["aligned_gain_vs_scrambled"].astype(float).mean()
+            ax.scatter([70.0], [scr], marker=marker, facecolors="white", edgecolors=color, s=17.0, linewidths=0.95, zorder=5, clip_on=False)
+        ax.axhline(0.0, color="0.15", linewidth=0.80, zorder=1)
+        ax.set_xscale("log", base=2)
+        ax.set_xlim(3.4, 78.0)
+        ax.set_xticks([4, 8, 16, 32, 61])
+        ax.set_xticklabels(["4", "8", "16", "32", "61"])
+        ax.set_xlabel("measured features per sensor", labelpad=1.6)
+        ax.set_ylabel("gain vs control (%)", fontsize=8.0, labelpad=2)
+        ax.set_ylim(-6.0, 102.0)
+        handles, labels = ax.get_legend_handles_labels()
+        handles.append(
+            mpl.lines.Line2D([], [], marker="o", ls="none", ms=4.2, mfc="white", mec="0.25", mew=0.9, label="vs scrambled (61)")
+        )
+        labels.append("vs scrambled (61)")
+        legend = ax.legend(
+            handles,
+            labels,
             loc="upper left",
-            ncol=3,
-            columnspacing=0.55,
-            handlelength=0.72,
-            handletextpad=0.22,
-            borderpad=0.14,
-            labelspacing=0.10,
-            borderaxespad=0.25,
+            frameon=True,
+            fancybox=False,
+            framealpha=0.94,
+            facecolor="white",
+            edgecolor="0.7",
+            handlelength=1.4,
+            handletextpad=0.45,
+            labelspacing=0.24,
+            borderpad=0.3,
         )
-        _boxed_axes(ax_b, minor_x=True)
-        panel_label(ax_b, "b", x=-0.16, y=1.03, fontsize=7.4)
+        legend.get_frame().set_linewidth(0.58)
+        _boxed_axes(ax, minor_x=False)
+        ax.tick_params(axis="both", pad=2)
 
-        _save_all(fig, "fig-exp6-measurement-budget-control", tight=True, pad=0.014)
+        _save_all(fig, "fig-exp6-measurement-budget-control", tight=False)
         plt.close(fig)
     print("wrote fig-exp6-measurement-budget-control")
 
