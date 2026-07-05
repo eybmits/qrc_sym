@@ -359,7 +359,7 @@ def write_latex_table(
         "\\begin{table}[!t]\n",
         "\\centering\n",
         "\\caption{Fixed-budget minimal E/H/O/R audit "
-        f"({n_settings} settings, train {train_label}, {n_seeds} paired seeds).}\n",
+        f"({n_settings} settings, train {train_label}, {n_seeds} paired seeds).}}\n",
         "\\label{tab:ehor-full-main}\n",
         "\\scriptsize\n",
         "\\setlength{\\tabcolsep}{2.0pt}\n",
