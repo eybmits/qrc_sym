@@ -1,87 +1,82 @@
-Quantum computers are increasingly explored as components of
-hybrid learning systems, where a quantum device acts as a
-structured feature generator rather than as a stand-alone
-solver~\cite{preskill2018quantum,biamonte2017quantum}. Quantum reservoir
-computing (QRC) follows this idea closely: fixed quantum dynamics
-map inputs into a quantum state, measured expectation values form
-the feature vector, and only a classical readout is trained~\cite{fujii2017harnessing,ghosh2019quantum,nakajima2019boosting}.
-This makes QRC attractive for near-term learning, because the
-quantum part need not be variationally optimized while still
-producing a rich, high-dimensional nonlinear feature map. The
-limitation is just as important: the readout can exploit only the
-information and inductive bias present in the measured features.
+Quantum computers are increasingly explored as components of hybrid learning
+systems, where a quantum device acts as a structured feature generator rather
+than a stand-alone solver~\cite{preskill2018quantum,biamonte2017quantum}.
+Quantum reservoir computing (QRC) follows this idea: fixed quantum dynamics map
+an input into a quantum state, measured expectation values form a feature
+vector, and only a classical readout is
+trained~\cite{fujii2017harnessing,ghosh2019quantum,nakajima2019boosting}. The
+appeal is that the quantum part needs no variational optimization while still
+producing a rich, high-dimensional nonlinear feature map. The same fixed map is
+also the core limitation, since the readout can exploit only the information and
+inductive bias that the measured features actually contain.
 
 \begin{figure}[!t]
     \centering
-    \includegraphics[width=\columnwidth]{gfx/main.pdf}
-    \caption{Compact symmetry-placement pipeline. The baseline breaks the cyclic action across encoding, coupling, measurement, and readout; the aligned model keeps it through all four interfaces.}
+    \includegraphics[width=0.82\columnwidth]{gfx/main.pdf}
+    \caption{The four stages of the QRC pipeline. A cyclic inductive bias is
+    useful only if the same rotation rule is preserved through encoding,
+    reservoir dynamics, measurement, and readout. The baseline allows
+    sensor-specific choices, while the aligned model uses one shared rule around
+    the ring. Observable-orbit completion is the measurement-stage link: every
+    local observable is measured together with all of its cyclic shifts, so the
+    shared readout receives feature channels that transform like the sensors.}
     \label{fig:measurement-intuition}
 \end{figure}
 
-Symmetry is a powerful source of such inductive bias. Here,
-a symmetry means a data transformation under which the
-prediction rule remains consistent; if a group element \(g\) acts
-on inputs and outputs, an equivariant predictor satisfies
-\(f(gx)=g f(x)\). We focus on cyclic forecasting tasks with
-group \(C_K\), where \(f(S_s x)=S_s f(x)\). Examples include
-sensors around a turbine or weather stations along a latitude
-circle. If the same local pattern appears one site clockwise, the
-forecast should be the same forecast shifted one site clockwise.
-This is not merely a relabeling of array indices: it is a physical
-and statistical consistency assumption that lets observations at
-one site inform predictions at all equivalent sites.
+Symmetry is a powerful source of such inductive bias. The forecasting tasks in
+this paper live on closed rings of \(K\) sensors, such as weather stations along
+a circle of latitude or sensors around a turbine. When the input field is
+rotated by one station, the correct forecast is the previous forecast rotated by
+one station. Predictors with this property are called \emph{equivariant};
+Sec.~\ref{sec:background} makes this precise along a small running example.
+Equivariance encodes the physical assumption that every position on the ring
+obeys the same laws, letting observations at one station improve predictions at
+every other.
 
-For QRC, this raises a different symmetry question than in
-variational quantum machine learning. There, one can often
-symmetrize trainable embeddings, circuits, or ans\"atze~\cite{meyer2022exploiting,schatzki2024theoretical,nguyen2022theory}.
-In QRC, however, the trainable object is only a readout over
-measured observables. A symmetry may therefore be present in
-the data and even preserved by the reservoir dynamics, but still
-be invisible to the learner if the measurement layer does not
-expose the corresponding operator channels. Our construction
-assumes a candidate symmetry group supplied by task geometry
-or domain knowledge; it does not infer the symmetry from
-data. For engineered periodic systems this group is usually
-given by the sensor layout or boundary conditions, while
-approximate symmetries, such as longitude rings in weather
-fields, must be checked empirically with shifted-input tests,
-ablations, and matched controls.
+For QRC this raises a different symmetry question than variational quantum
+machine learning, where trainable embeddings, circuits, or ans\"atze can be
+symmetrized directly~\cite{meyer2022exploiting,schatzki2024theoretical,nguyen2022theory}.
+In QRC the only trainable object is a readout over measured observables. A
+symmetry may therefore be present in the data and even preserved by the
+reservoir dynamics, yet stay invisible to the learner whenever the measurement
+layer does not expose the corresponding operator channels. We assume the
+candidate symmetry group is supplied by task geometry rather than inferred
+from data, and check approximate symmetries empirically.
 
-Our central claim is that symmetry-aware QRC is not obtained
-by making one component symmetric in isolation. The same
-group action must be aligned across four interfaces: input
-encoding, reservoir dynamics, measurement, and readout
-(Fig.~\ref{fig:measurement-intuition}). The reason is a measured-span
-obstruction. Since the linear readout forms weighted combinations
-of measured expectation values, training can reweight measured
-channels but cannot recover a symmetry-carrying channel that was
-never measured. The design principle therefore shifts from ``use a
-symmetric reservoir'' to ``make the symmetry visible to the
-readout.'' We implement this through observable-orbit completion:
-local seed observables are measured together with their cyclic
-shifts, so shifted inputs produce shifted feature channels that a
-shared site-wise readout can use.
+Our central claim is that symmetry-aware QRC cannot be obtained by making one
+component symmetric in isolation. The same group action must be aligned across
+four stages, namely input encoding, reservoir dynamics, measurement, and
+readout (Fig.~\ref{fig:measurement-intuition}). The reason is what we call the
+\emph{measured-span obstruction}: the linear readout forms weighted combinations
+of measured expectation values, so training can reweight measured channels but
+can never recover a symmetry-carrying channel that was not measured. The design
+goal therefore becomes making the symmetry visible to the readout, which we
+achieve with \emph{observable-orbit completion}: measuring every local seed
+observable together with all of its cyclic shifts, so that rotated inputs
+produce rotated feature channels a shared sensor-wise readout can exploit.
 
 Our contributions are as follows:
 \begin{itemize}
-    \item \textbf{Symmetry visibility:} we identify a measured-span
-    obstruction in QRC, showing that a known symmetry can be
-    lost before learning if the relevant observables are not
-    measured, even when the reservoir dynamics are symmetric.
+    \item \emph{Symmetry visibility.} We identify a measured-span obstruction in
+    QRC, showing that a known symmetry can be lost before learning begins if the
+    relevant observables are not measured, even when the reservoir dynamics are
+    symmetric.
 
-    \item \textbf{Observable-orbit completion:} we introduce a
-    simple measurement-level method that makes cyclic symmetry
-    visible by measuring each local observable together with all
-    of its cyclic shifts.
+    \item \emph{Observable-orbit completion.} We introduce a measurement-level
+    method that makes cyclic symmetry visible by measuring each local observable
+    together with all of its cyclic shifts.
 
-    \item \textbf{Four-interface audit:} we test encoding,
-    dynamics, measurement, and readout separately, showing that
-    the strongest gains arise when all four interfaces are aligned
-    together.
+    \item \emph{Four-stage audit.} We test encoding, dynamics, measurement, and
+    readout separately and show that the strongest gains arise only when all four
+    stages are aligned together.
 
-    \item \textbf{Matched validation:} we confirm the effect under
-    equal-feature controls and across digital reservoirs,
-    dissipative spin-ring reservoirs, a real-data WeatherBench~2
-    Z500 stress test~\cite{rasp2024weatherbench2,hersbach2020era5},
-    and a compact 10-seed IBM hardware run.
+    \item \emph{Matched validation.} We confirm the effect under equal-budget
+    controls and across digital reservoirs, dissipative spin-ring reservoirs, a
+    real-data WeatherBench~2 Z500 stress
+    test~\cite{rasp2024weatherbench2,hersbach2020era5}, and a compact 10-seed IBM
+    hardware run.
 \end{itemize}
+Section~\ref{sec:background} introduces the background and the running example,
+Sec.~\ref{sec:methodology} turns the four-stage claim into a factorial audit,
+and Secs.~\ref{sec:setup} and~\ref{sec:evaluation} report the setup and the
+results.

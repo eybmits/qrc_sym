@@ -1,1 +1,19 @@
-Symmetry is a powerful inductive bias, but in quantum reservoir computing (QRC) it cannot be imposed only by making the reservoir symmetric. QRC maps inputs through fixed quantum dynamics into nonlinear expectation-value features and trains only a classical readout, so the relevant symmetry must be visible in the measured feature map. We study cyclic forecasting tasks, such as sensors around a turbine or weather stations along a latitude circle, where the same local pattern should be forecast by the same rule wherever it appears on the ring. Thus, rotating the input by one site should rotate, not change, the predicted field. We show that a symmetric Hamiltonian is not enough: even large Pauli measurement sets can fail if their channels do not match the data symmetry, since optimization cannot recover channels that were never measured. We address this through observable-orbit completion, which measures symmetry-related observable channels and aligns encoding, dynamics, measurement, and readout. The strongest gains arise from aligning all four interfaces together, with matched spin-ring, real-weather, and IBM hardware checks supporting the same measured-span mechanism.
+Symmetry is a powerful inductive bias, but in quantum reservoir computing
+(QRC) it cannot be imposed by making the reservoir symmetric alone. QRC maps
+inputs through fixed quantum dynamics into expectation-value features and
+trains only a classical readout, so any symmetry must be visible in the
+measured features themselves. We study forecasting on rings of sensors, such
+as weather stations along a circle of latitude, where the same local pattern
+should be forecast by the same rule at whichever station it appears;
+rotating the input by one station should therefore rotate the forecast rather
+than change it. We show that a symmetric Hamiltonian is not sufficient. Even
+large measurement sets can fail when their channels do not match the data
+symmetry, because training can only reweight channels that were actually
+measured. We address this with observable-orbit completion, a measurement
+design that records every local observable together with all of its cyclic
+shifts, and we align encoding, dynamics, measurement, and readout under one
+shared rule. In a factorial audit at a fixed feature budget, single aligned
+stages help little, while aligning all four together yields a mean error
+reduction of 40\% over the untied baseline. The effect persists in a
+dissipative spin-ring reservoir, on IBM hardware with finite measurement
+shots, and in a real-weather stress test.

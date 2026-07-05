@@ -1,48 +1,48 @@
-Reservoir computing avoids training recurrent dynamics: a fixed nonlinear system
-generates features, and only a simple readout is learned
-\cite{maass2002real,jaeger2004harnessing,lukosevicius2009reservoir,gauthier2021next,nakajima2021reservoir}. QRC keeps this separation, using fixed quantum
-dynamics to produce expectation-value features for a classical readout
+Reservoir computing fits only a linear readout on a fixed nonlinear system
+\cite{maass2002real,jaeger2004harnessing,lukosevicius2009reservoir,gauthier2021next,nakajima2021reservoir},
+and QRC keeps this division of labor with fixed quantum dynamics supplying
+expectation-value features
 \cite{fujii2017harnessing,ghosh2019quantum,nakajima2019boosting}. Recent QRC
-work has studied reservoir design, input injection, measurements, and temporal
-processing for forecasting
-\cite{mujal2023timeseries,ahmed2024prediction,hu2024coherence}. Measurements are
-usually treated as a feature-budget choice: which observables enrich the readout
-most. We instead treat measurement as an information interface. Since the readout
-can only use measured channels, a symmetry present in the data and reservoir can
-still disappear before learning.
+work examines reservoir design, input injection, measurement choices, and
+temporal processing
+\cite{mujal2023timeseries,ahmed2024prediction,hu2024coherence}, with
+measurements usually chosen to enrich the feature set. Here they play a
+different role, an information interface: a symmetry present in both data and
+reservoir is still lost to the learner whenever the corresponding channels
+are never measured.
 
-Symmetry is a core inductive bias in machine learning, from convolutional,
-group-equivariant, and geometric models
-\cite{lecun1998gradient,cohen2016group,bronstein2017geometric} to recent quantum
-models with equivariant embeddings, symmetric circuits, kernels, and measurements
-\cite{meyer2022exploiting,schatzki2024theoretical,nguyen2022theory}. Closest to our
-goal, Meyer et al.\ \cite{meyer2022exploiting} impose symmetry constraints
-through equivariant embeddings and circuit/gate symmetrization. QRC does not
-directly reduce to this route because, in the setting considered here, the
-quantum feature map is fixed and only the readout is trained.
-Thus symmetry must be made visible in the measured feature map. Observable-orbit
-completion provides this measurement-level analogue of symmetrization.
-
-Classical symmetry-aware reservoirs show that matching reservoir structure to task
-symmetry can improve prediction \cite{barbosa2021symmetry}. Our contribution is to
-locate where this requirement enters QRC: encoding, dynamics, measurement, and
-readout must preserve the same group action, not merely one component in
-isolation.
+Symmetry is a core inductive bias in classical machine learning
+\cite{lecun1998gradient,cohen2016group,bronstein2017geometric} and has reached
+variational quantum models through equivariant embeddings, circuits, kernels,
+and measurements
+\cite{meyer2022exploiting,schatzki2024theoretical,nguyen2022theory}. These
+constructions, most explicitly Meyer et al.~\cite{meyer2022exploiting},
+symmetrize trainable components. In QRC the feature map is fixed and only the
+readout is trained, so the same idea must instead act on what is measured;
+observable-orbit completion is this measurement-level counterpart of
+symmetrization. For classical reservoirs, Barbosa
+et al.~\cite{barbosa2021symmetry} showed that matching reservoir structure to
+task symmetry improves prediction. Our contribution locates where this
+requirement enters the quantum pipeline, showing that encoding, dynamics,
+measurement, and readout must all preserve the same group action, not any
+single component alone.
 
 \begin{figure*}[!t]
     \centering
     \includegraphics[width=\textwidth]{fig-exp1-realistic-k-composite.pdf}
     \caption{Fixed-budget digital E/H/O/R audit. All configurations use the same
-61 features per site, so differences come from symmetry placement rather than
+61 features per sensor, so differences come from symmetry placement rather than
 from a larger measurement budget. Panels (a)--(c) show representative
-Lorenz--96, advection, and Kuramoto--Sivashinsky settings: the bars summarize
-the best gain obtained when 0, 1, 2, 3, or all 4 interfaces are aligned, and
-the lower plots compare the all-untied baseline with the fully aligned model
-in paired test NRMSE. Panel (d) shows the full 16-configuration E/H/O/R
-lattice. Each node is one switch setting, and darker color means larger mean
-gain over the all-untied baseline. Aligning all four interfaces
-(E+H+O+R) gives the largest mean gain, +40.3\% across the nine digital
-settings (Table~III). Results use the train-100, 61-feature/site audit with
+Lorenz--96, advection, and Kuramoto--Sivashinsky settings: the dark line
+tracks the best gain obtained when 0, 1, 2, 3, or all 4 stages are aligned
+(faint dots: every individual configuration), and the lower plots compare
+the all-untied baseline with the fully aligned model in paired test NRMSE.
+Panel (d) ranks all 16 configurations by their mean gain across the nine
+digital settings; filled markers give the mean with a 95\% confidence
+interval, faint dots the per-setting gains, and color the number of aligned
+stages. Aligning all four stages (E+H+O+R) ranks first with +40.3\%
+(Table~\ref{tab:ehor-full-main}). Results use the train-100,
+61-feature-per-sensor audit with
 20 paired seeds; \(q\) denotes the BH-corrected paired-test value.}
     \label{fig:exp1-realistic-k}
 \end{figure*}
