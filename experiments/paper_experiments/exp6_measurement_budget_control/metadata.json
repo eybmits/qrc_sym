@@ -11,17 +11,17 @@
     "KuramotoSivashinsky_K12"
   ],
   "budget_datasets": [
-    "Lorenz96_K8",
-    "Lorenz96_K10",
-    "Lorenz96_K12",
-    "Advection_K8",
     "Advection_K10",
     "Advection_K12",
-    "KuramotoSivashinsky_K8",
+    "Advection_K8",
     "KuramotoSivashinsky_K10",
-    "KuramotoSivashinsky_K12"
+    "KuramotoSivashinsky_K12",
+    "KuramotoSivashinsky_K8",
+    "Lorenz96_K10",
+    "Lorenz96_K12",
+    "Lorenz96_K8"
   ],
-  "n_seeds": 20,
+  "n_seeds": 100,
   "train_sizes": [
     100,
     200,
@@ -47,6 +47,5 @@
   "H": 1,
   "R": 1,
   "noise_condition": "exact",
-  "elapsed_sec": 4088.0862472057343,
-  "budget_curve_scope": "all paper digital dataset/K rows"
+  "elapsed_sec": 20958.60711812973
 }

@@ -20,3 +20,12 @@ dist/
 *.out
 *.synctex.gz
 *.toc
+
+# 100-seed rerun scratch
+experiments/paper_experiments/seed100_pipeline.sh
+experiments/paper_experiments/seed100_logs/
+experiments/paper_experiments/exp7_weatherbench_realdata_stress/dataefficiency_run/
+
+# large/intermediate artifacts kept out of the public repo (regenerable from scripts)
+experiments/paper_experiments/publication_figures/
+experiments/paper_experiments/exp5_dissipative_spin_ring_realistic_k/exp5_trials.csv

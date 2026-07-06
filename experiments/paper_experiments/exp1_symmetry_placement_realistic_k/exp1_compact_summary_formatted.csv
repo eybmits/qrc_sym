@@ -1,6 +1,0 @@
-dataset_key,dataset,K,seeds,train_splits,baseline_nrmse,observable_only_gain,H_plus_O_gain,full_symmetry_nrmse,full_symmetry_gain,best_EHOR,best_configuration,best_nrmse,best_gain
-Lorenz96_K8,Lorenz-96,8,20,100/200/400,0.2596,+4.46%,+4.09%,0.2459,+5.28%,1111,Full symmetry,0.2459,+5.28%
-Lorenz96_K10,Lorenz-96,10,20,100/200/400,0.2394,+9.24%,+9.66%,0.1957,+18.25%,1111,Full symmetry,0.1957,+18.25%
-Lorenz96_K12,Lorenz-96,12,20,100/200/400,0.2522,+6.85%,+6.94%,0.2114,+16.17%,1111,Full symmetry,0.2114,+16.17%
-Advection_K8,Advection,8,20,100/200/400,0.0732,+73.82%,+74.01%,0.0019,+97.38%,1111,Full symmetry,0.0019,+97.38%
-KuramotoSivashinsky_K8,Kuramoto-Sivashinsky,8,20,100/200/400,0.0243,-0.26%,-1.07%,0.0205,+14.64%,1111,Full symmetry,0.0205,+14.64%
