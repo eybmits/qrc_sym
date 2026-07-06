@@ -1,6 +1,0 @@
-dataset_key,dataset,K,seed,train_size,n_val,n_test,shots,feature_dim,readout_params,measurement_groups,circuit_count,backend_name,model,scramble_id,cyclic_shift,nrmse,alpha,aligned_nrmse,relative_gain_aligned_vs_scrambled
-Advection_K8,Advection,8,9,12,6,12,256,61,61,11,330,ibm_marrakesh,hardware_scrambled_observable_assignment_qrc,0,0,0.08526898651689176,5.3366992312063015,0.06312681509075511,0.2596743825699193
-Advection_K8,Advection,8,9,12,6,12,256,61,61,11,330,ibm_marrakesh,hardware_scrambled_observable_assignment_qrc,1,0,0.07464193211612598,5.3366992312063015,0.06312681509075511,0.15427142222760182
-Advection_K8,Advection,8,9,12,6,12,256,61,61,11,330,ibm_marrakesh,hardware_scrambled_observable_assignment_qrc,2,0,0.07009605639504257,65.79332246575656,0.06312681509075511,0.09942415683145829
-Advection_K8,Advection,8,9,12,6,12,256,61,61,11,330,ibm_marrakesh,hardware_scrambled_observable_assignment_qrc,3,0,0.07964141284095323,5.3366992312063015,0.06312681509075511,0.20736193848266307
-Advection_K8,Advection,8,9,12,6,12,256,61,61,11,330,ibm_marrakesh,hardware_scrambled_observable_assignment_qrc,4,0,0.0682392809775322,811.1308307896855,0.06312681509075511,0.07491969161369623

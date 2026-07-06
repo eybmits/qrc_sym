@@ -1,2 +1,0 @@
-dataset_key,dataset,K,seed,train_size,n_val,n_test,shots,feature_dim,readout_params,measurement_groups,circuit_count,backend_name,baseline_model,model,cyclic_shift,baseline_nrmse,model_nrmse,relative_gain
-Advection_K8,Advection,8,4,12,6,12,256,61,61,11,330,ibm_marrakesh,hardware_cyclic_shifted_observable_assignment_qrc,hardware_aligned_observable_assignment_qrc,1,0.03984338678002549,0.043263789580999544,-0.08584618621549485
