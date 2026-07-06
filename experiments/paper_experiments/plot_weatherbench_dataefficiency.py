@@ -101,8 +101,9 @@ def main(output_name: str = "fig-exp7-dataefficiency") -> None:
 
         # paper's current pooled headline
         ax.axhline(PAPER_POOLED, color="0.45", ls=(0, (2.4, 2.0)), lw=1.0, zorder=1)
-        ax.text(10.4, PAPER_POOLED - 0.55, "sweep average +5.6%", ha="left", va="top",
-                fontsize=6.6, color="black")
+        ax.text(9.5, PAPER_POOLED - 1.6, "sweep average +5.6%", ha="left", va="top",
+                fontsize=6.9, color="black",
+                bbox=dict(facecolor="white", edgecolor="none", boxstyle="square,pad=0.2", alpha=0.9))
 
         # pooled mean with capped 95% CI
         ax.errorbar(trains, pooled_m, yerr=yerr, fmt="o-", color=DARK, mfc=GREEN,
