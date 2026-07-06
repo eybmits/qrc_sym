@@ -1,3 +1,0 @@
-job_index,job_id,backend_name,account_label,submitted_utc,circuit_start,circuit_stop_exclusive,n_circuits,shots,status_at_submit,status_final,status_checked_utc,completed_utc
-0,d82rmdftjchs73boethg,ibm_marrakesh,default-ibm-quantum-platform,2026-05-14T12:08:21.843242+00:00,0,300,300,256,QUEUED,DONE,2026-05-14T12:22:54.010931+00:00,2026-05-14T12:22:55.882260+00:00
-1,d82rmdugbeec73am6nd0,ibm_marrakesh,default-ibm-quantum-platform,2026-05-14T12:08:23.847392+00:00,300,390,90,256,QUEUED,DONE,2026-05-14T12:22:54.608217+00:00,2026-05-14T12:22:57.263757+00:00

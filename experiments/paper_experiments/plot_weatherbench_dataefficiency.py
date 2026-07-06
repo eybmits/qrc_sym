@@ -43,7 +43,7 @@ RC = {
 
 GREEN = "#1D9E75"
 DARK = "#0B5340"
-PAPER_POOLED = 3.56  # current paper headline (pooled over train 20/40/80)
+PAPER_POOLED = 5.61  # headline: aligned gain averaged across the 10-80 budget sweep (100-seed)
 
 # Geometry + marker style shared verbatim with Fig. 4 (exp6) so the two
 # side-by-side figures scale identically at \columnwidth and match in tick,
@@ -101,8 +101,9 @@ def main(output_name: str = "fig-exp7-dataefficiency") -> None:
 
         # paper's current pooled headline
         ax.axhline(PAPER_POOLED, color="0.45", ls=(0, (2.4, 2.0)), lw=1.0, zorder=1)
-        ax.text(10.4, PAPER_POOLED - 0.55, "paper pooled +3.56%", ha="left", va="top",
-                fontsize=6.6, color="black")
+        ax.text(9.5, PAPER_POOLED - 1.6, "sweep average +5.6%", ha="left", va="top",
+                fontsize=6.9, color="black",
+                bbox=dict(facecolor="white", edgecolor="none", boxstyle="square,pad=0.2", alpha=0.9))
 
         # pooled mean with capped 95% CI
         ax.errorbar(trains, pooled_m, yerr=yerr, fmt="o-", color=DARK, mfc=GREEN,

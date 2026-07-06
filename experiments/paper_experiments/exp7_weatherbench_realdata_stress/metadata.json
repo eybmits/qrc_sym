@@ -1,6 +1,7 @@
 {
   "experiment": "weatherbench_z500_ring_spin61_equal61_0000_vs_1111",
   "prepared_nc": "<external WeatherBench2 prepared NetCDF supplied at run time>",
+  "prepared_nc_filename": "prepared.nc",
   "variable": "z500",
   "K": 8,
   "target_longitudes": [
@@ -29,7 +30,7 @@
   "n_test": 240,
   "horizon_steps": 4,
   "horizon_hours": 24,
-  "n_seeds": 20,
+  "n_seeds": 100,
   "seed_offset_1111": 11000,
   "feature_dim": 61,
   "n_scrambles_for_0000": 3,
@@ -49,6 +50,5 @@
     10000.0
   ],
   "reservoir": "mean-field dissipative cyclic spin ring",
-  "comparison": "0000 scrambled/untied versus 1111 tied/aligned/shared",
-  "prepared_nc_filename": "prepared.nc"
+  "comparison": "0000 scrambled/untied versus 1111 tied/aligned/shared"
 }

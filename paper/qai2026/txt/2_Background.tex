@@ -8,19 +8,17 @@
     \caption{The sensing geometry and why alignment helps, on real \(K=8\)
     advection data. Left: snapshots of the sensor ring, one every eight
     steps; following one sensor \(s_3\) through the snapshots (colored
-    dots) yields its measured time series \(x_{s_3}(t)\) below. Every
-    sensor contributes one such series, and the ring geometry relates them
-    by rotation. Middle: the same eight snapshots folded into one time-stack,
-    colored by time. Right: the same pattern, just
-    rotated --- so the prediction should rotate too. The input holds a
-    hot-spot pattern at \(s_2\)--\(s_4\) (green); the dashed ring on top
-    is the predicted next state, with the tracked sensor's prediction in
-    yellow. Rotating the input by three positions (\(R_3\)) moves the
-    identical pattern to \(s_5\)--\(s_7\): the aligned 1111 model gives the
-    identical yellow prediction, now at \(s_6\) --- exact on all 420 test
-    steps --- while the untied 0000 baseline predicts something else at
-    \(s_6\) (blue), because \(s_6\)'s own readout never trained on the
-    pattern.}
+    dots) yields its measured time series \(x_{s_3}(t)\) below. Middle: the
+    same eight snapshots folded into one time-stack, colored by time, which
+    increases upward. Right: the equivariance test. The input holds a
+    hot-spot pattern at \(s_2\)--\(s_4\) (green) with prediction
+    \(\hat y=F(x)\); the aligned and baseline columns show the same pattern
+    recurring at a later time step (vertical dots mark earlier recurrences),
+    rotated by three stations (\(R_3\)) to \(s_5\)--\(s_7\). The aligned 1111
+    model returns the correctly shifted prediction \(\hat y_{t+1}=R_3 F(x)\)
+    (yellow at \(s_6\), exact on all 420 test steps), while the untied 0000
+    baseline predicts something else (blue), because \(s_6\)'s own readout
+    never trained on the pattern.}
     \label{fig:ring-equivariance}
 \end{figure*}
 
@@ -111,7 +109,7 @@ QRC model processes one row of the data table in four stages.
   This regression is the only trained component of the entire model.
 \end{enumerate}
 
-One consequence of this architecture drives everything in this paper. The
+One consequence of this architecture underlies the rest of the paper. The
 trained model is a weighted sum of the measured values, so training can
 reweight the quantities on the measurement list but can never create one that
 is not on it, exactly as a spreadsheet regression can weight the recorded
@@ -193,7 +191,7 @@ fitted once by pooling all stations and all training times into a single
 ridge regression,
 \begin{equation}
   \min_{w}\; \sum_{t,i} \bigl(w^{\top} \phi_i(x_t) - r_{t,i}\bigr)^2
-  + \lambda \lVert w \rVert_2^2.
+  + \lambda \lVert w \rVert_2^2,
   \label{eq:ridge}
 \end{equation}
 with the same weights at all four stations, like a convolution kernel
@@ -204,7 +202,7 @@ efficiency: $100$ training steps provide $4 \times 100$ regression rows, and
 a pattern seen only at station~3 in training is handled correctly at
 station~0 at test time.
 
-To summarize, an equivariant QRC model is a chain with four links. The
+An equivariant QRC model is therefore a chain with four links. The
 encoding and the dynamics must turn rotated inputs into relabeled states,
 the measurement list must be orbit-complete so that relabeled states become
 slid feature bundles, and the readout must be shared so that slid bundles

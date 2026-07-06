@@ -1435,7 +1435,7 @@ def plot_exp1_aligned_composite(
             bottom=0.132,
             top=0.915,
             hspace=0.338,
-            wspace=0.170,
+            wspace=0.230,
         )
         for idx, dataset_key in enumerate(representative_datasets):
             ax_bar = fig.add_subplot(gs[0, idx])

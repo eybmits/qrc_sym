@@ -6,24 +6,20 @@ an input into a quantum state, measured expectation values form a feature
 vector, and only a classical readout is
 trained~\cite{fujii2017harnessing,ghosh2019quantum,nakajima2019boosting}. The
 appeal is that the quantum part needs no variational optimization while still
-producing a rich, high-dimensional nonlinear feature map. The same fixed map is
+producing a high-dimensional nonlinear feature map. The same fixed map is
 also the core limitation, since the readout can exploit only the information and
 inductive bias that the measured features actually contain.
 
 \begin{figure}[!t]
     \centering
-    \includegraphics[width=0.82\columnwidth]{gfx/main.pdf}
-    \caption{The four stages of the QRC pipeline. A cyclic inductive bias is
-    useful only if the same rotation rule is preserved through encoding,
-    reservoir dynamics, measurement, and readout. The baseline allows
-    sensor-specific choices, while the aligned model uses one shared rule around
-    the ring. Observable-orbit completion is the measurement-stage link: every
-    local observable is measured together with all of its cyclic shifts, so the
-    shared readout receives feature channels that transform like the sensors.}
+    \includegraphics[width=\columnwidth]{gfx/main.pdf}
+    \caption{The four stages of the QRC pipeline. A cyclic inductive bias helps
+    only if one shared rotation rule is preserved across all four stages (aligned
+    model) rather than chosen per sensor (baseline).}
     \label{fig:measurement-intuition}
 \end{figure}
 
-Symmetry is a powerful source of such inductive bias. The forecasting tasks in
+Symmetry is one such source of inductive bias. The forecasting tasks in
 this paper live on closed rings of \(K\) sensors, such as weather stations along
 a circle of latitude or sensors around a turbine. When the input field is
 rotated by one station, the correct forecast is the previous forecast rotated by

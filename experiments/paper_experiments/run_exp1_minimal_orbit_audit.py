@@ -16,7 +16,7 @@ import statistics_utils as stats
 
 
 DEFAULT_DATASETS = ["Lorenz96_K8", "Advection_K8", "KuramotoSivashinsky_K8"]
-FEATURE_DIM = 4
+FEATURE_DIM = 61
 TRIALS_FILE = "exp1_trials.csv"
 
 
@@ -125,7 +125,7 @@ def compute_trials(
     skip_keys = set() if skip_keys is None else set(skip_keys)
     plans: Dict[str, object] = {}
     metadata: Dict[str, object] = {
-        "description": "Minimal EHOR audit with four features/site. O toggles a non-cyclic scrambled minimal assignment off versus an orbit-consistent minimal assignment on.",
+        "description": "Fixed-budget E/H/O/R audit with an orbit-complete 61-channel observable family. O toggles a non-cyclic scrambled assignment off versus the observable-orbit assignment on.",
         "datasets": datasets,
         "n_seeds": int(args.n_seeds),
         "train_sizes": train_sizes,
@@ -133,9 +133,9 @@ def compute_trials(
         "n_test": int(args.n_test),
         "feature_dim": FEATURE_DIM,
         "feature_count_includes_bias": True,
-        "observable_channels": ["bias", "Z_i", "X_i", "Y_i"],
-        "o0_measurement": "non-cyclic scrambled assignment of the same four channels",
-        "o1_measurement": "orbit-consistent minimal one-body assignment",
+        "observable_channels": "orbit-complete 61-channel family (bias + cyclic-shift orbits of local Pauli observables)",
+        "o0_measurement": "non-cyclic scrambled assignment of the same 61 channels",
+        "o1_measurement": "observable-orbit (cyclic-shift-complete) assignment",
         "scramble_seed": int(args.scramble_seed),
     }
 
@@ -169,7 +169,7 @@ def compute_trials(
                     seed=seed + 10_000 * e + 1_000 * h,
                     encoding_tied=bool(e),
                     hamiltonian_tied=bool(h),
-                    observable_orbits=False,
+                    observable_orbits=True,
                 )
                 aligned = qfm.transform_site(X, batch_size=cfg_args.batch_size)
                 if aligned.shape[-1] != FEATURE_DIM:
