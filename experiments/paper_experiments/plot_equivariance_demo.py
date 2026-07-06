@@ -780,6 +780,9 @@ def _draw_pattern_stack(
     expected_val: float | None = None,
     n_ctx: int = 2,
     recurrence: bool = False,
+    orig_pattern: dict[int, float] | None = None,
+    orig_ref: int | None = None,
+    orig_pred: float | None = None,
 ) -> None:
     """Gray context rings, one input ring with a colored local pattern
     (warm colors), and a prediction ring on top with the tracked sensor's
@@ -792,10 +795,11 @@ def _draw_pattern_stack(
     # SAME pattern seen at a LATER time; a vertical ellipsis below hints it recurred
     # earlier. A SHARED z-limit (below) pins every column's base ring to the same
     # on-page height -- so the bottoms align while the lifted columns reach higher.
-    SHIFT = 2.2
+    SHIFT = 3.2
     shift = SHIFT if recurrence else 0.0
     z_in = float(n_ctx) * 1.85 + 0.70 + shift
-    z_pred = z_in + 2.70
+    pred_gap = 3.1 if recurrence else 2.70  # wider gap separates the top rings
+    z_pred = z_in + pred_gap
     z_top_shared = float(n_ctx) * 1.85 + 0.70 + SHIFT + 2.70  # max z_pred across columns
 
     def warm(v: float) -> tuple:
@@ -832,7 +836,8 @@ def _draw_pattern_stack(
         # pattern, marks that the SAME pattern recurred at earlier times -- so the
         # pattern ring reads as a LATER point in time. A clearly vertical ellipsis
         # glyph in the gap reads unambiguously as "...".
-        ax.text(0.0, 0.0, z_in - 2.30, r"$\vdots$", fontsize=17, ha="center", va="center",
+        z_ctx_top = float(n_ctx - 1) * 1.85
+        ax.text(0.0, 0.0, 0.5 * (z_ctx_top + z_in), r"$\vdots$", fontsize=17, ha="center", va="center",
                 color="0.26", zorder=7)
 
     # Prediction slice: only the tracked sensor's prediction is colored.
@@ -849,8 +854,9 @@ def _draw_pattern_stack(
         # Correct prediction, EXACT top time-stack yellow (the next time step).
         ax.scatter([x0], [y0], [z_pred], c=[plt.cm.viridis(1.0)], s=30.0, edgecolors="#20201F", linewidths=0.6, zorder=6, depthshade=False)
 
-    # Same box for every column -> identical circle size across Input/Aligned/Baseline.
-    ax.set_box_aspect((1.0, 1.0, 1.45))
+    # Aligned/Baseline get a taller box (bigger z-range from the lift) so their
+    # circles keep Input's size instead of compressing; paired with a taller cell.
+    ax.set_box_aspect((1.0, 1.0, 1.72 if recurrence else 1.45))
     ax.view_init(elev=24, azim=-62)
     ax.set_axis_off()
     lim = 1.06
@@ -1226,9 +1232,12 @@ def plot_data_and_equivariance(output_name: str = "fig-ring-equivariance", n_rin
         axes[0].set_title("Input $x$", fontsize=6.8, pad=-1.0)
         axes[1].set_title("Aligned", fontsize=6.8, pad=-1.0)
         axes[2].set_title("Baseline", fontsize=6.8, pad=-1.0)
-        # (All three cells are identical -> same circle size and a common bottom;
-        # Aligned/Baseline lift the pattern internally, with the extra recurrence
-        # layer and vertical ellipsis giving them their taller-looking content.)
+        # Give Aligned/Baseline a taller CELL (extend upward, same bottom y0) so the
+        # taller box renders at full circle size and the whole stack sits WAY higher
+        # than Input, while the base rings stay on Input's common baseline.
+        for a in (axes[1], axes[2]):
+            p = a.get_position()
+            a.set_position([p.x0, p.y0, p.width, p.height + 0.060])
 
         # Bottom description labels drawn at FIGURE level on a COMMON baseline, so
         # they stay aligned across the three columns even though Aligned/Baseline
@@ -1240,7 +1249,7 @@ def plot_data_and_equivariance(output_name: str = "fig-ring-equivariance", n_rin
         _words = ["input $x_t$", "correct shifted prediction", "wrong prediction"]
         # Aligned/Baseline predictions are the recurred pattern's forecast, i.e. at
         # a different (later) time step than the Input slice.
-        _notes = ["", "at a different time step", "at a different time step"]
+        _notes = ["", "", ""]
         _math = ["$\\hat{y}=F(x)$", "$\\hat{y}_{t+1}=R_3F(x)$", "$\\hat{y}_{t+1}\\neq R_3F(x)$"]
         for a, w, note, m in zip(axes, _words, _notes, _math):
             q = a.get_position(); cx = 0.5 * (q.x0 + q.x1)
