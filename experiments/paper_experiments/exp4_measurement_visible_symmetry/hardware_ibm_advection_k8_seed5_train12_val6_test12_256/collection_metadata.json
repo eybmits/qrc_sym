@@ -1,0 +1,36 @@
+{
+  "collected_utc": "2026-06-25T15:02:40.727640+00:00",
+  "counts_file": "/Users/superposition/Documents/qrc_symmetry/experiments/paper_experiments/exp4_measurement_visible_symmetry/hardware_ibm_advection_k8_seed5_train12_val6_test12_256/counts.jsonl.gz",
+  "jobs": [
+    {
+      "job_index": 0,
+      "job_id": "d8uk5hlbh0os73er640g",
+      "backend_name": "ibm_marrakesh",
+      "account_label": "default-ibm-quantum-platform",
+      "submitted_utc": "2026-06-25T15:01:26.489275+00:00",
+      "circuit_start": 0,
+      "circuit_stop_exclusive": 300,
+      "n_circuits": 300,
+      "shots": 256,
+      "status_at_submit": "QUEUED",
+      "status_final": "DONE",
+      "status_checked_utc": "2026-06-25T15:02:36.972689+00:00",
+      "completed_utc": "2026-06-25T15:02:39.557030+00:00"
+    },
+    {
+      "job_index": 1,
+      "job_id": "d8uk5i5bh0os73er641g",
+      "backend_name": "ibm_marrakesh",
+      "account_label": "default-ibm-quantum-platform",
+      "submitted_utc": "2026-06-25T15:01:28.543870+00:00",
+      "circuit_start": 300,
+      "circuit_stop_exclusive": 330,
+      "n_circuits": 30,
+      "shots": 256,
+      "status_at_submit": "QUEUED",
+      "status_final": "DONE",
+      "status_checked_utc": "2026-06-25T15:02:37.720746+00:00",
+      "completed_utc": "2026-06-25T15:02:40.704361+00:00"
+    }
+  ]
+}
