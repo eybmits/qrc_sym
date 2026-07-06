@@ -4,85 +4,60 @@ Run all commands from the repository root unless stated otherwise.
 
 ## Environment
 
-Install Python dependencies with either:
-
 ```bash
 python3 -m pip install -r requirements.txt
-```
-
-or:
-
-```bash
+# or:
 conda env create -f environment.yml
 conda activate qrc-symmetry-placement
 ```
 
 The paper build additionally requires a LaTeX installation with `latexmk`.
 
-## One-command Reproduction
+## One-command rebuild
 
 ```bash
 python3 reproduce_all.py
 ```
 
-This regenerates paper-facing figures and tables from checked CSVs, syncs
-figures into `paper/qai2026/gfx/`, builds `paper/qai2026/main.pdf`, writes
-the checksum ledger, and validates the package.
+This regenerates the checked LaTeX tables from the summary CSVs and builds both
+manuscript PDFs (`main.pdf` and `main_anonymous.pdf`).
 
-Expected validator output:
-
-```text
-package validation passed
-```
-
-## Manual Reproduction
-
-```bash
-python3 experiments/paper_experiments/plot_prediction_traces.py
-python3 experiments/paper_experiments/plot_publication_figures.py
-python3 experiments/paper_experiments/sync_paper_figures.py
-python3 experiments/paper_experiments/make_paper_tables.py
-python3 experiments/paper_experiments/write_package_checksums.py
-python3 experiments/paper_experiments/validate_package.py
-
-cd paper/qai2026
-latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
-```
-
-## Paper-facing Source Map
+## Paper-facing source map
 
 | Manuscript object | Reproduction source |
 |---|---|
-| Fig. 1 | `paper/qai2026/tikz/main_symmetry_pipeline.tex` |
-| Fig. 2 | `plot_publication_figures.py` from `exp1_minimal_orbit_full_61/` CSVs |
-| Fig. 3 | `plot_prediction_traces.py` and trace summary CSVs |
-| Fig. 4 | `plot_publication_figures.py` from Exp. 6 O-budget CSVs |
-| Table III | `make_paper_tables.py` from `exp1_minimal_orbit_full_61/minimal_orbit_ehor_summary.csv` |
-| Table IV | IBM hardware K=8 validation summary CSVs |
-| Table V | Exp. 5 realistic-K spin-ring train-400 CSV |
-| Checksum ledger | `write_package_checksums.py` from `PACKAGE_MANIFEST.csv` |
+| Fig. 1 (pipeline) | `paper/qai2026/tikz/main_symmetry_pipeline.tex` → `paper/qai2026/gfx/main.pdf` |
+| Fig. 2 (equivariance) | `plot_equivariance_demo.py` |
+| Fig. 3 (E/H/O/R audit) | `plot_publication_figures.py` from `exp1_minimal_orbit_full_61/` |
+| Fig. 4 (O-budget control) | `plot_publication_figures.py` from `exp6_measurement_budget_control/` |
+| Fig. 5 (WeatherBench) | `plot_weatherbench_dataefficiency.py` from `exp7_weatherbench_realdata_stress/` |
+| Table III (E/H/O/R) | `make_paper_tables.py` from `exp1_minimal_orbit_full_61/minimal_orbit_ehor_summary.csv` |
+| Spin-ring gains | `exp5_dissipative_spin_ring_realistic_k/` summary CSVs |
+| IBM hardware row | `exp4_measurement_visible_symmetry/hardware_ibm_advection_k8_10seed_train12_val6_test12_256/hardware_10seed_summary.csv` |
 
-## Re-run Experiments
+## Regenerate figures
 
-The checked CSVs are committed for audit. To rerun the experiment generators:
+From `experiments/paper_experiments/` (outputs land in the gitignored
+`publication_figures/`; `sync_paper_figures.py` then copies them into
+`paper/qai2026/gfx/`):
 
 ```bash
-python3 experiments/paper_experiments/run_exp1_fixed61_ehor_pilot.py \
-  --out_dir experiments/paper_experiments/exp1_fixed61_ehor_pilot_l96_k8_seed20_t100 \
-  --dataset Lorenz96_K8 --n_seeds 20 --train_sizes 100 --n_val 80 --n_test 160
-PYTHON_BIN=python3 bash experiments/paper_experiments/run_all_final_experiments.sh
-PYTHON_BIN=python3 bash experiments/paper_experiments/run_realistic_k_experiments.sh
-python3 experiments/paper_experiments/run_exp5_dissipative_spin_ring_validation.py
-python3 experiments/paper_experiments/run_exp6_measurement_budget_control.py
-python3 experiments/paper_experiments/run_weatherbench_realdata_spin61.py \
-  --prepared_nc /path/to/weatherbench2/prepared.nc \
-  --out_dir experiments/paper_experiments/exp7_weatherbench_realdata_stress
+python3 plot_equivariance_demo.py            # Fig. 2 (runs the reservoir; a few minutes)
+python3 plot_publication_figures.py          # Fig. 3 and Fig. 4
+python3 plot_weatherbench_dataefficiency.py  # Fig. 5
+python3 sync_paper_figures.py
 ```
 
-The WeatherBench2 command requires an external prepared ERA5 NetCDF cache; the
-cache itself is not committed.
+## IBM hardware validation
 
-Optional IBM hardware validation:
+Re-derive the K=8 10-seed aggregate from the checked per-seed outputs (no hardware
+needed):
+
+```bash
+python3 experiments/paper_experiments/run_exp4_ibm_k8_10seed_hardware.py --skip_run
+```
+
+A live hardware run needs IBM credentials and an available backend:
 
 ```bash
 python3 experiments/paper_experiments/run_exp4_ibm_measurement_visible_symmetry.py prepare
@@ -91,25 +66,12 @@ python3 experiments/paper_experiments/run_exp4_ibm_measurement_visible_symmetry.
 python3 experiments/paper_experiments/run_exp4_ibm_measurement_visible_symmetry.py analyze
 ```
 
-Recorded K=8 IBM hardware 10-seed validation:
+## Re-run experiments from scratch
 
-```bash
-python3 experiments/paper_experiments/run_exp4_ibm_k8_10seed_hardware.py
-```
+The summary CSVs are committed for audit. Regenerating them from scratch is heavy
+compute; the exact invocations used for the paper live in the runner scripts:
 
-## Checked Counts
-
-| Experiment | Rows |
-|---|---:|
-| Exp. 1 fixed-budget 61-feature | 2880 |
-| Exp. 1 legacy rich-O factorial | 11520 |
-| Exp. 1 legacy realistic-K | 4800 |
-| Exp. 2 low-data QRC/ESN | 16800 |
-| Exp. 2 matched KS K=8 | 2160 |
-| Exp. 3 quantum/RF | 194400 |
-| Exp. 4 simulated measurement control | 1080 |
-| Exp. 4 IBM hardware K=8 validation | 10 seed rows / 3300 circuits |
-| Exp. 5 spin-ring validation | 69120 |
-| Exp. 5 realistic-K | 46080 |
-| Exp. 6 O-budget trials | 3780 |
-| Exp. 7 WeatherBench trials | 600 |
+- `run_all_final_experiments.sh` — the digital experiment set.
+- `run_realistic_k_experiments.sh` — the realistic-K spin-ring and O-budget runs.
+- `run_weatherbench_realdata_spin61.py` — the WeatherBench2 stress test (needs an
+  external prepared ERA5 NetCDF cache, which is not committed).

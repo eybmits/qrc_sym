@@ -13,9 +13,10 @@ PUBLICATION_FIGURES = ROOT / "publication_figures"
 PAPER_GFX = REPO / "paper" / "qai2026" / "gfx"
 
 SELECTED_PDFS = [
-    "fig-timeseries.pdf",
+    "fig-ring-equivariance.pdf",
     "fig-exp1-realistic-k-composite.pdf",
     "fig-exp6-measurement-budget-control.pdf",
+    "fig-exp7-dataefficiency.pdf",
 ]
 
 

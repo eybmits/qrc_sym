@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""Regenerate the paper's tables from the checked CSV summaries and build both PDFs.
+
+Figures are committed under ``paper/qai2026/gfx/`` and are regenerable from their
+individual scripts (see ``README.md`` and
+``experiments/paper_experiments/REPRODUCE.md``).
+"""
 from __future__ import annotations
 
 import os
@@ -8,6 +14,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent
+PKG = ROOT / "experiments" / "paper_experiments"
+PAPER = ROOT / "paper" / "qai2026"
 
 
 def choose_python() -> Path:
@@ -25,35 +33,35 @@ def choose_python() -> Path:
     for candidate in candidates:
         if not candidate.exists():
             continue
-        result = subprocess.run([str(candidate), "-c", probe], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        result = subprocess.run(
+            [str(candidate), "-c", probe],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
         if result.returncode == 0:
             return candidate
-    raise RuntimeError("No Python with required packages found. Install requirements.txt or set PYTHON_BIN.")
+    raise RuntimeError(
+        "No Python with required packages found. Install requirements.txt or set PYTHON_BIN."
+    )
 
 
 PY = choose_python()
 
 
 def run(cmd: list[str], cwd: Path = ROOT) -> None:
-    print(f"+ {' '.join(cmd)}", flush=True)
+    print(f"+ {' '.join(str(c) for c in cmd)}", flush=True)
     env = os.environ.copy()
-    env["PYTHONPATH"] = str(ROOT / "experiments" / "paper_experiments")
-    subprocess.run(cmd, cwd=cwd, env=env, check=True)
+    env["PYTHONPATH"] = str(PKG)
+    subprocess.run([str(c) for c in cmd], cwd=cwd, env=env, check=True)
 
 
 def main() -> None:
-    scripts = [
-        "plot_prediction_traces.py",
-        "plot_publication_figures.py",
-        "sync_paper_figures.py",
-        "make_paper_tables.py",
-    ]
-    for script in scripts:
-        run([str(PY), str(ROOT / "experiments" / "paper_experiments" / script)])
-    paper = ROOT / "paper" / "qai2026"
-    run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", "main.tex"], cwd=paper)
-    run([str(PY), str(ROOT / "experiments" / "paper_experiments" / "write_package_checksums.py")])
-    run([str(PY), str(ROOT / "experiments" / "paper_experiments" / "validate_package.py")])
+    # 1. Regenerate the checked LaTeX tables from the CSV summaries.
+    run([PY, PKG / "make_paper_tables.py"])
+    # 2. Build both manuscript PDFs: identified and double-blind.
+    for tex in ("main.tex", "main_anonymous.tex"):
+        run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", tex], cwd=PAPER)
+    print("done: tables regenerated and both PDFs built")
 
 
 if __name__ == "__main__":

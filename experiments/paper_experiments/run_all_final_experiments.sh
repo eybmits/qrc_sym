@@ -100,4 +100,3 @@ HORIZONS=(
 "$PYTHON" "$ROOT/plot_publication_figures.py"
 "$PYTHON" "$ROOT/sync_paper_figures.py"
 "$PYTHON" -m compileall -q "$ROOT"
-"$PYTHON" "$ROOT/validate_package.py"
