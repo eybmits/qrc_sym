@@ -46,7 +46,8 @@ under longitude shifts, making this a challenging test of the cyclic bias.
 circuit with one qubit per sensor, initialized in the uniform product state
 \(|+\rangle^{\otimes K}\), so every site starts identically and spatial
 structure enters only through the encoded data and reservoir. Each layer
-encodes the five-reading window of every sensor into rotation angles, then
+encodes, at every sensor, the five most recent readings at that sensor into
+rotation angles, then
 applies a transverse-field-Ising-style block with local fields and couplings
 to nearest and next-nearest neighbors. All random parameters are drawn once
 per seed and never trained. The factorial audit uses 100 paired seeds per
