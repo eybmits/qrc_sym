@@ -15,12 +15,12 @@ difficulty.
   \item \emph{Periodic advection} transports a fixed pattern around the ring
   at constant speed: the simplest task, and the one where cyclic structure
   is most visible.
-  \item \emph{Lorenz--96} (forcing \(F=8\), RK4) is a standard chaotic model
+  \item \emph{Lorenz--96} (forcing \(F=8\)) is a standard chaotic model
   of the atmosphere along a latitude circle
   \cite{lorenz1996predictability}.
-  \item \emph{Kuramoto--Sivashinsky} is a spatiotemporally chaotic PDE
-  observed at periodic sensor positions
-  \cite{kuramoto1978diffusion,sivashinsky1977nonlinear,takamoto2022pdebench}.
+  \item \emph{Kuramoto--Sivashinsky} is a spatiotemporally chaotic partial
+  differential equation (PDE) observed at periodic sensor positions
+  \cite{kuramoto1978diffusion,sivashinsky1977nonlinear}.
 \end{itemize}
 Fig.~\ref{fig:ring-equivariance} shows the shared data layout: each system
 is observed as a ring of \(K\) sensors, one time series per sensor. Each
@@ -28,31 +28,34 @@ system runs at ring sizes \(K\in\{8,10,12\}\), with training prefixes of
 100, 200, and 400 steps, a validation trajectory of 220 steps, and a test
 trajectory of 420 steps. Inputs and targets are standardized using
 training-prefix statistics only, so no validation or test information enters
-preprocessing. Single operating points refer to train-400 unless stated
-otherwise; the main audit (Table~\ref{tab:ehor-full-main}) uses train-100,
-where data is scarcest and a symmetry bias should matter most.
+preprocessing. Single operating points use 400 training steps unless stated
+otherwise; the main audit (Table~\ref{tab:ehor-full-main}) uses 100 training
+steps, where data is scarcest and a symmetry bias should matter most.
 
-As a real-data stress test we add WeatherBench~2, predicting the ERA5
+As a real-data experiment we add WeatherBench~2~\cite{rasp2024weatherbench2},
+predicting the ERA5
 geopotential height at 500\,hPa 24 hours ahead on five latitude circles,
 each sampled at \(K=8\) longitude points. Real weather is only approximately
-symmetric under longitude shifts, making this a deliberately unfavorable
-test of the cyclic bias.
+symmetric under longitude shifts, making this a challenging test of the
+cyclic bias.
 
 \subsection{Two reservoir implementations}
 \label{ssec:digital}
 \label{ssec:spinring}
 \emph{Digital reservoir (main experiments).} A two-layer statevector
-circuit with one qubit per sensor and initial state \(|+\rangle^{\otimes
-K}\). Each layer encodes the five-reading window of every sensor into
-rotation angles, then applies a transverse-field-Ising-style block with
-local fields and couplings to nearest and next-nearest neighbors. All random
-parameters are drawn once per seed and never trained. The factorial audit
-uses 100 paired seeds per cell.
+circuit with one qubit per sensor, initialized in the uniform product state
+\(|+\rangle^{\otimes K}\), so every site starts identically and spatial
+structure enters only through the encoded data and reservoir. Each layer
+encodes the five-reading window of every sensor into rotation angles, then
+applies a transverse-field-Ising-style block with local fields and couplings
+to nearest and next-nearest neighbors. All random parameters are drawn once
+per seed and never trained. The factorial audit uses 100 paired seeds per
+cell.
 
 \emph{Dissipative spin ring (support experiments).} A physically different
 reservoir initializes each site from its local input, evolves under shared
 cyclic fields and nearest-neighbor couplings, and reads out through the same
-local feature stencil at every site. Robustness is probed under dephasing
+local feature pattern at every site. We evaluate dephasing
 rates \(\gamma\in\{0,0.03,0.08\}\) and exact, 1024-shot, and 4096-shot
 feature estimates. It covers the same nine task settings as the digital
 sweep plus additional \(K=16\) rows, and the WeatherBench test reuses this
@@ -60,26 +63,28 @@ construction.
 
 \subsection{Measurement maps}
 \label{ssec:features}
-Every configuration measures the same 61 features per sensor, consisting of
-one bias, 15 one-body channels, 28 two-body channels, 8 three-body stencils,
-and 9 ring-averaged context values (Table~\ref{tab:features}). What varies
-is only how these channels are assigned to the sensors.
+The main audit uses a 61-feature map per sensor (Table~\ref{tab:features}):
+local states, short-range correlations, small local patterns, and averages
+over all sensors. The alignment principle is not tied to this budget;
+Sec.~\ref{ssec:equal-budget-measurement-control} repeats the test between 4
+and 61 features per sensor. What varies is only how the channels are assigned
+to the sensors.
 
 \begin{table}[t]
-\caption{61-feature-per-sensor measurement budget used in the main audit,
-grouped by channel type.}
+\caption{Full 61-feature budget used in the main audit; smaller controls use
+the same alignment rule with fewer features.}
 \label{tab:features}
 \centering
 \begin{tabular}{@{}lcl@{}}
 \toprule
 Group & Count/sensor & Role \\
 \midrule
-Bias & 1 & affine residual offset \\
-One-body \(Z/X/Y\) & 15 & local state on offsets \(0,\pm1,\pm2\) \\
-Same-Pauli pairs & 12 & local interaction channels \\
-Mixed Pauli pairs & 16 & cross-axis local couplings \\
-Three-body stencils & 8 & short local shape channels \\
-Invariant context & 9 & orbit-averaged regime context \\
+Bias & 1 & constant offset term \\
+Single-qubit \(Z/X/Y\) & 15 & site plus two neighbors each side \\
+Same-axis pairs & 12 & two-qubit correlations, same axis \\
+Mixed-axis pairs & 16 & two-qubit correlations, mixed axes \\
+Three-qubit triples & 8 & three-neighbor correlations \\
+Ring averages & 9 & averages over all sensors \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -93,23 +98,27 @@ Three assignments are compared.
   seed-fixed, non-cyclic permutation of sensor and channel indices;
   permutations that accidentally preserve the cyclic order are rejected.
   \item \emph{Random.} The channel count, locality radius, body order, and
-  Pauli alphabet are kept, but fresh non-orbit stencils are drawn from the
-  same candidate pool.
+  Pauli alphabet are kept, but fresh local single-, pair-, and triple-qubit
+  measurements are drawn from the same candidate pool, without completing
+  their rotation orbits.
 \end{itemize}
 All three maps have the same size, so any performance difference comes from
 how the channels are organized, not how many are measured; the equal-budget
-control (Sec.~\ref{sec:methodology}) compares them at train-400 with E, H,
-and R active.
+control (Sec.~\ref{sec:methodology}) compares them at 400 training steps
+with E, H, and R active.
 
 \subsection{IBM hardware run}
 \label{ssec:ibm-hardware}
 The hardware validation uses periodic advection at \(K=8\) with a compact
 12/6/12 split, the aligned 61-feature map, 10 reservoir/data seeds, five
-fixed scrambles per seed, and 256 shots per circuit. The 480 Pauli
-observables are grouped into 11 tensor-product bases and executed on
-\texttt{ibm\_marrakesh} (full metadata in the repository). It tests whether
-the effect survives finite-shot measurement on a real device, not
-quantum advantage.
+fixed scrambled assignments per seed, and 256 shots per circuit. The bias is
+classical, so the hardware measures 60 Pauli values per sensor,
+\(8 \times 60 = 480\) observables in total. Grouping them into 11
+tensor-product bases lets one circuit measurement estimate many compatible
+Pauli values. The bases are executed on \texttt{ibm\_marrakesh} (full
+metadata in the repository). This tests whether the measurement-alignment
+contrast remains under finite-shot measurement on a real device, not quantum
+advantage.
 
 \subsection{Metrics and statistics}
 \label{ssec:metrics}
@@ -135,9 +144,8 @@ the same cell,
 All scores are computed on the original, unshifted test trajectories.
 
 Uncertainty is estimated by paired nonparametric bootstrap resampling. A
-setting counts as \emph{robust-positive} only if it clears four hurdles at
-once: the mean paired gain is positive, the lower end of the 95\% bootstrap
-interval is positive, the Benjamini--Hochberg-corrected significance
+setting counts as \emph{robust-positive} only if the mean paired gain and
+the lower end of the 95\% bootstrap interval are positive, the adjusted test
 satisfies \(q<0.05\), and the aligned model wins at least 70\% of the
 individual pairs. A single significant \(p\)-value is therefore never enough
-to mark a setting as robust \cite{benjamini1995controlling}.
+to mark a setting as robust.

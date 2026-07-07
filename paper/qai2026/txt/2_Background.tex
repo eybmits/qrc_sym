@@ -14,18 +14,16 @@
     hot-spot pattern at \(s_2\)--\(s_4\) (green) with prediction
     \(\hat y=F(x)\); the aligned and baseline columns show the same pattern
     recurring at a later time step (vertical dots mark earlier recurrences),
-    rotated by three stations (\(R_3\)) to \(s_5\)--\(s_7\). The aligned 1111
-    model returns the correctly shifted prediction \(\hat y_{t+1}=R_3 F(x)\)
-    (yellow at \(s_6\), exact on all 420 test steps), while the untied 0000
-    baseline predicts something else (blue), because \(s_6\)'s own readout
-    never trained on the pattern.}
+    rotated by three stations (\(R_3\)) to \(s_5\)--\(s_7\). In both model
+    columns, the open yellow halo marks the shifted target \(R_3F(x)\) at
+    \(s_6\): aligned fills it correctly, while the untied 0000 baseline fills
+    it blue because \(s_6\)'s readout never trained on the pattern.}
     \label{fig:ring-equivariance}
 \end{figure*}
 
 Through a miniature running example, this section recalls how quantum
 reservoir computing (QRC) turns an input into a feature vector and shows
-where a symmetry can be lost on the way to the trained readout; a classical
-counterpart appears at every step.
+where a symmetry can be lost on the way to the trained readout.
 
 \subsection{A running example: forecasting on a ring of sensors}
 All tasks in this paper live on a closed loop of $K$ measurement sites, such
@@ -97,9 +95,10 @@ QRC model processes one row of the data table in four stages.
     \in \mathbb{R}^D.
     \label{eq:features}
   \end{equation}
-  For the example input~\eqref{eq:example-input}, suppose the four qubit
-  polarizations come out as $(0.9,\, 0.1,\, 0.0,\, 0.2)$, so the warm patch
-  leaves a clear signature of $0.9$ at qubit~0 (illustrative numbers).
+  For the example input~\eqref{eq:example-input}, suppose the four measured
+  qubit polarizations, not the forecast residuals, come out as
+  $(0.9,\, 0.1,\, 0.0,\, 0.2)$. Then the warm patch leaves a clear feature
+  signature of $0.9$ at qubit~0 (illustrative numbers).
   \item \emph{Readout.} A linear model with weights $w \in \mathbb{R}^D$
   and bias $b$ is trained on these features by ridge regression,
   \begin{equation}
@@ -117,7 +116,7 @@ columns but cannot fill in a column that was never recorded. We call this the
 \emph{measured-span obstruction}. (In operator language,
 Eq.~\eqref{eq:readout} equals the expectation value of the single effective
 observable $A_w = \sum_a w_a O_a$, which lies in the linear span of the
-measured list.) Any structure the learner is meant to exploit, including a
+measured list.) Any structure the learner is meant to use, including a
 task symmetry, must therefore survive into the feature vector $\Phi(x)$.
 
 \subsection{Where the symmetry can get lost}
@@ -133,8 +132,8 @@ at the first stage.
 with the same local operations and couplings around the ring, relabeled
 qubits stay relabeled as the dynamics run, whereas site-dependent parameters
 destroy this. When both hold, the state for the rotated input equals that for
-the original with qubits cyclically relabeled --- the quantum analogue of
-``rotating the input rotates the hidden state.''
+the original input, with the same state pattern shifted to the corresponding
+qubits.
 
 \emph{Measurement.} The critical stage is the third one. The readout never
 sees the quantum state; it sees only the numbers in $\Phi(x)$. Suppose the
@@ -170,8 +169,8 @@ seed is measured together with its entire orbit under the rotation group.
 It is convenient to group the features station by station. Let
 $\phi_i(x) \in \mathbb{R}^m$ collect the $m$ measured values at station
 $i$. Because every station now carries the same instruments, rotating the
-input does not destroy any feature; it merely slides the station bundles
-around the ring,
+input does not destroy any feature; it only moves each station's measured
+features by the same number of sites around the ring,
 \begin{equation}
   \phi_i(S_s x) = \phi_{i-s}(x),
   \label{eq:slide}
@@ -205,8 +204,10 @@ station~0 at test time.
 An equivariant QRC model is therefore a chain with four links. The
 encoding and the dynamics must turn rotated inputs into relabeled states,
 the measurement list must be orbit-complete so that relabeled states become
-slid feature bundles, and the readout must be shared so that slid bundles
-become rotated forecasts. If any single link is missing, the symmetry is
+the same measured features shifted to the corresponding stations, and the
+readout must be shared so that those shifted features become rotated
+forecasts. If any single link is missing, the symmetry is
 lost before learning begins, and the measured-span obstruction guarantees
 that no amount of training can recover it. The experiments in
-Secs.~IV and~VI test each link of this chain separately.
+Secs.~\ref{sec:setup} and~\ref{sec:evaluation} test each link of this chain
+separately.

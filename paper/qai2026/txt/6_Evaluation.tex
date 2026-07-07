@@ -3,11 +3,11 @@ Sec.~\ref{sec:methodology}. The experiments answer five questions in turn.
 Does full alignment help, and is any single stage sufficient
 (Sec.~\ref{ssec:digital-symmetry-placement})? Is the effect caused by the
 organization of the measured channels rather than their number
-(Sec.~\ref{ssec:equal-budget-measurement-control})? Does it survive
-execution on real hardware (Sec.~\ref{ssec:hardware-validation}), a
-physically different reservoir under noise
-(Sec.~\ref{ssec:spin-ring-support}), and real data whose symmetry is only
-approximate (Sec.~\ref{ssec:weatherbench-stress})?
+(Sec.~\ref{ssec:equal-budget-measurement-control})? Does the same contrast
+appear on real hardware (Sec.~\ref{ssec:hardware-validation}), in a
+physically different reservoir with noise (Sec.~\ref{ssec:spin-ring-support}),
+and on real data whose symmetry is only approximate
+(Sec.~\ref{ssec:weatherbench-stress})?
 
 \subsection{Does alignment help, and is a single stage enough?}
 \label{ssec:digital-symmetry-placement}
@@ -22,7 +22,7 @@ gains of \(-0.4\%\), \(-0.4\%\), \(+0.6\%\), and \(+3.8\%\), so none suffices
 alone, and the partial combinations follow the chain picture of
 Sec.~\ref{sec:background}. Aligning only the state-level stages (E+H) gives
 \(-0.1\%\), since a symmetry preserved by the dynamics but never reaching the
-measured features is worthless to the readout. The strongest three-switch
+measured features is unusable by the readout. The strongest three-switch
 model (E+O+R) reaches \(+14.4\%\), and restoring the last link H raises the
 gain to \(40.1\%\); conversely, dropping only the shared readout (E+H+O)
 collapses it to \(+2.1\%\). The improvement therefore comes from the complete
@@ -32,14 +32,18 @@ structure is exact, and smallest on Lorenz--96.
 \subsection{Is it the organization of the channels, not their number?}
 \label{ssec:equal-budget-measurement-control}
 The equal-budget control fixes E, H, and R active and changes only how the
-channels are assigned to the sensors.
+channels are assigned to the sensors. Here and below, \emph{scrambled} means
+that the same measured channels and the same feature count are kept, but the
+channels are attached to sensors in a fixed non-cyclic order. It is the same
+instrument set in the wrong ring order, which separates channel organization
+from measurement volume.
 Fig.~\ref{fig:exp6-measurement-budget-control} varies the budget from 4 to
 61 features per sensor: the aligned map outperforms the budget-matched
 random map in every digital setting, most strongly on advection, already at
 small budgets and typically growing as more channels are measured; at the
-full budget the same holds against the category-scrambled control (open
+full budget the same holds against the scrambled control (open
 markers). Since all compared maps have the same size, this isolates channel
-organization as the source of the gain --- the most direct test of the
+organization as the source of the gain. This is the most direct test of the
 measured-span mechanism.
 
 \begin{figure}[!t]
@@ -49,37 +53,39 @@ measured-span mechanism.
     measurement assignment changes). Solid curves: mean gain of the
     orbit-aligned map over a budget-matched random map per task (error bars
     span the three ring sizes; faint dots are the individual seed runs). Open
-    markers: the same comparison against the category-scrambled control at the
-    full 61-feature budget, with nearly identical gains.}
+    markers: the same comparison against the scrambled control at the full
+    61-feature budget, where the same channels are kept but assigned in a
+    non-cyclic order.}
     \label{fig:exp6-measurement-budget-control}
 \end{figure}
 
-\subsection{Does it survive real hardware?}
+\subsection{Hardware validation}
 \label{ssec:hardware-validation}
 The \(K=8\) advection run on \texttt{ibm\_marrakesh} uses 256 shots per
 circuit. Across 10 seeds, the aligned assignment lowers NRMSE from \(0.084\)
-(mean of five fixed scrambles) to \(0.057\), a \(+31.8\%\) gain (95\%
-bootstrap interval \([+22.1,+41.9]\%\)); every seed improves, and the
-seed-level Wilcoxon test gives \(p=q=0.00195\), so the mechanism does not
-depend on exact expectation values and survives finite-shot noise. The run
+(mean of five fixed scrambled assignments) to \(0.057\), a \(+31.8\%\) gain
+(95\% bootstrap interval \([+22.1,+41.9]\%\)); every seed improves, and the
+seed-level Wilcoxon test gives \(p=q=0.00195\), so finite-shot noise does
+not remove the measurement-alignment contrast. The run
 supports feasibility only, not quantum advantage.
 
-\subsection{Does it survive a different reservoir and noise?}
+\subsection{Dissipative reservoir and noise}
 \label{ssec:spin-ring-support}
 Table~\ref{tab:exp5-spin-realistic-k} reports the dissipative spin-ring
-check: the aligned assignment against the mean of five scrambles over 100
-seeds and nine dephasing/shot-noise cells per setting. All nine settings are
-robust-positive in every cell, with gains from \(+4.4\%\)
-(Kuramoto--Sivashinsky) to \(+30.0\%\) (advection); three larger \(K=16\)
-rings behave identically, up to \(+55.8\%\) --- so the effect is not an
-artifact of the digital circuit model.
+check: the aligned assignment against the mean of five scrambled assignments
+over 100 seeds and nine dephasing/shot-noise cells per setting. All nine
+settings are robust-positive in every cell, with gains from \(+4.4\%\)
+(Kuramoto--Sivashinsky) to \(+30.0\%\) (advection). Three larger \(K=16\)
+rings behave similarly, up to \(+55.8\%\), so the effect is not an artifact
+of the digital circuit model.
 
 \begin{table}[!htbp]
     \centering
-    \caption{Dissipative spin-ring support at train-400. Scr./Align.\ are mean
-    NRMSEs over 100 seeds and nine dephasing/shot-noise cells. Robust is the
-    number of robust-positive cells out of nine; the robust-positive criteria
-    are defined in Sec.~\ref{ssec:metrics}.}
+    \caption{Dissipative spin-ring support at 400 training steps. Scr.\ is the
+    scrambled assignment, Align.\ is the aligned assignment, and both entries
+    are mean NRMSEs over 100 seeds and nine dephasing/shot-noise cells.
+    Robust is the number of robust-positive cells out of nine; the
+    robust-positive criteria are defined in Sec.~\ref{ssec:metrics}.}
     \label{tab:exp5-spin-realistic-k}
     \scriptsize
     \setlength{\tabcolsep}{2.6pt}
@@ -101,12 +107,12 @@ artifact of the digital circuit model.
     \end{tabular}
 \end{table}
 
-\subsection{Does it survive approximate symmetry in real data?}
+\subsection{Approximate symmetry in real data}
 \label{ssec:weatherbench-stress}
 The WeatherBench~2 experiment (Sec.~\ref{sec:setup}) applies the spin-ring
 construction to ERA5 500\,hPa geopotential-height forecasting. Real weather
 is only approximately shift-symmetric along longitude, so an equivariance
-prior should help most where data is scarce --- exactly what we see. The
+prior should help most where data is scarce. The
 aligned advantage climbs from \(+2.8\%\) at 80 training steps to \(+11.4\%\)
 at 10 (Fig.~\ref{fig:exp7-dataefficiency}), averaging \(+5.6\%\) over the
 10--80 sweep, and every one of the \(3500\) paired comparisons is a win. At a
@@ -122,5 +128,5 @@ conservative fixed budget of 20/40/80 steps it pools to \(+3.62\%\) (CI
 \end{figure}
 
 \medskip
-Across all five checks the improvement appears exactly when the shared cyclic
-rule reaches the measured features and the readout.
+Across the five checks, improvements appear when the shared cyclic rule reaches
+the measured features and the readout.

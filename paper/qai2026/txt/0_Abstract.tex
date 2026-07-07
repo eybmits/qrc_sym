@@ -1,19 +1,18 @@
-Symmetry is a useful inductive bias, but in quantum reservoir computing
-(QRC) it cannot be imposed by making the reservoir symmetric alone. QRC maps
-inputs through fixed quantum dynamics into expectation-value features and
-trains only a classical readout, so any symmetry must be visible in the
-measured features themselves. We study forecasting on rings of sensors, such
-as weather stations along a circle of latitude, where the same local pattern
-should be forecast by the same rule at whichever station it appears;
-rotating the input by one station should therefore rotate the forecast rather
-than change it. We show that a symmetric Hamiltonian is not sufficient. Even
-large measurement sets can fail when their channels do not match the data
-symmetry, because training can only reweight channels that were actually
-measured. We address this with observable-orbit completion, a measurement
-design that records every local observable together with all of its cyclic
-shifts, and we align encoding, dynamics, measurement, and readout under one
-shared rule. In a factorial audit at a fixed feature budget, single aligned
-stages help little, while aligning all four together yields a mean error
-reduction of 40\% over the untied baseline. The effect persists in a
-dissipative spin-ring reservoir, on IBM hardware with finite measurement
-shots, and in a real-weather stress test.
+Symmetry is one of the most reliable sources of inductive bias in machine
+learning. In variational quantum machine learning, this is done by symmetrizing
+the trainable circuit. Quantum reservoir computing (QRC) works differently:
+an input is encoded into a quantum system, evolved by fixed dynamics,
+measured as expectation-value features, and mapped to the output by a trained
+classical readout. The question is therefore not how to train a symmetric model,
+but where symmetry must enter so the readout can use it. We study this for
+cyclic forecasting tasks:
+periodic fields such as sensors around a turbine or weather stations around a
+latitude circle. A symmetric Hamiltonian is therefore not enough: the readout
+only sees the measured feature channels, so the measurement set itself must
+carry the cyclic structure. We address this with observable-orbit completion, a
+measurement design that records every local observable together with all of its
+cyclic shifts, so the classical readout can learn the cyclic rule.
+In a factorial audit at a fixed feature budget, single aligned stages help
+little, while aligning all four together yields consistent gains across every
+tested system, including a dissipative spin-ring reservoir, IBM hardware with
+finite measurement shots, and a WeatherBench~2 real-weather experiment.

@@ -5,9 +5,9 @@ Quantum reservoir computing (QRC) follows this idea: fixed quantum dynamics map
 an input into a quantum state, measured expectation values form a feature
 vector, and only a classical readout is
 trained~\cite{fujii2017harnessing,ghosh2019quantum,nakajima2019boosting}. The
-appeal is that the quantum part needs no variational optimization while still
-producing a high-dimensional nonlinear feature map. The same fixed map is
-also the core limitation, since the readout can exploit only the information and
+quantum part needs no variational optimization while still producing a
+high-dimensional nonlinear feature map. The same fixed map is also the core
+limitation, since the readout can use only the information and
 inductive bias that the measured features actually contain.
 
 \begin{figure}[!t]
@@ -42,14 +42,11 @@ from data, and check approximate symmetries empirically.
 Our central claim is that symmetry-aware QRC cannot be obtained by making one
 component symmetric in isolation. The same group action must be aligned across
 four stages, namely input encoding, reservoir dynamics, measurement, and
-readout (Fig.~\ref{fig:measurement-intuition}). The reason is what we call the
-\emph{measured-span obstruction}: the linear readout forms weighted combinations
-of measured expectation values, so training can reweight measured channels but
-can never recover a symmetry-carrying channel that was not measured. The design
-goal therefore becomes making the symmetry visible to the readout, which we
-achieve with \emph{observable-orbit completion}: measuring every local seed
-observable together with all of its cyclic shifts, so that rotated inputs
-produce rotated feature channels a shared sensor-wise readout can exploit.
+readout (Fig.~\ref{fig:measurement-intuition}). The obstruction is simple: the
+readout can only combine the feature channels that were actually measured. If a
+rotation moves the relevant signal into an unmeasured channel, no choice of
+readout weights can recover it. The measurement set itself must therefore
+contain the full rotation orbit of each local observable.
 
 Our contributions are as follows:
 \begin{itemize}
@@ -63,13 +60,13 @@ Our contributions are as follows:
     together with all of its cyclic shifts.
 
     \item \emph{Four-stage audit.} We test encoding, dynamics, measurement, and
-    readout separately and show that the strongest gains arise only when all four
+    readout separately and show that the largest gains occur only when all four
     stages are aligned together.
 
-    \item \emph{Matched validation.} We confirm the effect under equal-budget
+    \item \emph{Matched validation.} We test the same effect under equal-budget
     controls and across digital reservoirs, dissipative spin-ring reservoirs, a
-    real-data WeatherBench~2 Z500 stress
-    test~\cite{rasp2024weatherbench2,hersbach2020era5}, and a compact 10-seed IBM
+    real-data WeatherBench~2 Z500
+    experiment~\cite{rasp2024weatherbench2,hersbach2020era5}, and a compact 10-seed IBM
     hardware run.
 \end{itemize}
 Section~\ref{sec:background} introduces the background and the running example,

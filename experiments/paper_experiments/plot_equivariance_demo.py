@@ -778,6 +778,7 @@ def _draw_pattern_stack(
     g_lo: float,
     g_hi: float,
     expected_val: float | None = None,
+    show_target_marker: bool = False,
     n_ctx: int = 2,
     recurrence: bool = False,
     orig_pattern: dict[int, float] | None = None,
@@ -786,8 +787,9 @@ def _draw_pattern_stack(
 ) -> None:
     """Gray context rings, one input ring with a colored local pattern
     (warm colors), and a prediction ring on top with the tracked sensor's
-    prediction in green. `expected_val` adds the open expected marker for
-    the baseline panel."""
+    prediction in green. `show_target_marker` draws the shifted target
+    reference; `expected_val` makes the baseline's actual prediction visible
+    next to that target."""
     theta = 2.0 * np.pi * np.arange(K) / K + np.deg2rad(95.5)
     th_dense = np.linspace(0, 2 * np.pi, 121)
     R = 1.0
@@ -800,7 +802,7 @@ def _draw_pattern_stack(
     z_in = float(n_ctx) * 1.85 + 0.70 + shift
     pred_gap = 3.1 if recurrence else 2.70  # wider gap separates the top rings
     z_pred = z_in + pred_gap
-    z_top_shared = float(n_ctx) * 1.85 + 0.70 + SHIFT + 2.70  # max z_pred across columns
+    z_top_shared = float(n_ctx) * 1.85 + 0.70 + SHIFT + 3.10  # max z_pred across columns
 
     def warm(v: float) -> tuple:
         # the pattern NEIGHBORS of the tracked sensor stay orange (spatial context)
@@ -847,22 +849,33 @@ def _draw_pattern_stack(
             ax.scatter([R * np.cos(theta[k])], [R * np.sin(theta[k])], [z_pred], facecolors="white", s=13.0, edgecolors="0.68", linewidths=0.5, zorder=5, depthshade=False)
     x0, y0 = R * np.cos(theta[ref]), R * np.sin(theta[ref])
     ax.plot([x0, x0], [y0, y0], [z_in, z_pred], color="0.45", lw=0.80, ls=(0, (1.6, 1.6)), zorder=5)
+    target_color = plt.cm.viridis(1.0)
+    if show_target_marker and expected_val is None:
+        ax.scatter([x0], [y0], [z_pred], facecolors="none", edgecolors=[target_color],
+                   s=58.0, linewidths=1.15, zorder=7, depthshade=False)
     if expected_val is not None:
-        # Baseline panel: the wrong prediction, in blue.
-        ax.scatter([x0], [y0], [z_pred], c=["#2E6FB2"], s=30.0, edgecolors="#20201F", linewidths=0.6, zorder=6, depthshade=False)
+        # Baseline panel: the yellow halo marks the shifted target at this
+        # sensor site, while the blue fill marks the untied-readout prediction.
+        # Keeping both concentric avoids a misleading geometric offset; the
+        # mismatch is the predicted value/color, not the station location.
+        ax.scatter([x0], [y0], [z_pred + 0.02], c=["#2E6FB2"], s=30.0,
+                   edgecolors="#20201F", linewidths=0.6, zorder=8, depthshade=False)
+        ax.scatter([x0], [y0], [z_pred + 0.03], facecolors="none", edgecolors=[target_color],
+                   s=58.0, linewidths=1.15, zorder=9, depthshade=False)
     else:
         # Correct prediction, EXACT top time-stack yellow (the next time step).
-        ax.scatter([x0], [y0], [z_pred], c=[plt.cm.viridis(1.0)], s=30.0, edgecolors="#20201F", linewidths=0.6, zorder=6, depthshade=False)
+        ax.scatter([x0], [y0], [z_pred + 0.02], c=[target_color], s=30.0,
+                   edgecolors="#20201F", linewidths=0.6, zorder=8, depthshade=False)
 
-    # Aligned/Baseline get a taller box (bigger z-range from the lift) so their
-    # circles keep Input's size instead of compressing; paired with a taller cell.
-    ax.set_box_aspect((1.0, 1.0, 1.72 if recurrence else 1.45))
+    # All three right-hand panels use the same 3D box and limits, so the ring
+    # size and the two lower gray context rings align exactly across columns.
+    ax.set_box_aspect((1.0, 1.0, 1.58))
     ax.view_init(elev=24, azim=-62)
     ax.set_axis_off()
     lim = 1.06
     ax.set_xlim(-lim, lim)
     ax.set_ylim(-lim, lim)
-    ax.set_zlim(-1.0, z_pred + 0.95)
+    ax.set_zlim(-1.0, z_top_shared + 1.35)
 
 
 def _draw_time_stack(ax, K, n_rings, ref, ts_cmap, dz: float = 1.72) -> None:
@@ -882,10 +895,15 @@ def _draw_time_stack(ax, K, n_rings, ref, ts_cmap, dz: float = 1.72) -> None:
                 ax.scatter([R * np.cos(theta[k])], [R * np.sin(theta[k])], [z], c=[col], s=26.0,
                            edgecolors="#20201F", linewidths=0.5, zorder=3 + 2 * i, depthshade=False)
             else:
-                is_front = np.cos(theta[k] - np.deg2rad(-62.0)) > 0
-                ax.scatter([R * np.cos(theta[k])], [R * np.sin(theta[k])], [z],
-                           c="0.66" if is_front else "0.85", s=7.0 if is_front else 4.5,
-                           edgecolors="none", zorder=2 + 2 * i, depthshade=False)
+                if i == n_rings - 1:
+                    ax.scatter([R * np.cos(theta[k])], [R * np.sin(theta[k])], [z],
+                               facecolors="white", s=13.0, edgecolors="0.68", linewidths=0.5,
+                               zorder=2 + 2 * i, depthshade=False)
+                else:
+                    is_front = np.cos(theta[k] - np.deg2rad(-62.0)) > 0
+                    ax.scatter([R * np.cos(theta[k])], [R * np.sin(theta[k])], [z],
+                               c="0.62" if is_front else "0.85", s=12.0 if is_front else 7.5,
+                               edgecolors="none", zorder=2 + 2 * i, depthshade=False)
     # sensor labels: keep only s3 and s6 (all other sensor numbers removed)
     z_top = (n_rings - 1) * dz
     for k in (3, 6):
@@ -933,7 +951,7 @@ def plot_equivariance_demo_pattern(output_name: str = "fig-equivariance") -> Non
         axes = [fig.add_subplot(gs[0, c], projection="3d") for c in range(3)]
 
         _draw_pattern_stack(axes[0], K, pattern, p_lo, p_hi, ref, f"$s_{ref}$", y_ref, g_lo, g_hi)
-        _draw_pattern_stack(axes[1], K, pattern_rot, p_lo, p_hi, ref_rot, f"$s_{ref_rot}$", y_al, g_lo, g_hi)
+        _draw_pattern_stack(axes[1], K, pattern_rot, p_lo, p_hi, ref_rot, f"$s_{ref_rot}$", y_al, g_lo, g_hi, show_target_marker=True)
         _draw_pattern_stack(axes[2], K, pattern_rot, p_lo, p_hi, ref_rot, f"$s_{ref_rot}$", y_bl, g_lo, g_hi, expected_val=y_al)
 
         axes[0].set_title("Input $x$", fontsize=7.2, pad=-2.0)
@@ -1154,10 +1172,9 @@ def plot_data_and_equivariance(output_name: str = "fig-ring-equivariance", n_rin
             # The tracked sensor: fixed position on every ring, colored by time.
             mx = cxr + rx * np.cos(theta_k[ts_sensor])
             my = ry * np.sin(theta_k[ts_sensor])
-            ax_rings.scatter([mx], [my], c=[ts_cmap(i / (n_rings - 1))], s=24.0, edgecolors="#20201F", linewidths=0.55, zorder=4)
+        ax_rings.scatter([mx], [my], c=[ts_cmap(i / (n_rings - 1))], s=24.0, edgecolors="#20201F", linewidths=0.55, zorder=4)
         ax_rings.text(float(sample_idx[0]) - rx - 1.6, ry * np.sin(theta_k[ts_sensor]), f"$s_{ts_sensor}$", fontsize=6.8, ha="right", va="center", color="#20201F")
         ax_rings.axis("off")
-        ax_rings.set_title("Sensor ring over time $\\rightarrow$ one sensor's time series", fontsize=6.8, pad=2.0)
 
         # -- (left, bottom) that sensor's series, conventional orientation.
         ts = np.arange(span)
@@ -1173,14 +1190,8 @@ def plot_data_and_equivariance(output_name: str = "fig-ring-equivariance", n_rin
         ax_ts.set_ylabel(f"reading $x_{{s_{ts_sensor}}}(t)$", fontsize=6.8, labelpad=1.5)
         _boxed(ax_ts)
 
-        # Vertical guide line from each sampled reading down to the time axis.
-        y_bot = series.min() - pad
-        for i, t_idx in enumerate(sample_idx):
-            yv = float(series[t_idx])
-            col = ts_cmap(i / (n_rings - 1))
-            ax_ts.plot([float(t_idx), float(t_idx)], [y_bot, yv], color=col, lw=0.5, ls=(0, (1.3, 1.7)), alpha=0.5, zorder=1)
-
-        # Straight dotted connectors: same time axis above and below.
+        # Straight dotted connectors: each snapshot marker points to its matching
+        # time-series dot and stops there.
         from matplotlib.patches import ConnectionPatch
 
         my = ry * np.sin(theta_k[ts_sensor])
@@ -1202,17 +1213,45 @@ def plot_data_and_equivariance(output_name: str = "fig-ring-equivariance", n_rin
         # -- (middle) the same snapshots folded into one 3D time-stack, sized to
         # look like the prediction stacks (full height, large rings).
         _draw_time_stack(ax_stack, K, n_rings, ts_sensor, ts_cmap)
-        ax_stack.set_title("stacked in time", fontsize=6.6, pad=-1.0)
+        _stack_pos = ax_stack.get_position()
+        _stack_w = _stack_pos.width * 1.00
+        ax_stack.set_position([
+            _stack_pos.x0 + 0.50 * (_stack_pos.width - _stack_w),
+            _stack_pos.y0 - 0.075,
+            _stack_w,
+            _stack_pos.height,
+        ])
+        _stack_pos = ax_stack.get_position()
+        _left_pos = ax_rings.get_position()
+        _title_y = _left_pos.y1 + 0.017
+        fig.text(
+            _left_pos.x0 + 0.5 * _left_pos.width,
+            _title_y,
+            "Sensor ring over time $\\rightarrow$ one sensor's time series",
+            ha="center",
+            va="bottom",
+            fontsize=6.8,
+            color="#20201F",
+        )
+        fig.text(
+            _stack_pos.x0 + 0.5 * _stack_pos.width,
+            _title_y,
+            "stacked in time",
+            ha="center",
+            va="bottom",
+            fontsize=6.8,
+            color="#20201F",
+        )
 
         # A single global time axis just right of the "stacked in time" column: the
         # stack runs early (bottom) to late (top), so one upward arrow labelled
         # "time" tells the reader that time increases upward across the whole figure.
         _sp = ax_stack.get_position()
-        ax_time = fig.add_axes([_sp.x1 + 0.012, _sp.y0 + 0.04, 0.02, _sp.height - 0.12])
+        ax_time = fig.add_axes([_sp.x1 + 0.018, _sp.y0 - 0.005, 0.02, _sp.height + 0.010])
         ax_time.axis("off")
         ax_time.annotate("", xy=(0.5, 1.0), xytext=(0.5, 0.0), xycoords="axes fraction",
-                         arrowprops=dict(arrowstyle="-|>", color="0.45", lw=1.15))
-        ax_time.text(-0.75, 0.5, "time", rotation=90, ha="center", va="center", fontsize=6.2, color="0.42")
+                         arrowprops=dict(arrowstyle="-|>", color="#000000", lw=1.25))
+        ax_time.text(-0.12, 0.5, "time", rotation=90, ha="center", va="center", fontsize=6.2, color="#000000")
 
         # Copy the input pattern (green tracked sensor + orange neighbors) onto the
         # second-to-last ring, so the reader sees the Input panel is that slice.
@@ -1227,18 +1266,11 @@ def plot_data_and_equivariance(output_name: str = "fig-ring-equivariance", n_rin
         # one time-layer (with a vertical ellipsis below) so it reads as the same
         # pattern recurring at a later time; Input stays at its base layer.
         _draw_pattern_stack(axes[0], K, pattern, p_lo, p_hi, ref, f"$s_{ref}$", y_ref, g_lo, g_hi)
-        _draw_pattern_stack(axes[1], K, pattern_rot, p_lo, p_hi, ref_rot, f"$s_{ref_rot}$", y_al, g_lo, g_hi, recurrence=True)
+        _draw_pattern_stack(axes[1], K, pattern_rot, p_lo, p_hi, ref_rot, f"$s_{ref_rot}$", y_al, g_lo, g_hi, show_target_marker=True, recurrence=True)
         _draw_pattern_stack(axes[2], K, pattern_rot, p_lo, p_hi, ref_rot, f"$s_{ref_rot}$", y_bl, g_lo, g_hi, expected_val=y_al, recurrence=True)
         axes[0].set_title("Input $x$", fontsize=6.8, pad=-1.0)
         axes[1].set_title("Aligned", fontsize=6.8, pad=-1.0)
         axes[2].set_title("Baseline", fontsize=6.8, pad=-1.0)
-        # Give Aligned/Baseline a taller CELL (extend upward, same bottom y0) so the
-        # taller box renders at full circle size and the whole stack sits WAY higher
-        # than Input, while the base rings stay on Input's common baseline.
-        for a in (axes[1], axes[2]):
-            p = a.get_position()
-            a.set_position([p.x0, p.y0, p.width, p.height + 0.060])
-
         # Bottom description labels drawn at FIGURE level on a COMMON baseline, so
         # they stay aligned across the three columns even though Aligned/Baseline
         # sit higher; baseline y taken from the (unlifted) Input axes.
@@ -1246,11 +1278,11 @@ def plot_data_and_equivariance(output_name: str = "fig-ring-equivariance", n_rin
         y_w = p0.y0 - 0.045 * p0.height
         y_note = p0.y0 - 0.140 * p0.height
         y_m = p0.y0 - 0.235 * p0.height
-        _words = ["input $x_t$", "correct shifted prediction", "wrong prediction"]
+        _words = ["input $x_t$", "matches target", "misses target"]
         # Aligned/Baseline predictions are the recurred pattern's forecast, i.e. at
         # a different (later) time step than the Input slice.
         _notes = ["", "", ""]
-        _math = ["$\\hat{y}=F(x)$", "$\\hat{y}_{t+1}=R_3F(x)$", "$\\hat{y}_{t+1}\\neq R_3F(x)$"]
+        _math = ["$\\hat{y}=F(x_t)$", "$\\hat{y}_{t+1}=R_3F(x_t)$", "$\\hat{y}_{t+1}\\neq R_3F(x_t)$"]
         for a, w, note, m in zip(axes, _words, _notes, _math):
             q = a.get_position(); cx = 0.5 * (q.x0 + q.x1)
             fig.text(cx, y_w, w, ha="center", va="top", fontsize=6.6, color="black")
@@ -1277,7 +1309,7 @@ def plot_data_and_equivariance(output_name: str = "fig-ring-equivariance", n_rin
         )
         ax_r.set_xlim(-1.45, 1.45)
         ax_r.set_ylim(-1.15, 1.15)
-        fig.text(cx, 0.545, f"$R_{{{SHIFT}}}$", ha="center", va="center", fontsize=6.8, color="#000000")
+        fig.text(cx, 0.555, f"$R_{{{SHIFT}}}$", ha="center", va="center", fontsize=6.8, color="#000000")
 
         for ext in ("pdf", "png"):
             fig.savefig(OUT_DIR / f"{output_name}.{ext}", facecolor="white", edgecolor="none", bbox_inches="tight", pad_inches=0.002, dpi=700 if ext == "png" else None)
