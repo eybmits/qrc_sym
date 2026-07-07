@@ -124,9 +124,8 @@ advantage.
 \subsection{Metrics and statistics}
 \label{ssec:metrics}
 The ridge parameter is selected on validation data from a logarithmic grid
-over \([10^{-8},10^{4}]\), identical for every variant and control. Test
-trajectories are then evaluated once in their original sensor ordering;
-rotated copies are not added to the score. For targets \(y_{t,i}\) and
+over \([10^{-8},10^{4}]\), identical for every variant and control. For
+targets \(y_{t,i}\) and
 predictions \(\hat{y}_{t,i}\) we report the normalized root-mean-square error
 \begin{equation}
   \mathrm{NRMSE}
