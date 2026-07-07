@@ -15,9 +15,9 @@ systems are homogeneous around the ring, so a rotated input should yield the
 equally rotated prediction.
 
 \subsection{One time step through the model}
-The concrete choices matching the four stages of Sec.~\ref{sec:background} are
-as follows. Each sensor owns one qubit, encoded from the five-number
-neighborhood patch
+The four stages of Sec.~\ref{sec:background} are instantiated as follows. Each
+sensor owns one qubit, encoded from a fixed spatial, not temporal,
+cyclic-shift-compatible five-site patch
 \begin{equation}
     p_{t,i} =
     (x_{t,i-2}, x_{t,i-1}, x_{t,i}, x_{t,i+1}, x_{t,i+2}),
