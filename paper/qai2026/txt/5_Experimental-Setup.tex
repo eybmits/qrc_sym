@@ -124,8 +124,9 @@ advantage.
 \subsection{Metrics and statistics}
 \label{ssec:metrics}
 The ridge parameter is selected on validation data from a logarithmic grid
-over \([10^{-8},10^{4}]\), identical for every variant and control; the test
-trajectories are scored exactly once afterwards. For targets \(y_{t,i}\) and
+over \([10^{-8},10^{4}]\), identical for every variant and control. Test
+trajectories are then evaluated once in their original sensor ordering;
+rotated copies are not added to the score. For targets \(y_{t,i}\) and
 predictions \(\hat{y}_{t,i}\) we report the normalized root-mean-square error
 \begin{equation}
   \mathrm{NRMSE}
@@ -142,7 +143,6 @@ the same cell,
 \frac{\mathrm{NRMSE}_b-\mathrm{NRMSE}_m}{\mathrm{NRMSE}_b}.
 \label{eq:gain}
 \end{equation}
-All scores are computed on the original, unshifted test trajectories.
 
 Uncertainty is estimated by paired nonparametric bootstrap resampling. A
 setting counts as \emph{robust-positive} only if the mean paired gain and
