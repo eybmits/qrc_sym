@@ -1151,7 +1151,7 @@ def plot_data_and_equivariance(output_name: str = "fig-ring-equivariance", n_rin
         # y-radius from the axis's physical width:height so a unit in x and a
         # unit in y map to the same on-page distance. tight bbox preserves the
         # axis inch dimensions, so this holds in the saved PDF too.
-        rx = 3.05
+        rx = 3.20
         y_lo, y_hi = -1.30, 1.30
         x_lo, x_hi = -rx - 1.0, span + rx + 1.0
         ax_rings.set_xlim(x_lo, x_hi)
@@ -1172,7 +1172,8 @@ def plot_data_and_equivariance(output_name: str = "fig-ring-equivariance", n_rin
             # The tracked sensor: fixed position on every ring, colored by time.
             mx = cxr + rx * np.cos(theta_k[ts_sensor])
             my = ry * np.sin(theta_k[ts_sensor])
-        ax_rings.scatter([mx], [my], c=[ts_cmap(i / (n_rings - 1))], s=24.0, edgecolors="#20201F", linewidths=0.55, zorder=4)
+            ax_rings.scatter([mx], [my], c=[ts_cmap(i / (n_rings - 1))], s=24.0,
+                             edgecolors="#20201F", linewidths=0.55, zorder=4)
         ax_rings.text(float(sample_idx[0]) - rx - 1.6, ry * np.sin(theta_k[ts_sensor]), f"$s_{ts_sensor}$", fontsize=6.8, ha="right", va="center", color="#20201F")
         ax_rings.axis("off")
 
