@@ -15,19 +15,11 @@ Fig.~\ref{fig:exp1-realistic-k} and Table~\ref{tab:ehor-full-main} report
 the digital audit on Lorenz--96, periodic advection, and
 Kuramoto--Sivashinsky at \(K=8,10,12\), with 100 paired seeds and a training
 length of 100 steps. The fully aligned model improves on the baseline in all
-nine settings, with a mean gain of \(40.1\%\).
-
-No single stage explains this. Activating only E, H, O, or R yields mean
-gains of \(-0.4\%\), \(-0.4\%\), \(+0.6\%\), and \(+3.8\%\), so none suffices
-alone, and the partial combinations follow the chain picture of
-Sec.~\ref{sec:background}. Aligning only the state-level stages (E+H) gives
-\(-0.1\%\), since a symmetry preserved by the dynamics but never reaching the
-measured features is unusable by the readout. The strongest three-switch
-model (E+O+R) reaches \(+14.4\%\), and restoring the last link H raises the
-gain to \(40.1\%\); conversely, dropping only the shared readout (E+H+O)
-collapses it to \(+2.1\%\). The improvement therefore comes from the complete
-chain, not any single link. Gains are largest on advection, where the cyclic
-structure is exact, and smallest on Lorenz--96.
+nine settings, with a mean gain of \(40.1\%\). Across the full 16-way audit, R
+alone gives \(+3.8\%\), O alone gives \(+0.6\%\), and E+H+R without aligned
+measurements gives \(+5.8\%\), while complete E+H+O+R reaches \(+40.1\%\).
+Gains are largest on advection, where the cyclic structure is exact, and
+smallest on Lorenz--96.
 
 \subsection{Is it the organization of the channels, not their number?}
 \label{ssec:equal-budget-measurement-control}

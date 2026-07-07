@@ -38,7 +38,7 @@ forced to be identical around the ring. Table~\ref{tab:switches} summarizes the
 four switches.
 
 \begin{table}[t]
-\caption{Four audit switches. Each switch enforces the same cyclic rule at one stage when active; the all-off model is 0000 and the fully aligned model is 1111.}
+\caption{Four audit switches. Each switch enforces the same cyclic rule at one stage when active; the all-off model is the baseline and the all-on model is the aligned model.}
 \label{tab:switches}
 \centering
 \begin{tabular}{@{}clp{0.48\columnwidth}@{}}
@@ -81,13 +81,19 @@ R & Readout & one shared sensor-wise ridge readout \\
 
 \subsection{The factorial audit}
 Each of the four differences is treated as an independent on/off switch (E, H,
-O, R), and we train and evaluate all \(2^4=16\) combinations. Configuration
-0000 is the conventional baseline and 1111 the fully aligned model. The
+O, R), and we train and evaluate all \(2^4=16\) combinations. The all-off
+configuration is the conventional baseline and the all-on configuration is the
+fully aligned model. The
 argument of Sec.~\ref{sec:background} predicts that, because the symmetry must
 survive every stage, a single active switch should help little and the largest
 improvement should appear only when all four are active together. Testing this
 prediction, rather than comparing only the two extreme models, is the purpose
 of the audit.
+
+The fully untied baseline is not a strawman comparator but the reference point
+of the complete \(2^4\) audit. Intermediate rows such as R-only, O+R,
+E+H+R, and E+O+R test partial designs and show that the dominant gain appears
+only when E, H, O, and R preserve one cyclic action end to end.
 
 \subsection{Fair comparison and additional controls}
 \label{ssec:audit}

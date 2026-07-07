@@ -95,7 +95,7 @@ def make_ehor_table() -> str:
         "\\centering\n",
         f"\\caption{{Fixed-budget {feature_dim}-feature E/H/O/R audit "
         f"(train-{train_label}, {int(metadata['n_seeds'])} paired seeds). "
-        "Mean gain is relative to the untied baseline 0000, averaged over "
+        "Mean gain is relative to the untied baseline, averaged over "
         "the nine digital settings.}\n",
         "\\label{tab:ehor-full-main}\n",
         "\\footnotesize\n",
