@@ -33,11 +33,11 @@ otherwise; the main audit (Table~\ref{tab:ehor-full-main}) uses 100 training
 steps, where data is scarcest and a symmetry bias should matter most.
 
 As a real-data experiment we add WeatherBench~2~\cite{rasp2024weatherbench2},
-predicting the ERA5
-geopotential height at 500\,hPa 24 hours ahead on five latitude circles,
-each sampled at \(K=8\) longitude points. Real weather is only approximately
-symmetric under longitude shifts, making this a challenging test of the
-cyclic bias.
+predicting ERA5 500\,hPa geopotential height 24 hours ahead. We use five
+separate latitude bands; on each band, eight equally spaced longitude points
+form one \(K=8\) sensor ring. Thus each task has 8 sensors, and results are
+pooled over five such rings. Real weather is only approximately symmetric
+under longitude shifts, making this a challenging test of the cyclic bias.
 
 \subsection{Two reservoir implementations}
 \label{ssec:digital}
