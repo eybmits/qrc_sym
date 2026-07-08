@@ -4,7 +4,7 @@
 
 \begin{figure*}[!t]
     \centering
-    \includegraphics[width=\textwidth]{fig-ring-equivariance.pdf}
+    \includegraphics[width=0.96\textwidth]{fig-ring-equivariance.pdf}
     \caption{Sensing geometry and the effect of alignment, illustrated on
     representative simulated \(K=8\) advection data. Left: every eighth time
     step is shown as a snapshot of the sensor ring. Tracking sensor \(s_3\)
@@ -36,8 +36,7 @@ temperature deviation from the seasonal mean. At time $t$ they read
   x_t = (5,\, 1,\, 0,\, 2),
   \label{eq:example-input}
 \end{equation}
-in degrees, so a warm patch of $+5$ sits at station~0. The data set is a
-plain table, one row per time step and one column per station. The model
+in degrees, so a warm patch of $+5$ sits at station~0. The model
 forecasts one step ahead through the \emph{residual}
 \begin{equation}
   r_t = x_{t+1} - x_t,
@@ -200,10 +199,10 @@ sliding around the ring. Combining
 Eqs.~\eqref{eq:slide} and~\eqref{eq:shared} gives
 $\hat{r}_i(S_s x)=w^{\top}\phi_i(S_s x)=w^{\top}\phi_{i-s}(x)
 =\hat{r}_{i-s}(x)$, hence $\hat{r}(S_s x)=S_s\hat{r}(x)$, the target
-relation~\eqref{eq:equivariance}. Pooling also aids data efficiency: $100$
-training steps provide $4 \times 100$ local regression rows.
+relation~\eqref{eq:equivariance}. Pooling also multiplies the effective
+regression rows by $K$.
 
-An equivariant QRC model is therefore a chain with four links. The
+An equivariant QRC model is a chain with four links. The
 encoding and the dynamics must turn rotated inputs into relabeled states,
 the measurement list must be orbit-complete so that relabeled states become
 the same measured features shifted to the corresponding stations, and the

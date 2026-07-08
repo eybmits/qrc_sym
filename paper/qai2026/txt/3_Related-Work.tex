@@ -29,7 +29,7 @@ single component alone.
 
 \begin{figure*}[!t]
     \centering
-    \includegraphics[width=\textwidth]{fig-exp1-realistic-k-composite.pdf}
+    \includegraphics[width=0.97\textwidth]{fig-exp1-realistic-k-composite.pdf}
     \caption{Fixed-budget digital E/H/O/R audit. All configurations use the same
 61 features per sensor, so differences come from symmetry placement rather than
 from a larger measurement budget. Panels (a)--(c) show representative
@@ -43,6 +43,7 @@ interval, faint dots the per-setting gains, and color the number of aligned
 stages. Aligning all four stages (E+H+O+R) ranks first with +40.1\%
 (Table~\ref{tab:ehor-full-main}). Results use the 100-training-step,
 61-feature-per-sensor audit with
-100 paired seeds; \(q\) denotes the adjusted paired-test value.}
+100 paired seeds; \(q\) denotes the Benjamini--Hochberg-adjusted paired-test
+value (Sec.~\ref{ssec:metrics}).}
     \label{fig:exp1-realistic-k}
 \end{figure*}

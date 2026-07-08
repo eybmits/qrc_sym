@@ -3,11 +3,11 @@ learning. In variational quantum machine learning, this is done by symmetrizing
 the trainable circuit. Quantum reservoir computing (QRC) works differently:
 an input is encoded into a quantum system, evolved by fixed dynamics,
 measured as expectation-value features, and mapped to the output by a trained
-classical readout. The question is therefore not how to train a symmetric model,
+classical readout. The question is not how to train a symmetric model,
 but where symmetry must enter so the readout can use it. We study this for
 cyclic forecasting tasks:
 periodic fields such as sensors around a turbine or weather stations around a
-latitude circle. A symmetric Hamiltonian is therefore not enough: the readout
+latitude circle. We show that a symmetric Hamiltonian alone is not enough: the readout
 only sees the measured feature channels, so the measurement set itself must
 carry the cyclic structure. We address this with observable-orbit completion, a
 measurement design that records every local observable together with all of its

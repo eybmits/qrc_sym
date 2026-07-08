@@ -108,11 +108,15 @@ how the channels are organized, not how many are measured; the equal-budget
 control (Sec.~\ref{sec:methodology}) compares them at 400 training steps
 with E, H, and R active.
 
+\input{txt/generated_exp1_ehor_summary}
+
 \subsection{IBM hardware run}
 \label{ssec:ibm-hardware}
 The hardware validation uses periodic advection at \(K=8\) with a compact
 12/6/12 split, the aligned 61-feature map, 10 reservoir/data seeds, five
-fixed scrambled assignments per seed, and 256 shots per circuit. The bias is
+fixed scrambled assignments per seed, and 256 shots per circuit. No
+readout-error mitigation is applied, so the reported contrast survives raw
+device noise. The bias is
 classical, so the hardware measures 60 Pauli values per sensor,
 \(8 \times 60 = 480\) observables in total. Grouping them into 11
 tensor-product bases lets one circuit measurement estimate many compatible
@@ -139,13 +143,16 @@ the same cell,
 \begin{equation}
 \mathrm{gain}(m,b)
 =
+100\% \cdot
 \frac{\mathrm{NRMSE}_b-\mathrm{NRMSE}_m}{\mathrm{NRMSE}_b}.
 \label{eq:gain}
 \end{equation}
 
 Uncertainty is estimated by paired nonparametric bootstrap resampling. A
 setting counts as \emph{robust-positive} only if the mean paired gain and
-the lower end of the 95\% bootstrap interval are positive, the adjusted
-\(q\) value satisfies \(q<0.05\), and the aligned model wins at least 70\% of
+the lower end of the 95\% bootstrap interval are positive, the \(q\) value
+from a two-sided Wilcoxon signed-rank test across the paired seeds,
+Benjamini--Hochberg corrected across all comparisons of the same experiment,
+satisfies \(q<0.05\), and the aligned model wins at least 70\% of
 the individual pairs. A single significant \(p\)-value is
 therefore never enough to mark a setting as robust.
