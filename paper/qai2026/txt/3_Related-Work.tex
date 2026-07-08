@@ -20,7 +20,11 @@ constructions, most explicitly Meyer et al.~\cite{meyer2022exploiting},
 symmetrize trainable components. In QRC the feature map is fixed and only the
 readout is trained, so the same idea must instead act on what is measured;
 observable-orbit completion is this measurement-level counterpart of
-symmetrization. For classical reservoirs, Barbosa
+symmetrization. Unlike twirling, which averages an observable over the group
+and discards positional information, the completed orbit keeps every shifted
+copy as a separate feature channel---its span is the smallest shift-invariant
+operator subspace containing the seed---so a shared readout can still resolve
+where a pattern sits. For classical reservoirs, Barbosa
 et al.~\cite{barbosa2021symmetry} showed that matching reservoir structure to
 task symmetry improves prediction. Our contribution locates where this
 requirement enters the quantum pipeline, showing that encoding, dynamics,

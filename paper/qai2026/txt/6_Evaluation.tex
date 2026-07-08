@@ -32,18 +32,15 @@ structure is exact, and smallest on Lorenz--96.
 \subsection{Is it the organization of the channels, not their number?}
 \label{ssec:equal-budget-measurement-control}
 The equal-budget control fixes E, H, and R active and changes only how the
-channels are assigned to the sensors. Here and below, \emph{scrambled} means
-that the same measured channels and the same feature count are kept, but the
-channels are attached to sensors in a fixed non-cyclic order. It is the same
-instrument set in the wrong ring order, which separates channel organization
-from measurement volume.
+channels are assigned to the sensors: the \emph{scrambled} assignment
+(Sec.~\ref{ssec:features}) keeps the same instrument set in the wrong ring
+order, separating channel organization from measurement volume.
 Fig.~\ref{fig:exp6-measurement-budget-control} varies the budget from 4 to
 61 features per sensor: the aligned map outperforms the budget-matched
 random map in every digital setting, most strongly on advection, already at
 small budgets and typically growing as more channels are measured; at the
 full budget the same holds against the scrambled control (open
-markers). Since all compared maps have the same size, this isolates channel
-organization as the source of the gain. This is the most direct test of the
+markers). This is the most direct test of the
 measured-span mechanism.
 
 \begin{figure}[!t]
@@ -61,8 +58,8 @@ measured-span mechanism.
 
 \subsection{Hardware validation}
 \label{ssec:hardware-validation}
-The \(K=8\) advection run on \texttt{ibm\_marrakesh} uses 256 shots per
-circuit. Across 10 seeds, the aligned assignment lowers NRMSE from \(0.084\)
+Across the 10 seeds of the hardware run
+(Sec.~\ref{ssec:ibm-hardware}), the aligned assignment lowers NRMSE from \(0.084\)
 (mean of five fixed scrambled assignments) to \(0.057\), a \(+31.8\%\) gain
 (95\% bootstrap interval \([+22.1,+41.9]\%\)); every seed improves, and the
 seed-level Wilcoxon test gives \(p=q=0.00195\), so finite-shot noise does
