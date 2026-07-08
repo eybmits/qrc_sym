@@ -1,13 +1,10 @@
 The evaluation compares the sixteen switch configurations of
-Sec.~\ref{sec:methodology}. The experiments answer five questions in turn.
-Does full alignment help, and is any single stage sufficient
-(Sec.~\ref{ssec:digital-symmetry-placement})? Is the effect caused by the
-organization of the measured channels rather than their number
-(Sec.~\ref{ssec:equal-budget-measurement-control})? Does the same contrast
-appear on real hardware (Sec.~\ref{ssec:hardware-validation}), in a
-physically different reservoir with noise (Sec.~\ref{ssec:spin-ring-support}),
-and on real data whose symmetry is only approximate
-(Sec.~\ref{ssec:weatherbench-stress})?
+Sec.~\ref{sec:methodology} in five checks: the digital audit
+(Sec.~\ref{ssec:digital-symmetry-placement}), an equal-budget measurement
+control (Sec.~\ref{ssec:equal-budget-measurement-control}), real hardware
+(Sec.~\ref{ssec:hardware-validation}), a physically different noisy
+reservoir (Sec.~\ref{ssec:spin-ring-support}), and real data whose symmetry
+is only approximate (Sec.~\ref{ssec:weatherbench-stress}).
 
 \subsection{Does alignment help, and is a single stage enough?}
 \label{ssec:digital-symmetry-placement}
@@ -84,7 +81,7 @@ not an artifact of the smaller digital circuit model.
     \label{tab:exp5-spin-realistic-k}
     \scriptsize
     \setlength{\tabcolsep}{2.6pt}
-    \renewcommand{\arraystretch}{0.9}
+    \renewcommand{\arraystretch}{0.86}
     \begin{tabular}{lcccc}
     \toprule
     Setting & Scr. & Align. & Gain & Robust \\
@@ -127,7 +124,3 @@ seed/latitude/train-size comparisons are positive. Over the conservative
     seed/latitude/train-size comparisons.}
     \label{fig:exp7-dataefficiency}
 \end{figure}
-
-\medskip
-Across the five checks, improvements appear when the shared cyclic rule reaches
-the measured features and the readout.

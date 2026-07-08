@@ -35,8 +35,7 @@ steps, where data is scarcest and a symmetry bias should matter most.
 As a real-data experiment we add WeatherBench~2~\cite{rasp2024weatherbench2},
 predicting ERA5 500\,hPa geopotential height 24 hours ahead. We use five
 separate latitude bands; on each band, eight equally spaced longitude points
-form one \(K=8\) sensor ring. Thus each task has 8 sensors, and results are
-pooled over five such rings. Real weather is only approximately symmetric
+form one \(K=8\) sensor ring, and results are pooled over the five rings. Real weather is only approximately symmetric
 under longitude shifts, making this a challenging test of the cyclic bias.
 
 \subsection{Two reservoir implementations}
@@ -45,7 +44,10 @@ under longitude shifts, making this a challenging test of the cyclic bias.
 \emph{Digital reservoir (main experiments).} A two-layer statevector
 circuit with one qubit per sensor, initialized in the uniform product state
 \(|+\rangle^{\otimes K}\), so every site starts identically and spatial
-structure enters only through the encoded data and reservoir. Each layer
+structure enters only through the encoded data and reservoir. Features in
+the digital audit are exact statevector expectation values; finite-shot
+estimation is studied separately in the dissipative reservoir (1024 and 4096
+shots) and on hardware (256 shots). Each layer
 encodes, at every sensor, the five-site neighborhood patch from
 Eq.~\eqref{eq:patch} into rotation angles, then
 applies a transverse-field-Ising-style block with local fields and couplings
