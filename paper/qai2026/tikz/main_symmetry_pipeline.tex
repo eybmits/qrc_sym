@@ -141,11 +141,11 @@
 \node[caplbl] at (5.38,2.14) {aligned channels};
 
 % Readout: untied weights vs shared readout.
-\draw[black!82, line width=0.9pt, line cap=round] (2.46,1.55) -- (2.84,1.12);
-\draw[black!38, line width=0.45pt] (2.84,1.55) -- (2.84,1.12);
-\draw[redMid, line width=1.25pt] (3.22,1.55) -- (2.84,1.12);
-\filldraw[fill=white, draw=redLine, line width=0.4pt] (2.84,1.12) circle (0.15);
-\node[text=redText, font=\tiny] at (2.84,1.12) {$\Sigma$};
+\foreach \x/\lw in {2.46/0.9,2.84/0.45,3.22/1.25} {
+  \draw[redMid, line width=\lw pt, line cap=round] (\x,1.55) -- (\x,1.12);
+  \filldraw[fill=white, draw=redLine, line width=0.4pt] (\x,1.12) circle (0.115);
+  \node[text=redText, font=\tiny] at (\x,1.12) {$\Sigma$};
+}
 \atom{2.46}{1.55}{0.118}{redMid}{72}
 \atom{2.84}{1.55}{0.118}{redMid}{100}
 \atom{3.22}{1.55}{0.118}{redMid}{52}
