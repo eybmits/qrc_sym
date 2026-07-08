@@ -1,9 +1,9 @@
 07dc9c00bbc361c01ea4c0e23389c0ca21aa11f18112e19c4c568eb21ea92bdb  ../../environment.yml
 41fffa1e84d991fe62cb9c6a5fbff2ed1fa9f4fdfcdb9b5ba5de4efd88eb8362  ../../paper/qai2026/IEEEtranDoi.bst
-41652c81f6cceb47a661e1aae9e3ee9af470a593742e1380a1ef73a42afde97f  ../../paper/qai2026/main.pdf
-0a42ac0b70fb75b5c8794af4246af07125944612d4121c5ec700426d89af020b  ../../paper/qai2026/main.tex
+fefe2f1623a60862b3a383ab407d513e6206b72312e961cfa1bddbf9bf6e513c  ../../paper/qai2026/main.pdf
+771bbd5fa9f217c72e05cfdac30d0c29840c5465ef9d134a420a548eda4749b3  ../../paper/qai2026/main.tex
 dfbdcb97ce0510dd9b9486dbb568ed9f998e72ea10c902a4db37dd5d87716d54  ../../paper/qai2026/references.bib
-465f521ad787a49f9343202adc1f50cd4ed6461bbf8147dde8fb9e0596f17322  ../../paper/qai2026/txt/generated_exp1_ehor_summary.tex
+b08e260de4ed5b3cddf3599b92f4a7f59a8ae1d437b1bf43d1c5fbc612b27f8f  ../../paper/qai2026/txt/generated_exp1_ehor_summary.tex
 b7bdc9ded54ccde4a514054731351d5c57a92f78900566f968129d3d98848fdb  ../../paper/qai2026/txt/generated_exp6_o_budget.tex
 0b835ccbffbccefc11206d944ede767ff62b3507c9c618dcdf203d1da81932e3  ../../reproduce_all.py
 0f4f797606c09df879d7b4ec3bf62405ef5fd830b744f5e449d6e2a79fb48447  ../../requirements.txt
@@ -34,7 +34,7 @@ c66b69a855ed4b82ea43971efa2d730c643e3c4449012b941065dee15f6aa43d  exp6_measureme
 080e6061888686f82b881972dfe8064af86b6d644d0fac082f962f5131f5f3cc  exp7_weatherbench_realdata_stress/weatherbench_z500_ring_spin61_paired.csv
 2c4e5ce13d1ba003d72033d902eec44d972471c339cc1758297e84dca9ffd690  exp7_weatherbench_realdata_stress/weatherbench_z500_ring_spin61_summary.csv
 034a0fcbf58f3feae24dd1660450eab4d715b077a8ba130fabd507ee5e048bd4  exp7_weatherbench_realdata_stress/weatherbench_z500_ring_spin61_trials.csv
-a2ccce639d230a8c4b5c758327f1bd75287efa1e73ad5eaa518b4ca96804afd9  make_paper_tables.py
+9932cdbebad22fc5bcb2ec1aee95bb3a89c6ae357f161ca35dc39842efa17239  make_paper_tables.py
 c11be0ae59dc7408bd2217986fde16eff6d4d4ee15d383347f6c1fd077e611bc  publication_figures/fig-exp1-realistic-k-composite.pdf
 e6a6a8d0963439c9f1b029857c2c93b791ea750cf06087c7c254d4adfe79948d  publication_figures/fig-exp6-measurement-budget-control.pdf
 059881dde282eae7e60b45fb80715947970587f167d1d6a53f0a11d9af37ab51  run_weatherbench_realdata_spin61.py

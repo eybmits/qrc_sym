@@ -16,7 +16,7 @@
     recurring at a later time step (vertical dots mark earlier recurrences),
     rotated by three stations (\(R_3\)) to \(s_5\)--\(s_7\). In both model
     columns, the open yellow halo marks the shifted target \(R_3F(x)\) at
-    \(s_6\): the aligned model fills it correctly, while the baseline fills
+    \(s_6\): aligned fills it correctly, while the untied 0000 baseline fills
     it blue because \(s_6\)'s readout never trained on the pattern.}
     \label{fig:ring-equivariance}
 \end{figure*}
@@ -26,214 +26,188 @@ reservoir computing (QRC) turns an input into a feature vector and shows
 where a symmetry can be lost on the way to the trained readout.
 
 \subsection{A running example: forecasting on a ring of sensors}
-
-All tasks in this paper live on a closed loop of \(K\) measurement sites,
-such as weather stations along a circle of latitude or sensors around a
-turbine. As a running example, take \(K=4\) weather stations, each
-reporting the local temperature deviation from the seasonal mean. At time
-\(t\) they read
+All tasks in this paper live on a closed loop of $K$ measurement sites, such
+as weather stations along a circle of latitude or sensors around a turbine.
+As a running example, take $K = 4$ weather stations, each reporting the local
+temperature deviation from the seasonal mean. At time $t$ they read
 \begin{equation}
-  x_t=(5,1,0,2),
+  x_t = (5,\, 1,\, 0,\, 2),
   \label{eq:example-input}
 \end{equation}
-in degrees, so a warm patch of \(+5\) sits at station \(0\). The data set
-is a plain table, one row per time step and one column per station. The
-model forecasts one step ahead through the residual
+in degrees, so a warm patch of $+5$ sits at station~0. The data set is a
+plain table, one row per time step and one column per station. The model
+forecasts one step ahead through the \emph{residual}
 \begin{equation}
-  r_t=x_{t+1}-x_t,
+  r_t = x_{t+1} - x_t,
   \label{eq:residual}
 \end{equation}
-i.e., it predicts the change \(\hat r_t\) and reconstructs the forecast as
-\(\hat x_{t+1}=x_t+\hat r_t\). If a steady wind moves the pattern one
-station per step, the next row is \(x_{t+1}=(2,5,1,0)\) and the true
-residual is \(r_t=(-3,4,1,-2)\).
+i.e., it predicts the change $\hat{r}_t$ and reconstructs the forecast as
+$\hat{x}_{t+1} = x_t + \hat{r}_t$. If a steady wind moves the pattern one
+station per step, the next row is $x_{t+1} = (2, 5, 1, 0)$ and the true
+residual is $r_t = (-3, 4, 1, -2)$.
 
-The systems we consider are homogeneous around the ring; the physics is
-the same at every position. Now suppose that on some other day the same
-weather pattern appears one station further along the ring, so the input
-is the rotated field \((2,5,1,0)\) with the warm patch at station \(1\).
-Nothing about the situation has changed except its position, so the
-correct forecast is the earlier forecast, rotated by one station as well.
-Writing \(S_s\) for the rotation that moves every entry \(s\) places around
-the ring, \((S_sx)_i=x_{i-s}\), with indices taken modulo \(K\), this
-requirement reads
+The systems we consider are homogeneous around the ring; the physics is the
+same at every position. Now suppose that on some other day the same weather
+pattern appears one station further along the ring, so the input is the
+rotated field $(2, 5, 1, 0)$ with the warm patch at station~1. Nothing about
+the situation has changed except its position, so the correct forecast is
+the earlier forecast, rotated by one station as well. Writing $S_s$ for the
+rotation that moves every entry $s$ places around the ring,
+$(S_s x)_i = x_{i-s}$ with indices taken modulo $K$, this requirement reads
 \begin{equation}
-  r(S_sx)=S_s r(x)
-  \quad\text{for all shifts }s.
+  r(S_s x) = S_s\, r(x) \qquad \text{for all shifts } s.
   \label{eq:equivariance}
 \end{equation}
-A predictor with this property is called equivariant. Equivariance is a
-strong advantage on small data, because the same local rule applies at
+A predictor with this property is called \emph{equivariant}. Equivariance is
+a strong advantage on small data, because the same local rule applies at
 every position and each training example therefore teaches the model about
-all \(K\) positions at once. The closest classical analogue is weight
-sharing in a convolutional network. The experiments later use larger rings,
-\(K\in\{8,10,12,16\}\); four stations merely keep the numbers in this
+all $K$ positions at once. The closest classical analogue is weight sharing
+in a convolutional network. The experiments later use larger rings,
+$K \in \{8, 10, 12, 16\}$; four stations merely keep the numbers in this
 section readable.
 
 \subsection{Quantum reservoir computing in a nutshell}
-
 In classical reservoir computing, a fixed, randomly initialized dynamical
-system transforms the input into a high-dimensional internal state, and
-only a linear readout on that state is trained. QRC follows the same recipe
-with a quantum system in the middle. A QRC model processes one row of the
-data table in four stages.
+system (for example an echo state network) transforms the input into a
+high-dimensional internal state, and only a linear readout on that state is
+trained. QRC follows the same recipe with a quantum system in the middle. A
+QRC model processes one row of the data table in four stages.
+\begin{enumerate}
+  \item \emph{Encoding.} Every station owns one qubit. The qubit of station
+  $i$ is rotated by angles computed from the readings at its own site and a
+  few neighboring sites. In the example, the warm patch mainly tilts
+  qubit~0 and, through the neighborhood, also influences qubits~3 and~1.
+  \item \emph{Reservoir dynamics.} A fixed quantum circuit, drawn at random
+  once and never trained, couples the qubits and mixes the encoded
+  information. This circuit plays the role of the fixed random recurrent
+  weights in an echo state network. We write $\rho(x)$ for the quantum
+  state of all $K$ qubits after encoding and reservoir dynamics.
+  \item \emph{Measurement.} A quantum state cannot be read out directly.
+  Instead, one fixes a finite list of measurable quantities
+  $O_1, \dots, O_D$, called \emph{observables} (for example, the
+  polarization of one qubit, or a correlation between two neighboring
+  qubits), and records the average outcome of each. This average is the
+  \emph{expectation value} $\langle O_a \rangle_x =
+  \operatorname{Tr}[O_a\,\rho(x)]$, read simply as the average measured
+  value of $O_a$ for input $x$. The resulting feature vector is
+  \begin{equation}
+    \Phi(x) = \bigl(\langle O_1\rangle_x, \dots, \langle O_D\rangle_x\bigr)
+    \in \mathbb{R}^D.
+    \label{eq:features}
+  \end{equation}
+  For the example input~\eqref{eq:example-input}, suppose the four measured
+  qubit polarizations, not the forecast residuals, come out as
+  $(0.9,\, 0.1,\, 0.0,\, 0.2)$. Then the warm patch leaves a clear feature
+  signature of $0.9$ at qubit~0 (illustrative numbers).
+  \item \emph{Readout.} A linear model with weights $w \in \mathbb{R}^D$
+  and bias $b$ is trained on these features by ridge regression,
+  \begin{equation}
+    f_w(x) = \sum_{a=1}^{D} w_a\, \langle O_a \rangle_x + b.
+    \label{eq:readout}
+  \end{equation}
+  This regression is the only trained component of the entire model.
+\end{enumerate}
 
-\textit{Encoding.}
-Every station owns one qubit. The qubit of station \(i\) is rotated by
-angles computed from the readings at its own site and a few neighboring
-sites. In the example, the warm patch mainly tilts qubit \(0\) and, through
-the neighborhood, also influences qubits \(3\) and \(1\).
-
-\textit{Reservoir dynamics.}
-A fixed quantum circuit, drawn at random once and never trained, couples
-the qubits and mixes the encoded information. This circuit plays the role
-of the fixed random recurrent weights in an echo state network. We write
-\(\rho(x)\) for the quantum state of all \(K\) qubits after encoding and
-reservoir dynamics.
-
-\textit{Measurement.}
-A quantum state cannot be read out directly. Instead, one fixes a finite
-list of measurable quantities \(O_1,\ldots,O_D\), called observables, and
-records the average outcome of each. This average is the expectation value
-\(\langle O_a\rangle_x=\operatorname{Tr}[O_a\rho(x)]\), read simply as the
-average measured value of \(O_a\) for input \(x\). The resulting feature
-vector is
-\begin{equation}
-  \Phi(x)=
-  \big(
-  \langle O_1\rangle_x,\ldots,\langle O_D\rangle_x
-  \big)
-  \in\mathbb R^D .
-  \label{eq:features}
-\end{equation}
-For the example input~\eqref{eq:example-input}, suppose the four measured
-qubit polarizations, not the forecast residuals, come out as
-\((0.9,0.1,0.0,0.2)\). Then the warm patch leaves a clear feature
-signature of \(0.9\) at qubit \(0\) (illustrative numbers).
-
-\textit{Readout.}
-A linear model with weights \(w\in\mathbb R^D\) and bias \(b\) is trained
-on these features by ridge regression,
-\begin{equation}
-  f_w(x)
-  =
-  \sum_{a=1}^{D}w_a\langle O_a\rangle_x+b .
-  \label{eq:readout}
-\end{equation}
-This regression is the only trained component of the entire model.
-
-\textit{Measured-span obstruction.}
-Equation~\eqref{eq:readout} has the same limitation as an ordinary linear
-regression: it can only use the quantities that were given to it. If the
-measurement list contains \(O_1,\ldots,O_D\), then on every example \(x_n\)
-the readout can only produce numbers of the form
-\(b+\sum_{a=1}^{D}w_a\langle O_a\rangle_{x_n}\). Now suppose the useful
-signal is carried by another observable \(C\) that was not measured. Its
-value would be \(\langle C\rangle_{x_n}=\operatorname{Tr}[C\rho(x_n)]\).
-The readout can recover this missing channel only in the special case that
-one choice of \(b,w\) satisfies
-\(\langle C\rangle_{x_n}=b+\sum_{a=1}^{D}w_a\langle O_a\rangle_{x_n}\) for
-all examples \(x_n\). If no such weights exist, then \(C\) is invisible to
-the readout. Training can reweight the measured channels, but it cannot
-invent a channel that was never measured. We call this the
-\textit{measured-span obstruction}. Any structure the learner is meant to
-use, including a task symmetry, must therefore survive into the measured
-feature vector \(\Phi(x)\).
+One consequence of this architecture underlies the rest of the paper. The
+trained model is a weighted sum of the measured values, so training can
+reweight the quantities on the measurement list but can never create one that
+is not on it, exactly as a spreadsheet regression can weight the recorded
+columns but cannot fill in a column that was never recorded. We call this the
+\emph{measured-span obstruction}. (In operator language,
+Eq.~\eqref{eq:readout} equals the expectation value of the single effective
+observable $A_w = \sum_a w_a O_a$, which lies in the linear span of the
+measured list.) Any structure the learner is meant to use, including a
+task symmetry, must therefore survive into the feature vector $\Phi(x)$.
 
 \subsection{Where the symmetry can get lost}
+To see why equivariance is not automatic in QRC, follow the rotated example
+input, with the warm patch at station~1, through the four stages.
 
-To see why equivariance is not automatic in QRC, follow the rotated
-example input, with the warm patch at station \(1\), through the four
-stages.
+\emph{Encoding.} If every station uses the same recipe for turning local
+readings into qubit rotations, rotating the input only relabels which qubit
+receives which rotation; a site-dependent recipe breaks this correspondence
+at the first stage.
 
-\textit{Encoding.}
-If every station uses the same recipe for turning local readings into
-qubit rotations, rotating the input only relabels which qubit receives
-which rotation; a site-dependent recipe breaks this correspondence at the
-first stage.
+\emph{Reservoir dynamics.} If the fixed circuit treats all sites identically,
+with the same local operations and couplings around the ring, relabeled
+qubits stay relabeled as the dynamics run, whereas site-dependent parameters
+destroy this. When both hold, the state for the rotated input equals that for
+the original input, with the same state pattern shifted to the corresponding
+qubits.
 
-\textit{Reservoir dynamics.}
-If the fixed circuit treats all sites identically, with the same local
-operations and couplings around the ring, relabeled qubits stay relabeled
-as the dynamics run, whereas site-dependent parameters destroy this. When
-both hold, the state for the rotated input equals that for the original
-input, with the same state pattern shifted to the corresponding qubits.
+\emph{Measurement.} The critical stage is the third one. The readout never
+sees the quantum state; it sees only the numbers in $\Phi(x)$. Suppose the
+measurement list contains the polarizations of qubits~0 and~2 but of no
+others. For the original input this happens to work, since the warm-patch
+signature is recorded as $\langle Z_0 \rangle = 0.9$. For the rotated input
+the four polarizations are $(0.2,\, 0.9,\, 0.1,\, 0.0)$, so the signature
+now sits at qubit~1, and the recorded features are merely
+$\langle Z_0 \rangle = 0.2$ and $\langle Z_2 \rangle = 0.1$, two
+unremarkable numbers with no trace of the warm patch. The one value that
+carried the pattern, the $0.9$ at qubit~1, was never measured, and by the
+measured-span obstruction no amount of training can bring it back. The
+symmetry was present in the data and preserved by the dynamics, yet it is
+invisible to the learner.
 
-\textit{Measurement.}
-The critical stage is the third one. The readout never sees the quantum
-state; it sees only the numbers in \(\Phi(x)\). Suppose the measurement
-list contains the polarizations of qubits \(0\) and \(2\), but not of
-qubits \(1\) and \(3\). For the original input this happens to work, since
-the warm-patch signature is recorded as \(\langle Z_0\rangle=0.9\). For
-the rotated input, the same signature sits at qubit \(1\). But the readout
-only sees \(\langle Z_0\rangle=0.2\) and \(\langle Z_2\rangle=0.1\). The
-missing value \(\langle Z_1\rangle=0.9\) was never recorded. The readout
-could use it only if \(\langle Z_1\rangle\) could already be written as a
-linear combination of the recorded channels
-\(\langle Z_0\rangle,\langle Z_2\rangle\) on all examples. In general it
-cannot. Thus the shifted signal is lost before learning begins, even though
-the data and dynamics still had the symmetry.
-
-\subsection{Making the symmetry visible: observable orbits and a shared readout}
+\subsection{Making the symmetry visible: observable orbits and a shared
+readout}
 \label{sec:measurement-visible-symmetry}
 \label{sec:observable-orbit-completion}
-
-The repair is to measure the same instruments at every station. Choose
-\(m\) local seed measurements at a reference station, for instance qubit
-polarizations along several axes and short-range neighbor correlations,
-and add the identically constructed measurement at every other station.
-In the example, the seed \(\langle Z_0\rangle\) becomes
-\(\langle Z_0\rangle,\ldots,\langle Z_3\rangle\), and the correlation seed
-\(\langle Z_0Z_1\rangle\) becomes
-\(\langle Z_0Z_1\rangle,\ldots,\langle Z_3Z_0\rangle\). Writing
-\(O_{i,a}\) for the copy of seed \(a\) at station \(i\), the full list
-\(\{O_{i,a}: i=0,\ldots,K-1,\ a=1,\ldots,m\}\) is closed under ring
-rotations. We call this \textit{observable-orbit completion}, since each
+The repair is to measure the same instruments at every station. Choose $m$
+local seed measurements at a reference station, for instance qubit
+polarizations along several axes and short-range neighbor correlations, and
+add the identically constructed measurement at every other station. In the
+example, the seed $\langle Z_0 \rangle$ becomes
+$\langle Z_0 \rangle, \dots, \langle Z_3 \rangle$ and the correlation seed
+$\langle Z_0 Z_1 \rangle$ becomes
+$\langle Z_0 Z_1 \rangle, \dots, \langle Z_3 Z_0 \rangle$. Writing $O_{i,a}$
+for the copy of seed $a$ at station $i$, the full list
+$\{\,O_{i,a} : i = 0, \dots, K{-}1,\; a = 1, \dots, m\,\}$ is closed under
+ring rotations. We call this \emph{observable-orbit completion}, since each
 seed is measured together with its entire orbit under the rotation group.
 
-Let \(\phi_i(x)\in\mathbb R^m\) collect the \(m\) measured values at
-station \(i\). Since every station carries the same instruments, a spatial
-shift of the input only relabels stations,
+Let $\phi_i(x) \in \mathbb{R}^m$ collect the $m$ measured values at station
+$i$. Since every station carries the same instruments, a spatial shift of
+the input only relabels stations,
 \begin{equation}
-  \phi_i(S_sx)=\phi_{i-s}(x),
+  \phi_i(S_s x) = \phi_{i-s}(x),
   \label{eq:slide}
 \end{equation}
-Indices are modulo \(K\). In the four-site example, the polarization block
-shifts from \((0.9,0.1,0.0,0.2)\) to \((0.2,0.9,0.1,0.0)\), so the same
-values remain present at shifted station labels. This is exactly what the
-measured-span obstruction requires: the shifted channels are still part of the
-measured feature vector.
+with indices modulo $K$. In the four-site example,
+$(0.9,\, 0.1,\, 0.0,\, 0.2)$ becomes $(0.2,\, 0.9,\, 0.1,\, 0.0)$: the
+same values remain present at shifted station labels.
 
-The final ingredient is a shared readout, one weight vector
-\(w\in\mathbb R^m\) applied identically at every station,
+The final ingredient is a \emph{shared} readout, one weight vector
+$w \in \mathbb{R}^m$ applied identically at every station,
 \begin{equation}
-  \hat r_i(x)=w^\top\phi_i(x),
+  \hat{r}_i(x) = w^{\top} \phi_i(x),
   \label{eq:shared}
 \end{equation}
 fitted once by pooling all stations and all training times into a single
 ridge regression,
 \begin{equation}
-  \min_w
-  \sum_{t,i}
-  \big(
-  w^\top\phi_i(x_t)-r_{t,i}
-  \big)^2
-  +
-  \lambda\|w\|_2^2 .
+  \min_{w}\; \sum_{t,i} \bigl(w^{\top} \phi_i(x_t) - r_{t,i}\bigr)^2
+  + \lambda \lVert w \rVert_2^2,
   \label{eq:ridge}
 \end{equation}
-Combining Eqs.~\eqref{eq:slide} and~\eqref{eq:shared} gives the
-equivariance directly,
-\(\hat r_i(S_sx)=w^\top\phi_i(S_sx)=w^\top\phi_{i-s}(x)=\hat r_{i-s}(x)\),
-and therefore \(\hat r(S_sx)=S_s\hat r(x)\), which is exactly the target
-relation in Eq.~\eqref{eq:equivariance}. Pooling in Eq.~\eqref{eq:ridge}
-also gives one regression row per site and time, so a local relation
-observed at one station can be reused at shifted stations.
+with the same weights at all four stations, like a convolution kernel
+sliding around the ring. Combining
+Eqs.~\eqref{eq:slide} and~\eqref{eq:shared} gives
+$\hat{r}_i(S_s x)=w^{\top}\phi_i(S_s x)=w^{\top}\phi_{i-s}(x)
+=\hat{r}_{i-s}(x)$, hence $\hat{r}(S_s x)=S_s\hat{r}(x)$, the target
+relation~\eqref{eq:equivariance}. The shared readout therefore learns a
+local input-output relation: the measured neighborhood around a sensor
+predicts that sensor's update, and the same weights apply when that pattern
+appears at shifted stations. Pooling also aids data efficiency: $100$
+training steps provide $4 \times 100$ local regression rows.
 
-An equivariant QRC model is therefore a four-link chain. Encoding and
-dynamics must turn shifted inputs into shifted states; the measurement
-list must keep the shifted observable channels inside the measured span;
-and the readout must share weights across sites with the same channel
-semantics. If any link breaks this shared group action, equivariance is no
-longer guaranteed. The experiments in Secs.~\ref{sec:setup}
-and~\ref{sec:evaluation} test these links separately.
+An equivariant QRC model is therefore a chain with four links. The
+encoding and the dynamics must turn rotated inputs into relabeled states,
+the measurement list must be orbit-complete so that relabeled states become
+the same measured features shifted to the corresponding stations, and the
+readout must be shared so that those shifted features become rotated
+forecasts. If a link breaks the shared group action, equivariance is no longer
+guaranteed. When the rotated signal leaves the measured span, no linear readout
+can recover the missing observable channels. The experiments in
+Secs.~\ref{sec:setup} and~\ref{sec:evaluation} test each link of this chain
+separately.

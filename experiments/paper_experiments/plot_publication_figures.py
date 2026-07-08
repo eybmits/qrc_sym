@@ -1241,7 +1241,7 @@ def plot_exp1_aligned_composite(
                 label.set_color("#085041")
             elif config == "0000":
                 label.set_color("#B03A33")
-        ax.set_xlabel("gain vs baseline (%)", labelpad=1.5)
+        ax.set_xlabel("gain vs 0000 baseline (%)", labelpad=1.5)
         _boxed_axes(ax, grid=True)
         ax.tick_params(axis="y", pad=1.2, length=0)
         ax.tick_params(axis="x", pad=1.2)

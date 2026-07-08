@@ -8,11 +8,11 @@ list can all fail when the measured channels do not transform consistently
 under the task symmetry.
 
 The claims remain scoped in three ways. First, the results cover one-step
-forecasting on cyclic rings with a known symmetry; approximate or non-cyclic
-symmetries may require new constructions. Second,
-Table~\ref{tab:ehor-full-main} is a placement audit: the baseline is the fully
-untied endpoint, practical QRCs may preserve some cyclic stages, and the
-partial rows show that R alone, O alone, and E+H+R give modest gains, whereas
-complete E+H+O+R dominates. Third, the hardware run demonstrates finite-shot
-feasibility on a small instance only, and scale-up will require native or
-commuting observable orbits.
+forecasting on cyclic rings with a symmetry group known in advance; approximate
+or non-cyclic symmetries may require new constructions. Second, the untied
+baseline deliberately breaks the cyclic rule at every stage, while practical
+designs may respect parts of it, so the expected benefit of alignment
+corresponds to the partial rows of the audit rather than the full mean gain.
+Third, the hardware run demonstrates finite-shot feasibility on a small
+instance only, and hardware-scale versions will require native or commuting
+observable orbits.
