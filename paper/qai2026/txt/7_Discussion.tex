@@ -7,12 +7,13 @@ choice, and a symmetric reservoir, a shared readout, or a longer measurement
 list can all fail when the measured channels do not transform consistently
 under the task symmetry.
 
-The claims remain scoped in three ways. First, the results cover one-step
-forecasting on cyclic rings with a symmetry group known in advance; approximate
-or non-cyclic symmetries may require new constructions. Second, the untied
-baseline deliberately breaks the cyclic rule at every stage, while practical
-designs may respect parts of it, so the expected benefit of alignment
-corresponds to the partial rows of the audit rather than the full mean gain.
-Third, the hardware run demonstrates finite-shot feasibility on a small
-instance only, and hardware-scale versions will require native or commuting
+The scope is threefold. First, we study one-step forecasting on cyclic rings
+with a known symmetry; approximate or non-cyclic symmetries may require new
+constructions. Second, the baseline is a fully untied ablation endpoint: no
+stage follows the shared cyclic rule, whereas the aligned model enforces it
+throughout. Since practical QRC designs may already preserve parts of the
+cyclic structure, the expected benefit is best read from relevant
+partial-ablation comparisons rather than only from the full
+baseline-to-aligned mean gain. Third, the hardware run is a small finite-shot
+feasibility check; hardware-scale versions will require native or commuting
 observable orbits.
