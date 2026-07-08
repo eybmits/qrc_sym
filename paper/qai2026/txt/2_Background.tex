@@ -5,19 +5,20 @@
 \begin{figure*}[!t]
     \centering
     \includegraphics[width=\textwidth]{fig-ring-equivariance.pdf}
-    \caption{The sensing geometry and why alignment helps, on representative
-    simulated \(K=8\) advection data. Left: snapshots of the sensor ring, one every eight
-    steps; following one sensor \(s_3\) through the snapshots (colored
-    dots) yields its measured time series \(x_{s_3}(t)\) below. Middle: the
-    same eight snapshots folded into one time-stack, colored by time, which
-    increases upward. Right: the equivariance test. The input holds a
-    hot-spot pattern at \(s_2\)--\(s_4\) (green) with prediction
-    \(\hat y=F(x)\); the aligned and baseline columns show the same pattern
-    recurring at a later time step (vertical dots mark earlier recurrences),
-    rotated by three stations (\(R_3\)) to \(s_5\)--\(s_7\). In both model
-    columns, the open yellow halo marks the shifted target \(R_3F(x)\) at
-    \(s_6\): the aligned model fills it correctly, while the baseline fills it
-    blue because \(s_6\)'s readout never trained on the pattern.}
+    \caption{Sensing geometry and the effect of alignment, illustrated on
+    representative simulated \(K=8\) advection data. Left: every eighth time
+    step is shown as a snapshot of the sensor ring. Tracking sensor \(s_3\)
+    through these snapshots gives the measured time series \(x_{s_3}(t)\)
+    shown below. Middle: the same snapshots are stacked in time, with time
+    increasing upward, making the motion of the pattern around the ring
+    visible. Right: equivariance test. For an input \(x\), the local pattern
+    at sensors \(s_2\)--\(s_4\) is shown in red, green, and orange, and
+    produces the yellow prediction \(\hat y=F(x)\). At a later time, the same
+    pattern reappears shifted by three sensors, \(R_3x\), now at
+    \(s_5\)--\(s_7\); the desired prediction is therefore the shifted yellow
+    output \(R_3F(x)\). The aligned model predicts this shifted output
+    correctly, while the baseline predicts the wrong blue value because its
+    sensor-specific readout at \(s_6\) has not learned this local rule.}
     \label{fig:ring-equivariance}
 \end{figure*}
 
