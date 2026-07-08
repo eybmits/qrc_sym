@@ -207,8 +207,9 @@ encoding and the dynamics must turn rotated inputs into relabeled states,
 the measurement list must be orbit-complete so that relabeled states become
 the same measured features shifted to the corresponding stations, and the
 readout must be shared so that those shifted features become rotated
-forecasts. If a link breaks the shared group action, equivariance is no longer
-guaranteed. When the rotated signal leaves the measured span, no linear readout
-can recover the missing observable channels. The experiments in
+forecasts. In plain terms, observable-orbit completion makes the same local
+evidence visible at every sensor position, and the shared readout learns one
+local rule that can be reused around the ring. If a link breaks the shared
+group action, equivariance is no longer guaranteed. The experiments in
 Secs.~\ref{sec:setup} and~\ref{sec:evaluation} test each link of this chain
 separately.
