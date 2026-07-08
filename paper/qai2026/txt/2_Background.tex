@@ -111,14 +111,17 @@ QRC model processes one row of the data table in four stages.
 
 One consequence of this architecture underlies the rest of the paper. The
 trained model is a weighted sum of the measured values, so training can
-reweight the quantities on the measurement list but can never create one that
-is not on it, exactly as a spreadsheet regression can weight the recorded
-columns but cannot fill in a column that was never recorded. We call this the
-\emph{measured-span obstruction}. (In operator language,
-Eq.~\eqref{eq:readout} equals the expectation value of the single effective
-observable $A_w = \sum_a w_a O_a$, which lies in the linear span of the
-measured list.) Any structure the learner is meant to use, including a
-task symmetry, must therefore survive into the feature vector $\Phi(x)$.
+reweight observable channels that are present in the feature vector but cannot
+recover channels that were never measured. We call this the
+\emph{measured-span obstruction}: the readout can only form weighted
+combinations of the observables that were actually measured. Any structure the
+learner is meant to use, including a task symmetry, must therefore survive
+into the feature vector $\Phi(x)$. This is the benefit of symmetry-aligned
+measurements: once shifted copies of the same local observables appear as
+aligned feature channels at every sensor, a shared classical readout uses one
+set of weights around the ring. The model learns one local prediction rule
+rather than \(K\) sensor-specific rules, so a pattern learned at one position
+is recognized by the same weights at shifted positions.
 
 \subsection{Where the symmetry can get lost}
 To see why equivariance is not automatic in QRC, follow the rotated example
@@ -196,10 +199,7 @@ sliding around the ring. Combining
 Eqs.~\eqref{eq:slide} and~\eqref{eq:shared} gives
 $\hat{r}_i(S_s x)=w^{\top}\phi_i(S_s x)=w^{\top}\phi_{i-s}(x)
 =\hat{r}_{i-s}(x)$, hence $\hat{r}(S_s x)=S_s\hat{r}(x)$, the target
-relation~\eqref{eq:equivariance}. The shared readout therefore learns a
-local input-output relation: the measured neighborhood around a sensor
-predicts that sensor's update, and the same weights apply when that pattern
-appears at shifted stations. Pooling also aids data efficiency: $100$
+relation~\eqref{eq:equivariance}. Pooling also aids data efficiency: $100$
 training steps provide $4 \times 100$ local regression rows.
 
 An equivariant QRC model is therefore a chain with four links. The
