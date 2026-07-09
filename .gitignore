@@ -29,3 +29,7 @@ experiments/paper_experiments/exp7_weatherbench_realdata_stress/dataefficiency_r
 # large/intermediate artifacts kept out of the public repo (regenerable from scripts)
 experiments/paper_experiments/publication_figures/
 experiments/paper_experiments/exp5_dissipative_spin_ring_realistic_k/exp5_trials.csv
+
+# exp8 in-progress run artifacts (merged results are committed)
+experiments/paper_experiments/exp8_readout_controls/shard_*/
+experiments/paper_experiments/exp8_readout_controls/full_run.log

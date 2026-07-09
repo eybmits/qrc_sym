@@ -30,11 +30,14 @@ trajectory of 420 steps. Inputs and targets are standardized using
 training-prefix statistics only, so no validation or test information enters
 preprocessing. Single operating points use 400 training steps unless stated
 otherwise; the main audit (Table~\ref{tab:ehor-full-main}) uses 100 training
-steps, where data is scarcest and a symmetry bias should matter most.
+steps with an 80-step validation and a 160-step test trajectory, where data
+is scarcest and a symmetry bias should matter most.
 
-As a real-data experiment we add WeatherBench~2~\cite{rasp2024weatherbench2},
-predicting ERA5 500\,hPa geopotential height 24 hours ahead. We use five
-separate latitude bands; on each band, eight equally spaced longitude points
+As a real-data experiment we add WeatherBench~2~\cite{rasp2024weatherbench2}
+(ERA5 at \(5.625^\circ\), 6-hourly, January--May 2015), predicting 500\,hPa
+geopotential height 24 hours ahead. We use five latitude bands
+(\(\pm19.7^\circ\), \(\pm42.2^\circ\), \(+59.1^\circ\)); on each band, eight
+equally spaced longitude points
 form one \(K=8\) sensor ring, and results are pooled over the five rings. Real weather is only approximately symmetric
 under longitude shifts, making this a challenging test of the cyclic bias.
 
@@ -118,12 +121,18 @@ The hardware validation uses periodic advection at \(K=8\) with a compact
 12/6/12 split, the aligned 61-feature map, 10 reservoir/data seeds, five
 fixed scrambled assignments per seed, and 256 shots per circuit. No
 readout-error mitigation is applied, so the reported contrast survives raw
-device noise. The bias is
+device noise. Aligned and scrambled variants are evaluated from the same
+measured counts, so the comparison is paired under identical shot noise and
+calibration drift; only the assignment of channels to sensors differs. The
+bias is
 classical, so the hardware measures 60 Pauli values per sensor,
 \(8 \times 60 = 480\) observables in total. Grouping them into 11
 tensor-product bases lets one circuit measurement estimate many compatible
 Pauli values. The bases are executed on \texttt{ibm\_marrakesh} (full
-metadata in the repository). This tests whether the measurement-alignment
+metadata in the repository\footnote{Configurations, seeds, per-seed outputs,
+raw hardware counts, and analysis scripts to reproduce every reported
+number, figure, and table: \repoURL}). This tests whether the
+measurement-alignment
 contrast remains under finite-shot measurement on a real device, not quantum
 advantage.
 

@@ -22,8 +22,8 @@ PAPER_DIGITAL_DATASETS=(
   --datasets "${PAPER_DIGITAL_DATASETS[@]}" \
   --n_seeds 100 \
   --train_sizes 100 \
-  --n_val 220 \
-  --n_test 420 \
+  --n_val 80 \
+  --n_test 160 \
   --batch_size 180
 
 "$PYTHON" "$ROOT/add_exp1_statistics.py" \

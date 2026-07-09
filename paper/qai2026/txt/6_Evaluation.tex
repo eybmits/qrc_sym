@@ -111,16 +111,18 @@ is only approximately shift-symmetric along longitude, so an equivariance
 prior should help most where data is scarce. The
 aligned advantage climbs from \(+2.8\%\) at 80 training steps to \(+11.4\%\)
 at 10 (Fig.~\ref{fig:exp7-dataefficiency}), averaging \(+5.6\%\) over the
-10--80 sweep, and all \(7\times5\times100=3500\) paired
-seed/latitude/train-size comparisons are positive. Over the conservative
-20/40/80-step subset, it pools to \(+3.62\%\) (CI
-\([+3.51,+3.73]\%\); NRMSE \(0.6124\!\to\!0.5883\)).
+10--80 sweep. Because each seed's reservoir pair is reused across latitudes
+and train sizes, the 100 seeds are the independent unit: all 100 per-seed
+pooled gains are positive (\(+4.9\%\) to \(+6.1\%\); seed-level bootstrap CI
+\([+5.57,+5.65]\%\)). Over the conservative
+20/40/80-step subset, the gain pools to \(+3.62\%\) (seed-level CI
+\([+3.58,+3.66]\%\); NRMSE \(0.6124\!\to\!0.5883\)).
 
 \begin{figure}[!t]
     \centering
     \includegraphics[width=\columnwidth]{fig-exp7-dataefficiency.pdf}
     \caption{On WeatherBench the aligned advantage grows as data shrinks,
     \(+2.8\%\) at 80 steps to \(+11.4\%\) at 10, positive in all 3500 paired
-    seed/latitude/train-size comparisons.}
+    comparisons and in every per-seed pooled gain.}
     \label{fig:exp7-dataefficiency}
 \end{figure}
