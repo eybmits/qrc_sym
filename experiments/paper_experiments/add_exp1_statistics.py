@@ -15,7 +15,7 @@ import pandas as pd
 import statistics_utils as stats
 
 
-DEFAULT_DIR = Path(__file__).resolve().parent / "exp1_symmetry_placement_factorial"
+DEFAULT_DIR = Path(__file__).resolve().parent / "exp1_minimal_orbit_full_61"
 
 
 def _config_sort_key(cfg: str) -> int:

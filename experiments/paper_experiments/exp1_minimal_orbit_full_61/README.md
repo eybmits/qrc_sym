@@ -1,6 +1,6 @@
-# Minimal orbit EHOR audit
+# Fixed-budget EHOR audit
 
-This pilot keeps the measurement budget fixed at four features/site: bias plus local Z/X/Y channels. The O switch is a clean measurement-assignment toggle: O=1 is orbit-consistent and O=0 is a non-cyclic scrambled assignment of the same channels.
+This audit keeps the measurement budget fixed for every configuration (see Feat./site below). The O switch is a clean measurement-assignment toggle: O=1 is orbit-consistent and O=0 is a non-cyclic scrambled assignment of the same channels.
 
 ## Summary table
 

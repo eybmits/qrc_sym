@@ -71,7 +71,7 @@ python3 experiments/paper_experiments/run_exp4_ibm_measurement_visible_symmetry.
 The summary CSVs are committed for audit. Regenerating them from scratch is heavy
 compute; the exact invocations used for the paper live in the runner scripts:
 
-- `run_all_final_experiments.sh` — the digital experiment set.
+- `run_all_final_experiments.sh` — the digital E/H/O/R audit.
 - `run_realistic_k_experiments.sh` — the realistic-K spin-ring and O-budget runs.
 - `run_weatherbench_realdata_spin61.py` — the WeatherBench2 stress test (needs an
   external prepared ERA5 NetCDF cache, which is not committed).

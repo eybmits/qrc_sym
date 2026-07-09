@@ -387,8 +387,8 @@ def write_latex_table(
 
 def write_readme(out_dir: Path, metadata: Dict[str, object], summary: pd.DataFrame, dataset_table: pd.DataFrame) -> None:
     lines = [
-        "# Minimal orbit EHOR audit\n\n",
-        "This pilot keeps the measurement budget fixed at four features/site: bias plus local Z/X/Y channels. ",
+        "# Fixed-budget EHOR audit\n\n",
+        "This audit keeps the measurement budget fixed for every configuration (see Feat./site below). ",
         "The O switch is a clean measurement-assignment toggle: O=1 is orbit-consistent and O=0 is a non-cyclic scrambled assignment of the same channels.\n\n",
         "## Summary table\n\n",
         summary[["EHOR", "Active", "Measurement", "Feat./site", "Readout", "Mean gain", "Pos.", "Rank"]]

@@ -23,7 +23,7 @@ summaries that back the reported results.
 - `run_weatherbench_realdata_spin61.py` — the ERA5/WeatherBench2 z500 stress test.
 
 The `run_realistic_k_experiments.sh` helper drives the realistic-K spin-ring and
-O-budget runs; `run_all_final_experiments.sh` runs the full experiment set from
+O-budget runs; `run_all_final_experiments.sh` reruns the digital audit from
 scratch. Reruns require substantial compute (and, for hardware, IBM credentials).
 
 ## Experiment folders (checked summaries)
