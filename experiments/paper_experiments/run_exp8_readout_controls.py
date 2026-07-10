@@ -260,20 +260,19 @@ def aggregate(out_dir: Path) -> None:
     trials = trials.sort_values(["dataset_key", "seed", "train_size", "model"])
     trials.to_csv(out_dir / "exp8_trials.csv", index=False)
 
-    baseline = trials[trials["model"] == "anchor_0000"].set_index(["dataset_key", "seed", "train_size"])["nrmse"]
+    indexed = {m: trials[trials["model"] == m].set_index(["dataset_key", "seed", "train_size"])["nrmse"] for m in MODELS}
+    contrasts = [(m, "anchor_0000") for m in MODELS if m != "anchor_0000"]
+    contrasts += [("aug_untied_0000", "anchor_1111"), ("dense_scrambled", "anchor_1111"), ("dense_scrambled", "anchor_1101")]
     rows = []
-    for model in MODELS:
-        if model == "anchor_0000":
-            continue
-        sub = trials[trials["model"] == model].set_index(["dataset_key", "seed", "train_size"])["nrmse"]
+    for ci, (model, baseline_id) in enumerate(contrasts):
+        sub, baseline = indexed[model], indexed[baseline_id]
         for dataset_key, group in sub.groupby(level=0):
-            idx = group.index
-            b = baseline.loc[idx]
-            s = stats.paired_stats(b.to_numpy(), group.to_numpy(), seed=20260710 + hash(model) % 1000)
-            rows.append({"dataset_key": dataset_key, "model": model, **s})
+            b = baseline.loc[group.index]
+            s = stats.paired_stats(b.to_numpy(), group.to_numpy(), seed=20260710 + 10_000 * ci)
+            rows.append({"dataset_key": dataset_key, "model": model, "baseline": baseline_id, **s})
         b_all = baseline.loc[sub.index]
-        s = stats.paired_stats(b_all.to_numpy(), sub.to_numpy(), seed=20260710 + hash(model) % 1000)
-        rows.append({"dataset_key": "ALL", "model": model, **s})
+        s = stats.paired_stats(b_all.to_numpy(), sub.to_numpy(), seed=20260710 + 10_000 * ci)
+        rows.append({"dataset_key": "ALL", "model": model, "baseline": baseline_id, **s})
     summary = pd.DataFrame(rows)
     summary = stats.add_q_values(summary)
     summary = stats.add_robust_flag(summary)
@@ -282,7 +281,7 @@ def aggregate(out_dir: Path) -> None:
         lambda r: f"[{stats.format_pct(r.relative_ci95_low)}, {stats.format_pct(r.relative_ci95_high)}]", axis=1
     )
     summary.to_csv(out_dir / "exp8_summary.csv", index=False)
-    cols = ["dataset_key", "model", "gain_pct", "ci95_pct", "win_rate", "q_value"]
+    cols = ["dataset_key", "model", "baseline", "gain_pct", "ci95_pct", "win_rate", "q_value"]
     print(summary[summary["dataset_key"] == "ALL"][cols].to_string(index=False))
 
 

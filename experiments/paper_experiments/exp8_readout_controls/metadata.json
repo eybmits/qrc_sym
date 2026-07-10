@@ -1,0 +1,37 @@
+{
+ "description": "Readout controls for the E/H/O/R audit: dense (assignment-invariant) readout and rotation-augmented training, seed-paired with exp1_minimal_orbit_full_61 (anchors reproduce exp1_trials.csv to 1e-17 under the audit's 100/80/160 split).",
+ "models": [
+  "anchor_0000",
+  "anchor_1101",
+  "anchor_1111",
+  "aug_shared_0000",
+  "aug_untied_0000",
+  "dense_aligned",
+  "dense_scrambled"
+ ],
+ "datasets": [
+  "Advection_K10",
+  "Advection_K12",
+  "Advection_K8",
+  "KuramotoSivashinsky_K10",
+  "KuramotoSivashinsky_K12",
+  "KuramotoSivashinsky_K8",
+  "Lorenz96_K10",
+  "Lorenz96_K12",
+  "Lorenz96_K8"
+ ],
+ "n_seeds": 100,
+ "train_sizes": [
+  100
+ ],
+ "n_val": 80,
+ "n_test": 160,
+ "scramble_seed": 20260624,
+ "rows": 6300,
+ "headline": {
+  "aligned_mean_gain_vs_baseline": "+39.75%",
+  "dense_mean_gain_vs_baseline": "+11.85% (identical on aligned and scrambled features; max |dNRMSE| 5.0e-08)",
+  "aug_untied_mean_gain_vs_baseline": "+37.95% (K-fold reservoir cost; 5-9% behind aligned on all Lorenz-96 settings, q<=3.2e-05)",
+  "aug_shared_mean_gain_vs_baseline": "+7.91%"
+ }
+}

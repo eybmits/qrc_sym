@@ -4,7 +4,7 @@
 
 \begin{figure*}[!t]
     \centering
-    \includegraphics[width=0.96\textwidth]{fig-ring-equivariance.pdf}
+    \includegraphics[width=0.92\textwidth]{fig-ring-equivariance.pdf}
     \caption{Sensing geometry and the effect of alignment, illustrated on
     representative simulated \(K=8\) advection data. Left: every eighth time
     step is shown as a snapshot of the sensor ring. Tracking sensor \(s_3\)
@@ -63,9 +63,8 @@ A predictor with this property is called \emph{equivariant}. Equivariance is
 a strong advantage on small data, because the same local rule applies at
 every position and each training example therefore teaches the model about
 all $K$ positions at once. The closest classical analogue is weight sharing
-in a convolutional network. The experiments later use larger rings,
-$K \in \{8, 10, 12, 16\}$; four stations merely keep the numbers in this
-section readable.
+in a convolutional network. The experiments use larger rings,
+$K \in \{8, 10, 12, 16\}$; four stations keep this section readable.
 
 \subsection{Quantum reservoir computing in a nutshell}
 In classical reservoir computing, a fixed, randomly initialized dynamical
@@ -118,10 +117,8 @@ combinations of the observables that were actually measured. Any structure the
 learner is meant to use, including a task symmetry, must therefore survive
 into the feature vector $\Phi(x)$. This is the benefit of symmetry-aligned
 measurements: once shifted copies of the same local observables appear as
-aligned feature channels at every sensor, a shared classical readout uses one
-set of weights around the ring. The model learns one local prediction rule
-rather than \(K\) sensor-specific rules, so a pattern learned at one position
-is recognized by the same weights at shifted positions.
+aligned feature channels at every sensor, a shared classical readout learns
+one local rule with one set of weights around the ring.
 
 \subsection{Where the symmetry can get lost}
 To see why equivariance is not automatic in QRC, follow the rotated example

@@ -12,7 +12,7 @@ inductive bias that the measured features actually contain.
 
 \begin{figure}[!t]
     \centering
-    \includegraphics[width=\columnwidth]{gfx/main.pdf}
+    \includegraphics[width=0.78\columnwidth]{gfx/main.pdf}
     \caption{The four stages of the QRC pipeline. A cyclic inductive bias helps
     only if one shared rotation rule is preserved across all four stages (aligned
     model) rather than chosen per sensor (baseline).}
@@ -65,13 +65,10 @@ Our contributions are as follows:
     readout separately and show that the largest gains occur only when all four
     stages are aligned together.
 
-    \item \emph{Matched validation.} We test the same effect under equal-budget
-    controls and across digital reservoirs, dissipative spin-ring reservoirs, a
+    \item \emph{Matched validation.} We test the same effect under
+    equal-budget, dense-readout, and rotation-augmentation controls, and
+    across digital reservoirs, dissipative spin-ring reservoirs, a
     real-data WeatherBench~2 Z500
     experiment~\cite{rasp2024weatherbench2,hersbach2020era5}, and a compact 10-seed IBM
     hardware run.
 \end{itemize}
-Section~\ref{sec:background} introduces the background and the running example,
-Sec.~\ref{sec:methodology} turns the four-stage claim into a factorial audit,
-and Secs.~\ref{sec:setup} and~\ref{sec:evaluation} report the setup and the
-results.

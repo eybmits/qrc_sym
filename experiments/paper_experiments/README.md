@@ -20,6 +20,7 @@ summaries that back the reported results.
 - `run_exp4_ibm_k8_10seed_hardware.py` — runs and aggregates the Advection K=8 IBM
   hardware validation at seed-level statistical units.
 - `run_exp6_measurement_budget_control.py` — the equal-budget O-layer control.
+- `run_exp8_readout_controls.py` — dense-readout and rotation-augmentation controls.
 - `run_weatherbench_realdata_spin61.py` — the ERA5/WeatherBench2 z500 stress test.
 
 The `run_realistic_k_experiments.sh` helper drives the realistic-K spin-ring and

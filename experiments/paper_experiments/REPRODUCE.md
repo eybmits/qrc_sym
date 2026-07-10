@@ -72,6 +72,11 @@ The summary CSVs are committed for audit. Regenerating them from scratch is heav
 compute; the exact invocations used for the paper live in the runner scripts:
 
 - `run_all_final_experiments.sh` — the digital E/H/O/R audit.
+- `run_exp8_readout_controls.py` — dense-readout and rotation-augmentation
+  controls, seed-paired with the audit (anchors reproduce `exp1_trials.csv`
+  exactly under the audit's 100/80/160 split).
+- `weatherbench_seed_bootstrap.py` — seed-cluster bootstrap behind the
+  WeatherBench confidence intervals (seeds are the independent unit).
 - `run_realistic_k_experiments.sh` — the realistic-K spin-ring and O-budget runs.
 - `run_weatherbench_realdata_spin61.py` — the WeatherBench2 stress test (needs an
   external prepared ERA5 NetCDF cache, which is not committed).

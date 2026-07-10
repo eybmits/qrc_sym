@@ -22,9 +22,22 @@ Sec.~\ref{sec:background}. Aligning only the state-level stages (E+H) gives
 measured features is unusable by the readout. The strongest three-switch
 model (E+O+R) reaches \(+14.4\%\), and restoring the last link H raises the
 gain to \(40.1\%\); conversely, dropping only the shared readout (E+H+O)
-collapses it to \(+2.1\%\). The improvement therefore comes from the complete
-chain, not any single link. Gains are largest on advection, where the cyclic
+collapses it to \(+2.1\%\). Gains are largest on advection, where the cyclic
 structure is exact, and smallest on Lorenz--96.
+
+Two readout controls test whether the aligned gain is available without
+measurement alignment. A \emph{dense} readout regressing every sensor on
+all \(K{\times}61\) channels is invariant to the scrambled assignment by
+construction, yet refit under the audit protocol it reaches only
+\(+11.9\%\) against \(+39.8\%\) for the identically refit aligned model:
+the scrambled channels are not lost, just statistically out of reach at
+100 training steps. \emph{Rotation augmentation}, the untied baseline
+trained on all \(K\) cyclic rotations of the training series at
+\(K\)-fold reservoir cost, averages \(+37.9\%\) but matches alignment
+only where symmetry is strongest; it stays \(5\)--\(9\%\) behind on every
+Lorenz--96 setting (\(q\le3\times10^{-5}\)) and does not repair the
+shared readout on misaligned channels (\(+7.9\%\)). Only alignment helps
+uniformly, and it adds no reservoir evaluations.
 
 \subsection{Is it the organization of the channels, not their number?}
 \label{ssec:equal-budget-measurement-control}
@@ -37,12 +50,11 @@ Fig.~\ref{fig:exp6-measurement-budget-control} varies the budget from 4 to
 random map in every digital setting, most strongly on advection, already at
 small budgets and typically growing as more channels are measured; at the
 full budget the same holds against the scrambled control (open
-markers). This is the most direct test of the
-measured-span mechanism.
+markers).
 
 \begin{figure}[!t]
     \centering
-    \includegraphics[width=\columnwidth]{fig-exp6-measurement-budget-control.pdf}
+    \includegraphics[width=0.95\columnwidth]{fig-exp6-measurement-budget-control.pdf}
     \caption{Equal-budget measurement control (E, H, R fixed active; only the
     measurement assignment changes). Solid curves: mean gain of the
     orbit-aligned map over a budget-matched random map per task (error bars
@@ -120,7 +132,7 @@ pooled gains are positive (\(+4.9\%\) to \(+6.1\%\); seed-level bootstrap CI
 
 \begin{figure}[!t]
     \centering
-    \includegraphics[width=\columnwidth]{fig-exp7-dataefficiency.pdf}
+    \includegraphics[width=0.95\columnwidth]{fig-exp7-dataefficiency.pdf}
     \caption{On WeatherBench the aligned advantage grows as data shrinks,
     \(+2.8\%\) at 80 steps to \(+11.4\%\) at 10, positive in all 3500 paired
     comparisons and in every per-seed pooled gain.}
