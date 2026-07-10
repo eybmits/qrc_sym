@@ -41,7 +41,11 @@ only where symmetry is strongest; it stays \(5\)--\(10\%\) behind on every
 Lorenz--96 setting (\(q\le3.2\times10^{-5}\)) and does not repair the
 shared readout on misaligned channels (augmented shared model:
 \(+7.9\%\)). Only alignment helps
-uniformly, and it adds no reservoir evaluations.
+uniformly, and it adds no reservoir evaluations. The supplement adds two
+checks: an oracle reindexing of the scrambled channels reproduces the
+aligned model exactly, and a shared cyclic ridge on raw patches is
+competitive on the chaotic tasks but \(73\)--\(98\%\) behind on
+advection.
 
 \subsection{Is it the organization of the channels, not their number?}
 \label{ssec:equal-budget-measurement-control}
@@ -76,8 +80,7 @@ Across the 10 seeds of the hardware run
 (mean of five fixed scrambled assignments) to \(0.057\), a \(+31.8\%\) gain
 (95\% bootstrap interval \([+22.1,+41.9]\%\)); every seed improves, and the
 seed-level Wilcoxon test gives \(p=q=0.00195\), so finite-shot noise does
-not remove the measurement-alignment contrast. The run
-supports feasibility only, not quantum advantage.
+not remove the measurement-alignment contrast.
 
 \subsection{Dissipative reservoir and noise}
 \label{ssec:spin-ring-support}
@@ -127,8 +130,8 @@ is only approximately shift-symmetric along longitude, so an equivariance
 prior should help most where data is scarce. The
 aligned advantage climbs from \(+2.8\%\) at 80 training steps to \(+11.4\%\)
 at 10 (Fig.~\ref{fig:exp7-dataefficiency}), averaging \(+5.6\%\) over the
-10--80 sweep. Because each seed's reservoir pair is reused across latitudes
-and train sizes, the 100 seeds are the independent unit: all 100 per-seed
+10--80 sweep. The 100 seeds, whose reservoir pairs are reused across
+latitudes and train sizes, are the independent unit: all 100 per-seed
 pooled gains are positive (\(+4.9\%\) to \(+6.1\%\); seed-level bootstrap CI
 \([+5.57,+5.65]\%\)). Over the conservative
 20/40/80-step subset, the gain pools to \(+3.62\%\) (seed-level CI

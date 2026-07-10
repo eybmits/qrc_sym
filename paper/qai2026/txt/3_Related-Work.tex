@@ -32,13 +32,14 @@ task symmetry improves prediction; a classical echo-state network, however,
 exposes its full state to the readout, whereas a quantum reservoir exposes
 only the measured span, so symmetry can be lost at a stage that is optional
 classically but unavoidable here. Our contribution locates where this
-requirement enters the quantum pipeline, showing that encoding, dynamics,
-measurement, and readout must all preserve the same group action, not any
-single component alone.
+requirement enters the quantum pipeline: preserving one group action across
+encoding, dynamics, measurement, and readout yields an architectural
+guarantee of equivariance, and full alignment performs best in our
+experiments.
 
 \begin{figure*}[!t]
     \centering
-    \includegraphics[width=0.91\textwidth]{fig-exp1-realistic-k-composite.pdf}
+    \includegraphics[width=0.89\textwidth]{fig-exp1-realistic-k-composite.pdf}
     \caption{Fixed-budget digital E/H/O/R audit. All configurations use the same
 61 features per sensor, so differences come from symmetry placement rather than
 from a larger measurement budget. Panels (a)--(c) show representative

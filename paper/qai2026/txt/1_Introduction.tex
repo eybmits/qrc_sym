@@ -40,9 +40,11 @@ candidate symmetry group is supplied by task geometry rather than inferred
 from data, and check approximate symmetries empirically.
 
 Our central claim is that symmetry-aware QRC cannot be obtained by making one
-component symmetric in isolation. The same group action must be aligned across
-four stages, namely input encoding, reservoir dynamics, measurement, and
-readout (Fig.~\ref{fig:measurement-intuition}). The obstruction is simple: the
+component symmetric in isolation. Aligning all four stages, input encoding,
+reservoir dynamics, measurement, and readout
+(Fig.~\ref{fig:measurement-intuition}), provides an architectural guarantee
+of equivariance and gives the strongest finite-data performance in our
+experiments. The obstruction is simple: the
 readout can only combine the feature channels that were actually measured. If a
 rotation moves the relevant signal into an unmeasured channel, no choice of
 readout weights can recover it. The measurement set itself must therefore
@@ -50,16 +52,14 @@ contain the full rotation orbit of each local observable.
 
 Our contributions are as follows:
 \begin{itemize}
-    \item \emph{Symmetry visibility.} We identify a measured-span obstruction in
-    QRC, showing that a known symmetry can be lost before learning begins if the
-    relevant observables are not measured, even when the reservoir dynamics are
-    symmetric.
+    \item \emph{Equivariance guarantee.} We show that a shift-covariant
+    reservoir state, observable-orbit completion, and a shared readout are
+    sufficient for an equivariant predictor
+    (Lemma~\ref{lem:equivariance}).
 
-    \item \emph{Observable-orbit completion with shared readout.} We make cyclic
-    symmetry visible to the classical learner by measuring each local seed
-    observable together with its full cyclic orbit and pairing this measurement
-    map with a shared sensor-wise readout that applies the same learned local
-    rule at every ring position.
+    \item \emph{Symmetry visibility.} We identify how a symmetry preserved
+    by the reservoir state can become inaccessible when the measured feature
+    span does not transform consistently under cyclic shifts.
 
     \item \emph{Four-stage audit.} We test encoding, dynamics, measurement, and
     readout separately and show that the largest gains occur only when all four

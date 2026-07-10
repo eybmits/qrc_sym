@@ -117,7 +117,7 @@ with E, H, and R active.
 \subsection{IBM hardware run}
 \label{ssec:ibm-hardware}
 The hardware validation uses periodic advection at \(K=8\) with a compact
-12/6/12 split, the aligned 61-feature map, 10 reservoir/data seeds, five
+12/6/12 split, the aligned 61-feature map, 10 reservoir seeds, five
 fixed scrambled assignments per seed, and 256 shots per circuit. No
 readout-error mitigation is applied, so the reported contrast survives raw
 device noise. Aligned and scrambled variants are evaluated from the same
@@ -163,5 +163,7 @@ the lower end of the 95\% bootstrap interval are positive, the \(q\) value
 from a two-sided Wilcoxon signed-rank test across the paired seeds,
 Benjamini--Hochberg corrected across all comparisons of the same experiment,
 satisfies \(q<0.05\), and the aligned model wins at least 70\% of
-the individual pairs. A single significant \(p\)-value is
-therefore never enough to mark a setting as robust.
+the individual pairs. Exact data indices,
+encoding and reservoir definitions, observable templates, seed pairing,
+statistical conventions, software versions, and archived hardware counts
+are provided in the supplementary material.

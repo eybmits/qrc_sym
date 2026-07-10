@@ -4,7 +4,7 @@
 
 \begin{figure*}[!t]
     \centering
-    \includegraphics[width=0.90\textwidth]{fig-ring-equivariance.pdf}
+    \includegraphics[width=0.88\textwidth]{fig-ring-equivariance.pdf}
     \caption{Sensing geometry and the effect of alignment, illustrated on
     representative simulated \(K=8\) advection data. Left: every eighth time
     step is shown as a snapshot of the sensor ring. Tracking sensor \(s_3\)
@@ -105,15 +105,13 @@ QRC model processes one row of the data table in four stages.
     f_w(x) = \sum_{a=1}^{D} w_a\, \langle O_a \rangle_x + b.
     \label{eq:readout}
   \end{equation}
-  This regression is the only trained component of the entire model.
 \end{enumerate}
 
 One consequence of this architecture underlies the rest of the paper. The
 trained model is a weighted sum of the measured values, so training can
 reweight observable channels that are present in the feature vector but cannot
 recover channels that were never measured. We call this the
-\emph{measured-span obstruction}: the readout can only form weighted
-combinations of the observables that were actually measured. Any structure the
+\emph{measured-span obstruction}. Any structure the
 learner is meant to use, including a task symmetry, must therefore survive
 into the feature vector $\Phi(x)$. This is the benefit of symmetry-aligned
 measurements: once shifted copies of the same local observables appear as
@@ -174,9 +172,7 @@ the input only relabels stations,
   \phi_i(S_s x) = \phi_{i-s}(x),
   \label{eq:slide}
 \end{equation}
-with indices modulo $K$. In the four-site example,
-$(0.9,\, 0.1,\, 0.0,\, 0.2)$ becomes $(0.2,\, 0.9,\, 0.1,\, 0.0)$: the
-same values remain present at shifted station labels.
+with indices modulo $K$.
 
 The final ingredient is a \emph{shared} readout, one weight vector
 $w \in \mathbb{R}^m$ applied identically at every station,
@@ -185,28 +181,42 @@ $w \in \mathbb{R}^m$ applied identically at every station,
   \label{eq:shared}
 \end{equation}
 fitted once by pooling all stations and all training times into a single
-ridge regression,
-\begin{equation}
-  \min_{w}\; \sum_{t,i} \bigl(w^{\top} \phi_i(x_t) - r_{t,i}\bigr)^2
-  + \lambda \lVert w \rVert_2^2,
-  \label{eq:ridge}
-\end{equation}
-with the same weights at all four stations, like a convolution kernel
-sliding around the ring. Combining
-Eqs.~\eqref{eq:slide} and~\eqref{eq:shared} gives
-$\hat{r}_i(S_s x)=w^{\top}\phi_i(S_s x)=w^{\top}\phi_{i-s}(x)
-=\hat{r}_{i-s}(x)$, hence $\hat{r}(S_s x)=S_s\hat{r}(x)$, the target
-relation~\eqref{eq:equivariance}. Pooling also multiplies the effective
-regression rows by $K$.
+ridge regression with penalty \(\lambda\lVert w\rVert_2^2\), the same
+weights at all four stations, like a convolution kernel
+sliding around the ring; pooling also multiplies the effective regression
+rows by $K$.
 
-An equivariant QRC model is a chain with four links. The
+\begin{lemma}[Equivariance guarantee]
+\label{lem:equivariance}
+Let \(T_s\) denote the qubit relabeling induced by the cyclic input shift
+\(S_s\). If the reservoir state is shift covariant,
+\(\rho(S_s x)=T_s\,\rho(x)\,T_s^{\dagger}\), and the measured
+observables form cyclic orbits, \(O_{i,a}=T_i O_{0,a} T_i^{\dagger}\),
+then \(\phi_i(S_s x)=\phi_{i-s}(x)\), i.e.,
+Eq.~\eqref{eq:slide} holds for every shift. Hence every shared readout
+\(\hat r_i(x)=b+w^{\top}\phi_i(x)\) satisfies
+\(\hat r(S_s x)=S_s\,\hat r(x)\), the target
+relation~\eqref{eq:equivariance}, and the one-step forecast
+\(x+\hat r(x)\) is equivariant.
+\end{lemma}
+
+\begin{proof}
+Since \(T_s^{\dagger} O_{i,a} T_s = O_{i-s,a}\), cyclicity of the trace
+gives \(\phi_i(S_s x)_a
+= \Tr[\,O_{i,a}\, T_s \rho(x) T_s^{\dagger}]
+= \Tr[\,O_{i-s,a}\, \rho(x)]
+= \phi_{i-s}(x)_a\). The shared \(w\) and \(b\) preserve the index
+shift, and adding back \(x\) preserves equivariance.
+\end{proof}
+
+Lemma~\ref{lem:equivariance} gives a sufficient four-stage construction
+for an equivariant QRC model. The
 encoding and the dynamics must turn rotated inputs into relabeled states,
 the measurement list must be orbit-complete so that relabeled states become
 the same measured features shifted to the corresponding stations, and the
 readout must be shared so that those shifted features become rotated
 forecasts. In plain terms, observable-orbit completion makes the same local
 evidence visible at every sensor position, and the shared readout learns one
-local rule that can be reused around the ring. If a link breaks the shared
-group action, equivariance is no longer guaranteed. The experiments in
+local rule that can be reused around the ring. The experiments in
 Secs.~\ref{sec:setup} and~\ref{sec:evaluation} test each link of this chain
 separately.
