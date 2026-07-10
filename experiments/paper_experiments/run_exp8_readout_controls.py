@@ -230,6 +230,9 @@ def compute_trials(args: argparse.Namespace, skip_keys: set) -> pd.DataFrame:
 def load_checkpoint(out_dir: Path) -> pd.DataFrame:
     path = out_dir / "exp8_checkpoint.jsonl"
     if not path.exists():
+        csv = out_dir / "exp8_trials.csv"
+        if csv.exists():
+            return pd.read_csv(csv)
         return pd.DataFrame()
     rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
     return pd.DataFrame(rows).drop_duplicates(subset=["dataset_key", "seed", "train_size", "model"], keep="last")

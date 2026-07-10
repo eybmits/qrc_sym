@@ -21,6 +21,8 @@ summaries that back the reported results.
   hardware validation at seed-level statistical units.
 - `run_exp6_measurement_budget_control.py` — the equal-budget O-layer control.
 - `run_exp8_readout_controls.py` — dense-readout and rotation-augmentation controls.
+- `make_classical_ridge_control.py` — oracle-reindexing check and classical cyclic-ridge reference.
+- `weatherbench_seed_bootstrap.py` — seed-cluster bootstrap for the WeatherBench intervals.
 - `run_weatherbench_realdata_spin61.py` — the ERA5/WeatherBench2 z500 stress test.
 
 The `run_realistic_k_experiments.sh` helper drives the realistic-K spin-ring and

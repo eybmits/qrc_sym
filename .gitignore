@@ -33,3 +33,4 @@ experiments/paper_experiments/exp5_dissipative_spin_ring_realistic_k/exp5_trials
 # exp8 in-progress run artifacts (merged results are committed)
 experiments/paper_experiments/exp8_readout_controls/shard_*/
 experiments/paper_experiments/exp8_readout_controls/full_run.log
+exp8_checkpoint.jsonl

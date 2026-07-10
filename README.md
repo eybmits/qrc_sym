@@ -40,9 +40,29 @@ its script from `experiments/paper_experiments/` (outputs land in the gitignored
 | Fig. 4 (O-budget control) | `plot_publication_figures.py` (`exp6_measurement_budget_control/`) |
 | Fig. 5 (WeatherBench) | `plot_weatherbench_dataefficiency.py` (`exp7_weatherbench_realdata_stress/`) |
 | Table III (E/H/O/R) | `make_paper_tables.py` → `paper/qai2026/txt/generated_exp1_ehor_summary.tex` |
+| Readout controls (Sec. VI-A) | `run_exp8_readout_controls.py` → `exp8_readout_controls/` |
+| Repository checks (Sec. VI-A) | `make_classical_ridge_control.py` (oracle reindexing + classical cyclic ridge) |
+| WeatherBench CIs (Sec. VI-E) | `weatherbench_seed_bootstrap.py` (seed-cluster bootstrap) |
 
 Detailed rerun commands and the per-experiment source map are in
 `experiments/paper_experiments/REPRODUCE.md`.
+
+## Reproducibility details
+
+The paper defers exact details to this repository. Where to find them:
+data indices and split conventions are fixed in `datasets.py` and each
+experiment's `metadata.json`; encoding, reservoir, and the 61 observable
+templates are defined in `ehor_factorial_features.py` (digital audit) and
+`run_exp5_dissipative_spin_ring_validation.py` (dissipative ring); seed
+pairing and derivations are documented in the runners (all randomness stems
+from named integer seeds; the audit and the readout controls are
+seed-paired, with anchors reproducing `exp1_trials.csv` exactly under the
+audit's 100/80/160 split); statistical conventions (Wilcoxon,
+Benjamini-Hochberg per experiment table, bootstrap seeds, win rates, both
+gain estimators) are implemented in `statistics_utils.py` and
+`weatherbench_seed_bootstrap.py`; software versions are pinned in
+`requirements.txt` / `environment.yml`; archived hardware counts live in
+the per-seed `exp4` directories.
 
 ## Data and hardware notes
 
