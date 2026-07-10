@@ -17,6 +17,13 @@ audit (`anchor_0000/1101/1111` rerun bit-identically; see
    (BH-adjusted q <= 3.2e-05), and does not repair the shared readout on
    misaligned channels (+7.91%).
 
+3. **Repository checks** (`make_classical_ridge_control.py`): oracle
+   reindexing of the scrambled channels reproduces the aligned features
+   exactly (asserted per setting), and a shared cyclic ridge on the raw
+   five-site patches (six parameters, identical protocol) is written to
+   `classical_cyclic_ridge.csv` - competitive on the chaotic tasks,
+   73-98% behind the aligned model on advection.
+
 Files: `exp8_trials.csv` (6300 rows: 9 settings x 100 seeds x 7 models),
 `exp8_summary.csv` (paired statistics vs the untied baseline and vs the
 aligned model, Wilcoxon + Benjamini-Hochberg as in the paper),
