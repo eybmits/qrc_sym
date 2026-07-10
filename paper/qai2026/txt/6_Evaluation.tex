@@ -16,8 +16,7 @@ nine settings, with a mean gain of \(40.1\%\).
 
 No single stage explains this. Activating only E, H, O, or R yields mean
 gains of \(-0.4\%\), \(-0.4\%\), \(+0.6\%\), and \(+3.8\%\), so none suffices
-alone, and the partial combinations follow the chain picture of
-Sec.~\ref{sec:background}. Aligning only the state-level stages (E+H) gives
+alone. Aligning only the state-level stages (E+H) gives
 \(-0.1\%\), since a symmetry preserved by the dynamics but never reaching the
 measured features is unusable by the readout. The strongest three-switch
 model (E+O+R) reaches \(+14.4\%\), and restoring the last link H raises the
@@ -25,18 +24,23 @@ gain to \(40.1\%\); conversely, dropping only the shared readout (E+H+O)
 collapses it to \(+2.1\%\). Gains are largest on advection, where the cyclic
 structure is exact, and smallest on Lorenz--96.
 
-Two readout controls test whether the aligned gain is available without
+Two further controls test whether the aligned gain is available without
 measurement alignment. A \emph{dense} readout regressing every sensor on
 all \(K{\times}61\) channels is invariant to the scrambled assignment by
-construction, yet refit under the audit protocol it reaches only
-\(+11.9\%\) against \(+39.8\%\) for the identically refit aligned model:
+construction, yet it reaches only \(+11.9\%\) against \(+39.8\%\) for
+the aligned model under the same refit and per-pair gain estimator
+(Table~\ref{tab:ehor-full-main}: \(+40.1\%\)):
 the scrambled channels are not lost, just statistically out of reach at
-100 training steps. \emph{Rotation augmentation}, the untied baseline
+100 training steps. Since common QRC practice pairs a fixed observable list
+with such a global trained regression, it realizes
+only a fraction of the aligned gain at this training budget.
+\emph{Rotation augmentation}, the untied baseline
 trained on all \(K\) cyclic rotations of the training series at
 \(K\)-fold reservoir cost, averages \(+37.9\%\) but matches alignment
-only where symmetry is strongest; it stays \(5\)--\(9\%\) behind on every
-Lorenz--96 setting (\(q\le3\times10^{-5}\)) and does not repair the
-shared readout on misaligned channels (\(+7.9\%\)). Only alignment helps
+only where symmetry is strongest; it stays \(5\)--\(10\%\) behind on every
+Lorenz--96 setting (\(q\le3.2\times10^{-5}\)) and does not repair the
+shared readout on misaligned channels (augmented shared model:
+\(+7.9\%\)). Only alignment helps
 uniformly, and it adds no reservoir evaluations.
 
 \subsection{Is it the organization of the channels, not their number?}
@@ -65,7 +69,7 @@ markers).
     \label{fig:exp6-measurement-budget-control}
 \end{figure}
 
-\subsection{Hardware validation}
+\subsection{Hardware feasibility check}
 \label{ssec:hardware-validation}
 Across the 10 seeds of the hardware run
 (Sec.~\ref{ssec:ibm-hardware}), the aligned assignment lowers NRMSE from \(0.084\)

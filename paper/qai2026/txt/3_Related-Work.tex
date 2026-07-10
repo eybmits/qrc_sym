@@ -28,14 +28,17 @@ where a pattern sits. Symmetry also suppresses exponential feature
 concentration in QRC~\cite{sannia2025concentration}, a cost-side result
 complementary to our question of which features are measured at all. For classical reservoirs, Barbosa
 et al.~\cite{barbosa2021symmetry} showed that matching reservoir structure to
-task symmetry improves prediction. Our contribution locates where this
+task symmetry improves prediction; a classical echo-state network, however,
+exposes its full state to the readout, whereas a quantum reservoir exposes
+only the measured span, so symmetry can be lost at a stage that is optional
+classically but unavoidable here. Our contribution locates where this
 requirement enters the quantum pipeline, showing that encoding, dynamics,
 measurement, and readout must all preserve the same group action, not any
 single component alone.
 
 \begin{figure*}[!t]
     \centering
-    \includegraphics[width=0.93\textwidth]{fig-exp1-realistic-k-composite.pdf}
+    \includegraphics[width=0.91\textwidth]{fig-exp1-realistic-k-composite.pdf}
     \caption{Fixed-budget digital E/H/O/R audit. All configurations use the same
 61 features per sensor, so differences come from symmetry placement rather than
 from a larger measurement budget. Panels (a)--(c) show representative
@@ -43,7 +46,7 @@ Lorenz--96, advection, and Kuramoto--Sivashinsky settings: the dark line
 tracks the best gain obtained when 0, 1, 2, 3, or all 4 stages are aligned
 (faint dots: every individual configuration), and the lower plots compare
 the all-untied baseline with the fully aligned model in paired test NRMSE.
-Panel (d) ranks all 16 configurations by their mean gain across the nine
+Panel (d) ranks all 16 configurations by their mean per-pair gain across the nine
 digital settings; filled markers give the mean with a 95\% confidence
 interval, faint dots the per-setting gains, and color the number of aligned
 stages. Aligning all four stages (E+H+O+R) ranks first with +40.1\%

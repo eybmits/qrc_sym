@@ -10,9 +10,7 @@ The data is a table with one row per time step and one column per sensor
 (\(K\) in total). At time \(t\) the model receives the current row
 \(x_t \in \mathbb{R}^K\) and predicts, for every sensor, the change
 \(\hat{r}_t\) in its reading; the change is added back to the current reading,
-\(\hat{x}_{t+1}=x_t+\hat{r}_t\). As explained in Sec.~\ref{sec:background}, the
-systems are homogeneous around the ring, so a rotated input should yield the
-equally rotated prediction.
+\(\hat{x}_{t+1}=x_t+\hat{r}_t\).
 
 \subsection{One time step through the model}
 The four stages of Sec.~\ref{sec:background} are instantiated as follows. Each
@@ -84,16 +82,14 @@ O, R), and we train and evaluate all \(2^4=16\) combinations. Configuration
 0000 is the conventional baseline and 1111 the fully aligned model. The
 argument of Sec.~\ref{sec:background} predicts that, because the symmetry must
 survive every stage, a single active switch should help little and the largest
-improvement should appear only when all four are active together. Testing this
-prediction, rather than comparing only the two extreme models, is the purpose
-of the audit.
+improvement should appear only when all four are active together.
 
 \subsection{Fair comparison and additional controls}
 \label{ssec:audit}
 The audit is paired. Within one experimental cell (one task, ring size,
 training length, and random seed), all sixteen configurations share the same
 data split, random reservoir draw, and grid of ridge regularization values, so
-flipping a switch changes one design choice and nothing else. The training data
+flipping a switch changes one design choice and nothing else. The audit's training data
 is never augmented with rotated copies, so improvements cannot come from extra
 examples.
 
@@ -102,4 +98,3 @@ run an equal-budget measurement control in which E, H, and R are held active
 and only the assignment of the 61 channels changes. Finally, the same
 aligned-versus-scrambled comparison is repeated on IBM hardware with a finite
 number of measurement shots, and in a second, dissipative spin-ring reservoir.
-The concrete parameters of all experiments follow in Sec.~\ref{sec:setup}.

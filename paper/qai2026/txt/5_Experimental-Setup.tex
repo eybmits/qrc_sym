@@ -38,14 +38,13 @@ As a real-data experiment we add WeatherBench~2~\cite{rasp2024weatherbench2}
 geopotential height 24 hours ahead. We use five latitude bands
 (\(\pm19.7^\circ\), \(\pm42.2^\circ\), \(+59.1^\circ\)); on each band, eight
 equally spaced longitude points
-form one \(K=8\) sensor ring, and results are pooled over the five rings. Real weather is only approximately symmetric
-under longitude shifts, making this a challenging test of the cyclic bias.
+form one \(K=8\) sensor ring, and results are pooled over the five rings.
 
 \subsection{Two reservoir implementations}
 \label{ssec:digital}
 \label{ssec:spinring}
 \emph{Digital reservoir (main experiments).} A two-layer statevector
-circuit with one qubit per sensor, initialized in the uniform product state
+circuit with one qubit per sensor is initialized in the uniform product state
 \(|+\rangle^{\otimes K}\), so every site starts identically and spatial
 structure enters only through the encoded data and reservoir. Features in
 the digital audit are exact statevector expectation values; finite-shot
@@ -73,8 +72,7 @@ The main audit uses a 61-feature map per sensor (Table~\ref{tab:features}):
 local states, short-range correlations, small local patterns, and averages
 over all sensors. The alignment principle is not tied to this budget;
 Sec.~\ref{ssec:equal-budget-measurement-control} repeats the test between 4
-and 61 features per sensor. What varies is only how the channels are assigned
-to the sensors.
+and 61 features per sensor.
 
 \begin{table}[t]
 \caption{Full 61-feature budget used in the main audit; smaller controls use
