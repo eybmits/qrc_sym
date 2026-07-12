@@ -1,10 +1,5 @@
 The evaluation compares the sixteen switch configurations of
-Sec.~\ref{sec:methodology} in five checks: the digital audit
-(Sec.~\ref{ssec:digital-symmetry-placement}), an equal-budget measurement
-control (Sec.~\ref{ssec:equal-budget-measurement-control}), real hardware
-(Sec.~\ref{ssec:hardware-validation}), a physically different noisy
-reservoir (Sec.~\ref{ssec:spin-ring-support}), and real data whose symmetry
-is only approximate (Sec.~\ref{ssec:weatherbench-stress}).
+Sec.~\ref{sec:methodology} in the five checks that follow.
 
 \subsection{Does alignment help, and is a single stage enough?}
 \label{ssec:digital-symmetry-placement}
@@ -28,12 +23,12 @@ Two further controls test whether the aligned gain is available without
 measurement alignment. A \emph{dense} readout regressing every sensor on
 all \(K{\times}61\) channels is invariant to the scrambled assignment by
 construction, yet it reaches only \(+11.9\%\) against \(+39.8\%\) for
-the aligned model under the same refit and per-pair gain estimator
+the aligned model under the same refit and per-pair estimator
 (Table~\ref{tab:ehor-full-main}: \(+40.1\%\)):
 the scrambled channels are not lost, just statistically out of reach at
-100 training steps. Since common QRC practice pairs a fixed observable list
-with such a global trained regression, it realizes
-only a fraction of the aligned gain at this training budget.
+100 training steps. Common QRC practice, a fixed observable list feeding
+one global regression, thus realizes only a fraction of the aligned gain at
+this budget.
 \emph{Rotation augmentation}, the untied baseline
 trained on all \(K\) cyclic rotations of the training series at
 \(K\)-fold reservoir cost, averages \(+37.9\%\) but matches alignment
@@ -41,9 +36,8 @@ only where symmetry is strongest; it stays \(5\)--\(10\%\) behind on every
 Lorenz--96 setting (\(q\le3.2\times10^{-5}\)) and does not repair the
 shared readout on misaligned channels (augmented shared model:
 \(+7.9\%\)). Only alignment helps
-uniformly, and it adds no reservoir evaluations. Three further checks in
-the repository: an oracle reindexing of the scrambled channels reproduces
-the aligned model exactly; an orthogonal recombination of the sensor
+uniformly, at no extra reservoir evaluations. Two further checks in
+the repository: an orthogonal recombination of the sensor
 slots, which preserves the measured span and leaves the dense readout
 unchanged, drops the shared readout from \(+39.8\%\) to \(+2.3\%\),
 so alignment supplies the usable basis rather than extra information; and
@@ -104,7 +98,7 @@ not an artifact of the smaller digital circuit model.
     \label{tab:exp5-spin-realistic-k}
     \scriptsize
     \setlength{\tabcolsep}{2.6pt}
-    \renewcommand{\arraystretch}{0.86}
+    \renewcommand{\arraystretch}{0.84}
     \begin{tabular}{lcccc}
     \toprule
     Setting & Scr. & Align. & Gain & Robust \\

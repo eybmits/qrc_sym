@@ -4,7 +4,7 @@
 
 \begin{figure*}[!t]
     \centering
-    \includegraphics[width=0.88\textwidth]{fig-ring-equivariance.pdf}
+    \includegraphics[width=0.86\textwidth]{fig-ring-equivariance.pdf}
     \caption{Sensing geometry and the effect of alignment, illustrated on
     representative simulated \(K=8\) advection data. Left: every eighth time
     step is shown as a snapshot of the sensor ring. Tracking sensor \(s_3\)
@@ -59,8 +59,7 @@ $(S_s x)_i = x_{i-s}$ with indices taken modulo $K$, this requirement reads
 A predictor with this property is called \emph{equivariant}. Equivariance is
 a strong advantage on small data, because the same local rule applies at
 every position and each training example therefore teaches the model about
-all $K$ positions at once. The closest classical analogue is weight sharing
-in a convolutional network. The experiments use larger rings,
+all $K$ positions at once. The experiments use larger rings,
 $K \in \{8, 10, 12, 16\}$; four stations keep this section readable.
 
 \subsection{Quantum reservoir computing in a nutshell}
@@ -210,7 +209,11 @@ gives \(\phi_i(S_s x)_a
 = \phi_{i-s}(x)_a\).
 \end{proof}
 
-Any basis of the same invariant span satisfies
+Three conditions are therefore distinct: span closure under the action
+(Sec.~II-B), which basis of that span is measured (the channel
+organization), and whether that basis induces a representation the readout
+intertwines. Any basis of the same
+invariant span satisfies
 Proposition~\ref{prop:intertwine} with a different representation, the
 Fourier basis over shifted observables among them; orbit completion is the
 realization whose channels are local Pauli operators, measurable in a few
