@@ -12,10 +12,10 @@ inductive bias that the measured features actually contain.
 
 \begin{figure}[!t]
     \centering
-    \includegraphics[width=0.75\columnwidth]{gfx/main.pdf}
-    \caption{The four stages of the QRC pipeline. A cyclic inductive bias helps
-    only if one shared rotation rule is preserved across all four stages (aligned
-    model) rather than chosen per sensor (baseline).}
+    \includegraphics[width=0.72\columnwidth]{gfx/main.pdf}
+    \caption{The four stages of the QRC pipeline. A cyclic inductive bias
+    reaches the readout when one shared rotation rule is preserved across all
+    four stages (aligned model) rather than chosen per sensor (baseline).}
     \label{fig:measurement-intuition}
 \end{figure}
 
@@ -39,16 +39,17 @@ layer does not expose the corresponding operator channels. We assume the
 candidate symmetry group is supplied by task geometry rather than inferred
 from data, and check approximate symmetries empirically.
 
-Our central claim is that symmetry-aware QRC cannot be obtained by making one
-component symmetric in isolation. Aligning all four stages, input encoding,
-reservoir dynamics, measurement, and readout
-(Fig.~\ref{fig:measurement-intuition}), provides an architectural guarantee
-of equivariance and gives the strongest finite-data performance in our
-experiments. The obstruction is simple: the
-readout can only combine the feature channels that were actually measured. If a
-rotation moves the relevant signal into an unmeasured channel, no choice of
-readout weights can recover it. The measurement set itself must therefore
-contain the full rotation orbit of each local observable.
+In the architecture we study, no single aligned stage suffices: the
+equivariance guarantee requires compatibility from state preparation through
+measurement to readout, and empirically the full benefit appears only when
+all four stages, input encoding, reservoir dynamics, measurement, and readout
+(Fig.~\ref{fig:measurement-intuition}), are aligned. The obstruction is
+simple: the
+readout can only combine the feature channels that were actually measured. If
+a rotation moves the relevant signal outside the measured span, no choice of
+readout weights recovers it in general. The measured span must therefore be
+closed under the rotation action; orbit completion realizes this closure with
+local Pauli channels.
 
 Our contributions are as follows:
 \begin{itemize}

@@ -38,11 +38,8 @@ temperature deviation from the seasonal mean. At time $t$ they read
 \end{equation}
 in degrees, so a warm patch of $+5$ sits at station~0. The model
 forecasts one step ahead through the \emph{residual}
-\begin{equation}
-  r_t = x_{t+1} - x_t,
-  \label{eq:residual}
-\end{equation}
-i.e., it predicts the change $\hat{r}_t$ and reconstructs the forecast as
+$r_t = x_{t+1} - x_t$:
+it predicts the change $\hat{r}_t$ and reconstructs the forecast as
 $\hat{x}_{t+1} = x_t + \hat{r}_t$. If a steady wind moves the pattern one
 station per step, the next row is $x_{t+1} = (2, 5, 1, 0)$ and the true
 residual is $r_t = (-3, 4, 1, -2)$.
@@ -79,8 +76,7 @@ QRC model processes one row of the data table in four stages.
   qubit~0 and, through the neighborhood, also influences qubits~3 and~1.
   \item \emph{Reservoir dynamics.} A fixed quantum circuit, drawn at random
   once and never trained, couples the qubits and mixes the encoded
-  information. This circuit plays the role of the fixed random recurrent
-  weights in an echo state network. We write $\rho(x)$ for the quantum
+  information. We write $\rho(x)$ for the quantum
   state of all $K$ qubits after encoding and reservoir dynamics.
   \item \emph{Measurement.} A quantum state cannot be read out directly.
   Instead, one fixes a finite list of measurable quantities
@@ -100,20 +96,18 @@ QRC model processes one row of the data table in four stages.
   $(0.9,\, 0.1,\, 0.0,\, 0.2)$. Then the warm patch leaves a clear feature
   signature of $0.9$ at qubit~0 (illustrative numbers).
   \item \emph{Readout.} A linear model with weights $w \in \mathbb{R}^D$
-  and bias $b$ is trained on these features by ridge regression,
-  \begin{equation}
-    f_w(x) = \sum_{a=1}^{D} w_a\, \langle O_a \rangle_x + b.
-    \label{eq:readout}
-  \end{equation}
+  and bias $b$, $f_w(x) = \sum_{a} w_a \langle O_a \rangle_x + b$, is
+  trained on these features by ridge regression.
 \end{enumerate}
 
 One consequence of this architecture underlies the rest of the paper. The
-trained model is a weighted sum of the measured values, so training can
-reweight observable channels that are present in the feature vector but cannot
-recover channels that were never measured. We call this the
-\emph{measured-span obstruction}. Any structure the
-learner is meant to use, including a task symmetry, must therefore survive
-into the feature vector $\Phi(x)$. This is the benefit of symmetry-aligned
+trained model is a linear function of the measured features, so its outputs
+lie in their span. A symmetry is therefore usable architecturally only when
+that span is closed under the induced group action: if it is not, the
+shifted copy of a measured signal may lie outside the span, and no choice of
+readout weights recovers it in general; task-specific correlations can
+partially compensate, but provide no guarantee. We call this the
+\emph{measured-span obstruction}. This is the benefit of symmetry-aligned
 measurements: once shifted copies of the same local observables appear as
 aligned feature channels at every sensor, a shared classical readout learns
 one local rule with one set of weights around the ring.
@@ -122,17 +116,13 @@ one local rule with one set of weights around the ring.
 To see why equivariance is not automatic in QRC, follow the rotated example
 input, with the warm patch at station~1, through the four stages.
 
-\emph{Encoding.} If every station uses the same recipe for turning local
-readings into qubit rotations, rotating the input only relabels which qubit
-receives which rotation; a site-dependent recipe breaks this correspondence
-at the first stage.
-
-\emph{Reservoir dynamics.} If the fixed circuit treats all sites identically,
-with the same local operations and couplings around the ring, relabeled
-qubits stay relabeled as the dynamics run, whereas site-dependent parameters
-destroy this. When both hold, the state for the rotated input equals that for
-the original input, with the same state pattern shifted to the corresponding
-qubits.
+\emph{Encoding and dynamics.} If every station uses the same encoding
+recipe and the fixed circuit treats all sites identically around the ring,
+rotating the input only relabels which qubit receives which rotation, and
+relabeled qubits stay relabeled as the dynamics run: the state for the
+rotated input equals the original state with the pattern shifted to the
+corresponding qubits. Site-dependent recipes or couplings break this at the
+first two stages.
 
 \emph{Measurement.} The critical stage is the third one. The readout never
 sees the quantum state; it sees only the numbers in $\Phi(x)$. Suppose the
@@ -186,18 +176,30 @@ weights at all four stations, like a convolution kernel
 sliding around the ring; pooling also multiplies the effective regression
 rows by $K$.
 
-\begin{lemma}[Equivariance guarantee]
+\begin{proposition}[Equivariance from intertwining]
+\label{prop:intertwine}
+Let the measured features transform as \(\Phi(S_s x)=P_s\,\Phi(x)\)
+for a linear representation \(P_s\) of the shift group, and let the
+readout be \(\hat r(x)=W\Phi(x)+b\). If \(W P_s=S_s W\) and
+\(S_s b=b\) for all \(s\), then \(\hat r(S_s x)=S_s\,\hat r(x)\),
+the target relation~\eqref{eq:equivariance}, and the one-step forecast
+\(x+\hat r(x)\) is equivariant.
+\end{proposition}
+
+\begin{proof}
+\(\hat r(S_s x)=W P_s\Phi(x)+b=S_s W\Phi(x)+S_s b=S_s\hat r(x)\).
+\end{proof}
+
+\begin{lemma}[The aligned pipeline intertwines]
 \label{lem:equivariance}
 Let \(T_s\) denote the qubit relabeling induced by the cyclic input shift
 \(S_s\). If the reservoir state is shift covariant,
 \(\rho(S_s x)=T_s\,\rho(x)\,T_s^{\dagger}\), and the measured
 observables form cyclic orbits, \(O_{i,a}=T_i O_{0,a} T_i^{\dagger}\),
-then \(\phi_i(S_s x)=\phi_{i-s}(x)\), i.e.,
-Eq.~\eqref{eq:slide} holds for every shift. Hence every shared readout
-\(\hat r_i(x)=b+w^{\top}\phi_i(x)\) satisfies
-\(\hat r(S_s x)=S_s\,\hat r(x)\), the target
-relation~\eqref{eq:equivariance}, and the one-step forecast
-\(x+\hat r(x)\) is equivariant.
+then \(\phi_i(S_s x)=\phi_{i-s}(x)\): Eq.~\eqref{eq:slide} holds and
+\(P_s\) is the block permutation of sensors. A shared readout, one
+\(w\) and one \(b\) at every sensor, intertwines every block
+permutation, so Proposition~\ref{prop:intertwine} applies.
 \end{lemma}
 
 \begin{proof}
@@ -205,17 +207,21 @@ Since \(T_s^{\dagger} O_{i,a} T_s = O_{i-s,a}\), cyclicity of the trace
 gives \(\phi_i(S_s x)_a
 = \Tr[\,O_{i,a}\, T_s \rho(x) T_s^{\dagger}]
 = \Tr[\,O_{i-s,a}\, \rho(x)]
-= \phi_{i-s}(x)_a\). The shared \(w\) and \(b\) preserve the index
-shift, and adding back \(x\) preserves equivariance.
+= \phi_{i-s}(x)_a\).
 \end{proof}
 
-Lemma~\ref{lem:equivariance} gives a sufficient four-stage construction
-for an equivariant QRC model. The
-encoding and the dynamics must turn rotated inputs into relabeled states,
-the measurement list must be orbit-complete so that relabeled states become
-the same measured features shifted to the corresponding stations, and the
-readout must be shared so that those shifted features become rotated
-forecasts. In plain terms, observable-orbit completion makes the same local
+Any basis of the same invariant span satisfies
+Proposition~\ref{prop:intertwine} with a different representation, the
+Fourier basis over shifted observables among them; orbit completion is the
+realization whose channels are local Pauli operators, measurable in a few
+tensor-product bases, and whose \(P_s\) is a permutation that a shared
+local readout intertwines.
+
+Lemma~\ref{lem:equivariance} thus gives a sufficient four-stage
+construction for an equivariant QRC model: encoding and dynamics supply
+the state covariance, orbit completion the permutation representation,
+and the shared readout the intertwiner. In plain terms, observable-orbit
+completion makes the same local
 evidence visible at every sensor position, and the shared readout learns one
 local rule that can be reused around the ring. The experiments in
 Secs.~\ref{sec:setup} and~\ref{sec:evaluation} test each link of this chain

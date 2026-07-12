@@ -10,20 +10,14 @@ run, and the metrics.
 \subsection{Tasks and data}
 \label{ssec:tasks}
 Three synthetic systems on periodic rings are used, ordered by increasing
-difficulty.
-\begin{itemize}
-  \item \emph{Periodic advection} transports a fixed pattern around the ring
-  at constant speed: the simplest task, and the one where cyclic structure
-  is most visible.
-  \item \emph{Lorenz--96} (forcing \(F=8\)) is a standard chaotic model
-  of the atmosphere along a latitude circle
-  \cite{lorenz1996predictability}.
-  \item \emph{Kuramoto--Sivashinsky} is a spatiotemporally chaotic partial
-  differential equation (PDE) observed at periodic sensor positions
-  \cite{kuramoto1978diffusion,sivashinsky1977nonlinear}.
-\end{itemize}
-Fig.~\ref{fig:ring-equivariance} shows the shared data layout: each system
-is observed as a ring of \(K\) sensors, one time series per sensor. Each
+difficulty: \emph{periodic advection} transports a fixed pattern around the
+ring at constant speed, the simplest task and the one where cyclic structure
+is most visible; \emph{Lorenz--96} (forcing \(F=8\)) is a standard chaotic
+model of the atmosphere along a latitude
+circle~\cite{lorenz1996predictability}; and \emph{Kuramoto--Sivashinsky}
+is a spatiotemporally chaotic partial differential equation observed at
+periodic sensor positions~\cite{kuramoto1978diffusion,sivashinsky1977nonlinear}.
+Fig.~\ref{fig:ring-equivariance} shows the shared data layout. Each
 system runs at ring sizes \(K\in\{8,10,12\}\), with training prefixes of
 100, 200, and 400 steps, a validation trajectory of 220 steps, and a test
 trajectory of 420 steps. Inputs and targets are standardized using
@@ -68,9 +62,8 @@ test reuses this construction.
 
 \subsection{Measurement maps}
 \label{ssec:features}
-The main audit uses a 61-feature map per sensor (Table~\ref{tab:features}):
-local states, short-range correlations, small local patterns, and averages
-over all sensors. The alignment principle is not tied to this budget;
+The main audit uses the 61-feature map per sensor of
+Table~\ref{tab:features}. The alignment principle is not tied to this budget;
 Sec.~\ref{ssec:equal-budget-measurement-control} repeats the test between 4
 and 61 features per sensor.
 

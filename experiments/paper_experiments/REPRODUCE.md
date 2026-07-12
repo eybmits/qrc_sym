@@ -77,10 +77,14 @@ compute; the exact invocations used for the paper live in the runner scripts:
   exactly under the audit's 100/80/160 split).
 - `weatherbench_seed_bootstrap.py` — seed-cluster bootstrap behind the
   WeatherBench confidence intervals (seeds are the independent unit).
-- `make_classical_ridge_control.py` — the two repository checks cited in the
+- `make_classical_ridge_control.py` — repository checks cited in the
   evaluation: oracle reindexing (asserts inverse-scrambled features equal
   aligned features exactly) and the shared cyclic ridge on raw patches
   (writes `exp8_readout_controls/classical_cyclic_ridge.csv`).
+- `make_span_basis_control.py` — span-versus-basis check: a seeded
+  orthogonal recombination of the sensor slots preserves the measured span
+  (and, exactly, the dense readout) while collapsing the shared readout
+  (writes `exp8_readout_controls/span_basis_control.csv`).
 - `run_realistic_k_experiments.sh` — the realistic-K spin-ring and O-budget runs.
 - `run_weatherbench_realdata_spin61.py` — the WeatherBench2 stress test (needs an
   external prepared ERA5 NetCDF cache, which is not committed).

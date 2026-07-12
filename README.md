@@ -41,7 +41,7 @@ its script from `experiments/paper_experiments/` (outputs land in the gitignored
 | Fig. 5 (WeatherBench) | `plot_weatherbench_dataefficiency.py` (`exp7_weatherbench_realdata_stress/`) |
 | Table III (E/H/O/R) | `make_paper_tables.py` → `paper/qai2026/txt/generated_exp1_ehor_summary.tex` |
 | Readout controls (Sec. VI-A) | `run_exp8_readout_controls.py` → `exp8_readout_controls/` |
-| Repository checks (Sec. VI-A) | `make_classical_ridge_control.py` (oracle reindexing + classical cyclic ridge) |
+| Repository checks (Sec. VI-A) | `make_classical_ridge_control.py`, `make_span_basis_control.py` |
 | WeatherBench CIs (Sec. VI-E) | `weatherbench_seed_bootstrap.py` (seed-cluster bootstrap) |
 
 Detailed rerun commands and the per-experiment source map are in
