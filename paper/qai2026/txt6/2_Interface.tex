@@ -1,6 +1,6 @@
 \begin{figure*}[!t]
     \centering
-    \includegraphics[width=\textwidth]{fig-ring-equivariance.pdf}
+    \includegraphics[width=0.88\textwidth]{fig-ring-equivariance.pdf}
     \caption{Sensing geometry and the effect of alignment on representative
     simulated $K=8$ advection data. Left: snapshots of the sensor ring and the
     resulting time series at sensor $s_3$. Middle: the same snapshots stacked
@@ -10,70 +10,71 @@
     \label{fig:geometry}
 \end{figure*}
 
-The model receives a field $x_t\in\mathbb{R}^K$, predicts the one-step
-residual $r_t=x_{t+1}-x_t$, and returns
-$\hat x_{t+1}=x_t+\hat r(x_t)$. With sensor indices modulo $K$, let
-$(S_sx)_i=x_{i-s}$. A homogeneous rule on the ring should obey
+The model receives one snapshot $x_t\in\mathbb{R}^K$, one number per
+sensor, and predicts each sensor's change in the next step: it outputs the
+residual $r_t=x_{t+1}-x_t$ and returns $\hat x_{t+1}=x_t+\hat r(x_t)$. With
+sensor indices modulo $K$, let $(S_sx)_i=x_{i-s}$ denote the field shifted
+by $s$ positions. Because the ring is homogeneous, the prediction rule
+should obey
 \begin{equation}
     \hat r(S_sx)=S_s\hat r(x).
     \label{eq:desired-equivariance}
 \end{equation}
-Figure~\ref{fig:geometry} gives the intuition: moving the same local pattern
-around the ring should move, but not otherwise change, its prediction.
-This is equivariance, not invariance: the output is not forced to be identical
-after a shift; its sensor labels must shift consistently. That distinction
-preserves location, which a forecast needs. It also explains the statistical
-appeal of a shared rule. When coordinates are compatible, each training time
-provides $K$ sensor-level regression rows for the same weights; when they are
-not, pooling mixes different coordinate meanings.
+Figure~\ref{fig:geometry} gives the picture: if a local pattern reappears a
+few sensors further along the ring, its prediction should reappear there
+too. This is equivariance, not invariance: the output need not be unchanged
+after a shift, but its sensor labels must move along, preserving location.
+The statistical benefit: with compatible coordinates, every training step
+provides $K$ examples of the same local rule, one per sensor; without them,
+pooling the sensors mixes numbers that mean different things.
 
-After encoding and fixed reservoir evolution, write the quantum state as
-$\rho(x)$. Sensor $i$ exposes a block of measured features
+After encoding and the fixed reservoir evolution, write the quantum state
+as $\rho(x)$. Each sensor $i$ is assigned a block of measured features
 \begin{equation}
     \phi_i(x)_a=\Tr[O_{i,a}\rho(x)],
     \label{eq:local-feature}
 \end{equation}
-and a shared local readout predicts
-$\hat r_i(x)=w^\top\phi_i(x)+b$. The readout never sees $\rho(x)$ directly;
-it sees only these finitely many numbers. This creates two failures that
-should not be conflated.
+the expected outcomes of measuring $O_{i,a}$ in the state $\rho(x)$. A
+shared local readout predicts $\hat r_i(x)=w^\top\phi_i(x)+b$,
+with the same weights $w$ and bias $b$ at every sensor. The readout never
+sees $\rho(x)$: it sees only these finitely many numbers and, being linear,
+can output nothing but weighted sums of them. Two distinct failures follow.
 
-\emph{Missing shifted observables.} Imagine that a local signal appears in
-$\langle Z_0\rangle$ and that the measurement list contains $Z_0$ but not
-its shifted copy $Z_1$. After the input moves by one sensor, the signal may
-move to $\langle Z_1\rangle$ and disappear from the recorded feature vector.
-More generally, a relevant shifted function can leave the measured feature
-span. No linear readout can reconstruct information that was not recorded;
-task-specific correlations may compensate, but there is no architectural
-guarantee. We call this the \emph{measured-span obstruction}.
+\emph{Missing shifted observables.} Suppose a local signal shows up in
+$\langle Z_0\rangle$ and the measurement list contains $Z_0$ but not its
+shifted copy $Z_1$. When the input moves by one sensor, the signal moves to
+$\langle Z_1\rangle$, which is never recorded. In general, a shifted copy
+of a relevant quantity can lie outside the span of the recorded features,
+and no linear readout can reconstruct a number that was never recorded;
+task-specific correlations may partly compensate, but nothing guarantees
+it. We call this the \emph{measured-span obstruction}.
 
-\emph{Span-preserving but incompatible coordinates.} A permutation or
-invertible recombination can preserve the global measured span while
-destroying the sensor-wise blocks required by the shared readout. The
-information then remains available to a dense regression over all features,
-but one local weight vector no longer transforms correctly around the ring.
-This is a coordinate/readout compatibility and finite-sample problem rather
-than global information loss. Our dense-readout and orthogonal-recombination
-controls isolate this mechanism.
+\emph{Measured but wrongly attached.} Now suppose every needed quantity is
+recorded, but attached to the wrong sensors, by a permutation or any fixed
+invertible remixing. No information is lost: a single large regression over
+all features could still use everything. But the shared local readout
+applies one weight vector to each sensor's block, and after the remixing
+those blocks no longer shift consistently with the input. This failure
+concerns coordinates and sample efficiency, not lost information; the
+dense-readout and orthogonal-recombination controls isolate it.
 
-The repair is to choose $m$ local seed observables at a reference sensor and
-retain every translated copy,
+The repair is to pick $m$ seed observables at one reference sensor and
+measure, in addition, every shifted copy of each seed,
 \begin{equation}
     O_{i,a}=T_iO_{0,a}T_i^\dagger,
     \qquad i=0,\ldots,K-1,
     \label{eq:observable-orbit}
 \end{equation}
-where $T_i$ cyclically relabels the qubits. This
-\emph{observable-orbit completion} preserves the position of a pattern
-instead of averaging over positions. The following two direct results state
-what it buys.
+where $T_i$ relabels the qubits the same way the shift relabels the
+sensors. We call this \emph{observable-orbit completion}: the set of all
+shifted copies of a seed is its orbit under the shift group.
 
 \begin{proposition}[The aligned model is shift-equivariant]
 \label{prop:shared-readout}
 Suppose the measured features shift as
 $\phi_i(S_sx)=\phi_{i-s}(x)$. If the same readout is used at every sensor,
 $\hat r_i(x)=w^\top\phi_i(x)+b$, then
-$\hat r(S_sx)=S_s\hat r(x)$. Therefore the one-step forecast
+$\hat r(S_sx)=S_s\hat r(x)$, and the one-step forecast
 $x+\hat r(x)$ is also shift-equivariant.
 \end{proposition}
 
@@ -85,13 +86,12 @@ For every sensor $i$,
 =w^\top\phi_{i-s}(x)+b
 =\hat r_{i-s}(x).
 \end{equation*}
-Thus every predicted value moves by the same amount as the input.
 \end{proof}
 
-\begin{lemma}[The aligned quantum pipeline shifts the features correctly]
+\begin{lemma}[The aligned pipeline shifts the features correctly]
 \label{lem:feature-shift}
 Let $T_s$ denote the qubit relabeling induced by the cyclic input shift
-$S_s$. Assume that the reservoir state shifts accordingly,
+$S_s$. Assume the reservoir state shifts accordingly,
 \begin{equation}
     \rho(S_sx)=T_s\rho(x)T_s^\dagger,
     \label{eq:state-covariance}
@@ -112,9 +112,9 @@ For feature $a$ at sensor $i$, cyclicity of the trace gives
 \end{align*}
 \end{proof}
 
-Lemma~\ref{lem:feature-shift} closes the measurement interface, and
-Proposition~\ref{prop:shared-readout} turns that closure into an equivariant
-prediction. The proof is intentionally short once state covariance and
-orbit-compatible measurements are assumed. The scientific question is
-whether this easily stated condition diagnoses a consequential design
-bottleneck in QRC; the audit below tests that question.
+Lemma~\ref{lem:feature-shift} says the aligned quantum pipeline delivers
+features that move correctly with the input;
+Proposition~\ref{prop:shared-readout} turns that into an equivariant
+prediction. The scientific question is whether this easily stated condition
+identifies a design bottleneck that matters in practice; the audit below
+tests exactly that.

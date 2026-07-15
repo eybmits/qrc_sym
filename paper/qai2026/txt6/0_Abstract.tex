@@ -1,16 +1,18 @@
-Quantum reservoir computing (QRC) exposes a fixed quantum system to a trained
-classical readout through finitely many measured expectation values. A task
-symmetry can therefore survive the reservoir state yet fail at this measured
-interface. For cyclic forecasting, we distinguish two failures: omitted
-shifted observables can remove a signal from the measured span, whereas a
-span-preserving scramble can retain the information but destroy the
-sensor-wise coordinates required by a shared readout. We repair both with
-observable-orbit completion and compatible encoding, dynamics, and readout;
-a direct trace argument gives a sufficient equivariance condition. A paired
-factorial audit separates these four stages at fixed measurement budget. The
-fully aligned model gains $40.1\%$ over a deliberately fully untied ablation
-endpoint, quantifying the magnitude of the combined alignment effect rather
-than improvement over every QRC architecture. Partial ablations,
-dense-readout, augmentation, and equal-budget controls establish practical
-relevance. The same mechanism is supported in dissipative simulations, a
-finite-shot IBM feasibility check, and a bounded WeatherBench~2 study.
+In quantum reservoir computing (QRC), a fixed quantum system processes the
+input and only a simple classical readout is trained, using nothing but a
+finite list of measured expectation values. A task symmetry can therefore
+be present in the quantum state yet lost between measurement and readout.
+For forecasting on a ring of sensors we separate two failure modes: shifted
+copies of an informative observable are never measured, so part of the
+signal is absent from the features; or all copies are measured but attached
+to the wrong sensors, so the information is present yet a readout shared
+across sensors cannot use it. Measuring every observable together with all
+its shifted copies, with encoding, dynamics, and readout following one
+shared rule around the ring, repairs both; a short trace argument shows
+this suffices for equivariance. A paired factorial audit switches the four
+stages on and off at fixed measurement budget. The fully aligned model
+gains $40.1\%$ over a deliberately fully untied reference, quantifying the
+combined alignment effect, not an improvement over every QRC architecture.
+Dense-readout, augmentation, and equal-budget controls supply the practical
+evidence, and the mechanism persists in dissipative simulations, a
+finite-shot IBM check, and a bounded WeatherBench~2 study.

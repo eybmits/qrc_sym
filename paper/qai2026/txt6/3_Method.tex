@@ -1,83 +1,86 @@
 \subsection{Architecture and four switches}
-Every model predicts a one-step residual on a cyclic field using one qubit per
-sensor. Sensor $i$ is encoded from the five-site spatial patch
+Every model predicts a one-step residual on a cyclic field using one qubit
+per sensor. Sensor $i$ is encoded from the five-site spatial patch
 \begin{equation}
 p_{t,i}=(x_{t,i-2},x_{t,i-1},x_{t,i},x_{t,i+1},x_{t,i+2}),
 \end{equation}
-with indices modulo $K$. A fixed two-layer random reservoir follows; only
-ridge regression is trained. The audit toggles four independently defined
-switches, illustrated in Fig.~\ref{fig:pipeline}.
+with indices modulo $K$. A fixed two-layer random reservoir circuit
+follows. The only trained component is ridge regression, linear regression
+with a penalty on large weights. The audit toggles four independently
+defined switches, illustrated in Fig.~\ref{fig:pipeline}.
 
-The digital circuit starts from the uniform product state
-$|+\rangle^{\otimes K}$. Each layer maps the local patch to single-qubit
-rotations, then applies a transverse-field-Ising-style block containing local
-fields and couplings to first and second neighbors. All angles, fields, and
-couplings are drawn once per paired reservoir seed and never optimized. The
-experiment therefore changes spatial sharing, not the amount of quantum
-training.
+The circuit starts from the uniform product state $|+\rangle^{\otimes K}$.
+Each layer turns the local patch into single-qubit rotation angles, then
+applies a transverse-field-Ising-style block with local fields and
+couplings to first and second neighbors. All angles, fields, and couplings
+are drawn once per paired reservoir seed and never optimized. The
+experiment therefore changes how much structure is shared across space, not
+how much quantum training is done.
 
-\emph{Encoding (E)} uses one patch-to-angle rule at every sensor when active
-and independent sensor-specific rules otherwise. \emph{Dynamics (H)} ties
-local fields and nearest/next-nearest couplings around the ring when active;
-the inactive version draws position-specific parameters. All reservoir
-parameters remain fixed and random in both cases. \emph{Observables (O)}
-assigns each sensor the translated copy of one reference template when active.
-The inactive version assigns the identical channel multiset through a fixed
-non-cyclic scramble, rejecting accidental cyclic permutations. Finally,
-\emph{readout (R)} pools every sensor-time pair to fit one shared ridge model
-when active and fits one ridge model per sensor otherwise.
+\emph{Encoding (E)} uses one patch-to-angle rule at every sensor when
+active, and an independent rule per sensor otherwise. \emph{Dynamics (H)}
+ties the local fields and nearest/next-nearest couplings around the ring
+when active; the inactive version draws position-specific parameters. In
+both cases the reservoir stays fixed and random. \emph{Observables (O)}
+gives each sensor the translated copy of one reference template when
+active; the inactive version distributes the identical channel multiset
+through a fixed non-cyclic scramble, rejecting accidental cyclic
+permutations. \emph{Readout (R)} pools every sensor-time pair into one
+shared ridge model when active, and fits one model per sensor otherwise.
 
 Each sensor receives 61 named features: one classical bias plus 60 Pauli
-entries comprising 15 single-qubit channels, 28 two-qubit channels, eight
-three-qubit channels, and nine ring-average channels. Thus the O switch
-changes channel organization, not count, locality, Pauli weight, or alphabet.
-Configuration 0000 is a deliberately fully untied ablation endpoint; 1111 is
-the explicit sufficient construction. We evaluate all $2^4=16$ combinations.
-The measurement budget is matched, while the readout parameter count is
-intentionally not: parameter sharing is precisely the R intervention.
+expectation values (15 single-qubit, 28 two-qubit, and eight three-qubit
+channels, plus nine ring-average channels). The O switch therefore changes
+only how channels are organized, not their count, locality, Pauli weight,
+or alphabet. Configuration 0000 is a deliberately fully untied ablation
+endpoint; 1111 is the explicit sufficient construction. We evaluate all
+$2^4=16$ combinations. The measurement budget is matched; the readout
+parameter count is intentionally not, because parameter sharing is
+precisely what the R switch tests.
 
 \subsection{Digital audit and realistic controls}
-The main audit uses exact statevector expectations. It covers three periodic
-systems: constant-speed advection; Lorenz--96 with forcing $F=8$
+The main audit uses exact statevector expectation values, so no shot noise
+enters. It covers three periodic systems: constant-speed advection, where a
+pattern simply travels around the ring; Lorenz--96 with forcing $F=8$
 \cite{lorenz1996predictability}; and the spatiotemporally chaotic
 Kuramoto--Sivashinsky equation
-\cite{kuramoto1978diffusion,sivashinsky1977nonlinear}. Each is evaluated at
+\cite{kuramoto1978diffusion,sivashinsky1977nonlinear}. Each system runs at
 $K\in\{8,10,12\}$, giving nine settings. The data-scarce audit uses 100
 training, 80 validation, and 160 test steps with 100 paired reservoir seeds
 per setting. Preprocessing statistics come from training data only.
 
-Within a paired cell, all 16 configurations reuse the trajectory split,
-reservoir draw, and ridge grid. This design makes each switch contrast
-within-seed rather than between unrelated random models. Four controls move
-beyond the extreme 0000 endpoint:
+Paired means that within one cell all 16 configurations reuse the same
+trajectory split, reservoir draw, and ridge grid, so each switch is
+compared within-seed rather than across unrelated random models. Four
+controls move beyond the extreme 0000 endpoint:
 
 \begin{itemize}
-\item Partial E/H/O/R configurations represent systems that already preserve
-some spatial structure.
+\item Partial E/H/O/R configurations stand in for systems that already
+preserve some spatial structure.
 \item A dense readout gives every output sensor access to all $K\times61$
-channels, testing whether scrambled information remains present but poorly
+channels, testing whether scrambled information is still present but badly
 organized for local sharing.
 \item Rotation augmentation trains 0000 on all $K$ cyclic copies of each
 training input, testing data-level symmetrization at $K$-fold reservoir
 evaluation cost.
-\item With E/H/R active, aligned, scrambled, and random measurement maps are
-compared from 4 to 61 channels per sensor at equal count, locality, Pauli
-weight, and alphabet. A separate orthogonal recombination preserves the
-global span exactly while changing its coordinates.
+\item With E/H/R active, aligned, scrambled, and random measurement maps
+are compared from 4 to 61 channels per sensor at equal count, locality,
+Pauli weight, and alphabet. A separate orthogonal recombination preserves
+the global span exactly while changing its coordinates.
 \end{itemize}
 
-These controls have distinct logical roles. The fixed scramble and orthogonal
-recombination retain the information available to an unrestricted dense
-readout, but disturb the local coordinates needed for sharing. They test
-readout compatibility. A random map need not contain every translated
-observable and can therefore omit directions from the measured span. We
+These controls play distinct roles. The fixed scramble and the orthogonal
+recombination keep all information available to an unrestricted dense
+readout and disturb only the local coordinates needed for sharing: they
+test readout compatibility. A random map need not contain every translated
+observable and can drop directions from the measured span entirely. We
 reserve \emph{measured-span obstruction} for this representational case and
-do not interpret every aligned-versus-scrambled difference as missing global
-information.
+do not interpret every aligned-versus-scrambled difference as missing
+global information.
 
 \begin{figure*}[!t]
     \centering
-    \includegraphics[width=\textwidth]{fig-exp1-realistic-k-composite.pdf}
+    \includegraphics[width=0.91\textwidth]{fig-exp1-realistic-k-composite.pdf}
     \caption{Paired fixed-budget E/H/O/R audit. All configurations use 61
     features per sensor. Panels (a)--(c) show the best gain at each number of
     aligned stages and paired 0000-versus-1111 test NRMSE for representative
@@ -96,32 +99,35 @@ For test targets $y_{t,i}$ and predictions $\hat y_{t,i}$, we report
 \sqrt{\frac{\sum_{t,i}(\hat y_{t,i}-y_{t,i})^2}
 {\sum_{t,i}(y_{t,i}-\bar y)^2}},
 \end{equation}
-and paired gain
+the prediction error relative to always predicting the mean, and the paired
+gain of model $m$ over baseline $b$,
 \begin{equation}
 \mathrm{gain}(m,b)=100\%
-\frac{\mathrm{NRMSE}_b-\mathrm{NRMSE}_m}{\mathrm{NRMSE}_b}.
+\frac{\mathrm{NRMSE}_b-\mathrm{NRMSE}_m}{\mathrm{NRMSE}_b},
 \end{equation}
-The ridge penalty is selected on validation data from the same logarithmic
-grid $[10^{-8},10^4]$ for every model. Confidence intervals resample paired
-reservoir seeds. Two-sided Wilcoxon signed-rank tests use
-Benjamini--Hochberg correction within each experiment. A result is called
-robust-positive only when its mean and 95\% bootstrap lower bound are
-positive, adjusted $q<0.05$, and at least 70\% of seed pairs improve.
+the percentage by which $m$ reduces the error of $b$. The ridge penalty is
+selected on validation data from the same logarithmic grid $[10^{-8},10^4]$
+for every model. Confidence intervals resample paired reservoir seeds.
+Two-sided Wilcoxon signed-rank tests use Benjamini--Hochberg correction
+within each experiment. A result is called robust-positive only when its
+mean and 95\% bootstrap lower bound are positive, the adjusted $q<0.05$,
+and at least 70\% of seed pairs improve.
 
 \subsection{Support settings}
-A physically different dissipative spin-ring reservoir spans dephasing
-$\gamma\in\{0,0.03,0.08\}$ and exact, 1024-shot, and 4096-shot features. It
-covers the same nine settings at 400 training steps and adds $K=16$
-diagnostics. The IBM pilot uses $K=8$ advection, a 12/6/12
-train/validation/test split, 10 paired reservoir seeds, five fixed scrambled
-assignments, and 256 shots per circuit. Aligned and scrambled models are
-constructed from the same raw counts, holding shot noise and calibration
-drift fixed.
+Three further settings probe robustness beyond exact digital simulation.
+A physically different dissipative spin-ring reservoir
+spans dephasing rates $\gamma\in\{0,0.03,0.08\}$ and exact, 1024-shot, and
+4096-shot features; it covers the same nine settings at 400 training steps
+and adds $K=16$ diagnostics. The IBM pilot uses $K=8$ advection, a 12/6/12
+train/validation/test split, 10 paired reservoir seeds, five fixed
+scrambled assignments, and 256 shots per circuit. Aligned and scrambled
+models are built from the same raw counts, holding shot noise and
+calibration drift fixed.
 
 The real-data stress test uses WeatherBench~2
 \cite{rasp2024weatherbench2,hersbach2020era5}: ERA5 500-hPa geopotential
-height sampled 6-hourly from January--May 2015, with a 24-hour forecast
-horizon. Five latitude rings each contain eight equally spaced longitude
-sensors. Training prefixes range from 10 to 80 steps. This is deliberately a
-bounded test of approximate longitudinal symmetry, not a climatological
-benchmark.
+height sampled every six hours from January--May 2015, with a 24-hour
+forecast horizon. Five latitude rings each carry eight equally spaced
+longitude sensors. Training prefixes range from 10 to 80 steps. This is
+deliberately a bounded test of approximate longitudinal symmetry, not a
+climatological benchmark.
