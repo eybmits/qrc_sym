@@ -1,16 +1,17 @@
 Quantum reservoir computing (QRC) uses a quantum processor without training
-it: the input is encoded into a quantum state, a fixed random circuit evolves
-it, chosen observables are measured, and only a simple linear model, the
-readout, is trained on the measured values. We analyze symmetry in QRC for
-forecasting on a ring of sensors, such as weather stations around a circle of
-latitude: if the input pattern moves around the ring, the forecast should
-simply move with it. Because the readout sees only the measured numbers, this
-symmetry can be lost even when the quantum state respects it: shifted copies
-of an informative observable are never measured, or they are measured but
-attached to the wrong sensors. We show how to implement the symmetry
-correctly: measure every observable together with all its shifted copies, and
-use one shared rule for encoding, circuit, and readout; a short proof then
-guarantees that forecasts shift with the input. In a controlled audit the
-aligned design consistently outperforms misaligned alternatives, and the
-advantage persists in noisy simulations, on IBM hardware, and on real weather
-data.
+it. The input is encoded into a quantum state, a fixed random circuit evolves
+it, selected observables are measured, and only a simple linear readout is
+trained on the measured values. We study QRC for forecasting on a ring of
+sensors, such as weather stations around a circle of latitude. On such a ring,
+the same physical rule governs every position, so a model that respects this
+symmetry can learn one shared local rule from all sensors at once instead of a
+separate rule per sensor. This is especially valuable when data is scarce.
+Because the readout sees only the measured numbers, the symmetry can be lost
+even when the quantum state respects it. Shifted copies of an informative
+observable are never measured, or they are measured but attached to the wrong
+sensors. We show how to preserve the symmetry by measuring every observable
+together with all its shifted copies and by using one shared rule for encoding,
+circuit, and readout, and we prove that this construction is sufficient. In a
+controlled audit the aligned design consistently outperforms misaligned
+alternatives, and the advantage persists in noisy simulations, on IBM hardware,
+and on real weather data.
