@@ -1,10 +1,11 @@
-Quantum models are ultimately judged through the finite classical information
-extracted from them. Our results show that this interface can determine whether
-a useful physical symmetry becomes a usable learning bias. In QRC, completing
-observable orbits and sharing the readout preserve the cyclic structure from
-the reservoir to the prediction, while matched controls establish practical
-relevance beyond the factorial endpoint. The resulting principle extends
-beyond the particular architecture studied here. Quantum representations,
-measurements, and classical learning rules should be designed together so that
-physically meaningful structure remains visible, compatible, and reusable at
-the point where learning actually occurs.
+In quantum reservoir computing, the trained model sees nothing of the
+quantum system except the measured numbers. A task symmetry can therefore
+live in the quantum state and still be useless, lost on the way to the
+readout. We showed where this loss happens and how to prevent it: measure
+every observable together with all its shifted copies, and share one
+prediction rule across sensors. The design built this way consistently
+outperforms misaligned alternatives in simulation, on IBM hardware, and on
+real weather data. The broader lesson is simple. Quantum states,
+measurements, and classical learning should be designed together, so that
+the structure the physics provides is still there where the learning
+actually happens.
