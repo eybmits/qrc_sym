@@ -27,9 +27,10 @@ when active. The inactive version draws position-specific parameters. In
 both cases the reservoir stays fixed and random. \emph{Observables (O)}
 sets how the measured channels are assigned to sensors. When active, every
 sensor measures the same observables as the reference sensor, shifted to
-its own position. When inactive, the same channels are measured in total,
-but they are dealt out to the sensors in one fixed scrambled assignment;
-scrambles that happen to equal a cyclic shift are rejected. \emph{Readout
+its own position. When inactive, just as many channels are measured in
+total, but they are assigned to the sensors in one fixed scrambled order,
+so no sensor measures the observables it would have under alignment.
+Scrambles that happen to equal a cyclic shift are rejected. \emph{Readout
 (R)} pools every sensor-time pair into one shared ridge model when active,
 and fits one model per sensor otherwise.
 
