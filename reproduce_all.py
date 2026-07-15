@@ -59,14 +59,23 @@ def main() -> None:
     # 1. Regenerate the checked LaTeX tables from the CSV summaries.
     run([PY, PKG / "make_paper_tables.py"])
     # 2. Build the primary six-page and extended eight-page manuscript pairs.
-    for tex in (
+    manuscripts = (
         "main_6page.tex",
         "main_6page_anonymous.tex",
         "main.tex",
         "main_anonymous.tex",
-    ):
-        run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", tex], cwd=PAPER)
-    print("done: tables regenerated and all four PDFs built")
+    )
+    for tex in manuscripts:
+        run(
+            ["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", tex],
+            cwd=PAPER,
+        )
+    # 3. Keep the checkout tidy while preserving the four built PDFs.
+    for tex in manuscripts:
+        run(["latexmk", "-c", tex], cwd=PAPER)
+    for bbl in PAPER.glob("*.bbl"):
+        bbl.unlink()
+    print("done: tables regenerated, all four PDFs built, intermediates cleaned")
 
 
 if __name__ == "__main__":

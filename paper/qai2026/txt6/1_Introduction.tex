@@ -1,19 +1,19 @@
 A common way to use near-term quantum hardware for learning is to keep the
 quantum part fixed and train only a classical model on its outputs
 \cite{preskill2018quantum,biamonte2017quantum}. Quantum reservoir computing
-(QRC) is such a scheme: the input is encoded into a quantum state, a fixed
+(QRC) is such a scheme. The input is encoded into a quantum state, a fixed
 circuit (the reservoir) transforms it, chosen observables are measured, and
 a linear readout is trained on the measured values
 \cite{fujii2017harnessing,ghosh2019quantum,nakajima2019boosting}. Skipping
-variational circuit training is attractive, but it has a sharp consequence:
-the trained part of the model never sees the quantum state, only the
+variational circuit training is attractive, but it has a sharp consequence.
+The trained part of the model never sees the quantum state, only the
 finitely many numbers that were measured.
 
 \begin{figure}[!t]
     \centering
     \includegraphics[width=\columnwidth]{gfx/main.pdf}
     \caption{Four symmetry-bearing stages in QRC. The aligned construction
-    uses one cyclic rule at every sensor; 0000 is a deliberately fully untied
+    uses one cyclic rule at every sensor. The 0000 configuration is a deliberately fully untied
     ablation endpoint, not a representative strong QRC baseline.}
     \label{fig:pipeline}
 \end{figure}
@@ -22,7 +22,7 @@ We study this constraint for fields on a ring of $K$ sensors, such as
 stations around a circle of latitude. On a homogeneous ring, if the input
 pattern moves by $s$ sensors, the correct forecast moves by $s$ sensors as
 well. Writing $S_s$ for this shift, the requirement reads
-$F(S_sx)=S_sF(x)$; such a model is called \emph{equivariant}. Equivariance
+$F(S_sx)=S_sF(x)$. Such a model is called \emph{equivariant}. Equivariance
 is valuable on small data because whatever the model learns at one position
 applies at every other. In variational quantum learning, symmetry is built
 into trainable embeddings, circuits, or measurements
@@ -31,20 +31,20 @@ only the readout is trained, so the symmetry must also survive the
 measurement step that connects the reservoir to that readout.
 
 Figure~\ref{fig:pipeline} shows the four places where the shared cyclic
-rule may be kept or broken: encoding (E), reservoir dynamics (H), measured
+rule may be kept or broken across encoding (E), reservoir dynamics (H), measured
 observables (O), and readout (R). Our claim is about this architecture, not
-all of QRC: keeping the rule at all four stages is provably sufficient for
-equivariance, and in our experiments the stages help mostly in combination;
-other architectures may achieve the same protection differently.
+all of QRC. Keeping the rule at all four stages is provably sufficient for
+equivariance, and in our experiments the stages help mostly in combination.
+Other architectures may achieve the same protection differently.
 
 \emph{Contributions.} First, we identify the measurement/readout interface
 as a distinct place where QRC loses symmetry and separate two failure
-modes: information that is never measured versus information measured but
+modes involving information that is never measured versus information measured but
 attached to the wrong sensors. Second, we combine a standard group-orbit
 construction with shift-compatible encoding, dynamics, and readout into a
 simple sufficient condition for equivariance. Third, we test all $2^4$
 E/H/O/R combinations and matched controls on three synthetic systems, a
 dissipative reservoir, finite-shot IBM hardware, and a limited
 WeatherBench~2 experiment \cite{rasp2024weatherbench2,hersbach2020era5}.
-The factorial endpoint measures the combined effect; the controls provide
+The factorial endpoint measures the combined effect. The controls provide
 the evidence of practical relevance.

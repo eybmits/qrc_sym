@@ -1,17 +1,17 @@
 \begin{figure*}[!t]
     \centering
-    \includegraphics[width=0.88\textwidth]{fig-ring-equivariance.pdf}
+    \includegraphics[width=\textwidth]{fig-ring-equivariance.pdf}
     \caption{Sensing geometry and the effect of alignment on representative
-    simulated $K=8$ advection data. Left: snapshots of the sensor ring and the
-    resulting time series at sensor $s_3$. Middle: the same snapshots stacked
-    in time. Right: when a local pattern reappears shifted by three sensors,
+    simulated $K=8$ advection data. The left panel shows snapshots of the sensor ring and the
+    resulting time series at sensor $s_3$. The middle panel shows the same snapshots stacked
+    in time. The right panel shows that when a local pattern reappears shifted by three sensors,
     the desired prediction shifts by the same amount. The aligned pipeline
-    follows this rule; a sensor-specific readout need not.}
+    follows this rule. A sensor-specific readout need not.}
     \label{fig:geometry}
 \end{figure*}
 
 The model receives one snapshot $x_t\in\mathbb{R}^K$, one number per
-sensor, and predicts each sensor's change in the next step: it outputs the
+sensor, and predicts each sensor's change in the next step. It outputs the
 residual $r_t=x_{t+1}-x_t$ and returns $\hat x_{t+1}=x_t+\hat r(x_t)$. With
 sensor indices modulo $K$, let $(S_sx)_i=x_{i-s}$ denote the field shifted
 by $s$ positions. Because the ring is homogeneous, the prediction rule
@@ -20,12 +20,12 @@ should obey
     \hat r(S_sx)=S_s\hat r(x).
     \label{eq:desired-equivariance}
 \end{equation}
-Figure~\ref{fig:geometry} gives the picture: if a local pattern reappears a
+Figure~\ref{fig:geometry} gives the picture. If a local pattern reappears a
 few sensors further along the ring, its prediction should reappear there
-too. This is equivariance, not invariance: the output need not be unchanged
+too. This is equivariance rather than invariance because the output need not be unchanged
 after a shift, but its sensor labels must move along, preserving location.
-The statistical benefit: with compatible coordinates, every training step
-provides $K$ examples of the same local rule, one per sensor; without them,
+The statistical benefit follows from compatible coordinates. Every training step
+provides $K$ examples of the same local rule, one per sensor. Without them,
 pooling the sensors mixes numbers that mean different things.
 
 After encoding and the fixed reservoir evolution, write the quantum state
@@ -37,7 +37,7 @@ as $\rho(x)$. Each sensor $i$ is assigned a block of measured features
 the expected outcomes of measuring $O_{i,a}$ in the state $\rho(x)$. A
 shared local readout predicts $\hat r_i(x)=w^\top\phi_i(x)+b$,
 with the same weights $w$ and bias $b$ at every sensor. The readout never
-sees $\rho(x)$: it sees only these finitely many numbers and, being linear,
+sees $\rho(x)$. It sees only these finitely many numbers and, being linear,
 can output nothing but weighted sums of them. Two distinct failures follow.
 
 \emph{Missing shifted observables.} Suppose a local signal shows up in
@@ -45,17 +45,17 @@ $\langle Z_0\rangle$ and the measurement list contains $Z_0$ but not its
 shifted copy $Z_1$. When the input moves by one sensor, the signal moves to
 $\langle Z_1\rangle$, which is never recorded. In general, a shifted copy
 of a relevant quantity can lie outside the span of the recorded features,
-and no linear readout can reconstruct a number that was never recorded;
-task-specific correlations may partly compensate, but nothing guarantees
+and no linear readout can reconstruct a number that was never recorded.
+Task-specific correlations may partly compensate, but nothing guarantees
 it. We call this the \emph{measured-span obstruction}.
 
 \emph{Measured but wrongly attached.} Now suppose every needed quantity is
 recorded, but attached to the wrong sensors, by a permutation or any fixed
-invertible remixing. No information is lost: a single large regression over
+invertible remixing. No information is lost. A single large regression over
 all features could still use everything. But the shared local readout
 applies one weight vector to each sensor's block, and after the remixing
 those blocks no longer shift consistently with the input. This failure
-concerns coordinates and sample efficiency, not lost information; the
+concerns coordinates and sample efficiency, not lost information. The
 dense-readout and orthogonal-recombination controls isolate it.
 
 The repair is to pick $m$ seed observables at one reference sensor and
@@ -66,8 +66,8 @@ measure, in addition, every shifted copy of each seed,
     \label{eq:observable-orbit}
 \end{equation}
 where $T_i$ relabels the qubits the same way the shift relabels the
-sensors. We call this \emph{observable-orbit completion}: the set of all
-shifted copies of a seed is its orbit under the shift group.
+sensors. We call this \emph{observable-orbit completion}. The set of all
+shifted copies of a seed forms its orbit under the shift group.
 
 \begin{proposition}[The aligned model is shift-equivariant]
 \label{prop:shared-readout}
@@ -113,8 +113,8 @@ For feature $a$ at sensor $i$, cyclicity of the trace gives
 \end{proof}
 
 Lemma~\ref{lem:feature-shift} says the aligned quantum pipeline delivers
-features that move correctly with the input;
+features that move correctly with the input.
 Proposition~\ref{prop:shared-readout} turns that into an equivariant
 prediction. The scientific question is whether this easily stated condition
-identifies a design bottleneck that matters in practice; the audit below
+identifies a design bottleneck that matters in practice. The audit below
 tests exactly that.

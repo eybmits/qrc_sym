@@ -2,13 +2,13 @@ In quantum reservoir computing (QRC), a fixed quantum system processes the
 input and only a simple classical readout is trained, using nothing but a
 finite list of measured expectation values. A task symmetry can therefore
 be present in the quantum state yet lost between measurement and readout.
-For forecasting on a ring of sensors we separate two failure modes: shifted
+For forecasting on a ring of sensors we separate two failure modes. Shifted
 copies of an informative observable are never measured, so part of the
-signal is absent from the features; or all copies are measured but attached
+signal is absent from the features. Alternatively, all copies are measured but attached
 to the wrong sensors, so the information is present yet a readout shared
 across sensors cannot use it. Measuring every observable together with all
 its shifted copies, with encoding, dynamics, and readout following one
-shared rule around the ring, repairs both; a short trace argument shows
+shared rule around the ring, repairs both. A short trace argument shows
 this suffices for equivariance. A paired factorial audit switches the four
 stages on and off at fixed measurement budget. The fully aligned model
 gains $40.1\%$ over a deliberately fully untied reference, quantifying the

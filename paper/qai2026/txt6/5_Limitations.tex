@@ -1,34 +1,28 @@
-The theory gives a sufficient condition, not a general theory of
-equivariant quantum learning: once state covariance, complete observable
-orbits, and a shared readout are assumed, equivariance follows in a few
-lines. Our contribution is the interface diagnosis, one compatible
-end-to-end construction, and controlled evidence that the interface
-matters. The E/H/O/R stages are sufficient and synergistic here, not
-universally necessary.
+The theory gives a sufficient condition rather than a general theory. With state
+covariance, complete observable orbits, and a shared readout, equivariance
+follows directly. Our contribution is the interface diagnosis, compatible
+end-to-end construction, and controlled evidence. E/H/O/R are sufficient and
+synergistic here, not universally necessary.
 
-The $40.1\%$ figure compares against a fully untied endpoint with
-independent encoding, couplings, channel coordinates, and per-sensor
-readouts. Real systems may already preserve some of this structure. The
-measurement budget is matched, but the parameter count is not, because
-sharing is the intervention. Practical relevance therefore rests on the
-partial ablations, dense and augmented alternatives, equal-budget maps, and
-the span-preserving control.
+The $40.1\%$ figure compares against a fully untied endpoint. Real systems may
+already preserve structure. Measurement budget is matched, but parameter
+count is not because sharing is the intervention. Practical relevance rests
+on partial ablations, dense and augmented alternatives, equal-budget maps,
+and the span-preserving control.
 
 Our tasks assume a known cyclic group and one-step forecasts. The hardware
-study covers one simple $K=8$ advection task, 10 seeds, and 256 shots; it
-does not establish large-$K$ behavior, runtime advantage, or robustness
-across devices. WeatherBench covers one variable, five latitude rings, and
-one five-month record. Its seed interval is not a climate-generalization
-interval; multi-year, multi-variable tests across independent regimes
-remain necessary.
+study covers one $K=8$ advection task, 10 seeds, and 256 shots. It establishes
+neither large-$K$ behavior, runtime advantage, nor cross-device robustness.
+WeatherBench covers one variable, five rings, and one five-month record. Its
+seed interval is not a climate-generalization interval. Multi-year,
+multi-variable tests across independent regimes remain necessary.
 
-We also do not establish multi-step stability or the discovery of unknown
-symmetries. Digital rings stop at $K=12$ and dissipative diagnostics at
-$K=16$; non-Abelian groups may have different orbit and grouping costs,
-and approximate symmetry lacks a misspecification bound.
+We do not establish multi-step stability or discover unknown symmetries.
+Digital rings stop at $K=12$ and dissipative diagnostics at $K=16$.
+Non-Abelian groups may incur different costs, and approximate symmetry lacks
+a misspecification bound.
 
-Finally, orbit completion scales linearly in named observables for a fixed
-local template, but the number of compatible measurement bases depends on
-the hardware and the seed library. Native commuting or covariant families
-may reduce this cost; unfavorable group actions may make it impractical.
-Resource-aware orbit selection remains open.
+Orbit completion scales linearly in named observables for a fixed local
+template, but compatible-basis count depends on hardware and seed library.
+Commuting or covariant families may reduce this cost. Unfavorable group
+actions may make it impractical. Resource-aware orbit selection remains open.

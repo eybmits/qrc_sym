@@ -2,11 +2,11 @@
 
 Reproducibility package for the paper *Exploiting Symmetry in Quantum Reservoir
 Computing*. The primary artifact is a concise six-page paper that retains the
-core architecture, theorem, Figs. 1--3, factorial audit, practical controls,
-hardware evidence, resource accounting, and limitations. An eight-page edition
-preserves the extended evaluation and tables. The repository also contains the
-figure- and table-generating scripts and checked CSV summaries behind every
-reported figure and number.
+core architecture, theorem, Figs. 1 to 3, factorial audit, practical controls,
+hardware evidence, design implications, and limitations. An eight-page edition
+preserves the extended evaluation, resource accounting, and tables. The
+repository also contains the figure- and table-generating scripts and checked
+CSV summaries behind every reported figure and number.
 
 ## Manuscript editions
 
@@ -28,6 +28,8 @@ Both double-blind PDFs omit author-identifying repository links.
   runners, and the checked summary CSVs for each experiment.
 - `reproduce_all.py` — regenerates the generated tables from the checked CSVs and
   rebuilds all four PDFs.
+- `HANDOFF.md` — current manuscript state, cross-computer setup, verification,
+  and submission guidance.
 - `requirements.txt` / `environment.yml` — Python dependencies.
 - `CITATION.cff`, `LICENSE`.
 
