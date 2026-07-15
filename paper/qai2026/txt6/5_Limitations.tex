@@ -1,14 +1,13 @@
 Our theory states a sufficient condition, not a general theory of symmetric
 quantum learning: if the reservoir state shifts with the input, every
 observable is measured together with all its shifted copies, and all
-sensors share one readout, the model is provably shift-equivariant. These
-ingredients are sufficient but not necessary.
+sensors share one readout, the model is provably shift-equivariant.
 
 The headline gain of $40.1\%$ compares the fully aligned model with a
 deliberately fully untied reference in which no stage shares anything
-across sensors; real systems may already preserve some structure. The
-measurement budget is matched, but the trained parameter count is not,
-since sharing is exactly the intervention under study. Practical relevance
+across sensors. The measurement budget is matched, but the trained
+parameter count is not, since sharing is exactly the intervention under
+study. Practical relevance
 therefore rests on the matched controls, not on this single number.
 
 All experiments assume a known cyclic shift symmetry and one-step
@@ -19,13 +18,13 @@ covers one variable, five latitude rings, and one five-month record; its
 uncertainty interval reflects only the random reservoir draw, not variation
 across years, variables, or weather regimes.
 
-We do not study forecasts iterated over many steps or try to discover
-unknown symmetries from data. Simulations stop at rings of 12 sensors, 16
-in the dissipative case. More complicated groups than shifts may behave
+We do not study multi-step rollouts or the discovery of unknown symmetries
+from data. Simulations stop at rings of 12 sensors, 16 in the dissipative
+case. More complicated groups than shifts may behave
 differently, and symmetries that hold only approximately come with no
 guarantee.
 
 Finally, orbit completion grows the measurement list only linearly, but
 the number of measurement settings needed on hardware depends on the
-device and the chosen observables. Selecting orbits with this cost in mind
-remains open.
+device and the chosen observables; resource-aware orbit selection remains
+open.
