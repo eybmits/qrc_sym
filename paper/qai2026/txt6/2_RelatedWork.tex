@@ -5,10 +5,11 @@ expectation values of a quantum system
 \cite{fujii2017harnessing,ghosh2019quantum,nakajima2019boosting}. Recent QRC
 work studies reservoir design, repeated input injection, coherence,
 measurement selection, and temporal processing
-\cite{mujal2023timeseries,ahmed2024prediction,hu2024coherence}. There,
-measurements are mostly treated as a source of rich features. Here we study
-them as the bottleneck they also are. They form the only channel of information
-between the fixed quantum evolution and the trained model.
+\cite{mujal2023timeseries,ahmed2024prediction,hu2024coherence}. This work
+mostly treats measurements as a source of rich features. We study their
+limiting role instead: since only the readout is trained, everything the
+model learns about the quantum system must pass through the measured
+values.
 
 Symmetry is a standard inductive bias in classical learning
 \cite{lecun1998gradient,cohen2016group,bronstein2017geometric} and is now
