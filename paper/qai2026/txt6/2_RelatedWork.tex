@@ -1,0 +1,43 @@
+Reservoir computing trains a linear readout on a fixed nonlinear dynamical
+system \cite{maass2002real,jaeger2004harnessing,lukosevicius2009reservoir}.
+QRC retains this division of labor while replacing the classical reservoir
+state by expectation values of a quantum system
+\cite{fujii2017harnessing,ghosh2019quantum,nakajima2019boosting}. Recent work
+studies reservoir design, repeated input injection, coherence, measurement
+selection, and temporal processing
+\cite{mujal2023timeseries,ahmed2024prediction,hu2024coherence}. Measurements
+are usually treated as a source of expressive features. We instead study
+their structural role: they are the only information interface between the
+fixed quantum evolution and the trained model.
+
+Symmetry is a standard inductive bias in classical learning
+\cite{lecun1998gradient,cohen2016group,bronstein2017geometric} and is now used
+in variational quantum models through equivariant embeddings, circuits,
+kernels, and measurements
+\cite{meyer2022exploiting,schatzki2024theoretical,nguyen2022theory}. Those
+methods primarily constrain trainable quantum components. In QRC the quantum
+feature map is fixed and only its classical readout is trained, so the key
+question becomes whether the chosen measurements expose the group action in
+coordinates that the readout can share.
+
+Observable-orbit completion is a standard group-orbit construction in spirit,
+not a new group-theoretic result. Its QRC-specific use differs from twirling:
+twirling averages over the group and discards position, whereas completion
+keeps every translated observable as a separate, position-resolving feature.
+The completed span is the smallest shift-invariant operator subspace containing
+the chosen local seeds. Barbosa et al.\ align a classical reservoir with task
+symmetry \cite{barbosa2021symmetry}; a classical readout can normally inspect
+the whole reservoir state, while a quantum readout sees only a selected
+measured subspace. Symmetry can therefore be lost at an interface that is
+unavoidable in QRC. Related work also shows that symmetry can mitigate feature
+concentration in QRC \cite{sannia2025concentration}; our question is
+complementary, namely whether the relevant shifted features are measured and
+organized for learning at all.
+
+Accordingly, the novelty claimed here is not the trace identity used in the
+proof. It is the diagnosis of two measurement/readout failure mechanisms,
+their integration into one auditable architecture, and unusually broad
+matched validation. This positioning also determines how the headline result
+should be read: the 0000-to-1111 contrast quantifies the combined effect inside
+our factorial construction, while realistic controls carry the practical
+comparison.

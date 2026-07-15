@@ -1,0 +1,100 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{orcidlink}
+\usepackage{balance}
+
+\definecolor{PaperLinkBlue}{HTML}{0057FF}
+\definecolor{NeonRefGreen}{HTML}{39FF14}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=PaperLinkBlue,
+  urlcolor=PaperLinkBlue,
+  citecolor=NeonRefGreen,
+  pdfauthor={Markus Baumann, Michael Poppel, Thomas Gabor, Maximilian Zorn, Claudia Linnhoff-Popien, and Jonas Stein},
+  pdftitle={Exploiting Symmetry in Quantum Reservoir Computing},
+  pdfsubject={A concise architecture and evaluation of symmetry-aware quantum reservoir computing}
+}
+
+\graphicspath{{gfx/}}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{5pt plus 2pt minus 2pt}
+\interdisplaylinepenalty=2500
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+
+\begin{document}
+
+\title{Exploiting Symmetry in Quantum Reservoir Computing}
+
+\author{%
+\IEEEauthorblockN{%
+Markus Baumann\IEEEauthorrefmark{1}\orcidlink{0009-0007-3575-1006}\thanks{Corresponding author: \href{mailto:markus.baumann@campus.lmu.de}{markus.baumann@campus.lmu.de}.},
+Michael Poppel\IEEEauthorrefmark{1}\orcidlink{0009-0005-1141-0974},
+Thomas Gabor\IEEEauthorrefmark{2}\orcidlink{0000-0003-2048-8667},\\[-0.2ex]
+Maximilian Zorn\IEEEauthorrefmark{1}\orcidlink{0009-0006-2750-7495},
+Claudia Linnhoff-Popien\IEEEauthorrefmark{1}\orcidlink{0000-0001-6284-9286},
+and Jonas Stein\IEEEauthorrefmark{1}\orcidlink{0000-0001-5727-9151}
+}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}\textit{QAR-Lab, Department of Computer Science, LMU Munich, Munich, Germany}}
+\IEEEauthorblockA{\IEEEauthorrefmark{2}\textit{Department of Computer Science, University of Exeter, Exeter, United Kingdom}}
+}
+\maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
+
+\begin{abstract}
+\input{txt6/0_Abstract}
+\end{abstract}
+
+\begin{IEEEkeywords}
+quantum reservoir computing, symmetry, equivariance, quantum machine learning
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:introduction}
+\input{txt6/1_Introduction}
+
+\section{Related Work and Positioning}
+\label{sec:related}
+\input{txt6/2_RelatedWork}
+
+\section{Symmetry at the Measured Interface}
+\label{sec:interface}
+\input{txt6/2_Interface}
+
+\section{Architecture and Audit}
+\label{sec:method}
+\input{txt6/3_Method}
+
+\section{Results}
+\label{sec:results}
+\input{txt6/4_Results}
+
+\section{Scope and Limitations}
+\label{sec:limitations}
+\input{txt6/5_Limitations}
+
+\section{Conclusion}
+\label{sec:conclusion}
+\input{txt6/6_Conclusion}
+
+\appendices
+\section{Reproducibility}
+\input{txt6/7_Reproducibility}
+
+\balance
+\bibliographystyle{IEEEtranDoi}
+\bibliography{references}
+\end{document}
