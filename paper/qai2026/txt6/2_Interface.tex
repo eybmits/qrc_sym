@@ -48,28 +48,30 @@ and no linear readout can reconstruct a number that was never recorded.
 Task-specific correlations may partly compensate, but nothing guarantees
 it. We call this the \emph{measured-span obstruction}.
 
-\emph{Measured but wrongly attached.} Now suppose every needed quantity is
-recorded, but attached to the wrong sensors, by a permutation or any fixed
-invertible remixing. No information is lost. A single large regression over
-all features could still use everything. But the shared local readout
-applies one weight vector to each sensor's block, and after the remixing
-those blocks no longer shift consistently with the input. This failure
-concerns coordinates and sample efficiency, not lost information. The
-dense-readout and orthogonal-recombination controls isolate it.
+\emph{Measured but wrongly attached.} In the second failure mode, every
+needed quantity is recorded but assigned to the wrong sensors, by a
+permutation or any other fixed invertible mixing of the channels. Nothing
+is missing in this case, and one large regression over all channels could
+still use everything. The shared local readout, however, applies the same
+weights to every sensor's block, and once the blocks are mixed up they no
+longer move together with the input. What breaks is not the information
+but its organization, and with it the benefit of sharing one rule across
+sensors. The dense-readout and orthogonal-recombination controls isolate
+exactly this failure.
 
-The repair is to pick a set of seed observables at one reference sensor and
-to measure, at every sensor, the correspondingly shifted copy of each seed.
-For a seed $O$, sensor $i$ measures
+The repair addresses both failures at once. Pick a set of seed observables
+at one reference sensor, and let every sensor measure the correspondingly
+shifted copy of each seed. For a seed $O$, sensor $i$ measures
 \begin{equation}
     O_i=T_iOT_i^\dagger,
     \qquad i=0,\ldots,K-1,
     \label{eq:observable-orbit}
 \end{equation}
 where the unitary $T_i$ relabels the qubits the same way a shift by $i$
-relabels the sensors. We call this \emph{observable-orbit completion}. The
-shifted copies of a seed form its orbit under the shift group, and every
-sensor's feature block then lists the same quantities as every other,
-just shifted into place.
+relabels the sensors. We call this \emph{observable-orbit completion},
+because the shifted copies of a seed form its orbit under the shift group.
+Every sensor's block then lists the same quantities as every other, just
+shifted into place, so nothing is missing and nothing is wrongly attached.
 
 \begin{proposition}[The aligned model is shift-equivariant]
 \label{prop:shared-readout}
