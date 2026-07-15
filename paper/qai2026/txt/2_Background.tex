@@ -4,7 +4,7 @@
 
 \begin{figure*}[!t]
     \centering
-    \includegraphics[width=0.86\textwidth]{fig-ring-equivariance.pdf}
+    \includegraphics[width=\textwidth]{fig-ring-equivariance.pdf}
     \caption{Sensing geometry and the effect of alignment, illustrated on
     representative simulated \(K=8\) advection data. Left: every eighth time
     step is shown as a snapshot of the sensor ring. Tracking sensor \(s_3\)
@@ -20,6 +20,7 @@
     correctly, while the baseline predicts the wrong blue value because its
     sensor-specific readout at \(s_6\) has not learned this local rule.}
     \label{fig:ring-equivariance}
+    \vspace{-15pt}
 \end{figure*}
 
 Through a miniature running example, visualized in
@@ -156,76 +157,79 @@ seed is measured together with its entire orbit under the rotation group.
 
 Let $\phi_i(x) \in \mathbb{R}^m$ collect the $m$ measured values at station
 $i$. Since every station carries the same instruments, a spatial shift of
-the input only relabels stations,
-\begin{equation}
-  \phi_i(S_s x) = \phi_{i-s}(x),
-  \label{eq:slide}
-\end{equation}
-with indices modulo $K$.
+the input only relabels these feature blocks, with station indices taken
+modulo $K$.
 
-The final ingredient is a \emph{shared} readout, one weight vector
-$w \in \mathbb{R}^m$ applied identically at every station,
-\begin{equation}
-  \hat{r}_i(x) = w^{\top} \phi_i(x),
-  \label{eq:shared}
-\end{equation}
-fitted once by pooling all stations and all training times into a single
-ridge regression with penalty \(\lambda\lVert w\rVert_2^2\), the same
-weights at all four stations, like a convolution kernel
-sliding around the ring; pooling also multiplies the effective regression
-rows by $K$.
+The final ingredient is a \emph{shared} readout: one weight vector
+$w \in \mathbb{R}^m$ and bias $b$ for every station. Pooling all stations
+and training times fits them once by ridge regression with penalty
+\(\lambda\lVert w\rVert_2^2\), like a convolution kernel sliding around the
+ring, and multiplies the effective regression rows by $K$.
 
-\begin{proposition}[Equivariance from intertwining]
-\label{prop:intertwine}
-Let the measured features transform as \(\Phi(S_s x)=P_s\,\Phi(x)\)
-for a linear representation \(P_s\) of the shift group, and let the
-readout be \(\hat r(x)=W\Phi(x)+b\). If \(W P_s=S_s W\) and
-\(S_s b=b\) for all \(s\), then \(\hat r(S_s x)=S_s\,\hat r(x)\),
-the target relation~\eqref{eq:equivariance}, and the one-step forecast
-\(x+\hat r(x)\) is equivariant.
+\begingroup
+\setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt minus 1pt}
+\setlength{\belowdisplayshortskip}{3pt plus 1pt minus 1pt}
+
+\begin{proposition}[The aligned model is shift-equivariant]
+\label{prop:shared-readout-equivariance}
+Let $S_s$ shift the input by $s$ sensor positions. Suppose the measured
+features shift in the same way and the same readout is used at every sensor:
+\begin{equation*}
+  \phi_i(S_s x)=\phi_{i-s}(x),
+  \qquad
+  \hat r_i(x)=w^{\top}\phi_i(x)+b,
+\end{equation*}
+where sensor indices are taken modulo $K$.
+Then shifting the input also shifts the prediction,
+\begin{equation*}
+  \hat r(S_s x)=S_s\hat r(x).
+\end{equation*}
+Therefore, the one-step forecast $x+\hat r(x)$ is also shift-equivariant.
 \end{proposition}
 
 \begin{proof}
-\(\hat r(S_s x)=W P_s\Phi(x)+b=S_s W\Phi(x)+S_s b=S_s\hat r(x)\).
+For every sensor $i$,
+\begin{align*}
+  \hat r_i(S_s x)
+  &=w^{\top}\phi_i(S_s x)+b \\
+  &=w^{\top}\phi_{i-s}(x)+b \\
+  &=\hat r_{i-s}(x).
+\end{align*}
+Thus every predicted value moves by the same amount as the input.
 \end{proof}
 
-\begin{lemma}[The aligned pipeline intertwines]
+\begin{lemma}[The aligned quantum pipeline shifts the features correctly]
 \label{lem:equivariance}
 Let \(T_s\) denote the qubit relabeling induced by the cyclic input shift
-\(S_s\). If the reservoir state is shift covariant,
-\(\rho(S_s x)=T_s\,\rho(x)\,T_s^{\dagger}\), and the measured
-observables form cyclic orbits, \(O_{i,a}=T_i O_{0,a} T_i^{\dagger}\),
-then \(\phi_i(S_s x)=\phi_{i-s}(x)\): Eq.~\eqref{eq:slide} holds and
-\(P_s\) is the block permutation of sensors. A shared readout, one
-\(w\) and one \(b\) at every sensor, intertwines every block
-permutation, so Proposition~\ref{prop:intertwine} applies.
+\(S_s\). Assume that the reservoir state shifts accordingly and every sensor
+measures a shifted copy of the same reference observables:
+\begin{align*}
+  \rho(S_s x)=T_s\rho(x)T_s^{\dagger},
+  \qquad
+  O_{i,a}=T_i O_{0,a} T_i^{\dagger}.
+\end{align*}
+Then the measured features satisfy
+\(\phi_i(S_s x)=\phi_{i-s}(x)\).
 \end{lemma}
 
 \begin{proof}
-Since \(T_s^{\dagger} O_{i,a} T_s = O_{i-s,a}\), cyclicity of the trace
-gives \(\phi_i(S_s x)_a
-= \Tr[\,O_{i,a}\, T_s \rho(x) T_s^{\dagger}]
-= \Tr[\,O_{i-s,a}\, \rho(x)]
-= \phi_{i-s}(x)_a\).
+For feature $a$ at sensor $i$, cyclicity of the trace gives
+\begin{align*}
+  \phi_i(S_s x)_a
+  &=\Tr[O_{i,a}\rho(S_s x)] \\
+  &=\Tr[O_{i,a}T_s\rho(x)T_s^{\dagger}] \\
+  &=\Tr[T_s^{\dagger}O_{i,a}T_s\rho(x)] \\
+  &=\Tr[O_{i-s,a}\rho(x)] \\
+  &=\phi_{i-s}(x)_a.
+\end{align*}
+Thus an input shift simply shifts the feature blocks; by
+Proposition~\ref{prop:shared-readout-equivariance}, a shared readout is
+shift-equivariant.
 \end{proof}
+\endgroup
 
-Three conditions are therefore distinct: span closure under the action
-(Sec.~II-B), which basis of that span is measured (the channel
-organization), and whether that basis induces a representation the readout
-intertwines. Any basis of the same
-invariant span satisfies
-Proposition~\ref{prop:intertwine} with a different representation, the
-Fourier basis over shifted observables among them; orbit completion is the
-realization whose channels are local Pauli operators, measurable in a few
-tensor-product bases, and whose \(P_s\) is a permutation that a shared
-local readout intertwines.
-
-Lemma~\ref{lem:equivariance} thus gives a sufficient four-stage
-construction for an equivariant QRC model: encoding and dynamics supply
-the state covariance, orbit completion the permutation representation,
-and the shared readout the intertwiner. In plain terms, observable-orbit
-completion makes the same local
-evidence visible at every sensor position, and the shared readout learns one
-local rule that can be reused around the ring. The experiments in
-Secs.~\ref{sec:setup} and~\ref{sec:evaluation} test each link of this chain
-separately.
+Together, the results give a sufficient construction: encoding and dynamics
+shift the reservoir state, orbit completion shifts the local feature blocks,
+and the shared readout applies one rule around the ring.

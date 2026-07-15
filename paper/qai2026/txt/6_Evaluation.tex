@@ -1,23 +1,23 @@
-The evaluation compares the sixteen switch configurations of
-Sec.~\ref{sec:methodology} in the five checks that follow.
-
 \subsection{Does alignment help, and is a single stage enough?}
 \label{ssec:digital-symmetry-placement}
 Fig.~\ref{fig:exp1-realistic-k} and Table~\ref{tab:ehor-full-main} report
-the digital audit on Lorenz--96, periodic advection, and
-Kuramoto--Sivashinsky at \(K=8,10,12\), with 100 paired seeds and a training
-length of 100 steps. The fully aligned model improves on the baseline in all
-nine settings, with a mean gain of \(40.1\%\).
+the nine-setting digital audit on Lorenz--96, periodic advection, and
+Kuramoto--Sivashinsky at \(K=8,10,12\), using 100 paired seeds and 100
+training steps. The fully aligned model improves on the baseline in every
+setting, with a mean gain of \(40.1\%\).
+This endpoint contrast is intended to quantify the full cross-stage
+interaction in the factorial audit; it should not be read as an estimate of
+improvement over every existing QRC architecture. Accordingly, we also report
+partial-ablation, dense-readout, rotation-augmentation, and equal-budget
+measurement controls.
 
-No single stage explains this. Activating only E, H, O, or R yields mean
-gains of \(-0.4\%\), \(-0.4\%\), \(+0.6\%\), and \(+3.8\%\), so none suffices
-alone. Aligning only the state-level stages (E+H) gives
-\(-0.1\%\), since a symmetry preserved by the dynamics but never reaching the
-measured features is unusable by the readout. The strongest three-switch
-model (E+O+R) reaches \(+14.4\%\), and restoring the last link H raises the
-gain to \(40.1\%\); conversely, dropping only the shared readout (E+H+O)
-collapses it to \(+2.1\%\). Gains are largest on advection, where the cyclic
-structure is exact, and smallest on Lorenz--96.
+The partial ablations show that no single stage suffices: E, H, O, and R alone
+yield \(-0.4\%\), \(-0.4\%\), \(+0.6\%\), and \(+3.8\%\). E+H gives
+\(-0.1\%\), because symmetry preserved by the dynamics but absent from the
+measured features is unusable. The strongest three-switch model, E+O+R,
+reaches \(+14.4\%\); adding H raises this to \(40.1\%\), while dropping the
+shared readout (E+H+O) reduces it to \(+2.1\%\). Gains are largest on
+advection, where the cyclic structure is exact, and smallest on Lorenz--96.
 
 Two further controls test whether the aligned gain is available without
 measurement alignment. A \emph{dense} readout regressing every sensor on

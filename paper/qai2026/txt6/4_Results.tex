@@ -1,0 +1,116 @@
+\subsection{Full-pipeline magnitude}
+Relative to the deliberately fully untied 0000 ablation endpoint, 1111
+improves test NRMSE in all nine digital settings and has a mean paired gain of
+$40.1\%$ (Fig.~\ref{fig:audit}). This endpoint contrast is intended to
+quantify the magnitude of the full cross-stage interaction in this factorial
+audit; it should not be read as an estimate of improvement over every
+existing QRC architecture. Accordingly, we also report partial-ablation,
+dense-readout, rotation-augmentation, and equal-budget measurement controls.
+The $40.1\%$ result demonstrates the size of the combined effect; the controls
+below provide the stronger evidence for practical relevance.
+
+Within the switch family, no single intervention reproduces that effect:
+E, H, O, and R alone yield $-0.4\%$, $-0.4\%$, $+0.6\%$, and $+3.8\%$.
+Even E+H is $-0.1\%$: symmetry in the early quantum stages is not useful when
+the measured/readout interface remains untied. The strongest three-switch
+model, E+O+R, reaches $+14.4\%$; adding H gives $+40.1\%$, whereas removing
+the shared readout (E+H+O) leaves $+2.1\%$. Thus 1111 ranks first among all
+16 configurations. The large jump is empirical synergy in this construction,
+not evidence that every equivariant QRC must implement these exact four
+switches.
+
+The task pattern is also informative. Alignment is strongest for advection,
+where the transported local rule is especially simple, remains substantial
+for Kuramoto--Sivashinsky, and is smaller but consistently positive for the
+chaotic Lorenz--96 settings. The result is therefore not driven by one task,
+although the magnitude depends strongly on how directly the task exposes the
+cyclic prior.
+
+\subsection{Practical and mechanism controls}
+The dense alternative tests a common practical response to scrambled
+features: give a regression access to everything. A readout over all
+$K\times61$ channels gains $+11.9\%$, versus $+39.8\%$ for the aligned model
+under the same refit. Hence much of the signal remains in the scrambled tensor,
+but a larger unstructured readout cannot exploit it as effectively from 100
+training steps. It also uses many more coefficients than one 61-channel
+shared local rule. As a numerical check, aligned and scrambled dense fits
+differ in NRMSE by at most $5\times10^{-8}$; the dense model is effectively
+invariant to that coordinate permutation.
+
+Rotation augmentation averages $+37.9\%$, showing that a costly data-level
+symmetrization can recover much of the endpoint benefit. It requires $K$
+reservoir evaluations per training input, however, and remains 5--10
+percentage points behind alignment in every Lorenz--96 setting. Augmenting the
+misaligned shared model reaches only $+7.9\%$, so repeated inputs alone do not
+repair incompatible feature blocks.
+
+The equal-budget sweep holds E/H/R active and changes only measurement
+organization. From 4 to 61 features per sensor, the orbit-aligned map beats a
+matched random local map in every digital setting; at 61 features it also
+beats the fixed scramble. This rules out \emph{more observables} as the
+explanation. Across five budgets, all 45 task--ring-size--budget cells are
+robust-positive. An orthogonal recombination gives the cleanest separation of the
+two proposed mechanisms: it preserves the global measured span exactly and
+leaves dense-readout performance unchanged, yet reduces the shared-readout
+gain from $+39.8\%$ to $+2.3\%$. Missing orbit elements can therefore create a
+representational obstruction, while span-preserving scrambles primarily
+damage compatibility with the shared readout and its finite-sample advantage.
+
+\subsection{Noise, hardware, and approximate symmetry}
+The dissipative spin ring is robust-positive in all nine main task settings
+throughout its dephasing/shot-noise grid. Mean gains range from $+4.4\%$ on
+Kuramoto--Sivashinsky to $+30.0\%$ on advection; the three $K=16$
+diagnostics behave similarly, up to $+55.8\%$. The effect is therefore not
+specific to exact statevector features or to the digital reservoir. At the
+400-step operating point, all 81 combinations of nine main settings and nine
+dephasing/shot conditions satisfy the robust-positive criterion.
+
+On IBM hardware, aligned and scrambled assignments reuse the same raw counts.
+Alignment lowers mean NRMSE from 0.084 to 0.057, a $+31.8\%$ seed-paired
+gain with a 95\% bootstrap interval of $[+22.1,+41.9]\%$. All 10 seeds
+improve and the seed-level Wilcoxon test gives $p=q=0.00195$. This establishes
+that finite-shot device noise does not erase the contrast in the tested
+instance; it is a feasibility check, not a quantum-advantage claim.
+
+On WeatherBench, the aligned advantage averages $+5.6\%$ and grows as
+training data shrink, from $+2.8\%$ at 80 training steps to $+11.4\%$ at
+10. All 100 per-seed pooled gains are positive. The narrow seed-bootstrap
+interval, $[+5.57,+5.65]\%$, holds the January--May 2015 record, five
+latitude rings, split, and preprocessing fixed. It therefore quantifies
+variation over reservoir initialization only. It is not uncertainty across
+years, independent weather regimes, latitude samples, or climatological
+variability.
+
+\subsection{Measurement resources}
+At $K=8$, the hardware feature map contains 480 named non-bias
+feature-observable entries but only 184 distinct Pauli strings after reuse
+across translated and ring-average features. Tensor-product grouping
+estimates these strings with 11 measurement bases. Thirty inputs require
+$30\times11=330$ circuits per reservoir seed; over 10 seeds the pilot
+executed 3300 circuits and 844,800 shots at 256 shots per circuit. The five
+scrambled assignments are formed offline from the same measured tensor and
+therefore add no circuits or shots. The circuits were submitted in 20 jobs;
+recorded accounting estimates 4.23 aggregate QPU minutes.
+
+For scaling, completing $m$ local seeds under the cyclic group produces at
+most $mK$ named translated entries. An individual observable has orbit size
+$K/|\operatorname{Stab}(O)|$, while translation preserves Pauli weight and
+locality. If grouping requires $B(K)$ compatible tensor-product bases for
+$N$ inputs and $S$ shots, circuit and shot counts are $NB(K)$ and $SNB(K)$.
+Here $B(8)=11$; its asymptotic behavior depends on the seed library, hardware
+connectivity, and grouping strategy, so we do not claim a constant basis
+count. Orbit completion is linear in named entries for a fixed local
+template, but practical measurement scaling remains an implementation
+question.
+
+The classical resource tradeoff points in the opposite direction. At the
+level of feature weights, the shared local readout has 61 learned
+coefficients, independent of $K$; $K$ independent local readouts have $61K$,
+and a separate dense readout from all sensor channels has $61K^2$. Thus
+alignment may enlarge an incomplete
+measurement library while sharply reducing the learned hypothesis class and
+increasing the effective rows per coefficient. The fixed-budget audit isolates
+feature organization; it does not claim that orbit completion is free relative
+to a smaller library. Stabilizers, repeated Pauli strings, and compatible-basis
+grouping reduce execution cost in the present pilot, but no evidence supports
+treating $B(K)$ as constant.

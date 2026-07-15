@@ -4,6 +4,9 @@ Active experiment package for *Exploiting Symmetry in Quantum Reservoir
 Computing*: the figure/table scripts, the experiment runners, and the checked CSV
 summaries that back the reported results.
 
+The primary six-page paper uses Figs. 1--3 and no tables. The extended eight-page
+edition additionally uses Figs. 4--5 and the generated tables below.
+
 ## Figure and table scripts
 
 - `plot_equivariance_demo.py` — Fig. 2, the equivariance demonstration.

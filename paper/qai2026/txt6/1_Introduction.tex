@@ -1,0 +1,47 @@
+Hybrid quantum learning often uses a quantum device as a fixed feature
+generator and trains only a classical model on its outputs
+\cite{preskill2018quantum,biamonte2017quantum}. Quantum reservoir computing
+(QRC) follows this pattern: data are encoded into a quantum state, fixed
+dynamics transform that state, selected observables are measured, and a
+linear readout is fitted
+\cite{fujii2017harnessing,ghosh2019quantum,nakajima2019boosting}. Avoiding a
+variational quantum optimization is attractive, but it creates a sharp
+interface constraint: the learner can use only the channels that are
+actually measured.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{gfx/main.pdf}
+    \caption{Four symmetry-bearing stages in QRC. The aligned construction
+    uses one cyclic rule at every sensor; 0000 is a deliberately fully untied
+    ablation endpoint, not a representative strong QRC baseline.}
+    \label{fig:pipeline}
+\end{figure}
+
+We study this constraint on fields sampled around a ring of $K$ sensors.
+If $S_s$ shifts a field by $s$ sensor positions, a homogeneous forecasting
+rule should satisfy $F(S_sx)=S_sF(x)$. Such equivariance lets observations
+at one position teach the same local rule at every other position. In
+variational quantum learning, symmetry is commonly imposed on trainable
+embeddings, circuits, or measurements
+\cite{meyer2022exploiting,schatzki2024theoretical,nguyen2022theory}. In QRC,
+however, only the readout is trained, so symmetry must also survive the finite
+measurement map that connects the reservoir to that readout.
+
+Figure~\ref{fig:pipeline} separates four places where the cyclic rule may be
+kept or broken: encoding (E), reservoir dynamics (H), measured observables
+(O), and readout (R). Our claim is architectural rather than universal. A
+compatible E/H/O/R construction is sufficient for an equivariant predictor,
+and these stages are empirically synergistic in our audit; alternative QRC
+architectures may enforce the same group action in other ways.
+
+\emph{Contributions.} First, we identify the measurement/readout interface as
+a distinct QRC symmetry bottleneck and separate representational loss from a
+span-preserving coordinate mismatch. Second, we integrate a standard
+group-orbit construction with covariant reservoir stages and a shared readout,
+yielding a transparent sufficient condition for equivariance. Third, we test
+all $2^4$ E/H/O/R combinations and matched controls across three synthetic
+systems, a dissipative reservoir, finite-shot IBM hardware, and a limited
+WeatherBench~2 experiment \cite{rasp2024weatherbench2,hersbach2020era5}. The
+factorial endpoint measures cross-stage magnitude; the stronger controls
+provide the evidence for practical relevance.

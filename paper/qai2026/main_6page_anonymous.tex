@@ -1,0 +1,83 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{balance}
+
+\definecolor{PaperLinkBlue}{HTML}{0057FF}
+\definecolor{NeonRefGreen}{HTML}{39FF14}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=PaperLinkBlue,
+  urlcolor=PaperLinkBlue,
+  citecolor=NeonRefGreen,
+  pdfauthor={Anonymous Authors},
+  pdftitle={Exploiting Symmetry in Quantum Reservoir Computing},
+  pdfsubject={A concise architecture and evaluation of symmetry-aware quantum reservoir computing}
+}
+
+\graphicspath{{gfx/}}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{5pt plus 2pt minus 2pt}
+\interdisplaylinepenalty=2500
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+
+\begin{document}
+
+\title{Exploiting Symmetry in Quantum Reservoir Computing}
+\author{\IEEEauthorblockN{Anonymous Authors}}
+\maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
+
+\begin{abstract}
+\input{txt6/0_Abstract}
+\end{abstract}
+
+\begin{IEEEkeywords}
+quantum reservoir computing, symmetry, equivariance, quantum machine learning
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:introduction}
+\input{txt6/1_Introduction}
+
+\section{Related Work and Positioning}
+\label{sec:related}
+\input{txt6/2_RelatedWork}
+
+\section{Symmetry at the Measured Interface}
+\label{sec:interface}
+\input{txt6/2_Interface}
+
+\section{Architecture and Audit}
+\label{sec:method}
+\input{txt6/3_Method}
+
+\section{Results}
+\label{sec:results}
+\input{txt6/4_Results}
+
+\section{Scope and Limitations}
+\label{sec:limitations}
+\input{txt6/5_Limitations}
+
+\section{Conclusion}
+\label{sec:conclusion}
+\input{txt6/6_Conclusion}
+
+\balance
+\bibliographystyle{IEEEtranDoi}
+\bibliography{references}
+\end{document}

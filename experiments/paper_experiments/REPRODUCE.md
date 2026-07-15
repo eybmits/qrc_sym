@@ -19,8 +19,10 @@ The paper build additionally requires a LaTeX installation with `latexmk`.
 python3 reproduce_all.py
 ```
 
-This regenerates the checked LaTeX tables from the summary CSVs and builds both
-manuscript PDFs (`main.pdf` and `main_anonymous.pdf`).
+This regenerates the checked LaTeX tables from the summary CSVs and builds all
+four manuscript PDFs: the primary six-page pair (`main_6page.pdf` and
+`main_6page_anonymous.pdf`) and the extended eight-page pair (`main.pdf` and
+`main_anonymous.pdf`).
 
 ## Paper-facing source map
 

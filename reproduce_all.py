@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate the paper's tables from the checked CSV summaries and build both PDFs.
+"""Regenerate paper tables and build the short and extended PDF editions.
 
 Figures are committed under ``paper/qai2026/gfx/`` and are regenerable from their
 individual scripts (see ``README.md`` and
@@ -58,10 +58,15 @@ def run(cmd: list[str], cwd: Path = ROOT) -> None:
 def main() -> None:
     # 1. Regenerate the checked LaTeX tables from the CSV summaries.
     run([PY, PKG / "make_paper_tables.py"])
-    # 2. Build both manuscript PDFs: identified and double-blind.
-    for tex in ("main.tex", "main_anonymous.tex"):
+    # 2. Build the primary six-page and extended eight-page manuscript pairs.
+    for tex in (
+        "main_6page.tex",
+        "main_6page_anonymous.tex",
+        "main.tex",
+        "main_anonymous.tex",
+    ):
         run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", tex], cwd=PAPER)
-    print("done: tables regenerated and both PDFs built")
+    print("done: tables regenerated and all four PDFs built")
 
 
 if __name__ == "__main__":

@@ -1,19 +1,33 @@
 # Exploiting Symmetry in Quantum Reservoir Computing
 
 Reproducibility package for the paper *Exploiting Symmetry in Quantum Reservoir
-Computing*. It contains the manuscript source and both built PDFs, the figure-
-and table-generating scripts, and the checked CSV summaries that back every
+Computing*. The primary artifact is a concise six-page paper that retains the
+core architecture, theorem, Figs. 1--3, factorial audit, practical controls,
+hardware evidence, resource accounting, and limitations. An eight-page edition
+preserves the extended evaluation and tables. The repository also contains the
+figure- and table-generating scripts and checked CSV summaries behind every
 reported figure and number.
+
+## Manuscript editions
+
+| Edition | Identified PDF | Double-blind PDF | Purpose |
+|---|---|---|---|
+| Primary six-page paper | `paper/qai2026/main_6page.pdf` | `paper/qai2026/main_6page_anonymous.pdf` | Clear submission-focused account with Figs. 1--3 and no tables. |
+| Extended eight-page paper | `paper/qai2026/main.pdf` | `paper/qai2026/main_anonymous.pdf` | Full evaluation, additional figures, and tables. |
+
+The identified six-page paper includes Appendix A with the repository link.
+Both double-blind PDFs omit author-identifying repository links.
 
 ## Repository layout
 
-- `paper/qai2026/` — manuscript source, bibliography, TikZ source, figures
-  (`gfx/`), and the built PDFs: `main.pdf` (identified) and `main_anonymous.pdf`
-  (double-blind).
+- `paper/qai2026/` — manuscript sources, bibliography, TikZ source, figures
+  (`gfx/`), and the four built PDFs listed above. The concise edition uses
+  `main_6page*.tex` and `txt6/`; the extended edition uses `main*.tex` and
+  `txt/`.
 - `experiments/paper_experiments/` — the figure/table scripts, the experiment
   runners, and the checked summary CSVs for each experiment.
 - `reproduce_all.py` — regenerates the generated tables from the checked CSVs and
-  rebuilds both PDFs.
+  rebuilds all four PDFs.
 - `requirements.txt` / `environment.yml` — Python dependencies.
 - `CITATION.cff`, `LICENSE`.
 
@@ -21,7 +35,7 @@ reported figure and number.
 
 ```bash
 python3 -m pip install -r requirements.txt   # or: conda env create -f environment.yml
-python3 reproduce_all.py                      # regenerates tables, builds both PDFs
+python3 reproduce_all.py                      # regenerates tables, builds all four PDFs
 ```
 
 The paper build needs a LaTeX installation with `latexmk`.
@@ -31,6 +45,8 @@ The paper build needs a LaTeX installation with `latexmk`.
 Figures are committed under `paper/qai2026/gfx/`; each is regenerable by running
 its script from `experiments/paper_experiments/` (outputs land in the gitignored
 `publication_figures/`, then `sync_paper_figures.py` copies them into `gfx/`).
+The primary six-page paper uses Figs. 1--3; the remaining objects belong to the
+extended edition.
 
 | Object | Source |
 |---|---|
