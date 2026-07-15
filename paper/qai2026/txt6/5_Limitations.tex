@@ -1,30 +1,28 @@
-Our theory states a sufficient condition, not a general theory of symmetric
-quantum learning: if the reservoir state shifts with the input, every
-observable is measured together with all its shifted copies, and all
-sensors share one readout, the model is provably shift-equivariant.
+What the theory guarantees is deliberately narrow. If the quantum state
+shifts whenever the input shifts, if every observable is measured together
+with all its shifted copies, and if all sensors share one readout, then
+shifted inputs provably lead to shifted forecasts. This is a sufficient
+recipe, not one every good design must follow.
 
-The headline gain of $40.1\%$ compares the fully aligned model with a
-deliberately fully untied reference in which no stage shares anything
-across sensors. The measurement budget is matched, but the trained
-parameter count is not, since sharing is exactly the intervention under
-study. Practical relevance
-therefore rests on the matched controls, not on this single number.
+The headline $40.1\%$ gain compares the fully aligned model with a
+deliberately extreme reference in which nothing is shared across sensors. Both models measure equally many observables, but
+the aligned one trains far fewer parameters, because sharing is precisely
+the choice under study. Whether alignment helps in realistic settings is
+shown by the matched controls, not by this single comparison.
 
-All experiments assume a known cyclic shift symmetry and one-step
-forecasts. The hardware study covers one advection task with eight sensors,
-10 seeds, and 256 shots per circuit; it shows feasibility, not large-size
-behavior, runtime advantage, or cross-device robustness. The weather study
-covers one variable, five latitude rings, and one five-month record; its
-uncertainty interval reflects only the random reservoir draw, not variation
-across years, variables, or weather regimes.
+The experiments have clear boundaries. The symmetry is always known in
+advance, and every model predicts one step ahead. The hardware run shows
+the effect survives on a real device, using a small advection task, eight
+sensors, ten reservoir draws, and 256 shots per circuit; it says nothing
+about larger sizes, faster runtimes, or other devices. The weather study
+uses one variable on five latitude rings over five months; its error bars
+capture only reservoir randomness, not variation across years, variables,
+or regimes.
 
-We do not study multi-step rollouts or the discovery of unknown symmetries
-from data. Simulations stop at rings of 12 sensors, 16 in the dissipative
-case. More complicated groups than shifts may behave
-differently, and symmetries that hold only approximately come with no
-guarantee.
-
-Finally, orbit completion grows the measurement list only linearly, but
-the number of measurement settings needed on hardware depends on the
-device and the chosen observables; resource-aware orbit selection remains
-open.
+Several questions stay open. We do not iterate forecasts over many steps
+or learn unknown symmetries from data. Our rings stop at twelve sensors,
+sixteen in the noisy simulations. Groups richer than plain shifts may
+behave differently, and a symmetry that holds only approximately comes
+with no guarantee. Although orbit completion grows the measured list only
+linearly, the number of measurement settings needed depends on the device
+and the chosen observables, so measuring orbits cheaply remains open.

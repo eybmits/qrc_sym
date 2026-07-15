@@ -73,17 +73,14 @@ particularly valuable in data-limited settings, where sharing one local rule
 across all sensor positions increases the effective number of training
 examples per learned coefficient. The benefit is strongest when the task
 closely follows the assumed symmetry, as in advection, and smaller when the
-symmetry is only approximate or the dynamics are strongly chaotic. Alignment
-should therefore be viewed as an inductive bias whose value depends on the
-match between the assumed group action and the data. When this match is
-uncertain, aligned and deliberately misaligned feature maps provide a useful
-empirical test of whether the proposed symmetry is genuinely predictive.
+symmetry is only approximate or the dynamics are strongly chaotic. When the
+match between assumed symmetry and data is uncertain, aligned and
+deliberately misaligned feature maps provide a useful empirical test of
+whether the proposed symmetry is genuinely predictive.
 
-Finally, the study does not imply that every successful QRC architecture must
-implement the four switches used here. The E/H/O/R construction is one
-sufficient realization that makes each source of symmetry breaking
-experimentally visible. The broader design principle is that the quantum
-representation, the measured coordinates, and the classical hypothesis class
-should transform compatibly. This principle is likely to be more transferable
-than the specific reservoir circuit or observable library used in the
-experiments.
+Finally, the E/H/O/R construction is one sufficient realization that makes
+each source of symmetry breaking experimentally visible. The broader design
+principle is that the quantum representation, the measured coordinates, and
+the classical hypothesis class should transform compatibly. This principle
+is likely to be more transferable than the specific reservoir circuit or
+observable library used in the experiments.
