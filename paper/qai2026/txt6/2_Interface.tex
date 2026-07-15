@@ -58,58 +58,62 @@ those blocks no longer shift consistently with the input. This failure
 concerns coordinates and sample efficiency, not lost information. The
 dense-readout and orthogonal-recombination controls isolate it.
 
-The repair is to pick $m$ seed observables at one reference sensor and
-measure, in addition, every shifted copy of each seed,
+The repair is to pick a set of seed observables at one reference sensor and
+to measure, at every sensor, the correspondingly shifted copy of each seed.
+For a seed $O$, sensor $i$ measures
 \begin{equation}
-    O_{i,a}=T_iO_{0,a}T_i^\dagger,
+    O_i=T_iOT_i^\dagger,
     \qquad i=0,\ldots,K-1,
     \label{eq:observable-orbit}
 \end{equation}
-where $T_i$ relabels the qubits the same way the shift relabels the
-sensors. We call this \emph{observable-orbit completion}. The set of all
-shifted copies of a seed forms its orbit under the shift group.
+where the unitary $T_i$ relabels the qubits the same way a shift by $i$
+relabels the sensors. We call this \emph{observable-orbit completion}. The
+shifted copies of a seed form its orbit under the shift group, and every
+sensor's feature block then lists the same quantities as every other,
+just shifted into place.
 
 \begin{proposition}[The aligned model is shift-equivariant]
 \label{prop:shared-readout}
-Suppose the measured features shift as
-$\phi_i(S_sx)=\phi_{i-s}(x)$. If the same readout is used at every sensor,
-$\hat r_i(x)=w^\top\phi_i(x)+b$, then
-$\hat r(S_sx)=S_s\hat r(x)$, and the one-step forecast
-$x+\hat r(x)$ is also shift-equivariant.
+Suppose the feature blocks move with the input: after a shift by $s$, each
+sensor receives the block that the sensor $s$ positions back received
+before, $\phi_i(S_sx)=\phi_{i-s}(x)$. If the same readout
+$\hat r_i(x)=w^\top\phi_i(x)+b$ is used at every sensor, then
+$\hat r(S_sx)=S_s\hat r(x)$, and the one-step forecast $x+\hat r(x)$ shifts
+with the input as well.
 \end{proposition}
 
 \begin{proof}
-For every sensor $i$,
-\begin{equation*}
-\hat r_i(S_sx)
-=w^\top\phi_i(S_sx)+b
-=w^\top\phi_{i-s}(x)+b
-=\hat r_{i-s}(x).
-\end{equation*}
+After the shift, each sensor sees exactly the numbers that the sensor $s$
+positions back saw before, and it applies the same weights and bias to
+them. It therefore outputs the prediction that sensor made before. Every
+prediction moves by $s$ positions, which is the claim.
 \end{proof}
 
 \begin{lemma}[The aligned pipeline shifts the features correctly]
 \label{lem:feature-shift}
-Let $T_s$ denote the qubit relabeling induced by the cyclic input shift
-$S_s$. Assume the reservoir state shifts accordingly,
+Let $T_s$ be the qubit relabeling induced by the input shift $S_s$. Assume
+the reservoir state shifts along,
 \begin{equation}
     \rho(S_sx)=T_s\rho(x)T_s^\dagger,
     \label{eq:state-covariance}
 \end{equation}
-and that every sensor measures the translated observables in
-Eq.~\eqref{eq:observable-orbit}. Then
-$\phi_i(S_sx)=\phi_{i-s}(x)$.
+and that the measured observables come in the complete orbits of
+Eq.~\eqref{eq:observable-orbit}. Then the feature blocks move with the
+input, $\phi_i(S_sx)=\phi_{i-s}(x)$.
 \end{lemma}
 
 \begin{proof}
-For feature $a$ at sensor $i$, cyclicity of the trace gives
-\begin{align*}
-\phi_i(S_sx)_a
-&=\Tr[O_{i,a}T_s\rho(x)T_s^\dagger] \\
-&=\Tr[T_s^\dagger O_{i,a}T_s\rho(x)] \\
-&=\Tr[O_{i-s,a}\rho(x)]
-=\phi_{i-s}(x)_a.
-\end{align*}
+Consider one measured number, the expectation of the copy $O_i$ of some
+seed. Its value in the shifted state is
+\begin{equation*}
+\Tr[O_i\,T_s\rho(x)T_s^\dagger]
+=\Tr[(T_s^\dagger O_iT_s)\,\rho(x)]
+=\Tr[O_{i-s}\,\rho(x)],
+\end{equation*}
+where the first step moves $T_s$ around the trace and the second uses that
+relabeling the copy at sensor $i$ by $T_s^\dagger$ gives the copy at sensor
+$i-s$. So every number measured after the shift was already measured before
+the shift, $s$ sensors back, which is the claimed relocation of blocks.
 \end{proof}
 
 Lemma~\ref{lem:feature-shift} says the aligned quantum pipeline delivers
