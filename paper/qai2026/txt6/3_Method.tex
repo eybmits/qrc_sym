@@ -22,11 +22,13 @@ active, and an independent rule per sensor otherwise. \emph{Dynamics (H)}
 ties the local fields and nearest/next-nearest couplings around the ring
 when active. The inactive version draws position-specific parameters. In
 both cases the reservoir stays fixed and random. \emph{Observables (O)}
-gives each sensor the translated copy of one reference template when
-active. The inactive version distributes the identical channel multiset
-through a fixed non-cyclic scramble, rejecting accidental cyclic
-permutations. \emph{Readout (R)} pools every sensor-time pair into one
-shared ridge model when active, and fits one model per sensor otherwise.
+sets how the measured channels are assigned to sensors. When active, every
+sensor measures the same observables as the reference sensor, shifted to
+its own position. When inactive, the same channels are measured in total,
+but they are dealt out to the sensors in one fixed scrambled assignment;
+scrambles that happen to equal a cyclic shift are rejected. \emph{Readout
+(R)} pools every sensor-time pair into one shared ridge model when active,
+and fits one model per sensor otherwise.
 
 Each sensor receives 61 named features comprising one classical bias plus 60 Pauli
 expectation values (15 single-qubit, 28 two-qubit, and eight three-qubit
