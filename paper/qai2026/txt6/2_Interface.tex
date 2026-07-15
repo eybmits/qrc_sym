@@ -21,11 +21,11 @@ should obey
 \end{equation}
 Figure~\ref{fig:geometry} gives the picture. If a local pattern reappears a
 few sensors further along the ring, its prediction should reappear there
-too. This is equivariance rather than invariance because the output need not be unchanged
-after a shift, but its sensor labels must move along, preserving location.
-The statistical benefit follows from compatible coordinates. Every training step
-provides $K$ examples of the same local rule, one per sensor. Without them,
-pooling the sensors mixes numbers that mean different things.
+too. This property is called equivariance. Its practical value is data
+efficiency. Whatever the model learns at one sensor applies at every other,
+so all $K$ sensors contribute to learning one shared rule. This only works
+if every sensor's features mean the same thing. Otherwise pooling them
+mixes incomparable numbers.
 
 After encoding and the fixed reservoir evolution, write the quantum state
 as $\rho(x)$. Each sensor $i$ is assigned a block of measured features
