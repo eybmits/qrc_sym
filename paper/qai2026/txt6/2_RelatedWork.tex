@@ -11,21 +11,24 @@ limiting role instead: since only the readout is trained, everything the
 model learns about the quantum system must pass through the measured
 values.
 
-Symmetry is a standard inductive bias in classical learning
-\cite{lecun1998gradient,cohen2016group,bronstein2017geometric} and is now
-used in variational quantum models through equivariant embeddings, circuits,
+Building a known symmetry into a model is a standard way to learn more from
+limited data, first in classical learning
+\cite{lecun1998gradient,cohen2016group,bronstein2017geometric} and now in
+variational quantum models through equivariant embeddings, circuits,
 kernels, and measurements
-\cite{meyer2022exploiting,schatzki2024theoretical,nguyen2022theory}. Those
-methods constrain the parts of the quantum model that are trained. In QRC
-the quantum feature map is fixed and only the classical readout is trained,
-so the question becomes whether the chosen measurements present the symmetry
-in coordinates that the readout can share across sensors.
+\cite{meyer2022exploiting,schatzki2024theoretical,nguyen2022theory}. All of
+these methods shape the parts of the model that are trained. In QRC the
+quantum part is fixed and only the classical readout is trained, so the
+symmetry cannot be trained into the model. It has to reach the readout
+through the measurements, in a form that one rule shared across all sensors
+can actually use.
 
-Observable-orbit completion is, in spirit, a standard group-orbit
-construction, not a new group-theoretic result. It differs from twirling because
-twirling averages an observable over the group and discards position,
-whereas completion keeps every shifted copy as a separate feature, so
-position is preserved. The completed channels span the smallest space of
+Measuring an observable together with all its shifted copies, which we call
+observable-orbit completion, is in spirit a standard group-orbit
+construction rather than a new group-theoretic result. It should not be
+confused with twirling: twirling averages an observable over all shifts and
+therefore discards where a pattern sits, whereas keeping every shifted copy
+as its own measured value preserves position. The completed channels span the smallest space of
 observables containing the seeds and closed under shifts. Barbosa et al.\
 align a classical reservoir with task symmetry \cite{barbosa2021symmetry}.
 The difference in QRC is that a classical readout can inspect the whole
