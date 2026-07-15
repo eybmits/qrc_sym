@@ -75,14 +75,14 @@ measured values without losing any information and so changes only their
 coordinates.
 \end{itemize}
 
-These controls play distinct roles. The fixed scramble and the orthogonal
-recombination keep all information available to an unrestricted dense
-readout and disturb only the local coordinates needed for sharing. They
-test readout compatibility. A random map need not contain every translated
-observable and can drop directions from the measured span entirely. We
-reserve \emph{measured-span obstruction} for this representational case and
-do not interpret every aligned-versus-scrambled difference as missing
-global information.
+These controls separate the two failure modes introduced above. The fixed
+scramble and the orthogonal recombination lose no information and only
+attach it to the wrong coordinates, so any damage they cause to the shared
+readout reflects the second failure mode, broken organization. A random
+map, in contrast, can genuinely leave out shifted copies of informative
+observables and so create the first, a true measured-span obstruction. We
+use that term only for this case: a gap between the aligned and the
+scrambled model does not by itself mean information was missing.
 
 \begin{figure*}[!t]
     \centering
