@@ -4,9 +4,12 @@ per sensor. Sensor $i$ is encoded from the five-site spatial patch
 \begin{equation}
 p_{t,i}=(x_{t,i-2},x_{t,i-1},x_{t,i},x_{t,i+1},x_{t,i+2}),
 \end{equation}
-with indices modulo $K$. A fixed two-layer random reservoir circuit
-follows. The only trained component is ridge regression, linear regression
-with a penalty on large weights. The audit toggles four independently
+with indices modulo $K$. This choice matches how the test systems behave:
+the next change at a sensor is driven mainly by its close neighborhood, so
+each qubit is shown its own sensor together with two neighbors on each
+side. A fixed two-layer random reservoir circuit follows. The only trained
+component is ridge regression, linear regression with a penalty on large
+weights. The audit toggles four independently
 defined switches, illustrated in Fig.~\ref{fig:pipeline}.
 
 The circuit starts from the uniform product state $|+\rangle^{\otimes K}$.
