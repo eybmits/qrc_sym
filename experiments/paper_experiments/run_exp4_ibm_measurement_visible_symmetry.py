@@ -696,7 +696,10 @@ def collect(args: argparse.Namespace) -> None:
             row["completed_utc"] = utc_now()
             row["status_final"] = str(job.status())
     pd.DataFrame(rows).to_csv(manifest_path, index=False)
-    write_json(out_dir / "collection_metadata.json", {"collected_utc": utc_now(), "counts_file": str(out_counts), "jobs": rows})
+    write_json(
+        out_dir / "collection_metadata.json",
+        {"collected_utc": utc_now(), "counts_file": out_counts.name, "jobs": rows},
+    )
     write_hardware_readme(out_dir, stage="collected")
     print(f"[exp4-hardware] collected counts: {out_counts}")
 
@@ -751,8 +754,8 @@ def build_expectation_tensor(out_dir: Path) -> tuple[np.ndarray, list[str], list
     np.savez_compressed(
         out_dir / "raw_expectations.npz",
         expectations=expectations,
-        observable_names=np.array(names, dtype=object),
-        observable_basis=np.array([basis_by_name[n] for n in names], dtype=object),
+        observable_names=np.asarray(names, dtype=str),
+        observable_basis=np.asarray([basis_by_name[n] for n in names], dtype=str),
     )
     return expectations, names, [basis_by_name[n] for n in names]
 

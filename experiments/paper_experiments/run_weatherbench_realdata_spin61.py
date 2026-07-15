@@ -16,6 +16,14 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 import qrc_experiment_utils as rev
+from prepare_weatherbench2_subset import (
+    EXPECTED_SHA256 as PREPARED_NC_EXPECTED_SHA256,
+    SOURCE_URL as WEATHERBENCH2_SOURCE_URL,
+    TIME_END as PREPARED_TIME_END,
+    TIME_START as PREPARED_TIME_START,
+    sha256_file,
+)
+from weatherbench_statistics import seed_cluster_bootstrap
 
 
 FEATURE_DIM = 61
@@ -29,6 +37,8 @@ THREE_BLOCKS = [
     ((-2, -1, 0), [("Z", "Z", "Z"), ("Z", "Y", "Z")]),
     ((0, 1, 2), [("Z", "Z", "Z"), ("X", "Z", "X")]),
 ]
+BOOTSTRAP_RESAMPLES = 10_000
+BOOTSTRAP_SEED = 20260710
 
 
 def default_prepared_nc() -> Path:
@@ -272,19 +282,16 @@ def fit_prediction(
     return float(rev.base.nrmse(pred, y[test_index])), float(alpha)
 
 
-def bootstrap_ci(values: np.ndarray, *, seed: int = 12345, n_boot: int = 5000) -> tuple[float, float]:
-    rng = np.random.default_rng(seed)
-    boots = [rng.choice(values, size=len(values), replace=True).mean() for _ in range(int(n_boot))]
-    lo, hi = np.quantile(boots, [0.025, 0.975])
-    return float(lo), float(hi)
-
-
 def summarize(paired: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     full = paired[paired["config"] == "1111"].copy()
     rows = []
     for train_size, group in full.groupby("train_size"):
         vals = group["gain"].to_numpy()
-        lo, hi = bootstrap_ci(vals, seed=20260628 + int(train_size))
+        _, lo, hi, _ = seed_cluster_bootstrap(
+            group,
+            np.random.default_rng(BOOTSTRAP_SEED + 1000 + int(train_size)),
+            n_boot=BOOTSTRAP_RESAMPLES,
+        )
         rows.append(
             {
                 "train_size": int(train_size),
@@ -300,7 +307,11 @@ def summarize(paired: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
             }
         )
     vals = full["gain"].to_numpy()
-    lo, hi = bootstrap_ci(vals)
+    _, lo, hi, _ = seed_cluster_bootstrap(
+        full,
+        np.random.default_rng(BOOTSTRAP_SEED),
+        n_boot=BOOTSTRAP_RESAMPLES,
+    )
     rows.append(
         {
             "train_size": -1,
@@ -358,10 +369,18 @@ def run(args: argparse.Namespace) -> None:
     )
     ds = xr.open_dataset(prepared_nc)
 
+    prepared_nc_sha256 = sha256_file(prepared_nc)
     metadata = {
         "experiment": "weatherbench_z500_ring_spin61_equal61_0000_vs_1111",
         "prepared_nc": "<external WeatherBench2 prepared NetCDF supplied at run time>",
         "prepared_nc_filename": prepared_nc.name,
+        "prepared_nc_sha256": prepared_nc_sha256,
+        "prepared_nc_expected_sha256": PREPARED_NC_EXPECTED_SHA256,
+        "prepared_nc_matches_archived_cache": prepared_nc_sha256
+        == PREPARED_NC_EXPECTED_SHA256,
+        "weatherbench2_source": WEATHERBENCH2_SOURCE_URL,
+        "prepared_time_start": PREPARED_TIME_START,
+        "prepared_time_end": PREPARED_TIME_END,
         "variable": str(args.variable),
         "K": K,
         "target_longitudes": TARGET_LONS.tolist(),
@@ -379,6 +398,11 @@ def run(args: argparse.Namespace) -> None:
         "ridge_alphas": [float(v) for v in alphas],
         "reservoir": "mean-field dissipative cyclic spin ring",
         "comparison": "0000 scrambled/untied versus 1111 tied/aligned/shared",
+        "confidence_interval": {
+            "method": "two-sided percentile bootstrap of complete reservoir-seed clusters",
+            "resamples": BOOTSTRAP_RESAMPLES,
+            "numpy_seed": BOOTSTRAP_SEED,
+        },
     }
 
     rows: list[dict[str, object]] = []
@@ -509,12 +533,17 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--prepared_nc", default=str(default_prepared_nc()))
     parser.add_argument("--out_dir", default=str(ROOT / "exp7_weatherbench_realdata_stress"))
     parser.add_argument("--variable", default="z500")
-    parser.add_argument("--train_sizes", nargs="+", type=int, default=[20, 40, 80])
+    parser.add_argument(
+        "--train_sizes",
+        nargs="+",
+        type=int,
+        default=[10, 15, 20, 30, 40, 60, 80],
+    )
     parser.add_argument("--latitudes", nargs="+", default=["-42.0", "-19.0", "19.0", "42.0", "59.0"])
     parser.add_argument("--n_val", type=int, default=80)
     parser.add_argument("--n_test", type=int, default=240)
     parser.add_argument("--horizon_steps", type=int, default=4)
-    parser.add_argument("--n_seeds", type=int, default=20)
+    parser.add_argument("--n_seeds", type=int, default=100)
     parser.add_argument("--n_scrambles", type=int, default=3)
     parser.add_argument("--scramble_seed", type=int, default=20260628)
     parser.add_argument("--trotter_steps", type=int, default=6)

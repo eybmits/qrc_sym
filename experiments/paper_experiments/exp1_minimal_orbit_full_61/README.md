@@ -174,6 +174,11 @@ This audit keeps the measurement budget fixed for every configuration (see Feat.
 
 ## Metadata
 
+The 3,600 deterministic non-cyclic measurement assignments are stored in
+`scramble_plans.json.gz`. Their archive name and count are recorded in
+`metadata.json` so the full audit remains machine-checkable without an
+oversized expanded JSON file.
+
 - datasets: ['Lorenz96_K8', 'Lorenz96_K10', 'Lorenz96_K12', 'Advection_K8', 'Advection_K10', 'Advection_K12', 'KuramotoSivashinsky_K8', 'KuramotoSivashinsky_K10', 'KuramotoSivashinsky_K12']
 - seeds: 100
 - train sizes: [100]

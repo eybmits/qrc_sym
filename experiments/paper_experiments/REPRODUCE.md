@@ -11,6 +11,11 @@ conda env create -f environment.yml
 conda activate qrc-symmetry-placement
 ```
 
+The core file is sufficient for rebuilding the checked paper artifacts. Install
+`requirements-weather.txt` for WeatherBench data reruns and
+`requirements-hardware.txt` for live IBM execution. All three files use exact
+versions from the verified environments.
+
 The paper build additionally requires a LaTeX installation with `latexmk`.
 
 ## One-command rebuild
@@ -62,11 +67,15 @@ python3 experiments/paper_experiments/run_exp4_ibm_k8_10seed_hardware.py --skip_
 A live hardware run needs IBM credentials and an available backend:
 
 ```bash
-python3 experiments/paper_experiments/run_exp4_ibm_measurement_visible_symmetry.py prepare
-python3 experiments/paper_experiments/run_exp4_ibm_measurement_visible_symmetry.py submit
-python3 experiments/paper_experiments/run_exp4_ibm_measurement_visible_symmetry.py collect --wait
-python3 experiments/paper_experiments/run_exp4_ibm_measurement_visible_symmetry.py analyze
+python3 -m pip install -r requirements-hardware.txt
+python3 experiments/paper_experiments/run_exp4_ibm_k8_10seed_hardware.py \
+  --ibm_account default-ibm-quantum-platform \
+  --backend ibm_marrakesh
 ```
+
+The canonical wrapper prepares, submits, collects, analyzes, and aggregates
+seeds 0 through 9. Use `--skip_run` only to rebuild the aggregate from the
+archived per-seed outputs without submitting hardware jobs.
 
 ## Re-run experiments from scratch
 
@@ -88,5 +97,10 @@ compute; the exact invocations used for the paper live in the runner scripts:
   (and, exactly, the dense readout) while collapsing the shared readout
   (writes `exp8_readout_controls/span_basis_control.csv`).
 - `run_realistic_k_experiments.sh` — the realistic-K spin-ring and O-budget runs.
-- `run_weatherbench_realdata_spin61.py` — the WeatherBench2 stress test (needs an
-  external prepared ERA5 NetCDF cache, which is not committed).
+- `prepare_weatherbench2_subset.py` — reconstructs the exact public
+  WeatherBench2/ERA5 NetCDF subset and verifies its recorded SHA256. Install
+  `requirements-weather.txt` first.
+- `run_weatherbench_realdata_spin61.py` — the full WeatherBench2 stress test.
+  Its defaults reproduce the 100-seed sweep over training sizes 10, 15, 20,
+  30, 40, 60, and 80. The exact preparation and run commands are in
+  `exp7_weatherbench_realdata_stress/README.md`.

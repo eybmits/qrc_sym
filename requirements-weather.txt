@@ -1,0 +1,6 @@
+-r requirements.txt
+
+xarray==2026.4.0
+zarr==2.18.7
+gcsfs==2026.3.0
+dask[array]==2026.3.0

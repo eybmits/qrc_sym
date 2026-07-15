@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import time
 from pathlib import Path
@@ -363,6 +364,7 @@ def write_readme(out_dir: Path, metadata: Dict[str, object], summary: pd.DataFra
         f"- datasets: {metadata['datasets']}\n",
         f"- seeds: {metadata['n_seeds']}\n",
         f"- train sizes: {metadata['train_sizes']}\n",
+        f"- deterministic scramble plans: {metadata['scramble_plan_count']} in `{metadata['scramble_plans_file']}`\n",
         f"- elapsed seconds: {metadata['elapsed_sec']:.1f}\n",
     ]
     (out_dir / "README.md").write_text("".join(lines))
@@ -398,7 +400,22 @@ def run(args: argparse.Namespace) -> None:
     paired_stats.to_csv(out_dir / "exp1_paired_statistics.csv", index=False)
     paired_by_train.to_csv(out_dir / "exp1_by_train_statistics.csv", index=False)
     summary.to_csv(out_dir / "minimal_orbit_ehor_summary.csv", index=False)
-    (out_dir / "metadata.json").write_text(json.dumps(metadata, indent=2))
+    plans = metadata.pop("scramble_plans", {})
+    plans_path = out_dir / "scramble_plans.json.gz"
+    if plans:
+        payload = json.dumps(plans, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        plans_path.write_bytes(gzip.compress(payload, compresslevel=9, mtime=0))
+        plan_count = len(plans)
+    elif plans_path.exists():
+        with gzip.open(plans_path, "rt", encoding="utf-8") as handle:
+            plan_count = len(json.load(handle))
+    else:
+        payload = b"{}"
+        plans_path.write_bytes(gzip.compress(payload, compresslevel=9, mtime=0))
+        plan_count = 0
+    metadata["scramble_plans_file"] = plans_path.name
+    metadata["scramble_plan_count"] = int(plan_count)
+    (out_dir / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
     write_readme(out_dir, metadata, summary, dataset_table)
     print(f"[minimal-orbit] wrote {out_dir}", flush=True)
 

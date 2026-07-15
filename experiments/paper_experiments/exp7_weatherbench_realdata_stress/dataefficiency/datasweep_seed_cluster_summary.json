@@ -1,0 +1,153 @@
+{
+  "bootstrap": {
+    "cluster": "reservoir seed",
+    "independent_clusters": 100,
+    "interval": "two-sided percentile 95%",
+    "n_resamples": 10000,
+    "numpy_seed": 20260710
+  },
+  "by_train": [
+    {
+      "ci95_high_fraction": 0.1139148885984852,
+      "ci95_high_percent": 11.39148885984852,
+      "ci95_low_fraction": 0.11355365855867734,
+      "ci95_low_percent": 11.355365855867735,
+      "mean_gain_fraction": 0.11373598223396117,
+      "mean_gain_percent": 11.373598223396117,
+      "paired_rows": 500,
+      "positive_seed_count": 100,
+      "seed_clusters": 100,
+      "train_size": 10,
+      "train_sizes": [
+        10
+      ]
+    },
+    {
+      "ci95_high_fraction": 0.08592012480248448,
+      "ci95_high_percent": 8.592012480248448,
+      "ci95_low_fraction": 0.08500099633038324,
+      "ci95_low_percent": 8.500099633038324,
+      "mean_gain_fraction": 0.08546613602207766,
+      "mean_gain_percent": 8.546613602207765,
+      "paired_rows": 500,
+      "positive_seed_count": 100,
+      "seed_clusters": 100,
+      "train_size": 15,
+      "train_sizes": [
+        15
+      ]
+    },
+    {
+      "ci95_high_fraction": 0.04600193737861322,
+      "ci95_high_percent": 4.600193737861321,
+      "ci95_low_fraction": 0.04445270588159965,
+      "ci95_low_percent": 4.445270588159965,
+      "mean_gain_fraction": 0.045220042215058286,
+      "mean_gain_percent": 4.522004221505829,
+      "paired_rows": 500,
+      "positive_seed_count": 100,
+      "seed_clusters": 100,
+      "train_size": 20,
+      "train_sizes": [
+        20
+      ]
+    },
+    {
+      "ci95_high_fraction": 0.044873300400635495,
+      "ci95_high_percent": 4.48733004006355,
+      "ci95_low_fraction": 0.043789739167155846,
+      "ci95_low_percent": 4.378973916715585,
+      "mean_gain_fraction": 0.04433560305478683,
+      "mean_gain_percent": 4.433560305478683,
+      "paired_rows": 500,
+      "positive_seed_count": 100,
+      "seed_clusters": 100,
+      "train_size": 30,
+      "train_sizes": [
+        30
+      ]
+    },
+    {
+      "ci95_high_fraction": 0.03586080474798583,
+      "ci95_high_percent": 3.586080474798583,
+      "ci95_low_fraction": 0.034296617559641356,
+      "ci95_low_percent": 3.4296617559641356,
+      "mean_gain_fraction": 0.03506991454096669,
+      "mean_gain_percent": 3.506991454096669,
+      "paired_rows": 500,
+      "positive_seed_count": 100,
+      "seed_clusters": 100,
+      "train_size": 40,
+      "train_sizes": [
+        40
+      ]
+    },
+    {
+      "ci95_high_fraction": 0.04158477130917118,
+      "ci95_high_percent": 4.1584771309171185,
+      "ci95_low_fraction": 0.03925206448446756,
+      "ci95_low_percent": 3.925206448446756,
+      "mean_gain_fraction": 0.04040984033970221,
+      "mean_gain_percent": 4.040984033970221,
+      "paired_rows": 500,
+      "positive_seed_count": 100,
+      "seed_clusters": 100,
+      "train_size": 60,
+      "train_sizes": [
+        60
+      ]
+    },
+    {
+      "ci95_high_fraction": 0.028887196397437483,
+      "ci95_high_percent": 2.8887196397437482,
+      "ci95_low_fraction": 0.027767634322194475,
+      "ci95_low_percent": 2.7767634322194477,
+      "mean_gain_fraction": 0.02833595225657013,
+      "mean_gain_percent": 2.833595225657013,
+      "paired_rows": 500,
+      "positive_seed_count": 100,
+      "seed_clusters": 100,
+      "train_size": 80,
+      "train_sizes": [
+        80
+      ]
+    }
+  ],
+  "conservative_subset": {
+    "ci95_high_fraction": 0.036631591532870135,
+    "ci95_high_percent": 3.6631591532870136,
+    "ci95_low_fraction": 0.035781564976665875,
+    "ci95_low_percent": 3.5781564976665874,
+    "mean_gain_fraction": 0.036208636337531706,
+    "mean_gain_percent": 3.6208636337531708,
+    "paired_rows": 1500,
+    "positive_seed_count": 100,
+    "seed_clusters": 100,
+    "train_sizes": [
+      20,
+      40,
+      80
+    ]
+  },
+  "full_sweep": {
+    "ci95_high_fraction": 0.05650797942437357,
+    "ci95_high_percent": 5.650797942437357,
+    "ci95_low_fraction": 0.05565554174230156,
+    "ci95_low_percent": 5.565554174230156,
+    "mean_gain_fraction": 0.05608192438044614,
+    "mean_gain_percent": 5.608192438044614,
+    "paired_rows": 3500,
+    "positive_seed_count": 100,
+    "seed_clusters": 100,
+    "train_sizes": [
+      10,
+      15,
+      20,
+      30,
+      40,
+      60,
+      80
+    ]
+  },
+  "source_csv": "datasweep_paired.csv"
+}

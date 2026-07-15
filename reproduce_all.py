@@ -8,6 +8,7 @@ individual scripts (see ``README.md`` and
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -18,30 +19,25 @@ PKG = ROOT / "experiments" / "paper_experiments"
 PAPER = ROOT / "paper" / "qai2026"
 
 
-def choose_python() -> Path:
-    candidates = []
-    if os.environ.get("PYTHON_BIN"):
-        candidates.append(Path(os.environ["PYTHON_BIN"]))
-    candidates.extend(
-        [
-            ROOT / ".venv" / "bin" / "python",
-            Path.home() / "miniconda3" / "bin" / "python",
-            Path(sys.executable),
-        ]
-    )
-    probe = "import numpy, scipy, pandas, matplotlib, sklearn"
+def choose_python() -> str:
+    candidates = [os.environ.get("PYTHON_BIN"), sys.executable]
+    probe = "import numpy, scipy, pandas, matplotlib"
     for candidate in candidates:
-        if not candidate.exists():
+        if not candidate:
             continue
-        result = subprocess.run(
-            [str(candidate), "-c", probe],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
+        try:
+            result = subprocess.run(
+                [candidate, "-c", probe],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        except OSError:
+            continue
         if result.returncode == 0:
             return candidate
     raise RuntimeError(
-        "No Python with required packages found. Install requirements.txt or set PYTHON_BIN."
+        "Neither PYTHON_BIN nor the active Python has the core requirements. "
+        "Install requirements.txt in the active environment or set PYTHON_BIN."
     )
 
 
@@ -75,6 +71,9 @@ def main() -> None:
         run(["latexmk", "-c", tex], cwd=PAPER)
     for bbl in PAPER.glob("*.bbl"):
         bbl.unlink()
+    for cache in sorted(ROOT.rglob("__pycache__"), reverse=True):
+        if ".git" not in cache.relative_to(ROOT).parts:
+            shutil.rmtree(cache)
     print("done: tables regenerated, all four PDFs built, intermediates cleaned")
 
 

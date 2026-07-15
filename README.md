@@ -6,7 +6,7 @@ core architecture, theorem, Figs. 1 to 3, factorial audit, practical controls,
 hardware evidence, design implications, and limitations. An eight-page edition
 preserves the extended evaluation, resource accounting, and tables. The
 repository also contains the figure- and table-generating scripts and checked
-CSV summaries behind every reported figure and number.
+scientific artifacts behind the reported figures and numerical results.
 
 ## Manuscript editions
 
@@ -29,9 +29,18 @@ GitHub repository, while the double-blind edition links to its anonymous
   runners, and the checked summary CSVs for each experiment.
 - `reproduce_all.py` — regenerates the generated tables from the checked CSVs and
   rebuilds all four PDFs.
+- `scripts/validate_handoff.py` and `ARTIFACT_CHECKSUMS.sha256` — verify the
+  archive structure, portability, headline-result anchors, PDF metadata,
+  anonymity, and byte-level integrity of checked scientific artifacts.
+- `Makefile` — short setup, reproduction, validation, checksum, and cleanup
+  targets. Run `make` to list them.
 - `HANDOFF.md` — current manuscript state, cross-computer setup, verification,
   and submission guidance.
-- `requirements.txt` / `environment.yml` — Python dependencies.
+- `ANONYMOUS_REVIEW.md` — safe preparation of a dedicated double-blind mirror
+  without identified binary PDFs.
+- `requirements.txt` / `environment.yml` — exact core paper-build environment.
+- `requirements-weather.txt` and `requirements-hardware.txt` — pinned optional
+  environments for raw-data and live-hardware reruns.
 - `CITATION.cff`, `LICENSE`.
 
 ## Reproduce
@@ -39,9 +48,18 @@ GitHub repository, while the double-blind edition links to its anonymous
 ```bash
 python3 -m pip install -r requirements.txt   # or: conda env create -f environment.yml
 python3 reproduce_all.py                      # regenerates tables, builds all four PDFs
+python3 scripts/validate_handoff.py           # verifies the complete handoff
 ```
 
 The paper build needs a LaTeX installation with `latexmk`.
+
+The command above reproduces the manuscript artifacts from the checked summary
+data. Optional experiment reruns use separate pinned environments:
+
+```bash
+python3 -m pip install -r requirements-weather.txt  # WeatherBench NetCDF rerun
+python3 -m pip install -r requirements-hardware.txt # live IBM rerun
+```
 
 ## Figure and table sources
 
@@ -79,9 +97,9 @@ seed-paired, with anchors reproducing `exp1_trials.csv` exactly under the
 audit's 100/80/160 split); statistical conventions (Wilcoxon,
 Benjamini-Hochberg per experiment table, bootstrap seeds, win rates, both
 gain estimators) are implemented in `statistics_utils.py` and
-`weatherbench_seed_bootstrap.py`; software versions are pinned in
-`requirements.txt` / `environment.yml`; archived hardware counts live in
-the per-seed `exp4` directories.
+`weatherbench_seed_bootstrap.py`; exact core and optional software environments
+are recorded in the three requirements files and `environment.yml`; archived
+hardware counts live in the per-seed `exp4` directories.
 
 ## Data and hardware notes
 
@@ -90,8 +108,11 @@ the per-seed `exp4` directories.
   (per-seed raw counts, calibration, provenance, and the seed-level summary that
   gives the +31.8% gain). A live rerun needs IBM credentials and an available
   backend.
-- The WeatherBench2/ERA5 stress test reads a large prepared NetCDF cache that is
-  not committed; the checked sweep summaries are sufficient to rebuild Fig. 5.
+- The WeatherBench2/ERA5 stress test reads a prepared NetCDF cache that is not
+  committed. `prepare_weatherbench2_subset.py` reconstructs the exact public
+  subset and verifies its recorded SHA256. The checked sweep summaries remain
+  sufficient to rebuild Fig. 5 and audit the reported statistics without the
+  external cache.
 - A few large raw trial files are regenerable from the runners and are kept out
   of the repository (see `.gitignore`).
 - The package supports auditability of the reported results; it makes no
@@ -99,6 +120,8 @@ the per-seed `exp4` directories.
 
 ## Citation and license
 
-Cite the paper and repository via `CITATION.cff`. Code is released under the MIT
-License (`LICENSE`); the manuscript text, figures, and checked experimental
-outputs are provided for scientific reproducibility.
+Cite the paper and repository via `CITATION.cff`. The software code is released
+under the MIT License (`LICENSE`). The manuscript, figures, and checked
+experimental outputs are included for scientific review and reproducibility.
+Their inclusion does not override venue policies or licenses attached to
+third-party source data.

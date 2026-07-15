@@ -1,9 +1,12 @@
-"""WeatherBench data-efficiency figure: aligned-vs-baseline gain grows as the
-training set shrinks, the low-data behavior predicted by the equivariance
-prior. Reads the persisted 20-seed sweep and renders in the paper's PRA style.
+"""Render the WeatherBench data-efficiency figure and bootstrap summary.
+
+The checked sweep contains 100 reservoir seeds, five latitude rings, and seven
+training sizes. Confidence intervals resample complete seed clusters because
+the same reservoir seed is reused across latitude rings and training sizes.
 """
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import matplotlib
@@ -15,10 +18,15 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from weatherbench_statistics import seed_cluster_bootstrap
+
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "exp7_weatherbench_realdata_stress" / "dataefficiency"
 OUT = ROOT / "publication_figures"
 OUT.mkdir(exist_ok=True)
+SUMMARY_PATH = DATA / "datasweep_seed_cluster_summary.json"
+N_BOOT = 10_000
+RNG_SEED = 20260710
 
 RC = {
     "font.family": "serif",
@@ -43,7 +51,6 @@ RC = {
 
 GREEN = "#1D9E75"
 DARK = "#0B5340"
-PAPER_POOLED = 5.61  # headline: aligned gain averaged across the 10-80 budget sweep (100-seed)
 
 # Geometry + marker style shared verbatim with Fig. 4 (exp6) so the two
 # side-by-side figures scale identically at \columnwidth and match in tick,
@@ -63,28 +70,80 @@ def _boxed(ax: plt.Axes) -> None:
     ax.set_axisbelow(True)
 
 
-def _ci(x: np.ndarray, n: int = 5000) -> tuple[float, float]:
-    rng = np.random.default_rng(20260704)
-    x = np.asarray(x, float)
-    b = np.array([rng.choice(x, x.size, replace=True).mean() for _ in range(n)])
-    return float(np.percentile(b, 2.5)), float(np.percentile(b, 97.5))
+def _summary_record(
+    frame: pd.DataFrame,
+    mean: float,
+    low: float,
+    high: float,
+    per_seed: pd.Series,
+) -> dict[str, object]:
+    return {
+        "train_sizes": [int(value) for value in sorted(frame["train_size"].unique())],
+        "paired_rows": int(len(frame)),
+        "seed_clusters": int(frame["seed"].nunique()),
+        "mean_gain_fraction": mean,
+        "ci95_low_fraction": low,
+        "ci95_high_fraction": high,
+        "mean_gain_percent": 100.0 * mean,
+        "ci95_low_percent": 100.0 * low,
+        "ci95_high_percent": 100.0 * high,
+        "positive_seed_count": int((per_seed > 0.0).sum()),
+    }
 
 
 def main(output_name: str = "fig-exp7-dataefficiency") -> None:
-    df = pd.read_csv(DATA / "datasweep_paired.csv")
-    df = df[df.config == 1111].copy()
+    df = pd.read_csv(DATA / "datasweep_paired.csv", dtype={"config": str})
+    df = df[df.config == "1111"].copy()
     df["gain_pct"] = df["gain"] * 100.0
     trains = np.array(sorted(df.train_size.unique()), dtype=float)
 
+    # Each estimand receives the same documented seed independently, so adding
+    # another summary cannot change an existing interval by advancing a shared
+    # random-number stream.
+    full_mean, full_low, full_high, per_seed_full = seed_cluster_bootstrap(
+        df, np.random.default_rng(RNG_SEED), n_boot=N_BOOT
+    )
+    conservative = df[df["train_size"].isin([20, 40, 80])]
+    cons_mean, cons_low, cons_high, per_seed_cons = seed_cluster_bootstrap(
+        conservative, np.random.default_rng(RNG_SEED), n_boot=N_BOOT
+    )
+
     pooled_m, pooled_lo, pooled_hi = [], [], []
+    by_train: list[dict[str, object]] = []
     for t in trains:
-        g = df[df.train_size == t]["gain_pct"].to_numpy()
-        pooled_m.append(g.mean())
-        lo, hi = _ci(g)
-        pooled_lo.append(lo)
-        pooled_hi.append(hi)
+        train_frame = df[df.train_size == t]
+        mean, low, high, per_seed = seed_cluster_bootstrap(
+            train_frame,
+            np.random.default_rng(RNG_SEED + 1000 + int(t)),
+            n_boot=N_BOOT,
+        )
+        pooled_m.append(100.0 * mean)
+        pooled_lo.append(100.0 * low)
+        pooled_hi.append(100.0 * high)
+        record = _summary_record(train_frame, mean, low, high, per_seed)
+        record["train_size"] = int(t)
+        by_train.append(record)
     pooled_m = np.array(pooled_m)
     yerr = np.vstack([pooled_m - np.array(pooled_lo), np.array(pooled_hi) - pooled_m])
+
+    summary = {
+        "source_csv": "datasweep_paired.csv",
+        "bootstrap": {
+            "cluster": "reservoir seed",
+            "independent_clusters": 100,
+            "n_resamples": N_BOOT,
+            "numpy_seed": RNG_SEED,
+            "interval": "two-sided percentile 95%",
+        },
+        "full_sweep": _summary_record(
+            df, full_mean, full_low, full_high, per_seed_full
+        ),
+        "conservative_subset": _summary_record(
+            conservative, cons_mean, cons_low, cons_high, per_seed_cons
+        ),
+        "by_train": by_train,
+    }
+    SUMMARY_PATH.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
 
     with plt.rc_context(RC):
         # Fixed canvas + axes rectangle, shared verbatim with Fig. 4
@@ -99,9 +158,10 @@ def main(output_name: str = "fig-exp7-dataefficiency") -> None:
         ax.scatter(df.train_size.to_numpy(dtype=float) * jit, df.gain_pct.to_numpy(),
                    s=3.1, c=GREEN, alpha=0.13, edgecolors="none", zorder=2)
 
-        # paper's current pooled headline
-        ax.axhline(PAPER_POOLED, color="0.45", ls=(0, (2.4, 2.0)), lw=1.0, zorder=1)
-        ax.text(9.5, PAPER_POOLED - 1.6, "sweep average +5.6%", ha="left", va="top",
+        # paper's current pooled headline, computed from the checked CSV
+        full_mean_pct = 100.0 * full_mean
+        ax.axhline(full_mean_pct, color="0.45", ls=(0, (2.4, 2.0)), lw=1.0, zorder=1)
+        ax.text(9.5, full_mean_pct - 1.6, f"sweep average +{full_mean_pct:.1f}%", ha="left", va="top",
                 fontsize=6.9, color="black",
                 bbox=dict(facecolor="white", edgecolor="none", boxstyle="square,pad=0.2", alpha=0.9))
 
@@ -134,6 +194,7 @@ def main(output_name: str = "fig-exp7-dataefficiency") -> None:
                         dpi=700 if ext == "png" else None)
         plt.close(fig)
     print(f"wrote {OUT / f'{output_name}.pdf'}")
+    print(f"wrote {SUMMARY_PATH}")
 
 
 if __name__ == "__main__":

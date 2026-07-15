@@ -21,14 +21,8 @@
 \usepackage{cleveref}
 \usepackage{balance}
 
-\definecolor{PaperLinkBlue}{HTML}{0057FF}
-\definecolor{NeonRefGreen}{HTML}{39FF14}
 \hypersetup{
-  colorlinks=true,
-  linkcolor=PaperLinkBlue,
-  urlcolor=PaperLinkBlue,
-  filecolor=PaperLinkBlue,
-  citecolor=NeonRefGreen,
+  hidelinks,
   pdfauthor={Anonymous Authors},
   pdftitle={Exploiting Symmetry in Quantum Reservoir Computing},
   pdfsubject={Quantum reservoir computing, symmetry placement, and reproducibility package}
@@ -69,7 +63,9 @@
 \newtheorem{lemma}{Lemma}
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
-\newcommand{\repositorynote}{}
+\newcommand{\repositorynote}{\footnote{Configurations, seeds, raw hardware
+counts, and scripts reproducing every reported number:
+\url{https://anonymous.4open.science/r/qrc-symmetry-3883/}}}
 \newcommand{\Local}{\textsc{Local}}
 \newcommand{\Shared}{\textsc{Shared}}
 \newcommand{\HamPair}{\textsc{HamPair}}

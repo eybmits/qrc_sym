@@ -22,6 +22,8 @@ import pandas as pd
 
 from pathlib import Path
 
+from weatherbench_statistics import seed_cluster_bootstrap
+
 CSV = str(Path(__file__).resolve().parent / "exp7_weatherbench_realdata_stress"
           / "dataefficiency" / "datasweep_paired.csv")
 N_BOOT = 10_000
@@ -57,23 +59,6 @@ print("   RNG streams, not on latitude/train size). Seeds are the only")
 print("   independent replication unit; 35 gains share each seed.\n")
 
 
-def seed_cluster_bootstrap(sub: pd.DataFrame, rng: np.random.Generator,
-                           n_boot: int = N_BOOT):
-    """Resample seed clusters with replacement; statistic = pooled mean gain.
-
-    Design is balanced (every seed has the same number of rows), so the pooled
-    mean over resampled clusters equals the mean of the drawn seeds' per-seed
-    means.
-    """
-    per_seed = sub.groupby("seed")["gain"].mean()
-    vals = per_seed.to_numpy()
-    n = len(vals)
-    idx = rng.integers(0, n, size=(n_boot, n))
-    boot = vals[idx].mean(axis=1)
-    lo, hi = np.percentile(boot, [2.5, 97.5])
-    return sub["gain"].mean(), lo, hi, per_seed
-
-
 def lat_cluster_bootstrap(sub: pd.DataFrame, rng: np.random.Generator,
                           n_boot: int = N_BOOT):
     """Sensitivity: resample the latitude bands with replacement instead."""
@@ -86,10 +71,10 @@ def lat_cluster_bootstrap(sub: pd.DataFrame, rng: np.random.Generator,
     return sub["gain"].mean(), lo, hi, per_lat
 
 
-rng = np.random.default_rng(RNG_SEED)
-
 # (1) full sweep, seed clusters
-m1, lo1, hi1, per_seed_full = seed_cluster_bootstrap(comp, rng)
+m1, lo1, hi1, per_seed_full = seed_cluster_bootstrap(
+    comp, np.random.default_rng(RNG_SEED)
+)
 print("=== (1) full 10-80 sweep, seed-cluster bootstrap (n=3500, 100 seeds) ===")
 print(f"pooled mean gain: {m1*100:+.3f}%   95% CI [{lo1*100:+.3f}%, {hi1*100:+.3f}%]"
       f"   ({N_BOOT} resamples, numpy seed {RNG_SEED})\n")
@@ -97,7 +82,9 @@ print(f"pooled mean gain: {m1*100:+.3f}%   95% CI [{lo1*100:+.3f}%, {hi1*100:+.3
 # (2) conservative {20,40,80} subset, seed clusters
 cons = comp[comp["train_size"].isin([20, 40, 80])]
 assert len(cons) == 1500
-m2, lo2, hi2, per_seed_cons = seed_cluster_bootstrap(cons, rng)
+m2, lo2, hi2, per_seed_cons = seed_cluster_bootstrap(
+    cons, np.random.default_rng(RNG_SEED)
+)
 print("=== (2) conservative train in {20,40,80}, seed-cluster bootstrap (n=1500) ===")
 print(f"pooled mean gain: {m2*100:+.3f}%   95% CI [{lo2*100:+.3f}%, {hi2*100:+.3f}%]\n")
 
@@ -115,8 +102,12 @@ print(f"[conservative subset: min {per_seed_cons.min()*100:+.3f}%, "
       f"{int((per_seed_cons > 0).sum())}/{len(per_seed_cons)} ({fp_c*100:.1f}%)]\n")
 
 # (4) sensitivity: resample latitudes instead of seeds
-m4, lo4, hi4, per_lat_full = lat_cluster_bootstrap(comp, rng)
-m4c, lo4c, hi4c, per_lat_cons = lat_cluster_bootstrap(cons, rng)
+m4, lo4, hi4, per_lat_full = lat_cluster_bootstrap(
+    comp, np.random.default_rng(RNG_SEED)
+)
+m4c, lo4c, hi4c, per_lat_cons = lat_cluster_bootstrap(
+    cons, np.random.default_rng(RNG_SEED)
+)
 print("=== (4) sensitivity: latitude-cluster bootstrap (5 clusters only) ===")
 print(f"full sweep:    mean {m4*100:+.3f}%   95% CI [{lo4*100:+.3f}%, {hi4*100:+.3f}%]")
 print(f"conservative:  mean {m4c*100:+.3f}%   95% CI [{lo4c*100:+.3f}%, {hi4c*100:+.3f}%]")

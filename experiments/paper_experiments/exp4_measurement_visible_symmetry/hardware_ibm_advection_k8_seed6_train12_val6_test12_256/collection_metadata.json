@@ -1,6 +1,6 @@
 {
   "collected_utc": "2026-06-25T15:03:43.408496+00:00",
-  "counts_file": "/Users/superposition/Documents/qrc_symmetry/experiments/paper_experiments/exp4_measurement_visible_symmetry/hardware_ibm_advection_k8_seed6_train12_val6_test12_256/counts.jsonl.gz",
+  "counts_file": "counts.jsonl.gz",
   "jobs": [
     {
       "job_index": 0,

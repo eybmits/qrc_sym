@@ -2,6 +2,12 @@
   "experiment": "weatherbench_z500_ring_spin61_equal61_0000_vs_1111",
   "prepared_nc": "<external WeatherBench2 prepared NetCDF supplied at run time>",
   "prepared_nc_filename": "prepared.nc",
+  "prepared_nc_sha256": "1885148589e452f199fc4fbc53c3e7fd9fc4d8065342f6e0c0219c65701b5e5c",
+  "prepared_nc_expected_sha256": "1885148589e452f199fc4fbc53c3e7fd9fc4d8065342f6e0c0219c65701b5e5c",
+  "prepared_nc_matches_archived_cache": true,
+  "weatherbench2_source": "gs://weatherbench2/datasets/era5/1959-2023_01_10-6h-64x32_equiangular_conservative.zarr",
+  "prepared_time_start": "2015-01-01T00:00:00",
+  "prepared_time_end": "2015-05-31T18:00:00",
   "variable": "z500",
   "K": 8,
   "target_longitudes": [
@@ -50,5 +56,10 @@
     10000.0
   ],
   "reservoir": "mean-field dissipative cyclic spin ring",
-  "comparison": "0000 scrambled/untied versus 1111 tied/aligned/shared"
+  "comparison": "0000 scrambled/untied versus 1111 tied/aligned/shared",
+  "confidence_interval": {
+    "method": "two-sided percentile bootstrap of complete reservoir-seed clusters",
+    "resamples": 10000,
+    "numpy_seed": 20260710
+  }
 }

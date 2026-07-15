@@ -26,6 +26,9 @@ audit (`anchor_0000/1101/1111` rerun bit-identically; see
 
 Files: `exp8_trials.csv` (6300 rows: 9 settings x 100 seeds x 7 models),
 `exp8_summary.csv` (paired statistics vs the untied baseline and vs the
-aligned model, Wilcoxon + Benjamini-Hochberg as in the paper),
-`exp8_checkpoint.jsonl` (raw per-seed rows). Rerun:
-`python3 run_exp8_readout_controls.py` (defaults reproduce this grid).
+aligned model, Wilcoxon + Benjamini-Hochberg as in the paper). During a rerun,
+the script may create an ignored `exp8_checkpoint.jsonl` scratch file for
+resumption. That checkpoint is not part of the archived package because the
+merged per-seed rows are committed in `exp8_trials.csv`. Rerun with
+`python3 run_exp8_readout_controls.py` from this directory. The defaults
+reproduce the committed grid.

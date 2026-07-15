@@ -12,6 +12,8 @@
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -22,6 +24,8 @@ from run_exp1_minimal_orbit_audit import FEATURE_DIM, apply_scramble, make_scram
 
 NEED, TR, VAL, TEST = 340, 100, 80, 160
 SCRAMBLE_SEED = 20260624
+ROOT = Path(__file__).resolve().parent
+EXP8_DIR = ROOT / "exp8_readout_controls"
 
 
 def main() -> None:
@@ -29,7 +33,7 @@ def main() -> None:
     val = np.arange(TR, TR + VAL)
     test = np.arange(TR + VAL, NEED)
     alphas = np.logspace(-8, 4, 12)
-    exp8 = pd.read_csv("exp8_readout_controls/exp8_trials.csv")
+    exp8 = pd.read_csv(EXP8_DIR / "exp8_trials.csv")
 
     rows = []
     for key in cross.PAPER_DIGITAL_DATASETS:
@@ -73,7 +77,7 @@ def main() -> None:
         print(f"[controls] {key}: reindexing exact; ridge NRMSE {n_ridge:.4f}")
 
     df = pd.DataFrame(rows)
-    df.to_csv("exp8_readout_controls/classical_cyclic_ridge.csv", index=False)
+    df.to_csv(EXP8_DIR / "classical_cyclic_ridge.csv", index=False)
     print(df[["dataset_key", "classical_shared_ridge_nrmse", "qrc_aligned_mean",
               "aligned_gain_vs_classical_pct"]].round(4).to_string(index=False))
 

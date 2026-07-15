@@ -1,5 +1,0 @@
-train_size,nrmse_0000,nrmse_1111,gain_percent,paired_wins,total_pairs,bootstrap_ci_low_percent,bootstrap_ci_high_percent
-20,0.6280,0.5965,4.55,100,100,4.05,5.08
-40,0.6096,0.5879,3.38,100,100,3.05,3.70
-80,0.5995,0.5814,2.77,100,100,2.47,3.08
-all,0.6124,0.5886,3.56,300,300,3.33,3.81

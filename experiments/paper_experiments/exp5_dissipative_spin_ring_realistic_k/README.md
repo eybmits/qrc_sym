@@ -15,7 +15,9 @@ Dissipative spin-ring support experiment.
 
 ## Outputs
 
-- `exp5_trials.csv`
+- `exp5_trials.csv` is the large regenerable trial table. It is intentionally
+  excluded from the repository and is recreated by
+  `run_exp5_dissipative_spin_ring_validation.py`.
 - `exp5_aligned_vs_scrambled_summary.csv`
 - `exp5_dataset_summary.csv`
 - `exp5_by_train_summary.csv`
