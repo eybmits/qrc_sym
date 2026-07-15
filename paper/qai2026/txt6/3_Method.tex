@@ -57,18 +57,22 @@ compared within-seed rather than across unrelated random models. Four
 controls move beyond the extreme 0000 endpoint.
 
 \begin{itemize}
-\item Partial E/H/O/R configurations stand in for systems that already
-preserve some spatial structure.
-\item A dense readout gives every output sensor access to all $K\times61$
-channels, testing whether scrambled information is still present but badly
-organized for local sharing.
-\item Rotation augmentation trains 0000 on all $K$ cyclic copies of each
-training input, testing data-level symmetrization at $K$-fold reservoir
-evaluation cost.
-\item With E/H/R active, aligned, scrambled, and random measurement maps
-are compared from 4 to 61 channels per sensor at equal count, locality,
-Pauli weight, and alphabet. A separate orthogonal recombination preserves
-the global span exactly while changing its coordinates.
+\item Partial configurations, with only some of the four switches active,
+represent realistic systems that already preserve part of the spatial
+structure.
+\item A dense readout lets every output sensor use all $K\times61$ measured
+channels at once. If it performs well on scrambled features, the
+information is still there and only its organization is wrong.
+\item Rotation augmentation trains the fully untied model on all $K$
+rotated copies of every training input. This tests whether showing the
+symmetry through the data can replace building it into the model, at $K$
+times the reservoir-evaluation cost.
+\item With encoding, dynamics, and readout aligned, we compare aligned,
+scrambled, and random choices of the measurements, from 4 to 61 channels
+per sensor, always with the same channel count, locality, Pauli weight,
+and alphabet. A further control, the orthogonal recombination, mixes the
+measured values without losing any information and so changes only their
+coordinates.
 \end{itemize}
 
 These controls play distinct roles. The fixed scramble and the orthogonal
