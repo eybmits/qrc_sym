@@ -1,27 +1,31 @@
-The theory gives a sufficient condition rather than a general theory. With state
-covariance, complete observable orbits, and a shared readout, equivariance
-follows directly. Our contribution is the interface diagnosis, compatible
-end-to-end construction, and controlled evidence.
+Our theory states a sufficient condition, not a general theory of symmetric
+quantum learning: if the reservoir state shifts with the input, every
+observable is measured together with all its shifted copies, and all
+sensors share one readout, the model is provably shift-equivariant. These
+ingredients are sufficient but not necessary.
 
-The $40.1\%$ figure compares against a fully untied endpoint. Real systems may
-already preserve structure. Measurement budget is matched, but parameter
-count is not because sharing is the intervention. Practical relevance rests
-on partial ablations, dense and augmented alternatives, equal-budget maps,
-and the span-preserving control.
+The headline gain of $40.1\%$ compares the fully aligned model with a
+deliberately fully untied reference in which no stage shares anything
+across sensors; real systems may already preserve some structure. The
+measurement budget is matched, but the trained parameter count is not,
+since sharing is exactly the intervention under study. Practical relevance
+therefore rests on the matched controls, not on this single number.
 
-Our tasks assume a known cyclic group and one-step forecasts. The hardware
-study covers one $K=8$ advection task, 10 seeds, and 256 shots. It establishes
-neither large-$K$ behavior, runtime advantage, nor cross-device robustness.
-WeatherBench covers one variable, five rings, and one five-month record. Its
-seed interval is not a climate-generalization interval. Multi-year,
-multi-variable tests across independent regimes remain necessary.
+All experiments assume a known cyclic shift symmetry and one-step
+forecasts. The hardware study covers one advection task with eight sensors,
+10 seeds, and 256 shots per circuit; it shows feasibility, not large-size
+behavior, runtime advantage, or cross-device robustness. The weather study
+covers one variable, five latitude rings, and one five-month record; its
+uncertainty interval reflects only the random reservoir draw, not variation
+across years, variables, or weather regimes.
 
-We do not establish multi-step stability or discover unknown symmetries.
-Digital rings stop at $K=12$ and dissipative diagnostics at $K=16$.
-Non-Abelian groups may incur different costs, and approximate symmetry lacks
-a misspecification bound.
+We do not study forecasts iterated over many steps or try to discover
+unknown symmetries from data. Simulations stop at rings of 12 sensors, 16
+in the dissipative case. More complicated groups than shifts may behave
+differently, and symmetries that hold only approximately come with no
+guarantee.
 
-Orbit completion scales linearly in named observables for a fixed local
-template, but compatible-basis count depends on hardware and seed library.
-Commuting or covariant families may reduce this cost. Unfavorable group
-actions may make it impractical. Resource-aware orbit selection remains open.
+Finally, orbit completion grows the measurement list only linearly, but
+the number of measurement settings needed on hardware depends on the
+device and the chosen observables. Selecting orbits with this cost in mind
+remains open.
