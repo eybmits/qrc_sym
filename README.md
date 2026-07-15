@@ -15,8 +15,9 @@ CSV summaries behind every reported figure and number.
 | Primary six-page paper | `paper/qai2026/main_6page.pdf` | `paper/qai2026/main_6page_anonymous.pdf` | Clear submission-focused account with Figs. 1--3 and no tables. |
 | Extended eight-page paper | `paper/qai2026/main.pdf` | `paper/qai2026/main_anonymous.pdf` | Full evaluation, additional figures, and tables. |
 
-The identified six-page paper includes Appendix A with the repository link.
-Both double-blind PDFs omit author-identifying repository links.
+Both six-page papers include Appendix A. The identified edition links to the
+GitHub repository, while the double-blind edition links to its anonymous
+4open.science mirror. The anonymous PDFs omit author-identifying links.
 
 ## Repository layout
 

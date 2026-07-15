@@ -15,9 +15,9 @@ submission. The active work is on `main`.
   width.
 - Results distinguish the 40.1 percent factorial endpoint from the matched
   practical controls and include the practical design implications section.
-- The named short paper contains the reproducibility appendix and repository
-  link. The anonymous short paper contains neither author names nor repository
-  identifiers.
+- Both short papers contain the same reproducibility appendix. The named paper
+  links to GitHub, while the anonymous paper links to the anonymous
+  4open.science mirror and contains no author-identifying repository link.
 
 ## Continue on another computer
 

@@ -1,18 +1,16 @@
-In quantum reservoir computing (QRC), a fixed quantum system processes the
-input and only a simple classical readout is trained, using nothing but a
-finite list of measured expectation values. A task symmetry can therefore
-be present in the quantum state yet lost between measurement and readout.
-For forecasting on a ring of sensors we separate two failure modes. Shifted
-copies of an informative observable are never measured, so part of the
-signal is absent from the features. Alternatively, all copies are measured but attached
-to the wrong sensors, so the information is present yet a readout shared
-across sensors cannot use it. Measuring every observable together with all
-its shifted copies, with encoding, dynamics, and readout following one
-shared rule around the ring, repairs both. A short trace argument shows
-this suffices for equivariance. A paired factorial audit switches the four
-stages on and off at fixed measurement budget. The fully aligned model
-gains $40.1\%$ over a deliberately fully untied reference, quantifying the
-combined alignment effect, not an improvement over every QRC architecture.
-Dense-readout, augmentation, and equal-budget controls supply the practical
-evidence, and the mechanism persists in dissipative simulations, a
-finite-shot IBM check, and a bounded WeatherBench~2 study.
+Quantum reservoir computing (QRC) uses a quantum processor without training
+it: the input is encoded into a quantum state, a fixed random circuit evolves
+it, chosen observables are measured, and only a simple linear model, the
+readout, is trained on the measured values. We analyze symmetry in QRC for
+forecasting on a ring of sensors, such as weather stations around a circle of
+latitude: if the input pattern moves around the ring, the forecast should
+simply move with it. Because the readout sees only the measured numbers, this
+symmetry can be lost even when the quantum state respects it: shifted copies
+of an informative observable are never measured, or they are measured but
+attached to the wrong sensors. We show how to implement the symmetry
+correctly: measure every observable together with all its shifted copies, and
+use one shared rule for encoding, circuit, and readout; a short proof then
+guarantees that forecasts shift with the input. In a controlled audit the
+aligned design consistently outperforms misaligned alternatives, and the
+advantage persists in noisy simulations, on IBM hardware, and on real weather
+data.
