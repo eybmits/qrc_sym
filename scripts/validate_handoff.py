@@ -26,6 +26,13 @@ PDF_EXPECTATIONS = {
     "main_anonymous.pdf": (8, True),
 }
 
+PAPER_SOURCES = (
+    "main_6page.tex",
+    "main_6page_anonymous.tex",
+    "main.tex",
+    "main_anonymous.tex",
+)
+
 ANONYMITY_MARKERS = (
     "markus baumann",
     "michael poppel",
@@ -85,6 +92,7 @@ class Validator:
         self.check_source_syntax()
         self.check_structured_artifacts()
         self.check_portability_and_hygiene()
+        self.check_link_style()
         self.check_claim_anchors()
         self.check_checksums()
         self.check_pdfs()
@@ -262,6 +270,26 @@ class Validator:
                 machine_paths.append(path.relative_to(ROOT).as_posix())
         self.ok(not machine_paths, "tracked text contains no machine-specific absolute paths")
         self.errors.extend(f"absolute local path in: {path}" for path in machine_paths)
+
+    def check_link_style(self) -> None:
+        required_markers = (
+            r"\definecolor{PaperLinkBlue}{HTML}{0057FF}",
+            r"\definecolor{NeonRefGreen}{HTML}{39FF14}",
+            "colorlinks=true",
+            "linkcolor=PaperLinkBlue",
+            "urlcolor=PaperLinkBlue",
+            "citecolor=NeonRefGreen",
+        )
+        failures: list[str] = []
+        for name in PAPER_SOURCES:
+            text = (PAPER / name).read_text(encoding="utf-8")
+            if "hidelinks" in text or any(marker not in text for marker in required_markers):
+                failures.append(name)
+        self.ok(
+            not failures,
+            "all manuscript editions retain blue links and neon-green citations",
+        )
+        self.errors.extend(f"incorrect manuscript link style: {name}" for name in failures)
 
     @staticmethod
     def read_rows(relative_path: str) -> list[dict[str, str]]:
