@@ -7,6 +7,7 @@ individual scripts (see ``README.md`` and
 """
 from __future__ import annotations
 
+import argparse
 import os
 import shutil
 import subprocess
@@ -41,9 +42,6 @@ def choose_python() -> str:
     )
 
 
-PY = choose_python()
-
-
 def run(cmd: list[str], cwd: Path = ROOT) -> None:
     print(f"+ {' '.join(str(c) for c in cmd)}", flush=True)
     env = os.environ.copy()
@@ -52,9 +50,33 @@ def run(cmd: list[str], cwd: Path = ROOT) -> None:
 
 
 def main() -> None:
-    # 1. Regenerate the checked LaTeX tables from the CSV summaries.
-    run([PY, PKG / "make_paper_tables.py"])
-    # 2. Build the primary six-page and extended eight-page manuscript pairs.
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--figures", action="store_true",
+        help="also regenerate Figs. 2–5 and copy them into the paper (Fig. 2 runs a simulation)",
+    )
+    parser.add_argument(
+        "--no-pdf", action="store_true",
+        help="generate tables and any requested figures without building the manuscripts",
+    )
+    args = parser.parse_args()
+    py = choose_python()
+    if not args.no_pdf and shutil.which("latexmk") is None:
+        parser.error("latexmk is required for PDFs; install a LaTeX distribution or use --no-pdf")
+
+    if args.figures:
+        for script in (
+            "plot_equivariance_demo.py",
+            "plot_publication_figures.py",
+            "plot_weatherbench_dataefficiency.py",
+            "sync_paper_figures.py",
+        ):
+            run([py, PKG / script])
+    run([py, PKG / "make_paper_tables.py"])
+    if args.no_pdf:
+        print("done: tables regenerated" + (", Figs. 2–5 regenerated" if args.figures else ""))
+        return
+    # Build the primary six-page and extended eight-page manuscript pairs.
     manuscripts = (
         "main_6page.tex",
         "main_6page_anonymous.tex",
@@ -72,7 +94,7 @@ def main() -> None:
     for bbl in PAPER.glob("*.bbl"):
         bbl.unlink()
     for cache in sorted(ROOT.rglob("__pycache__"), reverse=True):
-        if ".git" not in cache.relative_to(ROOT).parts:
+        if not {".git", ".venv", "venv", "env"}.intersection(cache.relative_to(ROOT).parts):
             shutil.rmtree(cache)
     print("done: tables regenerated, all four PDFs built, intermediates cleaned")
 

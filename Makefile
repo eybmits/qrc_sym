@@ -1,12 +1,14 @@
 .DEFAULT_GOAL := help
-.PHONY: help setup setup-weather setup-hardware reproduce validate checksums clean
+.PHONY: help setup setup-weather setup-hardware check reproduce figures validate checksums clean
 
 help:
 	@echo "Scientific handoff targets"
 	@echo "  setup           install the core paper environment"
 	@echo "  setup-weather   install core plus WeatherBench dependencies"
 	@echo "  setup-hardware  install core plus IBM hardware dependencies"
+	@echo "  check           recompute saved results and simulate one paper seed"
 	@echo "  reproduce       regenerate tables and build all four PDFs"
+	@echo "  figures         regenerate Figs. 2-5 and the table without paper compilation"
 	@echo "  validate        validate artifacts, portability, claims, and PDFs"
 	@echo "  checksums       refresh the scientific artifact checksum ledger"
 	@echo "  clean           remove ignored caches and build intermediates"
@@ -22,6 +24,12 @@ setup-hardware:
 
 reproduce:
 	python3 reproduce_all.py
+
+check:
+	python3 scripts/check_reproduction.py
+
+figures:
+	python3 reproduce_all.py --figures --no-pdf
 
 validate:
 	python3 scripts/validate_handoff.py

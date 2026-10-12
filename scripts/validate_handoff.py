@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import ast
 import csv
 import gzip
@@ -61,6 +62,7 @@ REQUIRED_PATHS = (
     "requirements-hardware.txt",
     "environment.yml",
     "reproduce_all.py",
+    "scripts/check_reproduction.py",
     "ARTIFACT_CHECKSUMS.sha256",
     "experiments/paper_experiments/REPRODUCE.md",
     "experiments/paper_experiments/prepare_weatherbench2_subset.py",
@@ -87,14 +89,15 @@ class Validator:
             self.errors.append(message)
             print(f"ERR {message}")
 
-    def run(self) -> int:
-        self.check_required_paths()
-        self.check_source_syntax()
-        self.check_structured_artifacts()
-        self.check_portability_and_hygiene()
-        self.check_link_style()
-        self.check_claim_anchors()
-        self.check_checksums()
+    def run(self, pdf_only: bool = False) -> int:
+        if not pdf_only:
+            self.check_required_paths()
+            self.check_source_syntax()
+            self.check_structured_artifacts()
+            self.check_portability_and_hygiene()
+            self.check_link_style()
+            self.check_claim_anchors()
+            self.check_checksums()
         self.check_pdfs()
 
         if self.errors:
@@ -102,7 +105,8 @@ class Validator:
             for error in self.errors:
                 print(f"- {error}")
             return 1
-        print(f"\nscientific handoff validation passed: {self.checks} checks")
+        label = "PDF" if pdf_only else "scientific handoff"
+        print(f"\n{label} validation passed: {self.checks} checks")
         return 0
 
     def check_required_paths(self) -> None:
@@ -198,14 +202,15 @@ class Validator:
         )
 
     def tracked_files(self) -> list[Path]:
-        result = subprocess.run(
-            ["git", "ls-files", "-z"],
-            cwd=ROOT,
-            check=False,
-            capture_output=True,
-        )
-        if result.returncode == 0:
-            return [ROOT / item.decode() for item in result.stdout.split(b"\0") if item]
+        if (ROOT / ".git").exists() and shutil.which("git"):
+            result = subprocess.run(
+                ["git", "ls-files", "-z"],
+                cwd=ROOT,
+                check=False,
+                capture_output=True,
+            )
+            if result.returncode == 0:
+                return [ROOT / item.decode() for item in result.stdout.split(b"\0") if item]
         # A source archive has no .git directory. Scanning the extracted tree
         # preserves the same portability checks for ZIP and tar handoffs.
         return sorted(
@@ -493,4 +498,8 @@ class Validator:
 
 
 if __name__ == "__main__":
-    raise SystemExit(Validator().run())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pdf-only", action="store_true",
+                        help="inspect rebuilt PDFs without comparing shipped figure checksums")
+    args = parser.parse_args()
+    raise SystemExit(Validator().run(pdf_only=args.pdf_only))

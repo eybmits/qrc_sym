@@ -1,78 +1,96 @@
-# Project handoff
+# Reproducibility and maintenance notes
 
-This repository is ready to continue on another computer and to package for
-submission. The active work is on `main`.
+This is the public research package for *Exploiting Symmetry in Quantum
+Reservoir Computing*, accepted at IEEE QAI 2026. Start with the
+[README](README.md) for setup and use
+[REPRODUCE.md](experiments/paper_experiments/REPRODUCE.md) for the experiment map.
 
-## Current manuscript state
+## Included paper editions
 
-- The primary paper is the six-page edition at
-  `paper/qai2026/main_6page.pdf`.
-- The double-blind submission file is
-  `paper/qai2026/main_6page_anonymous.pdf`.
-- The extended eight-page edition remains available as `main.pdf` and
-  `main_anonymous.pdf` in the same directory.
-- The short paper retains Figs. 1 to 3. Figs. 2 and 3 use the full two-column
-  width.
-- Results distinguish the 40.1 percent factorial endpoint from the matched
-  practical controls and include the practical design implications section.
-- Both short papers contain the same reproducibility appendix. The named paper
-  links to GitHub, while the anonymous paper links to the anonymous
-  4open.science mirror and contains no author-identifying repository link.
+| File under `paper/qai2026/` | Pages | Role |
+|---|---:|---|
+| `main_6page.pdf` | 6 | Concise, identified paper; Figs. 1–3 and Appendix A. |
+| `main.pdf` | 8 | Extended, identified paper; additional figures and tables. |
+| `main_6page_anonymous.pdf` | 6 | Historical anonymous edition. |
+| `main_anonymous.pdf` | 8 | Historical anonymous extended edition. |
 
-## Continue on another computer
+The public entry point is [arXiv:2607.01187](https://arxiv.org/abs/2607.01187).
+The repository PDFs are named manuscript editions, not a claim that their bytes
+match the current arXiv download or the eventual publisher version. The anonymous
+mirror instructions in [ANONYMOUS_REVIEW.md](ANONYMOUS_REVIEW.md) are retained as
+historical maintenance documentation; the public release uses this identified
+repository.
+
+## Checks to run after a change
+
+In an activated Python 3.13 environment with `requirements.txt` installed:
 
 ```bash
-git clone https://github.com/eybmits/qrc-symmetry.git
-cd qrc-symmetry
-python3 -m pip install -r requirements.txt
-python3 reproduce_all.py
-python3 scripts/validate_handoff.py
+python scripts/check_reproduction.py
+python scripts/validate_handoff.py
+python reproduce_all.py
+python scripts/validate_handoff.py
+git diff --check
 ```
 
-This core environment rebuilds the checked paper artifacts. Install
-`requirements-weather.txt` only for WeatherBench NetCDF reruns and
-`requirements-hardware.txt` only for live IBM runs.
+`check_reproduction.py` independently recomputes summaries from saved trial/seed
+records, then runs the exact Advection K=8 seed-0 factorial experiment. It checks
+all 16 configurations against the archived rows. This bounded simulation checks
+the model/data/readout path; it is not a rerun of all 100 seeds and nine settings.
+`--cached-only` omits that simulation.
 
-The repository is currently private. Authenticate with the GitHub account that
-has access before cloning. Do not change visibility during double-blind review.
+`validate_handoff.py` checks syntax, artifact readability, SHA-256 integrity,
+portable paths, headline anchors, and metadata/page counts of all four PDFs. It
+needs Poppler (`pdfinfo` and `pdftotext`). It does not prove the scientific claims
+or test every experiment runner.
 
-## Verification
+`reproduce_all.py` rebuilds the table and all four manuscripts using saved
+figures. Add `--figures` to regenerate Figs. 2–5, including the Fig. 2 simulation.
+This overwrites generated files, so run a figure rebuild in a disposable clone
+when comparing with the release. `--no-pdf` skips manuscript compilation.
 
-`python3 reproduce_all.py` regenerates the checked LaTeX tables and builds all
-four PDFs. `python3 scripts/validate_handoff.py` then checks source syntax,
-structured data, portability, artifact checksums, result anchors, page counts,
-PDF metadata, links, and anonymity. The equivalent short workflow is
-`make reproduce validate`. A successful run produces the following page counts.
+The checksum ledger describes the released scientific data and figure files.
+A regenerated figure can have different PDF metadata, fonts, or serialization
+without a changed numerical result. Compare the data and rendered figure before
+intentionally updating a scientific artifact. Never refresh checksums solely to
+make a failing check pass.
 
-The reference handoff build uses Python 3.13.2 with the exact package versions
-in `requirements.txt`, together with TeX Live 2025, pdfTeX 1.40.27, and
-latexmk 4.86a. Newer compatible environments may also work, but the pinned
-reference environment is the reproducible baseline.
+## Validation boundary
 
-- `main_6page.pdf` and `main_6page_anonymous.pdf` have 6 pages.
-- `main.pdf` and `main_anonymous.pdf` have 8 pages.
+The public-readiness check records and CI cover the pinned core Python stack,
+cached numerical recomputation, one exact paper-seed simulation, figure
+regeneration, and compilation of the four manuscript editions. The reference
+manuscript build uses Python 3.13.2, TeX Live 2025, pdfTeX 1.40.27, and latexmk
+4.86a. CI uses Python 3.13 on Ubuntu; PDF bytes need not match across TeX versions.
 
-The detailed experiment rerun map is in
-`experiments/paper_experiments/REPRODUCE.md`. Some live hardware and large-data
-reruns require external credentials or caches. In particular, the repository
-does not distribute the prepared WeatherBench NetCDF. The checked summaries are
-sufficient to rebuild and audit the committed paper artifacts without those
-external resources. For a raw-data rerun,
-`experiments/paper_experiments/prepare_weatherbench2_subset.py` reconstructs and
-checks the exact public WeatherBench2 subset.
+The complete simulation sweeps, a new WeatherBench raw-data download/full sweep,
+and new IBM hardware jobs are separate operations and are not part of ordinary
+validation. The prepared WeatherBench cache is external, with reconstruction
+instructions and its exact hash recorded in the dataset guide. IBM raw counts,
+calibration, and seed-level results are archived. A new QPU run has different
+calibration/noise and may use a different available backend.
 
-## Submission and release
+Local release check on 2026-10-13 (Python 3.13.2, pinned core packages): all
+numerical reproduction checks passed, including the 16 simulated seed-0 rows.
+The original package passed all 40 handoff checks and all 268 artifact hashes.
+In a separate copy, Figs. 2–5 regenerated and all four manuscripts compiled;
+the rebuilt PDFs passed 19 PDF checks. The standalone Fig. 1 TikZ source also
+compiled. The rebuilt six-page paper was rendered and visually compared with
+the original; layout and figures were intact. The release keeps the original
+paper PDFs and scientific artifacts unchanged.
+A source-only copy also passed all 40 checks before and after the default PDF
+rebuild, including with Git absent from `PATH` during validation.
 
-- Use `main_6page_anonymous.pdf` for double-blind submission.
-- Use `main_6page.pdf` for an identified camera-ready or public release.
-- Follow `ANONYMOUS_REVIEW.md` when refreshing the double-blind repository
-  mirror. Never expose the identified binary PDFs through that mirror.
-- External check on 2026-07-16: the anonymous URL returned `401 not_connected`.
-  Reconnect the source repository in Anonymous GitHub, configure the identified
-  PDFs as excluded binary files, and verify the result in a signed-out browser
-  before submission.
-- Before making the repository public, confirm that double-blind review has
-  ended and that the venue permits the repository link.
-- Citation metadata is in `CITATION.cff`. `LICENSE` applies to the software
-  code. Manuscript and third-party-data reuse remains subject to the relevant
-  venue and upstream terms.
+## Maintainer checklist
+
+1. Keep original data, seeds, and paper files unchanged during documentation fixes.
+2. Run the checks above after code or numerical changes; inspect any changed
+   scientific outputs before updating their checksum ledger.
+3. Keep README paths and figure/table mappings synchronized with the scripts.
+4. Check a fresh Git clone and a source archive when changing setup or paths.
+5. Check the resulting GitHub Actions run after pushing; a local pass is not a
+   remote CI result.
+
+The code license remains in [LICENSE](LICENSE), and citation metadata remains in
+[CITATION.cff](CITATION.cff). Dataset terms and publisher permissions are separate
+from the software license.

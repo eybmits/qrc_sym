@@ -1,127 +1,152 @@
 # Exploiting Symmetry in Quantum Reservoir Computing
 
-Reproducibility package for the paper *Exploiting Symmetry in Quantum Reservoir
-Computing*. The primary artifact is a concise six-page paper that retains the
-core architecture, theorem, Figs. 1 to 3, factorial audit, practical controls,
-hardware evidence, design implications, and limitations. An eight-page edition
-preserves the extended evaluation, resource accounting, and tables. The
-repository also contains the figure- and table-generating scripts and checked
-scientific artifacts behind the reported figures and numerical results.
+Code, saved results, and paper sources for **Exploiting Symmetry in Quantum
+Reservoir Computing** (2026), accepted at [IEEE QAI 2026](https://attend.ieee.org/qai-2026/).
 
-## Manuscript editions
+[![Reproduction checks](https://github.com/eybmits/qrc-symmetry/actions/workflows/validate.yml/badge.svg)](https://github.com/eybmits/qrc-symmetry/actions/workflows/validate.yml)
 
-| Edition | Identified PDF | Double-blind PDF | Purpose |
-|---|---|---|---|
-| Primary six-page paper | `paper/qai2026/main_6page.pdf` | `paper/qai2026/main_6page_anonymous.pdf` | Clear submission-focused account with Figs. 1--3 and no tables. |
-| Extended eight-page paper | `paper/qai2026/main.pdf` | `paper/qai2026/main_anonymous.pdf` | Full evaluation, additional figures, and tables. |
+[Paper on arXiv](https://arxiv.org/abs/2607.01187) ·
+[Six-page PDF](paper/qai2026/main_6page.pdf) ·
+[Extended PDF](paper/qai2026/main.pdf) ·
+[Detailed reproduction guide](experiments/paper_experiments/REPRODUCE.md)
 
-Both six-page papers include Appendix A. The identified edition links to the
-GitHub repository, while the double-blind edition links to its anonymous
-4open.science mirror. The anonymous PDFs omit author-identifying links.
+A prediction problem can have a symmetry: for example, shifting every sensor
+around a ring should shift the prediction in the same way. This project keeps
+that symmetry through the input encoding, quantum reservoir, measurements, and
+classical readout. It studies when this helps learning, using simulations,
+archived IBM hardware measurements, and a fixed subset of real weather data.
+The results are comparisons within the tested QRC designs; they do not establish
+quantum advantage or a general weather-forecasting advantage.
 
-## Repository layout
+## Start here
 
-- `paper/qai2026/` — manuscript sources, bibliography, TikZ source, figures
-  (`gfx/`), and the four built PDFs listed above. The concise edition uses
-  `main_6page*.tex` and `txt6/`; the extended edition uses `main*.tex` and
-  `txt/`.
-- `experiments/paper_experiments/` — the figure/table scripts, the experiment
-  runners, and the checked summary CSVs for each experiment.
-- `reproduce_all.py` — regenerates the generated tables from the checked CSVs and
-  rebuilds all four PDFs.
-- `scripts/validate_handoff.py` and `ARTIFACT_CHECKSUMS.sha256` — verify the
-  archive structure, portability, headline-result anchors, PDF metadata,
-  anonymity, and byte-level integrity of checked scientific artifacts.
-- `Makefile` — short setup, reproduction, validation, checksum, and cleanup
-  targets. Run `make` to list them.
-- `HANDOFF.md` — current manuscript state, cross-computer setup, verification,
-  and submission guidance.
-- `ANONYMOUS_REVIEW.md` — safe preparation of a dedicated double-blind mirror
-  without identified binary PDFs.
-- `requirements.txt` / `environment.yml` — exact core paper-build environment.
-- `requirements-weather.txt` and `requirements-hardware.txt` — pinned optional
-  environments for raw-data and live-hardware reruns.
-- `CITATION.cff`, `LICENSE`.
-
-## Reproduce
+You can check the saved results and run one small paper experiment on your own
+computer. This needs Python 3.13 and the packages below. It does not need a
+quantum computer, an IBM account, a weather-data download, or LaTeX.
 
 ```bash
-python3 -m pip install -r requirements.txt   # or: conda env create -f environment.yml
-python3 reproduce_all.py                      # regenerates tables, builds all four PDFs
-python3 scripts/validate_handoff.py           # verifies the complete handoff
+git clone https://github.com/eybmits/qrc-symmetry.git
+cd qrc-symmetry
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/check_reproduction.py
 ```
 
-The paper build needs a LaTeX installation with `latexmk`.
+On Windows, activate with `.venv\Scripts\activate` in Command Prompt. The Python
+commands also work in a Conda environment; see [environment.yml](environment.yml).
+The shell helpers for the large experiment sweeps need Bash (for example, WSL).
 
-The command above reproduces the manuscript artifacts from the checked summary
-data. Optional experiment reruns use separate pinned environments:
+The check recomputes the 16-row factorial summary, the paper table, the IBM
+10-seed statistics, and the WeatherBench confidence intervals from saved data.
+It then simulates Advection K=8, seed 0, with the paper's 100/80/160
+train/validation/test split and compares all 16 configurations with the saved
+paper rows. Success ends with `Reproduction checks passed`. Allow a few minutes;
+this is a regression check of one paper seed, not the complete experimental sweep.
+Use `--cached-only` to skip the simulation. Both modes leave the checked results
+unchanged.
+
+## Choose what to reproduce
+
+| Goal | Command from the repository root | What it does |
+|---|---|---|
+| Check numbers and run one paper seed | `python scripts/check_reproduction.py` | Recompute saved summaries and check one exact paper experiment. |
+| Check the archive and PDFs | `python scripts/validate_handoff.py` | Verify hashes, result anchors, source syntax, PDF metadata, and 6/8-page counts. Requires Poppler. |
+| Rebuild all four paper PDFs | `python reproduce_all.py` | Regenerate the table and compile the paper using the saved figure PDFs. Requires LaTeX and `latexmk`. |
+| Regenerate Figs. 2–5 and all paper PDFs | `python reproduce_all.py --figures` | Also run the plotting scripts and the Fig. 2 simulation. |
+| Regenerate Figs. 2–5 without paper compilation | `python reproduce_all.py --figures --no-pdf` | Create plots and the table; no manuscript LaTeX build. |
+| Rerun the complete experiments | See [REPRODUCE.md](experiments/paper_experiments/REPRODUCE.md) | Larger simulations; weather input and live hardware have separate requirements. |
+
+The PDF and figure rebuild commands overwrite their generated files. Use a
+separate clone if you want to compare with the original release. Generated PDF
+bytes may vary with fonts, plotting libraries, LaTeX versions, and timestamps.
+The checksum ledger records the **shipped artifacts**, not a promise that every
+rebuild produces identical PDF bytes. Do not refresh it just to hide a mismatch.
+
+For Ubuntu/Debian, the paper and PDF-check tools can be installed with:
 
 ```bash
-python3 -m pip install -r requirements-weather.txt  # WeatherBench NetCDF rerun
-python3 -m pip install -r requirements-hardware.txt # live IBM rerun
+sudo apt-get install latexmk poppler-utils texlive-fonts-recommended \
+  texlive-latex-extra texlive-pictures texlive-publishers
 ```
 
-## Figure and table sources
+On macOS, use a full TeX distribution such as MacTeX and install Poppler
+(`brew install poppler`). The recorded reference build used Python 3.13.2,
+TeX Live 2025, pdfTeX 1.40.27, and latexmk 4.86a. Core Python package versions
+are pinned in [requirements.txt](requirements.txt).
 
-Figures are committed under `paper/qai2026/gfx/`; each is regenerable by running
-its script from `experiments/paper_experiments/` (outputs land in the gitignored
-`publication_figures/`, then `sync_paper_figures.py` copies them into `gfx/`).
-The primary six-page paper uses Figs. 1--3; the remaining objects belong to the
-extended edition.
+## Find the evidence behind the paper
 
-| Object | Source |
-|---|---|
-| Fig. 1 (pipeline) | `paper/qai2026/tikz/main_symmetry_pipeline.tex` → `gfx/main.pdf` |
-| Fig. 2 (equivariance) | `plot_equivariance_demo.py` |
-| Fig. 3 (E/H/O/R audit) | `plot_publication_figures.py` (`exp1_minimal_orbit_full_61/`) |
-| Fig. 4 (O-budget control) | `plot_publication_figures.py` (`exp6_measurement_budget_control/`) |
-| Fig. 5 (WeatherBench) | `plot_weatherbench_dataefficiency.py` (`exp7_weatherbench_realdata_stress/`) |
-| Table III (E/H/O/R) | `make_paper_tables.py` → `paper/qai2026/txt/generated_exp1_ehor_summary.tex` |
-| Readout controls (Sec. VI-A) | `run_exp8_readout_controls.py` → `exp8_readout_controls/` |
-| Repository checks (Sec. VI-A) | `make_classical_ridge_control.py`, `make_span_basis_control.py` |
-| WeatherBench CIs (Sec. VI-E) | `weatherbench_seed_bootstrap.py` (seed-cluster bootstrap) |
+E/H/O/R names four choices: **E** ties the input encoding across sensors;
+**H** ties the reservoir parameters; **O** keeps measurements in a consistent
+cyclic order; **R** shares the readout across sensors. `1111` enables all four;
+`0000` is the untied baseline. All factorial configurations use 61 features per
+sensor, including the bias.
 
-Detailed rerun commands and the per-experiment source map are in
-`experiments/paper_experiments/REPRODUCE.md`.
+The paths below are under [experiments/paper_experiments](experiments/paper_experiments/).
 
-## Reproducibility details
+| Paper result or object | Saved input | How to check or regenerate it |
+|---|---|---|
+| Factorial audit, Fig. 3, extended Table III; 40.1% mean gain for `1111` | `exp1_minimal_orbit_full_61/exp1_trials.csv` and `minimal_orbit_ehor_summary.csv` | `scripts/check_reproduction.py` recomputes the summary; `plot_publication_figures.py` and `make_paper_tables.py` generate the figure/table. |
+| Equivariance demonstration, Fig. 2 | Deterministic Advection setup in `plot_equivariance_demo.py` | Run that script; it simulates the reservoir. |
+| Equal measurement-budget control, extended Fig. 4 | `exp6_measurement_budget_control/exp6_budget_curve.csv` | `plot_publication_figures.py` |
+| IBM Advection K=8; 31.8% relative gain | Per-seed `exp4_measurement_visible_symmetry/hardware_ibm_advection_k8*/` records and `hardware_ibm_advection_k8_10seed_train12_val6_test12_256/hardware_10seed_summary.csv` | `scripts/check_reproduction.py` recomputes the 10-seed aggregate. Raw counts and calibration records are included. |
+| WeatherBench, extended Fig. 5; 5.608% full-sweep mean gain | `exp7_weatherbench_realdata_stress/dataefficiency/datasweep_paired.csv` | `plot_weatherbench_dataefficiency.py`; the quick check recomputes the seed-cluster confidence intervals. |
+| Readout and classical controls | `exp8_readout_controls/` | [Control guide](experiments/paper_experiments/exp8_readout_controls/README.md) |
+| Dissipative spin-ring support | `exp5_dissipative_spin_ring_realistic_k/` | [Spin-ring guide](experiments/paper_experiments/exp5_dissipative_spin_ring_realistic_k/README.md) |
 
-The paper defers exact details to this repository. Where to find them:
-data indices and split conventions are fixed in `datasets.py` and each
-experiment's `metadata.json`; encoding, reservoir, and the 61 observable
-templates are defined in `ehor_factorial_features.py` (digital audit) and
-`run_exp5_dissipative_spin_ring_validation.py` (dissipative ring); seed
-pairing and derivations are documented in the runners (all randomness stems
-from named integer seeds; the audit and the readout controls are
-seed-paired, with anchors reproducing `exp1_trials.csv` exactly under the
-audit's 100/80/160 split); statistical conventions (Wilcoxon,
-Benjamini-Hochberg per experiment table, bootstrap seeds, win rates, both
-gain estimators) are implemented in `statistics_utils.py` and
-`weatherbench_seed_bootstrap.py`; exact core and optional software environments
-are recorded in the three requirements files and `environment.yml`; archived
-hardware counts live in the per-seed `exp4` directories.
+The 40.1% factorial endpoint, 31.8% hardware comparison, and 5.608% weather result
+use different experiments and baselines. They should not be interpreted as one
+common effect size. Weather confidence intervals resample whole reservoir seeds;
+they describe reservoir variation on the fixed data window, not uncertainty over
+years or climates. The conservative weather subset has a separate 3.621% result.
 
-## Data and hardware notes
+## Repository map
 
-- The IBM K=8 10-seed hardware validation (Advection, `ibm_marrakesh`) is checked
-  in under `experiments/paper_experiments/exp4_measurement_visible_symmetry/`
-  (per-seed raw counts, calibration, provenance, and the seed-level summary that
-  gives the +31.8% gain). A live rerun needs IBM credentials and an available
-  backend.
-- The WeatherBench2/ERA5 stress test reads a prepared NetCDF cache that is not
-  committed. `prepare_weatherbench2_subset.py` reconstructs the exact public
-  subset and verifies its recorded SHA256. The checked sweep summaries remain
-  sufficient to rebuild Fig. 5 and audit the reported statistics without the
-  external cache.
-- A few large raw trial files are regenerable from the runners and are kept out
-  of the repository (see `.gitignore`).
-- The package supports auditability of the reported results; it makes no
-  hardware quantum-advantage claim.
+- [paper/qai2026](paper/qai2026/) — LaTeX sources and built PDFs. `main_6page.pdf`
+  is the concise paper; `main.pdf` is the extended edition. Historical anonymous
+  copies are retained alongside them. Figure 1 is a TikZ diagram under `tikz/`.
+- [experiments/paper_experiments](experiments/paper_experiments/) — models,
+  datasets, experiment scripts, saved results, and per-experiment notes.
+- [scripts/check_reproduction.py](scripts/check_reproduction.py) — numerical checks
+  and a paper-seed simulation.
+- [scripts/validate_handoff.py](scripts/validate_handoff.py) and
+  [ARTIFACT_CHECKSUMS.sha256](ARTIFACT_CHECKSUMS.sha256) — integrity and packaging checks.
+- [HANDOFF.md](HANDOFF.md) — validation record and maintenance notes.
+- [Makefile](Makefile) — optional shortcuts; run `make` to list them.
 
-## Citation and license
+## Data and hardware requirements
 
-Cite the paper and repository via `CITATION.cff`. The software code is released
-under the MIT License (`LICENSE`). The manuscript, figures, and checked
-experimental outputs are included for scientific review and reproducibility.
-Their inclusion does not override venue policies or licenses attached to
-third-party source data.
+Saved results are included for offline analysis. The exact WeatherBench2/ERA5
+NetCDF subset is not included; [the preparation guide](experiments/paper_experiments/exp7_weatherbench_realdata_stress/README.md)
+explains its public source, selection, and checksum. Install
+[requirements-weather.txt](requirements-weather.txt) only for that rerun.
+Some large simulation trial files are excluded but can be regenerated.
+
+Archived IBM results can be analyzed without credentials. A **new hardware run**
+is a separate, explicit operation requiring
+[requirements-hardware.txt](requirements-hardware.txt), an IBM account, an
+available backend, and QPU resources. Hardware noise and calibration change, so a
+new run need not match archived measurements. The quickstart and CI submit no
+hardware jobs.
+
+## Cite and reuse
+
+Please cite [the paper](https://arxiv.org/abs/2607.01187).
+[CITATION.cff](CITATION.cff) contains the authors and machine-readable citation.
+
+```bibtex
+@article{baumann2026symmetryqrc,
+  title = {Exploiting Symmetry in Quantum Reservoir Computing},
+  author = {Baumann, Markus and Poppel, Michael and Gabor, Thomas and Zorn, Maximilian
+            and Linnhoff-Popien, Claudia and Stein, Jonas},
+  year = {2026},
+  eprint = {2607.01187},
+  archivePrefix = {arXiv},
+  doi = {10.48550/arXiv.2607.01187}
+}
+```
+
+Software is covered by the existing [MIT License](LICENSE). The manuscript,
+figures, and experimental outputs are provided for scientific reproducibility;
+third-party data and venue materials retain their applicable terms.

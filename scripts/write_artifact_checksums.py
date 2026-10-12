@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -32,6 +33,8 @@ def is_artifact(path: Path) -> bool:
 
 
 def artifact_paths() -> list[Path] | None:
+    if not (ROOT / ".git").exists() or not shutil.which("git"):
+        return None
     result = subprocess.run(
         ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
         cwd=ROOT,

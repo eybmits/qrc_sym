@@ -35,8 +35,24 @@ jobs:
           bash -n experiments/paper_experiments/run_all_final_experiments.sh
           bash -n experiments/paper_experiments/run_realistic_k_experiments.sh
 
+      - name: Recompute saved results and simulate one paper seed
+        env:
+          MPLBACKEND: Agg
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: python3 scripts/check_reproduction.py
+
       - name: Rebuild all paper editions
         run: python3 reproduce_all.py
 
       - name: Validate scientific handoff
         run: python3 scripts/validate_handoff.py
+
+      - name: Regenerate figures and rebuild all paper editions
+        env:
+          MPLBACKEND: Agg
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          python3 reproduce_all.py --figures
+          python3 scripts/validate_handoff.py --pdf-only

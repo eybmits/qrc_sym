@@ -27,6 +27,8 @@ date-released: "2026-06-29"
 preferred-citation:
   type: article
   title: "Exploiting Symmetry in Quantum Reservoir Computing"
+  url: "https://arxiv.org/abs/2607.01187"
+  doi: "10.48550/arXiv.2607.01187"
   authors:
     - family-names: "Baumann"
       given-names: "Markus"
